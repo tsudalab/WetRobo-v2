@@ -1,0 +1,16 @@
+{
+ "created_s": 1793188056.4384897,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1793188056.4384906,
+ "updated_by": "review, from labowner",
+ "name": "release arm then search APIs",
+ "what": "Optionally search existing APIs after releasing arm control while preserving the release result if the search fails.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "mcp_server.tool_release_arm",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-28",
+ "has_code": false
+}

@@ -1,0 +1,34 @@
+{
+ "created_s": 1792283356.6269803,
+ "updates": [],
+ "status": "interrupted",
+ "updated_s": 1792283367.964095,
+ "updated_by": "labowner",
+ "name": "bounded-horizontal-depth-contact-search",
+ "what": "Operator-authorized small empty-gripper position search with side RGB, runtime camera-horizontal depth offsets and native bounded descent; explicit per-finger review before any closure.",
+ "results": "Run12: camera independent checks passed. Requested20mm descent stopped at16.2278mm with signed joint3 load change+0.502Nm; post-hold load relaxed and visual contact remained unresolved. Empty vertical retreat approximately49mm, then requested20mm deeper search with approximately19mm measured translation (exact calculation retained in outcome.json). Next30mm descent refused before dispatch at microscope-support clearance15.73mm vs20mm margin. Both blocking pixels reviewed as white microscope support and retained. Shallower12mm candidate refused before motion at same occupied starting margin. No gripper close or lift. Public park completed folded/stopped, exact zero false(worst.0541rad); own lease released.",
+ "verdict": "Contact localization is unproven. Further contact search needs a fresh approach leaving whole-tool clearance beside microscope and independent finger/contact evidence. Code/receipts preserved; no physical success or replay submission.",
+ "tags": [
+  "contact",
+  "culture_flask",
+  "depth",
+  "grasp",
+  "side_camera"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-18",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/bounded_contact_search",
+ "code_skipped": [],
+ "code_shared": {
+  "closed_grip_support_arrival_timing_verification": 1
+ },
+ "history": [
+  {
+   "when": "2026-10-18",
+   "by": "labowner",
+   "field": "results",
+   "text": "Run12: camera independent checks passed. After guarded staging/orientation and20mm lateral candidate, requested20mm descent stopped at16.2278mm with signed joint3 load change+0.502Nm; post-hold load relaxed and visual contact remained unresolved. Empty49.29mm vertical retreat; requested20mm deeper search measured19.03mm translation. Next30mm descent refused before dispatch at microscope-support clearance15.73mm vs20mm margin. Both blocking pixels reviewed as white microscope support and retained. Shallower12mm candidate refused before motion at same occupied starting margin. No gripper close or lift. Public park completed folded/stopped, exact zero false(worst.0541rad); own lease released."
+  }
+ ]
+}

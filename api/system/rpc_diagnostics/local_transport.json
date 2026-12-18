@@ -1,0 +1,17 @@
+{
+  "host": "localhost",
+  "port": 8081,
+  "hardware_motion": false,
+  "stages": {
+    "tcp": {
+      "status": "error",
+      "type": "PermissionError",
+      "errno": 1,
+      "error": "[Errno 1] Operation not permitted"
+    }
+  },
+  "status": "transport_error",
+  "elapsed_s": 0.0014975816011428833,
+  "arm": "arm1",
+  "unix_s": 1793092330.1667128
+}

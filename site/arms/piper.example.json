@@ -1,0 +1,142 @@
+{
+  "_comment": "Template for a Piper at any lab (hub/newsite.py copies it to arm1.json and fills the label and checkout). Model values and start values only: nothing here was measured for a particular bench, and each note says how to measure what is missing. Not an installed arm: the hub skips *.example.json.",
+  "name": "arm1",
+  "label": "Piper (<site>)",
+  "can_usb_port": "<admin/site/detect_hardware.py --write>",
+  "checkout": "<this clone>/vendor/kit",
+  "cameras": [],
+  "rpc_port": 8081,
+  "backend_port": 18081,
+  "conda_env": "robot-test",
+  "server_args": [
+    "--right-only",
+    "--native-right-gripper",
+    "--hold-current",
+    "--gripper-max-mm",
+    "100"
+  ],
+  "side": "right",
+  "home_q_rad": [
+    0.0,
+    1.58,
+    -0.58,
+    0.0,
+    -0.9122,
+    -0.7349
+  ],
+  "zero_q_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pose_preserve_joints": [
+    5
+  ],
+  "home_preserve_joints": [],
+  "driven_joints": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "achieved_fraction": {
+    "+x": 0.987,
+    "-x": 0.9803,
+    "+y": 0.9769,
+    "-y": 0.9564,
+    "+z": 0.9931,
+    "-z": 0.9725
+  },
+  "torque_headroom": {
+    "measured": "2026-10-09, 169 guarded segments in state/motion",
+    "normal_peak_Nm_p99": [
+      0.3,
+      2.18,
+      1.61,
+      0.63,
+      1.39,
+      1.8
+    ],
+    "limit_Nm": [
+      4.0,
+      4.0,
+      4.0,
+      3.0,
+      3.0,
+      5.0
+    ],
+    "headroom_Nm": [
+      3.7,
+      1.82,
+      2.39,
+      2.37,
+      1.61,
+      3.2
+    ],
+    "rise_above_hold_Nm_p99": [
+      0.29,
+      0.54,
+      0.46,
+      0.25,
+      0.31,
+      1.75
+    ],
+    "torque_stops_seen": 0
+  },
+  "limits": {
+    "torque_Nm": [
+      4.0,
+      4.0,
+      4.0,
+      3.0,
+      3.0,
+      5.0
+    ],
+    "torque_strikes": 3,
+    "max_segment_rad": 0.15,
+    "max_step_m": 0.04,
+    "tool_roll_note": "no tool_roll_joint_rad yet: the roll tools plan with the model's range, which is wider than any real wrist turns; measure it before cap work (admin/site/measure_wrist_reach.py arm1 --write)"
+  },
+  "gripper": {
+    "empty_closed_ratio": 0.0014,
+    "open_ratio": 0.99,
+    "max_opening_m": 0.1,
+    "max_opening_note": "copied as a start: set the full opening of the gripper on this arm (the stock Piper gripper opens 0.07 m, the wider one 0.10 m) and the closed and open ratios it reports when empty"
+  },
+  "tool": {
+    "gripper": "stock Piper parallel gripper (assumed: confirm on this arm)",
+    "jaw_point_link6_m": [
+      0,
+      0,
+      0.121
+    ],
+    "jaw_tip_link6_m": [
+      0,
+      0,
+      0.1358
+    ],
+    "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+    "redo_when": "the gripper is replaced or a different tool is mounted",
+    "mount_rotation_note": "measure on this arm: python3 hub/calibrate.py --mount --record"
+  },
+  "frame": {
+    "vertical_m": [
+      0.0,
+      0.707,
+      0.707
+    ],
+    "note": "the kit's model mounts the arm as on a humanoid's shoulder, so the robot frame is tilted 45 degrees: true up is vertical_m, not +z",
+    "table_up_note": "measure on this bench: python3 admin/site/measure_table_height.py arm1 --write"
+  },
+  "home_note": "copied as a start from the lab this bench was set up from; check it with a person watching (admin/site/home_check.py) and re-measure on this arm",
+  "zero_note": "the folded pose; check it on this arm before the first move (docs/DEPLOY.md, 'A new bench')",
+  "reach_note": "measure on this arm: python3 admin/site/measure_wrist_reach.py arm1 --write",
+  "achieved_fraction_note": "start values copied from another arm; move_to corrects them online after every move",
+  "torque_headroom_note": "copied from another arm as a start: the normal peaks and rises are that arm's, not this one's; python3 hub/selftest.py measures them here",
+  "torque_model_note": "none yet: fit on this arm's own motion logs with admin/site/fit_torque_model.py; until then moves are watched without the gravity share taken off (hub/motion.py)"
+}

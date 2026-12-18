@@ -1,0 +1,28 @@
+{
+  "command": "decisions-capture",
+  "started_s": 1791599069.3010595,
+  "status": "completed",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "decisions-capture",
+      "status": "passed",
+      "result": {
+        "data": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112429-3b4f9d89/data",
+        "frame_id": "side_000",
+        "labels": "all unknown until reviewed",
+        "api_calls": 0,
+        "hardware_commands": 0,
+        "review_images": {
+          "sideways": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112429-3b4f9d89/data/rgb.jpg",
+          "upright": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112429-3b4f9d89/data/review/images/side_000/upright.jpg",
+          "text_only": null,
+          "crop": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112429-3b4f9d89/data/review/images/side_000/crop.jpg"
+        },
+        "analysis_page": "http://100.64.0.1:8090/analysis/labowner"
+      },
+      "elapsed_s": 2.204
+    }
+  ],
+  "elapsed_s": 2.206
+}

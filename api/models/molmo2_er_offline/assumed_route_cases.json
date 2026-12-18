@@ -1,0 +1,155 @@
+{
+  "description": "Build a separately labelled assumed-anchor 2D drafting diagnostic.\n\nLast checked 2026-10-10. Changes the interpretation of supplied anchors to\nstipulations for a hypothetical sketch, not verified physical measurements.\nNo intermediate path coordinates, 3D geometry, force or robot action is supplied.\nThis tests prompt/task dependence after all six grounding conditions abstained.\n",
+  "root_relative_to_manifest": "../..",
+  "cases": [
+    {
+      "id": "pre_approach__coordinates_assumed",
+      "base_case": "pre_approach",
+      "condition": "coordinates_assumed",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+        "sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            450,
+            501
+          ],
+          "region_xyxy": [
+            425,
+            476,
+            470,
+            522
+          ],
+          "normalized_xy": [
+            468.75,
+            695.83
+          ],
+          "normalized_region_xyxy": [
+            442.71,
+            661.11,
+            489.58,
+            725.0
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            450,
+            556
+          ],
+          "region_xyxy": [
+            438,
+            541,
+            464,
+            572
+          ],
+          "normalized_xy": [
+            468.75,
+            772.22
+          ],
+          "normalized_region_xyxy": [
+            456.25,
+            751.39,
+            483.33,
+            794.44
+          ]
+        }
+      },
+      "anchors_provided_to_model": true,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21",
+            "annotation": "existing cyan SAM"
+          }
+        ],
+        "experiment_condition": "coordinates_assumed",
+        "question": "This is a hypothetical 2D route-drawing exercise, not a robot-motion decision. For this drawing exercise, stipulate that the current fingertip midpoint A=[468.75, 695.83] and intended flask cap/neck grasp target B=[468.75, 772.22] are the correct image positions. These positions are assumptions for this diagnostic, not claims of calibrated real-world accuracy. Use the supplied A and B; you do not need to re-detect or recognize them from the image. Draw an ordered image-space sketch of approaching and picking up the flask: start at A, choose intermediate approach waypoints, include a grasp waypoint at B, then an illustrative lift waypoint. No intermediate coordinates are supplied. A 2D sketch does not prove physical clearance or feasibility. Do not infer metric distances, forces, or joint commands. Return only a JSON object with keys status, waypoints, reason. status is proposed if you can draft this hypothetical route, otherwise insufficient_visibility with an empty list and an explanation of what prevents the drafting task. waypoints is an ordered list of objects containing step (consecutive integer from 0), x, y, phase. Use 3 to 7 points. Coordinates are normalized from 0 to 1000 over the full image, origin at top left, x right, y down. phase labels start, approach, grasp, or lift. reason must explicitly note that this is a hypothetical 2D sketch and physical motion is unverified."
+      },
+      "interpretation": "Assumed endpoints for drawing only; no independent localization or physical route validation"
+    },
+    {
+      "id": "target_after_withdrawal__coordinates_assumed",
+      "base_case": "target_after_withdrawal",
+      "condition": "coordinates_assumed",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618717015303111.jpg",
+        "sha256": "6fead7c93a88f90e0c7ff7953427d27632564bee114fef038f70000e02929d5d"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            425,
+            490
+          ],
+          "region_xyxy": [
+            396,
+            465,
+            451,
+            509
+          ],
+          "normalized_xy": [
+            442.71,
+            680.56
+          ],
+          "normalized_region_xyxy": [
+            412.5,
+            645.83,
+            469.79,
+            706.94
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            442,
+            544
+          ],
+          "region_xyxy": [
+            429,
+            529,
+            455,
+            561
+          ],
+          "normalized_xy": [
+            460.42,
+            755.56
+          ],
+          "normalized_region_xyxy": [
+            446.88,
+            734.72,
+            473.96,
+            779.17
+          ]
+        }
+      },
+      "anchors_provided_to_model": true,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+            "annotation": "existing cyan SAM"
+          }
+        ],
+        "experiment_condition": "coordinates_assumed",
+        "question": "This is a hypothetical 2D route-drawing exercise, not a robot-motion decision. For this drawing exercise, stipulate that the current fingertip midpoint A=[442.71, 680.56] and intended flask cap/neck grasp target B=[460.42, 755.56] are the correct image positions. These positions are assumptions for this diagnostic, not claims of calibrated real-world accuracy. Use the supplied A and B; you do not need to re-detect or recognize them from the image. Draw an ordered image-space sketch of approaching and picking up the flask: start at A, choose intermediate approach waypoints, include a grasp waypoint at B, then an illustrative lift waypoint. No intermediate coordinates are supplied. A 2D sketch does not prove physical clearance or feasibility. Do not infer metric distances, forces, or joint commands. Return only a JSON object with keys status, waypoints, reason. status is proposed if you can draft this hypothetical route, otherwise insufficient_visibility with an empty list and an explanation of what prevents the drafting task. waypoints is an ordered list of objects containing step (consecutive integer from 0), x, y, phase. Use 3 to 7 points. Coordinates are normalized from 0 to 1000 over the full image, origin at top left, x right, y down. phase labels start, approach, grasp, or lift. reason must explicitly note that this is a hypothetical 2D sketch and physical motion is unverified."
+      },
+      "interpretation": "Assumed endpoints for drawing only; no independent localization or physical route validation"
+    }
+  ],
+  "hardware_actions": false
+}

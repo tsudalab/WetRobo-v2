@@ -1,0 +1,94 @@
+{
+ "created_s": 1792779216.546331,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Entry skills/bring-culture-bottle-front/scripts/move_and_plan_grasp.py::capture_plan_and_approach. Optional tool_selections now triangulates actual tool on same captured frames via imported existing triangulator, then existing plan_from_landmark computes bounded runtime model-minus-observed tool translation. Default legacy behavior remains; same pose/open arm/same frames/unchanged pointing/freshne"
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing capture_plan_and_approach imports capture_and_triangulate, same-frame observed tool landmark measurement, plan_from_landmark and move_reviewed. Current open hand/pose/frame freshness, correction bound and native guards retained. Runtime selections, no stored run pose."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(capture-plan-and-approach) tried: Preview113 took 3.011 s and preview117 2.988 s without motion; 38 related tests passed. The observed-tool extension passed 48 related tests and executed approaches121/123 in 17.796/17.926 s with 2.14/2.48 mm residuals, but closure124 reached the empty baseline 0.0014. No promotion was requested for the failed grasp extension. Reuse the composition for capture and planning, but do not treat its current fingertip/cap triangulation as validated pad-overlap evidence. Use instead: actual-moving-finger-review."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing move_and_plan_grasp.capture_plan_and_approach extended with same-frame object/tool relative correction using imported relative_point_delta and move_capture_and_mark_event, current runtime vertical and full-orientation public paths. Reuse audit compared shared script and point-tool-down; no replacement controller."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1792870120.9353454,
+ "updated_by": "labowner",
+ "name": "capture-plan-and-approach",
+ "what": "Entry skills/bring-culture-bottle-front/scripts/move_and_plan_grasp.py::capture_plan_and_approach, CLI --selections. Imports capture_views.capture_and_triangulate then calls existing plan_landmark_and_move with approach phase; internal measurement handoff and single durable stage result with all measurements/image links. Runtime session configuration and current scene selections; lower stages independently reusable.",
+ "results": "654/655/657 actual approach plus capture8.246/8.276/8.302s; residual1.406/9.822/6.942mm.113 relevant offline tests pass. Absolute triangulation39.2mm ray disagreement retained as rejected; relative displacement remains hypothesis.660 actual body closure missed, opening0.00142857; no transfer.",
+ "verdict": "Approach composition executes; contact correspondence remains unproven. Do not promote as successful grasp/transfer or ten-second leg.",
+ "tags": [
+  "255",
+  "259",
+  "approach",
+  "capture",
+  "composition",
+  "failed-grasp",
+  "grasp",
+  "observed-tool",
+  "relative_landmarks",
+  "triangulation",
+  "unpromoted"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/bring-culture-bottle-front/scripts",
+ "code_skipped": [],
+ "code_shared": {
+  "measured_grasp_plan_composition": 2,
+  "reviewed_grasp_sequence": 2,
+  "move_and_plan_grasp_composition": 2
+ },
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit cb129b0f4;15 new robot-free tests,38 related pass. Actual camera/planner integrated trial composed113_preview completed3.011s, ray residual2.716mm per view, preview_only, no motion. Marked head/side images inspected: both identify newly displaced larger flask red cap. Physical approach validation not yet completed."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use this entry for subsequent capture/measurement/approach trials. No promotion: user#255/#259 requires actual integrated approach success. Current grasp goal remains unmet after separate approach111 pushed flask; retreat112 left open empty fingers clear. Preserve lower underreach/interruption/unknown outcome, reject failed measurement, no automatic retries."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "48 related hardware-free tests pass. Trial121 corrected50mm hover completed17.796s,2.14mm residual andgoal_unconfirmed. Trial123 fresh tool/target corrected pad-centre approach0mm completed17.926s,2.48mm residual,goal_unconfirmed. Actual images showed unchanged larger flask body; cap partially occluded. Bounded reviewed closure124 was EMPTY(.0014 matches baseline), proving visual closure hypothesis insufficient.125 retreated closed empty hand about58mm;127 reopened. No grasp/transfer success and NO promotion for this extension."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Experimental alignment aid only. Do not repeat123/124 geometry from ray consistency. Investigate actual finger-gap location/depth; hidden cap projection and manually selected midpoint were insufficient. Do not relax native reach or observation gates."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "Earlier121/123 approached but close124 empty. This turn130 tool selection rejected9.915mm rays.132 pushed target,135 pointing attempt interrupted by native0.15rad segment bound and displaced target; both recovered upward. Native opening measurement137 distinguished actual moving pads from static housing. With these138 selections, hover139 reached visibly aligned25mm hover without target displacement,17.600s/residual2.05mm(goal_unconfirmed). Subsequent guarded descent140, fresh relocalized contact141, close142 at0.5086 and lift143 verified whole larger flask off table. Thus this observed-tip hover supported successful grasp, but full transfer remains unproven."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use actual open/closed finger correspondence, not arbitrary silhouette extremes. Preserve unconfirmed native tolerances and reobserve any displaced target. Do not promote failed approaches or claim10second transfer."
+  }
+ ],
+ "last_checked": "2026-10-24"
+}

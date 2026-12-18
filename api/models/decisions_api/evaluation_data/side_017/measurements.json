@@ -1,0 +1,657 @@
+{
+  "table_point_fraction": null,
+  "table": {
+    "normal": [
+      -0.95428,
+      0.20412,
+      -0.21835
+    ],
+    "offset_m": 0.35628,
+    "other_surfaces": [
+      {
+        "normal": [
+          -0.04087727183441243,
+          -0.7384460025470844,
+          -0.6730724700725821
+        ],
+        "offset_m": 0.850639111037465
+      }
+    ],
+    "distance_from_camera_m": 0.3563,
+    "share_of_points": 0.268,
+    "rms_mm": 2.17,
+    "chosen_as": "the most horizontal plane (tilted 15.0 degrees)",
+    "frame": "camera"
+  },
+  "find_object": {
+    "culture_flask": {
+      "name": "culture_flask",
+      "camera": "side",
+      "found": [
+        {
+          "match": 0.956,
+          "sam_score": 0.961,
+          "box_rgb_xyxy": [
+            481,
+            378,
+            541,
+            450
+          ],
+          "measurement": {
+            "mask_depth_pixels": 222,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              0.1582,
+              -0.0843,
+              0.865
+            ],
+            "extent_m": [
+              0.0348,
+              0.0672,
+              0.1264
+            ],
+            "height_above_table_m": -0.0006,
+            "table_under_mask_centre_m": [
+              0.1563,
+              -0.0867,
+              0.8677
+            ],
+            "see_through": true,
+            "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+          },
+          "checks": {},
+          "accepted": true
+        },
+        {
+          "match": 0.808,
+          "sam_score": 0.942,
+          "box_rgb_xyxy": [
+            161,
+            189,
+            194,
+            213
+          ],
+          "measurement": {
+            "mask_depth_pixels": 49,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              -0.3553,
+              -0.5035,
+              1.293
+            ],
+            "extent_m": [
+              0.0539,
+              0.0555,
+              0.0852
+            ],
+            "height_above_table_m": 0.3312,
+            "table_under_mask_centre_m": [
+              -2.6132,
+              -3.7481,
+              9.5484
+            ]
+          },
+          "checks": {},
+          "accepted": false
+        },
+        {
+          "match": 0.775,
+          "sam_score": 0.949,
+          "box_rgb_xyxy": [
+            130,
+            28,
+            170,
+            60
+          ],
+          "measurement": {
+            "mask_depth_pixels": 79,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              -0.2963,
+              -0.5849,
+              0.96
+            ],
+            "extent_m": [
+              0.0636,
+              0.0492,
+              0.0641
+            ],
+            "height_above_table_m": 0.3323,
+            "table_under_mask_centre_m": [
+              -2.4593,
+              -4.8005,
+              7.8922
+            ]
+          },
+          "checks": {},
+          "accepted": false
+        }
+      ],
+      "learned_on_this_camera": true,
+      "encode_ms": 1117.1,
+      "note": null
+    },
+    "flask_cap": {
+      "name": "flask_cap",
+      "camera": "side",
+      "found": [
+        {
+          "match": 0.963,
+          "sam_score": 0.925,
+          "box_rgb_xyxy": [
+            506,
+            425,
+            530,
+            449
+          ],
+          "measurement": {
+            "mask_depth_pixels": 34,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              0.1669,
+              -0.0589,
+              0.854
+            ],
+            "extent_m": [
+              0.0124,
+              0.0208,
+              0.054
+            ],
+            "height_above_table_m": -0.0013,
+            "table_under_mask_centre_m": [
+              0.1648,
+              -0.0602,
+              0.855
+            ],
+            "see_through": true,
+            "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+          },
+          "checks": {},
+          "accepted": true
+        },
+        {
+          "match": 0.706,
+          "sam_score": 0.939,
+          "box_rgb_xyxy": [
+            312,
+            13,
+            334,
+            31
+          ],
+          "measurement": {
+            "mask_depth_pixels": 25,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              -0.0589,
+              -0.512,
+              0.8032
+            ],
+            "extent_m": [
+              0.0221,
+              0.0212,
+              0.036
+            ],
+            "height_above_table_m": 0.1388,
+            "table_under_mask_centre_m": [
+              -0.0972,
+              -0.8224,
+              1.2875
+            ]
+          },
+          "checks": {},
+          "accepted": false
+        },
+        {
+          "match": 0.706,
+          "sam_score": 0.937,
+          "box_rgb_xyxy": [
+            160,
+            189,
+            194,
+            213
+          ],
+          "measurement": {
+            "mask_depth_pixels": 48,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              -0.3557,
+              -0.5033,
+              1.2925
+            ],
+            "extent_m": [
+              0.0543,
+              0.0556,
+              0.0796
+            ],
+            "height_above_table_m": 0.3313,
+            "table_under_mask_centre_m": [
+              -2.6183,
+              -3.755,
+              9.5642
+            ]
+          },
+          "checks": {},
+          "accepted": false
+        }
+      ],
+      "learned_on_this_camera": true,
+      "encode_ms": 0.0,
+      "note": null
+    },
+    "gripper": {
+      "name": "gripper",
+      "camera": "side",
+      "found": [
+        {
+          "match": 0.979,
+          "sam_score": 0.898,
+          "box_rgb_xyxy": [
+            280,
+            294,
+            366,
+            515
+          ],
+          "measurement": {
+            "mask_depth_pixels": 786,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              -0.0586,
+              -0.0841,
+              0.7871
+            ],
+            "extent_m": [
+              0.0693,
+              0.18,
+              0.5577
+            ],
+            "height_above_table_m": 0.251,
+            "table_under_mask_centre_m": [
+              -0.163,
+              -0.2355,
+              2.1241
+            ]
+          },
+          "checks": {
+            "height_matches": true
+          },
+          "accepted": true
+        }
+      ],
+      "learned_on_this_camera": true,
+      "encode_ms": 0.0,
+      "note": null
+    },
+    "light_bulb": {
+      "name": "light_bulb",
+      "camera": "side",
+      "found": [
+        {
+          "match": 0.978,
+          "sam_score": 0.973,
+          "box_rgb_xyxy": [
+            505,
+            829,
+            591,
+            902
+          ],
+          "measurement": {
+            "mask_depth_pixels": 269,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              0.147,
+              0.3441,
+              0.6631
+            ],
+            "extent_m": [
+              0.0522,
+              0.0792,
+              0.0744
+            ],
+            "height_above_table_m": 0.1611,
+            "table_under_mask_centre_m": [
+              0.2424,
+              0.5681,
+              1.1032
+            ]
+          },
+          "checks": {
+            "height_matches": true
+          },
+          "accepted": true
+        },
+        {
+          "match": 0.796,
+          "sam_score": 0.984,
+          "box_rgb_xyxy": [
+            502,
+            9,
+            578,
+            75
+          ],
+          "measurement": {
+            "mask_depth_pixels": 312,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              0.1228,
+              -0.3343,
+              0.5483
+            ],
+            "extent_m": [
+              0.0465,
+              0.0232,
+              0.0315
+            ],
+            "height_above_table_m": 0.0718,
+            "table_under_mask_centre_m": [
+              0.1419,
+              -0.3938,
+              0.6434
+            ]
+          },
+          "checks": {
+            "height_matches": false
+          },
+          "accepted": false
+        }
+      ],
+      "learned_on_this_camera": true,
+      "encode_ms": 0.0,
+      "note": null
+    },
+    "power_strip": {
+      "name": "power_strip",
+      "camera": "side",
+      "found": [
+        {
+          "match": 0.955,
+          "sam_score": 0.827,
+          "box_rgb_xyxy": [
+            505,
+            775,
+            715,
+            959
+          ],
+          "measurement": {
+            "mask_depth_pixels": 1229,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              0.2438,
+              0.3506,
+              0.6895
+            ],
+            "extent_m": [
+              0.1565,
+              0.1443,
+              0.1118
+            ],
+            "height_above_table_m": 0.1527,
+            "table_under_mask_centre_m": [
+              0.2732,
+              0.4231,
+              0.8335
+            ]
+          },
+          "checks": {
+            "height_matches": false
+          },
+          "accepted": false
+        },
+        {
+          "match": 0.951,
+          "sam_score": 0.899,
+          "box_rgb_xyxy": [
+            594,
+            775,
+            664,
+            867
+          ],
+          "measurement": {
+            "mask_depth_pixels": 247,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              0.2438,
+              0.3121,
+              0.6953
+            ],
+            "extent_m": [
+              0.0437,
+              0.0705,
+              0.0344
+            ],
+            "height_above_table_m": 0.0535,
+            "table_under_mask_centre_m": [
+              0.2698,
+              0.3514,
+              0.7809
+            ]
+          },
+          "checks": {
+            "height_matches": true
+          },
+          "accepted": true
+        },
+        {
+          "match": 0.852,
+          "sam_score": 0.903,
+          "box_rgb_xyxy": [
+            287,
+            292,
+            347,
+            373
+          ],
+          "measurement": {
+            "mask_depth_pixels": 211,
+            "valid_fraction": 1.0,
+            "frame": "camera",
+            "centroid_m": [
+              -0.0594,
+              -0.147,
+              0.7334
+            ],
+            "extent_m": [
+              0.0431,
+              0.1279,
+              0.5083
+            ],
+            "height_above_table_m": 0.2463,
+            "table_under_mask_centre_m": [
+              -0.1595,
+              -0.4003,
+              1.9544
+            ]
+          },
+          "checks": {
+            "height_matches": false
+          },
+          "accepted": false
+        }
+      ],
+      "learned_on_this_camera": true,
+      "encode_ms": 0.0,
+      "note": null
+    }
+  },
+  "find_objects": [
+    {
+      "box_rgb_xyxy": [
+        71,
+        0,
+        648,
+        502
+      ],
+      "centroid_m": [
+        -0.0562,
+        -0.3018,
+        0.5674
+      ],
+      "height_above_table_m": 0.382,
+      "footprint_m": [
+        0.4678,
+        0.5122
+      ],
+      "depth_pixels": 6518,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        510,
+        701,
+        720,
+        960
+      ],
+      "centroid_m": [
+        0.2485,
+        0.3499,
+        0.6943
+      ],
+      "height_above_table_m": 0.1474,
+      "footprint_m": [
+        0.1499,
+        0.1719
+      ],
+      "depth_pixels": 1596,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        135,
+        135,
+        341,
+        213
+      ],
+      "centroid_m": [
+        -0.2464,
+        -0.6094,
+        1.4121
+      ],
+      "height_above_table_m": 0.3392,
+      "footprint_m": [
+        0.3181,
+        0.1066
+      ],
+      "depth_pixels": 838,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        146,
+        195,
+        378,
+        401
+      ],
+      "centroid_m": [
+        -0.1785,
+        -0.4771,
+        1.4849
+      ],
+      "height_above_table_m": 0.3237,
+      "footprint_m": [
+        0.3385,
+        0.2852
+      ],
+      "depth_pixels": 656,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        142,
+        277,
+        243,
+        363
+      ],
+      "centroid_m": [
+        -0.4183,
+        -0.3513,
+        1.5811
+      ],
+      "height_above_table_m": 0.3946,
+      "footprint_m": [
+        0.1404,
+        0.1206
+      ],
+      "depth_pixels": 332,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        247,
+        363,
+        285,
+        457
+      ],
+      "centroid_m": [
+        -0.2154,
+        -0.2039,
+        1.4736
+      ],
+      "height_above_table_m": 0.2324,
+      "footprint_m": [
+        0.0726,
+        0.1701
+      ],
+      "depth_pixels": 99,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        356,
+        420,
+        382,
+        480
+      ],
+      "centroid_m": [
+        -0.0157,
+        -0.0771,
+        1.3706
+      ],
+      "height_above_table_m": 0.0751,
+      "footprint_m": [
+        0.0429,
+        0.0822
+      ],
+      "depth_pixels": 64,
+      "frame": "camera"
+    },
+    {
+      "box_rgb_xyxy": [
+        393,
+        431,
+        431,
+        498
+      ],
+      "centroid_m": [
+        0.0573,
+        -0.0458,
+        1.2842
+      ],
+      "height_above_table_m": 0.0172,
+      "footprint_m": [
+        0.0435,
+        0.093
+      ],
+      "depth_pixels": 35,
+      "frame": "camera"
+    }
+  ],
+  "analysis_started_unix_s": 1791520658.8414886,
+  "analysis_finished_unix_s": 1791520661.9995646,
+  "intrinsics": {
+    "fx": 731.6408081054688,
+    "fy": 731.6408081054688,
+    "cx": 377.3199768066406,
+    "cy": 488.7996826171875,
+    "scale_x": 3.75,
+    "scale_y": 3.75
+  }
+}

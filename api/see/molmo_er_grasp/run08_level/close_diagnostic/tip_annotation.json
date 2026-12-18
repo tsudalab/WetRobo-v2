@@ -1,0 +1,8 @@
+{
+  "source_sha256": "05f6dcdf71170f07b955b835648152388b2a33715cdcc9ce254c87cfb69b0d60",
+  "source_reviewed": "close_after_upright_roi.png (saved 190x190 upright crop enlarged x3)",
+  "visible_distal_edge_enlarged_crop_xy": [[257,337],[277,340],[309,337],[316,330]],
+  "uncertainty_original_pixels": 2,
+  "semantic_label": "Visible black finger distal outer silhouette. This is NOT a measured inner opposing contact-pad boundary or grasp center.",
+  "method": "Manual review of original nearest-neighbor crop; no edge fitting to the CAD or target anchor."
+}

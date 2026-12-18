@@ -1,0 +1,39 @@
+{
+  "kind": "bounded_readonly_endpoint_search_result",
+  "created_on": "2026-10-12",
+  "hardware_or_capture_actions": false,
+  "runtime_pose_stationary_in_both_probes": true,
+  "source_observation": "observation.json",
+  "nominal_target_changed": false,
+  "height_range_mm": [10, 20],
+  "height_range_meaning": "Declared cap-height hypotheses using the exact saved pixel rays and fixed accepted calibration/table. Each hypothesis changes lateral position along its ray. This range is not measured uncertainty and does not replace the nominal 15 mm target. Product dimensions do not measure live cap-center height.",
+  "standard_search": {
+    "report": "robust_endpoint_probe.json",
+    "total_pose_evaluations": 82,
+    "valid_grasp_entries": 67,
+    "physical_feasible_entries": 9,
+    "distinct_feasible_directions_and_offsets": 5,
+    "visibility_audit": "endpoint_visibility/report.json",
+    "best_predicted_visibility_index": 41,
+    "candidate_41": "Explicit +6 mm jaw offset: closing-axis tilt 1.665 degrees; lowest finger +3.208 mm; lowest housing +74.494 mm; height-envelope lateral margin10.936 mm and inferred axial-center margin4.343 mm. Nevertheless up to73.8% of cap mask pixels are predicted occluded.",
+    "candidate_65": "Pure down with +6 mm jaw offset: level0.00010 degrees; lowest finger+5.620 mm; lowest housing+78.395 mm; envelope lateral margin10.827 mm and axial-center margin4.316 mm. Up to78.3% predicted cap occlusion. Compatible50mm hover numerical IK passes, not a path or achieved-pose guarantee.",
+    "conclusion": "Near-down +6 mm avoids predicted open-finger table interference across the selected height envelope, but does not deliver a clearly visible closing region. Do not describe these as visually verified grasp poses."
+  },
+  "broad_search": {
+    "report": "broad_endpoint_probe.json",
+    "visibility_audit": "broad_endpoint_visibility/report.json",
+    "grid": "40 directions: 30,45,60,75,90 degrees from down; eight azimuths45 degrees apart; offsets0,6,12 mm. Plus four baseline poses.",
+    "total_pose_evaluations": 124,
+    "valid_grasp_entries": 36,
+    "physical_feasible_entries": 0,
+    "examples": "Candidate30 at+12 mm has zero predicted cap occlusion and82.08-degree view angle, but closing tilt41.34 degrees and lowest finger-14.57 mm. Candidate29 at+6 mm is similarly visible but has40.36-degree tilt and lowest finger-20.87 mm. Housing remains above support in these examples; a separate valid-pose case puts housing below support and is explicitly excluded.",
+    "conclusion": "Within this bounded public-API search, side directions that reveal the cap tilt the closing direction and interfere with support. No tested broad direction satisfies level<=2 degrees, open finger>=2 mm, height-envelope gap/span fit and housing>=0 simultaneously. This is not a proof that no other pose or branch exists. Independent roll is unavailable through this arm's fixed-joint6 API."
+  },
+  "visibility_model_limits": [
+    "Perspective-correct nearest ray/triangle depth uses saved measured-open housing and fingers. It omits the rest of the arm.",
+    "The cap surface is represented by saved mask pixels at parallel height-plane hypotheses. It is not a measured 3D cap. Calibration/model error and mask semantics remain relevant.",
+    "Uncovered cap pixels do not establish visibility of both inner contact pads or physical grasp readiness. Predicted visibility is not actual future RGB."
+  ],
+  "practical_implication": "A more level near-down +6 mm pose is a model-supported mechanical improvement over the previous wide descent, but cap visibility remains a separate unresolved issue. A changed camera view/verified auxiliary marker or independently validated contact geometry would supply missing evidence; another blind center descent would not resolve it. No motion recommendation is authorized by this offline audit alone.",
+  "tests": "Eight pure endpoint/projection tests pass, including height-ray lateral shift with unchanged nominal target, failing envelope corners, foreshortening, front/outside triangles, nearest depth and perspective correction."
+}

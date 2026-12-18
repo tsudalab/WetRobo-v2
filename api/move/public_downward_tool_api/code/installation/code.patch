@@ -1,0 +1,52 @@
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -443,6 +443,49 @@
+                 "descend": landed["residual_mm"], "reached_m": landed["reached_m"],
+                 "residual_mm": landed["residual_mm"]}
+ 
++    def down_axis(self) -> np.ndarray:
++        """Unit downward direction from this arm's registered vertical; no motion.
++
++        Missing, malformed, or zero vertical is refused rather than assuming -z.
++        The profile is the runtime snapshot loaded by this Arm instance.
++        """
++        try:
++            up = np.array(self.profile["frame"]["vertical_m"], dtype=float, copy=True)
++        except (KeyError, TypeError, ValueError, OverflowError) as exc:
++            raise ValueError("A finite nonzero frame.vertical_m vector is required") from exc
++        if up.shape != (3,) or not np.all(np.isfinite(up)):
++            raise ValueError("frame.vertical_m must contain three finite numbers")
++        scale = float(np.max(np.abs(up)))
++        if scale == 0.0:
++            raise ValueError("frame.vertical_m must be nonzero")
++        up /= scale
++        return -up / np.linalg.norm(up)
++
++    def move_to_down(self, xyz, **kw) -> dict:
++        """Move to a flange position in robot-frame metres, pointing straight down.
++
++        Uses move_to's guards, tolerances, feedback and return fields unchanged.
++        xyz is the flange target, not the jaw or object position. Check the full
++        approach and tool sweep first. This sets pointing, not axial wrist roll;
++        inspect tool_axis_error_deg as well as the Cartesian residual.
++        """
++        if "tool_axis" in kw:
++            raise ValueError("move_to_down fixes tool_axis; use move_to for another direction")
++        return self.move_to(xyz, tool_axis=self.down_axis(), **kw)
++
++    def point_down(self, **kw) -> dict:
++        """Point straight down at the current flange target; the jaws sweep an arc.
++
++        Uses move_to_down with point_tool's default 4 mm flange tolerance.
++        Caller options may override that tolerance. Axial roll is separate.
++        Inspect free space before turning; this does not hold the jaw point fixed.
++        """
++        axis = self.down_axis()
++        if "tool_axis" in kw:
++            raise ValueError("point_down fixes tool_axis; use point_tool for another direction")
++        kw.setdefault("tolerance_m", 0.004)
++        return self.move_to(self.ee(), tool_axis=axis, **kw)
++
+     def point_tool(self, axis, **kw) -> dict:
+         """Turn the gripper to point along `axis` (robot frame) without moving the flange."""
+         return self.move_to(self.ee(), tool_axis=axis, tolerance_m=0.004, **kw)

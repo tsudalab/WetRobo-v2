@@ -1,0 +1,34 @@
+{
+ "created_s": 1796936318.4853323,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1796936318.485334,
+ "updated_by": "labowner",
+ "name": "green_near",
+ "what": "Compose existing supported rack-push phases with current hole-grid edge selection and outward/downward fingertip reseating. Entry carry/right-bottle-from-reviewed-cap/green_near/run.py.",
+ "results": "Real left-table run: all80 hole radii43.1–51.3cm before,23.1–33.7cm after and after parking. Three upright tubes visible; yellow rack unchanged by visual comparison. Arm3/4 folded and leases released. Native park reached=false at residual0.0495/0.0559rad, physically folded. One native load-stop on rack upper edge recorded.",
+ "verdict": "Supervised rack relocation succeeded; use long-side end pushes to turn a radially aligned rack. Not autonomous replay certification.",
+ "tags": [
+  "255",
+  "259",
+  "rack",
+  "reach",
+  "supported_push"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-12-11",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/carry/right-bottle-from-reviewed-cap/green_near",
+ "code_skipped": [
+  "20261211-052510-front-grid.jpg",
+  "20261211-052510-side-grid.jpg",
+  "20261211-055348-front-grid.jpg",
+  "20261211-055348-side-grid.jpg",
+  "20261211-055746-front-grid.jpg",
+  "20261211-055746-side-grid.jpg",
+  "aim01/eye/eye.jpg",
+  "aim02/eye/eye.jpg",
+  "aim04/eye/eye.jpg"
+ ],
+ "code_shared": {}
+}

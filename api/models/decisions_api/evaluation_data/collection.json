@@ -1,0 +1,18 @@
+{
+  "member": "labowner",
+  "started_unix_s": 1791520523.1633453,
+  "argv": [
+    "experiments/decisions_api/collect.py",
+    "--count",
+    "20",
+    "--out",
+    "experiments/decisions_api/evaluation_data",
+    "--table-point",
+    "overhead=0.75,0.65"
+  ],
+  "hub_sources": {
+    "vision.py": "88228372857d21d7b367d60b6964bca97f77116eff2fd5e426d3f582c8ec1e8c",
+    "objects.py": "75eceb058ad4c6f04f499ff32e46abcc31591cfa12352a6eacf39f4fb40a57b7",
+    "segment.py": "dce482be9dc5f298dde151778da25b7dc8bbd7fcb0d9db41b9c48f53b5f5f5a0"
+  }
+}

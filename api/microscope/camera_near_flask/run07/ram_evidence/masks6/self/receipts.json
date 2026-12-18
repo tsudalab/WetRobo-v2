@@ -1,0 +1,18 @@
+[
+  {
+    "frame_s": 1792308388.6243367,
+    "removed": 0,
+    "retained": 40817,
+    "background": {
+      "matched": 362,
+      "inliers": 359,
+      "inlier_fraction": 0.9917127071823204,
+      "median_residual_px": 0.06794777904496067,
+      "maximum_camera_shift_px": 0.20158154813517626,
+      "ok": true
+    },
+    "review": "experiments/camera_near_flask/run07/self6.json",
+    "overlay": "mask-0.png",
+    "created_s": 1792308391.2795699
+  }
+]

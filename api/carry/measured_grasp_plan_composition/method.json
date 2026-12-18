@@ -1,0 +1,25 @@
+{
+ "created_s": 1792689728.5104494,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792689728.5104506,
+ "updated_by": "labowner",
+ "name": "measured_grasp_plan_composition",
+ "what": "Entry skills/bring-culture-bottle-front/scripts/measure_and_plan_grasp.py: import lower measurement and grasp-planning functions, automatically hand new destination measurement to plan_grasp, return one durable staged result.",
+ "results": "Live destination26/27/29/31 plus source grasp39. Source grasp39 found6 valid candidates from16 hypotheses; direct-down modelerror4.98deg, valid5deg candidate selected.69tests passed incl failure handoff, site workspace checks and6-axis support planning. Promotion20261023-labowner-117f94 requested.",
+ "verdict": "Use for the next source/destination measurement and pose trial; candidates are hypotheses, actual finger contact reviewed separately.",
+ "tags": [
+  "api",
+  "composition",
+  "grasp",
+  "site-path-policy"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-23",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/bring-culture-bottle-front",
+ "code_skipped": [],
+ "code_shared": {
+  "culture_medium_bottle_front_transfer": 19
+ }
+}

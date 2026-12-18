@@ -1,0 +1,36 @@
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -218,12 +218,18 @@
+         for attempt in range(3):
+             log = ROOT / "state" / "motion" / f"{self.name}-{time.time():.3f}"
+             start = self.q()
++            # Settling can move the arm after move_joints_to planned this
++            # segment. Re-clip from this fresh start on every attempt.
++            segment_target = start + np.clip(np.asarray(target_q, float) - start,
++                                             -MAX_SEGMENT_RAD, MAX_SEGMENT_RAD)
+             try:
+                 with self._in_checkout():
+                     RightJointMotion(self.rpc, self._fk_pose, log).execute(
+-                        start, target_q, duration_s=duration_s, rate_hz=30.0,
++                        start, segment_target, duration_s=duration_s, rate_hz=30.0,
+                         motion_kp=MOTION_KP)
+-                return {"log": str(log), "settled_first": settled, "attempt": attempt}
++                return {"log": str(log), "settled_first": settled, "attempt": attempt,
++                        "start_q_rad": start.tolist(), "target_q_rad": segment_target.tolist(),
++                        "planned_target_q_rad": np.asarray(target_q).tolist()}
+             except RuntimeError as exc:
+                 transient = ("Start pose moved" in str(exc)
+                              or "Start-pose guard" in str(exc))
+@@ -255,8 +261,10 @@
+             step = np.clip(remaining, -MAX_SEGMENT_RAD, MAX_SEGMENT_RAD)
+             if float(np.max(np.abs(step))) < DEADBAND_RAD and segments:
+                 break                      # the rest is inside the deadband
+-            self._stream(q + step, duration_s)
+-            achieved = self.q() - q
++            streamed = self._stream(q + step, duration_s)
++            settled_start = np.asarray(streamed["start_q_rad"])
++            step = np.asarray(streamed["target_q_rad"]) - settled_start
++            achieved = self.q() - settled_start
+             segments.append({"commanded_rad": [round(v, 5) for v in step.tolist()],
+                              "achieved_rad": [round(v, 5) for v in achieved.tolist()]})
+             attempted += 1

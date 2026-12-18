@@ -1,0 +1,89 @@
+{
+  "observation": "/dev/shm/labowner-flask-run07/pre1",
+  "raw_sha256": "8b9d5a2cce335f4a0ce08990c6e8d360e4c71f4221ca9d8e82a15dc5f143abe4",
+  "rigid_attachment_visually_reviewed": true,
+  "evidence": "Fresh partial-turn grasp intact; cap remains held. Entire flask incl lower transparent corner reviewed. All carried masks above stage and left of cylinder.",
+  "frame_s": 1792307477.0331292,
+  "includes_occluded_cap": true,
+  "raw_normalized_polygon": [
+    [
+      0.28372739916550765,
+      0.46715328467153283
+    ],
+    [
+      0.2851182197496523,
+      0.4306569343065693
+    ],
+    [
+      0.3226703755215577,
+      0.40667361835245047
+    ],
+    [
+      0.38247566063977745,
+      0.4056308654848801
+    ],
+    [
+      0.42698191933240615,
+      0.42231491136600624
+    ],
+    [
+      0.4242002781641168,
+      0.44629822732012514
+    ],
+    [
+      0.3713490959666203,
+      0.46506777893639206
+    ]
+  ],
+  "classification": "visually_confirmed_attached_payload_parts",
+  "parts": {
+    "labowner_camera_near_flask_cap": {
+      "box_norm": [
+        0.2753824756606398,
+        0.4337851929092805,
+        0.30737134909596664,
+        0.46611053180396245
+      ],
+      "point_norm": [
+        0.29207232267037553,
+        0.4494264859228363
+      ]
+    },
+    "labowner_camera_near_flask_tag": {
+      "box_norm": [
+        0.29207232267037553,
+        0.42857142857142855,
+        0.3574408901251738,
+        0.46715328467153283
+      ],
+      "point_norm": [
+        0.32127955493741306,
+        0.4483837330552659
+      ]
+    },
+    "labowner_camera_near_flask_neck": {
+      "box_norm": [
+        0.3045897079276773,
+        0.40771637122002086,
+        0.37552155771905427,
+        0.4316996871741397
+      ],
+      "point_norm": [
+        0.33936022253129344,
+        0.4233576642335766
+      ]
+    },
+    "labowner_camera_near_flask_body": {
+      "box_norm": [
+        0.3588317107093185,
+        0.41501564129301355,
+        0.40055632823365783,
+        0.456725755995829
+      ],
+      "point_norm": [
+        0.38247566063977745,
+        0.4369134515119917
+      ]
+    }
+  }
+}

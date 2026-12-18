@@ -1,0 +1,28 @@
+{
+ "created_s": 1792715190.544628,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792715190.5446298,
+ "updated_by": "labowner",
+ "name": "triangulate-and-top-grasp",
+ "what": "Import composition of fresh reviewed multi-camera triangulation and existing TopGrasp. One result includes stage decisions, ray/pose numbers and image links. Hover stages require new localization before descent; actual contact review remains independent.",
+ "results": "Hardware resume-top09 completed in16.91s: ray disagreement5.46mm under explicit6mm trial hypothesis, measured down10.19deg, position3.45mm. Fresh post-settling resume-contact10 closed to0.6471 versus empty0.0014. continuous-loop13 then turned actual locked bottle42.436deg wrist in2.965s, internal_stops0; all3 label orientation changed. Second loaded stroke cumulative84.324deg.53 focused tests passed. Commit9e7a64761.",
+ "verdict": "Physical measurement-to-approach integration works on current bench and led to verified opposing cap grip and actual body rotation. Exact bottle angle/slip and cross-site performance not independently measured.",
+ "setup": "Accepted metric camera transforms, own arm lease, empty open gripper, runtime arm/camera session and actual matching cap disk selections. Native torque/tracking/workspace/lease guards retained.",
+ "tags": [
+  "api",
+  "cap-rotation",
+  "grasp",
+  "import-composition",
+  "triangulation"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-23",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/grasp-from-above",
+ "code_skipped": [],
+ "code_shared": {
+  "grasp_from_above_reviewed_pointing_tolerance": 1,
+  "grasp_from_above": 1
+ }
+}

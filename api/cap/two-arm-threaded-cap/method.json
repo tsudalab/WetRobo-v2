@@ -1,0 +1,243 @@
+{
+ "created_s": 1796211641.1999722,
+ "updates": [
+  {
+   "when": "2026-12-05",
+   "by": "labowner",
+   "note": "what (as this caller put it): Compose measured relative two-arm tube holding and threaded-cap opening with held-cap probes; right-table relocation commissioning through existing NativeCapPhases and reviewedPhase."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing reviewed body extraction/carry followed by native top-down cap approach with arm2 holder and arm1 turner."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing ThreadedTask/NativeCapPhases/CapLoop composition with independent per-arm stereo localization, reviewed holder pickup/return, and resumable image review."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing ThreadedTask/NativeCapPhases/CapLoop with independent per-arm stereo localization, reviewed holder pickup/return, and resumable image review."
+  },
+  {
+   "when": "2026-12-07",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing ThreadedTask and NativeCapPhases applied to left-table50mL tube opening with arm4 body hold, arm3 top-down cap turn, per-arm calibrated measurements and fresh wrist/fixed image reviews."
+  },
+  {
+   "when": "2026-12-07",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing ThreadedTask/NativeCapPhases with both left wrist cameras, independent arm-frame cap localization, reviewed body holding and capped-tube recovery; preparation-resume support retains receipts without replaying pending close."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "note": "what (as this caller put it): Flat-flask cap commissioning using body hold, paired public path candidates, axial cap approach and multiview review."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "note": "what (as this caller put it): Second flat-flask trial: use paired_cap_positions.py for current-state two-arm relocation previews, reviewed_phase.js runner=preview for combined evidence, and existing NativeCapPhases for axial open-hand approach."
+  },
+  {
+   "when": "2026-12-11",
+   "by": "labowner",
+   "note": "what (as this caller put it): Compose existing body lift/righting, top cap approach, native cap turns and marked pipette return; third upright-flask rehearsal."
+  }
+ ],
+ "status": "interrupted",
+ "updated_s": 1796962175.8282614,
+ "updated_by": "labowner",
+ "name": "two-arm-threaded-cap",
+ "what": "Experimental open_cap/close_cap orchestration composing NativeCapPhases, CapLoop, current relative tool measurement and triangulate_reviewed_point; first real close_cap attempt.",
+ "results": "2026-12-11: verified independent flask standing via body28.5mm grip and47.1mm lift/carry/righting. Cap29.1mm and body31.9mm grips; -59.051deg turn did not remove cap. Black ribbed piece fell; holder aperture narrowed3.1mm, suspected pad loss. Recovered upright capped flask, left pipette untouched, folded and released arm1/arm2. Parks reached=false residual.0543/.0554rad, stationary and visually folded.24 offline wrapper tests passed.",
+ "verdict": "Standing composition physically demonstrated under visual review; cap opening and pipette demonstration incomplete. Do not call the cap_off_lift01 directory proof of cap removal; later independent view shows the entire flask remained attached.",
+ "setup": "cap/two-arm-threaded-cap/scripts/flask_pipette.py; reviewed_phase.js wrapper; fresh runtime measurements and accepted calibration. Run records flask_pipette_third_20261211.",
+ "tags": [
+  "20261207",
+  "255",
+  "259",
+  "api",
+  "arm3",
+  "arm4",
+  "cable_contact",
+  "cap",
+  "collision",
+  "failed",
+  "failed_opening",
+  "failure",
+  "fallen_pad",
+  "firm_rise",
+  "flask",
+  "holder",
+  "independent_arm_frames",
+  "interrupted",
+  "missed_grasp",
+  "partial",
+  "probe_undertravel",
+  "rack_contact",
+  "relocation",
+  "righting",
+  "two_arm",
+  "wrist_camera"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-12-02",
+ "has_code": true,
+ "history": [
+  {
+   "when": "2026-12-05",
+   "by": "labowner",
+   "field": "results",
+   "text": "Eight offline unit tests and 58 CapLoop tests passed. Fresh low body hold initially closed empty; current relative remeasurement/correction produced approximately 32 mm body grip. Loose-cap top-down approach was unreachable; alternate API-driven approaches returned 26–28 mm short, struck/displaced the blue rack, and ultimately caught/lifted its end. Arm1 stopped at unix1796210906 after J1 torque4.049Nm. No cap pickup, seat or tightening occurred. Final tube upright/open, cap top-up, other tubes disturbed. Arm2 reset effort1000 but park ended short of zero J5.310rad J6.493rad following contact. Arm1 stopped proxy refused cleanup/effort reset. Both right leases released."
+  },
+  {
+   "when": "2026-12-05",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Unsuccessful physical recapping. Do not treat as validated or replay the failed geometry. Snug thresholds remain hypotheses; no positive snug measurement. Unit auto-shared by lease release with prominent unsuccessful status; no successful promotion requested."
+  },
+  {
+   "when": "2026-12-05",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Evidence cap/two-arm-threaded-cap/recap01/live/report.json and bridge/0049.response.json. API entry cap/two-arm-threaded-cap/scripts/threaded_cap.py."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "field": "results",
+   "text": "Right-table run open_right_20261205 failed before turning. At effort2500 closure stopped at12.7mm and tilted rack; later body approach residual25.590mm/12.083deg with q5 error0.171rad. Blue rack and adjacent dish displaced. Arm2 negative wrist plateau~0.399rad, peak -5.169Nm; pure roll refused for missing verified wrist limits. Eight arm1 top-down yaw plans invalid. No strokes/probes. Both arms visibly folded/released, zero residuals0.0533/0.0559rad. Four relative-alignment tests pass; no grasp/opening validation."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Do not promote or replay these poses. Opening and recapping remain unverified. Preserve earlier run records; see right-table RESULT.json for this failure, hypotheses and exact receipts."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "field": "results",
+   "text": "open_right_20261206/RESULT.json: 34.2 mm body grip,74.7 mm extraction, upright carry verified. First arm1 cap approach10.88 mm/6.2deg error; direct phone5-cap correction24.21 mm/15.6deg. Clear dish and purple microtube rack unintentionally displaced. Arm1/holder interference; both stopped. No cap opening strokes or probe rise/load measurements."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Failed opening. Tube still capped in arm2 outside rack; arms stopped unfolded. Do not replay coordinates or treat holder-point mapping as clearance. Experimental reach-option patch saved only in run, active code restored."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "field": "results",
+   "text": "Second right-table attempt 2026-12-06: arm2 body grasp ~34 mm, tube extraction and independent upright return to original blue rack hole verified head+phone5. Arm1 cap grasp 38.9 mm after direct head+phone5 arm1 measurement and actual fingertip correction. Three strokes -119.4720,-119.5780,-119.5220 deg; 3 mm probes rose 1.2017,1.7674,1.7675 mm with load increases .066,.033,.044 Nm. All classified threaded incorrectly; cap fell after third release/lift, mouth visibly open. Rear cap recovered at 37.9 mm, lifted60 mm; subsequent tilted carry firm_rise +1.425 Nm joint2, backed off, cap lost and nearby pink tube shifted. Final cap recovery/search still pending. Records cap/two-arm-threaded-cap/open_right_second_20261206/."
+  },
+  {
+   "when": "2026-12-06",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Partial physical opening and verified rack return, not successful complete task or certified autonomous opening. Probe undertravel with low load is not evidence of engaged threads. Ordinary move_to can sweep intervening objects during a distant reorientation; do not reuse failed carry route."
+  },
+  {
+   "when": "2026-12-07",
+   "by": "labowner",
+   "field": "results",
+   "text": "Second attempt 2026-12-06: tube OPEN and independently upright in original blue rack hole, verified head+phone5. Arm2 body grip ~34 mm; arm1 direct-frame cap grip 38.9 mm. Wrist opening strokes 119.4720,119.5780,119.5220 deg; probe rises 1.2017,1.7674,1.7675 mm of3 mm, load rises .066,.033,.044 Nm, wrist peaks .5722,.3374,.3393 Nm. Probe heuristic wrongly judged threads engaged; cap fell on third release/lift. Rear cap recovery grip37.9 mm/lift60 mm succeeded, but tilted distant move_to had firm_rise joint2 +1.425 Nm and backed off; cap lost and protected lying pink-capped tube shifted. After empty upward retreat and folding, all-camera search could not locate cap. User task remains PARTIAL. Records cap/two-arm-threaded-cap/open_right_second_20261206/RESULT_SECOND.json and resumed/report.json."
+  },
+  {
+   "when": "2026-12-07",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Not complete or replay-certified. Direct arm1 cap measurement avoided cross-frame target transfer, but actual fingertip correction was still necessary. Low probe rise with low load is ambiguous. A distant reorienting move_to swept an obstacle despite acceptable endpoint; use existing Cartesian routes and payload attachment monitoring. Missing cap is concrete remaining blocker, not success."
+  },
+  {
+   "when": "2026-12-07",
+   "by": "labowner",
+   "field": "results",
+   "text": "2026-12-07 left trial FAILED; prior right-table success is not reclassified. Arm4 body grip31.8mm and about63mm extraction verified. Carry tipped blue rack, displaced15mL tube; wrist cable snag is likely mechanism. Arm3 home displaced red rack. No cap grasp/turn/probe occurred: reserve_roll refused missing verified runtime tool_roll_joint_rad/source fields. Cleanup also exposed missing arm3 gripper.max_opening_m and timed-grip LoadRiseGuard missing measured normal-load variation. Ordinary small aperture openings and existing full-orientation recovery placed capped50mL tube horizontally on bare table; side+Orbbec confirm independent support. Both arms reached configured zero. Evidence: cap/two-arm-threaded-cap/open_left_wrist_20261207/live/report.json and continuation/report.json. No per-stroke rise/load values exist; no strokes ran."
+  },
+  {
+   "when": "2026-12-07",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Left-table opening and original-hole return not achieved. Wrist camera identified cap and close alignment but cap filled view, hid fingers/support, lacked metric depth and did not reveal cable snag sufficiently. Cable routing and runtime profile/API compatibility remain unresolved before another opening attempt."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "field": "results",
+   "text": "2026-12-07 afternoon left wrist retry FAILED; earlier right-table opening is not reclassified. Body closures33.1mm initial,32.4mm shallow/slipped,32.1mm recovery lift. Turner cap close0.0mm; holder retry0.8mm toppled tube. Zero cap strokes and no cap-rise/turning-load measurements. Whole-tube righting and reverse displaced green rack; cable interference suspected, snag unobserved. Final front/side/Orbbec show capped50mL lying independently on table,15mL upright in blue rack. Fallen records1207-1616-1,1207-1630-1 unresolved. Arm3 park J5 -3.041Nm contact/backoff.0781rad, notzero; arm4 folded native reached=false residual.0563rad. Bothleasesreleased. 38offline tests passed; physical task unsuccessful. Evidence cap/two-arm-threaded-cap/left_wrist_retry_20261207/REPORT.md and live/report.json."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Not complete or certified. Wrist close-ups exposed opposing pads during recovery but did not establish earlier cap-depth contact or show distant cable snag. Stop-on-width and fresh image timestamps alone did not resolve stable grasp or scene correspondence. No successful promotion requested."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Entry cap/two-arm-threaded-cap/scripts/threaded_cap.py::open_cap; bridge scripts/threaded_bridge.js. Native relative alignment extension in cap/supported-cap-loop/scripts/native_cap_phases.py; local-only direction overlays in cap/cap_rotation/review_body_vertical.py. Evidence cap/two-arm-threaded-cap/open_right_20261205/RESULT.json."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "field": "results",
+   "text": "Body grip55.9mm, first jaw lift37.9009mm, second41.0829mm. Cap-face stereo raygap2.0mm, neck1.9mm. Cap close0mm empty; subsequent corrections5–13mm residual, purple rack displaced under turner wrist. No cap turn or pipette pickup. Capped flask returned and released on tabletop."
+  },
+  {
+   "when": "2026-12-10",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Not a successful flat-flask opening or dispense workflow. Paired pose feasibility did not establish actual grip or whole-wrist clearance. New paired_cap_positions script remains experimental."
+  },
+  {
+   "when": "2026-12-11",
+   "by": "labowner",
+   "field": "results",
+   "text": "2026-12-10 task flask_pipette_20261210_second: body pickup56.2mm, measured lift47.164mm, flat relocation near arm2 succeeded. Current cap stereo ray gap0.4mm with partial phone5 occlusion. Two native planned-valid axial approaches stopped210.157 and201.771mm short, with joint5 rise1.93Nm and joint2 rise1.92Nm while fingers dipped toward tabletop. Elevated axial poses5/8/12cm above target failed native IK11.3/29.5/49.2deg. No cap closure, no turn, no pipette action. Purple rack shifted during initial carry; cable contact suspected, not confirmed. Flask returned flat, cap attached, with release and withdrawal image verification. Offline tests3Python+23JS passed."
+  },
+  {
+   "when": "2026-12-11",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Endpoint IK and stereo ray agreement did not establish an executable above-table cap path. Do not replay these approach paths as successful. Relocation-first remains the operator rule; future flat-body grasp/working pose must also allow the whole approach trajectory."
+  },
+  {
+   "when": "2026-12-11",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Right-table arm1 body holder, arm2 turner; head/phone5 and module3/module4. No calibration per operator."
+  }
+ ],
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/cap/two-arm-threaded-cap",
+ "code_skipped": [
+  "flask_pipette_third_20261211/actual_tip01/00-reviewed_points/head.png",
+  "flask_pipette_third_20261211/actual_tip01/00-reviewed_points/phone5.png",
+  "flask_pipette_third_20261211/body_phone01/00-reviewed_points/head.png",
+  "flask_pipette_third_20261211/body_phone01/00-reviewed_points/phone5.png",
+  "flask_pipette_third_20261211/cap_fine01/01-aim_by_eye/look0/eye.jpg",
+  "flask_pipette_third_20261211/cap_fine01/01-aim_by_eye/look1/eye.jpg",
+  "flask_pipette_third_20261211/cap_fine01/01-aim_by_eye/look2/eye.jpg",
+  "flask_pipette_third_20261211/cap_free_approach01/01-aim_by_eye/look0/eye.jpg",
+  "flask_pipette_third_20261211/cap_free_approach01/01-aim_by_eye/look1/eye.jpg",
+  "flask_pipette_third_20261211/cap_free_approach01/01-aim_by_eye/look2/eye.jpg",
+  "flask_pipette_third_20261211/cap_hover01/00-reviewed_points/head.png",
+  "flask_pipette_third_20261211/cap_hover01/00-reviewed_points/phone5.png",
+  "flask_pipette_third_20261211/correct_aim01/01-aim_by_eye/eye.jpg",
+  "flask_pipette_third_20261211/correct_aim02/00-aim_by_eye/eye.jpg",
+  "flask_pipette_third_20261211/correct_source01/00-reviewed_points/head.png",
+  "flask_pipette_third_20261211/correct_source01/00-reviewed_points/phone5.png",
+  "flask_pipette_third_20261211/held_ends01/00-reviewed_points/head.png",
+  "flask_pipette_third_20261211/held_ends01/00-reviewed_points/phone5.png",
+  "flask_pipette_third_20261211/measure02/00-reviewed_points/head.png",
+  "flask_pipette_third_20261211/measure02/00-reviewed_points/phone5.png"
+ ],
+ "code_shared": {
+  "deterministic_object_transfer_workflow": 4
+ }
+}

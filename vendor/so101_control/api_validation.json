@@ -1,0 +1,119 @@
+{
+  "unix_s": 1792477600.2996557,
+  "offline_tests": {
+    "passed": 71,
+    "command": "uv run --no-project --python /home/user/miniforge3/envs/lerobot/bin/python python -m unittest discover -s so101_control -p test_*.py"
+  },
+  "reference_sources": [
+    "/home/user/src/google/wetrobo-hub/hub/motion.py",
+    "/home/user/src/google/wetrobo-jev/robot/rpc.py",
+    "/home/user/src/google/wetrobo-jev/robot/arm/arm_piper_control.py"
+  ],
+  "benchmark": {
+    "fresh_process_state_s": 3.4736630219995277,
+    "state_exit": 0,
+    "legacy_three_camera_s": 6.7456766739996965,
+    "camera_exit": 0,
+    "state_latency_s": [
+      0.018685137998545542,
+      0.014452890001848573,
+      0.011610053999902448,
+      0.01077742599954945,
+      0.011702473999321228,
+      0.011814844998298213,
+      0.011286691998975584,
+      0.012136270001064986,
+      0.011085854002885753,
+      0.01117172600061167
+    ],
+    "state_median_s": 0.011656263999611838,
+    "observe_latency_s": [
+      0.1677857739996398,
+      0.1877363339990552,
+      0.2022960879985476,
+      0.1970067990005191,
+      0.19979364499886287
+    ],
+    "observe_median_s": 0.1970067990005191,
+    "readonly_goals_unchanged": true
+  },
+  "live_batch": {
+    "job_id": "2b05018929c94c719eb9bac5d4a396da",
+    "elapsed_s": 8.026879066001129,
+    "executed_operations": [
+      "move_by",
+      "grip",
+      "grip",
+      "observe"
+    ],
+    "upward_model_displacement_m": 0.01880150055594508,
+    "residual_m": 0.0062075966192067355,
+    "checkpoint_reached": true
+  },
+  "stop_validation": {
+    "job_id": "ea6f072de8144a189904ea27bb6c8897",
+    "stop_ack_s": 0.0016760479993536137,
+    "stop_to_terminal_job_s": 0.03780347499923664,
+    "terminal_status": "failed",
+    "completed_step_count": 0,
+    "all_torque_enabled": true,
+    "hardware_flags": {
+      "shoulder_pan": 0,
+      "shoulder_lift": 0,
+      "elbow_flex": 0,
+      "wrist_flex": 0,
+      "wrist_roll": 0,
+      "gripper": 0
+    }
+  },
+  "hardware_verification": {
+    "snapshot": "/home/user/.local/state/so101-control/state-readonly-1792477506100566964.json",
+    "configuration_differences": {},
+    "calibration_matches": true,
+    "all_torque_enabled": true,
+    "hardware_flags": {
+      "shoulder_pan": 0,
+      "shoulder_lift": 0,
+      "elbow_flex": 0,
+      "wrist_flex": 0,
+      "wrist_roll": 0,
+      "gripper": 0
+    },
+    "position": {
+      "shoulder_pan": 34.505494505494504,
+      "shoulder_lift": 13.626373626373626,
+      "elbow_flex": -31.12087912087912,
+      "wrist_flex": 85.71428571428571,
+      "wrist_roll": -110.98901098901099,
+      "gripper": 27.476500361532903
+    },
+    "stopped": true
+  },
+  "restart_idempotency": {
+    "same_job_id": true,
+    "same_finished_unix_s": true,
+    "holding_goals_unchanged": true,
+    "retry_s": 0.012753216000419343,
+    "exclusive_serial_lock": true
+  },
+  "server": {
+    "url": "http://127.0.0.1:8091",
+    "pid": 35282,
+    "stopped": true,
+    "active_job": null
+  },
+  "final_observation": "/home/user/.local/state/so101-control/observations/1792477600287368701-f9e63d47/overview.jpg",
+  "tube_lifted": false,
+  "limitations": [
+    "Camera-to-fingertip absolute registration remains inaccurate by centimetres.",
+    "Cartesian displacement is in the robot model frame, not measured object motion.",
+    "RGB observations use host receipt timestamps and are not hardware-synchronized or RGB-D.",
+    "Batch contact detection is not object grasp/lift verification."
+  ],
+  "source_sha256": {
+    "api_cameras.py": "f5b46c1e8e8a763b564961ce169ba61b227c86f5da89f7ca6eefb567edb7132b",
+    "api_client.py": "754800343efdfbf1ae421a63f6f7ceafabf2c3765e8fc6c241d25a01f6d6c844",
+    "api_server.py": "421ed65dc31f4f20ccd7fc3aa4d365d69c7223cff35cdf04d08e2c59f2aea30c",
+    "api_runtime.py": "9782a31f124ff93d0e8d393e71dfcbbc973c45f5aa115653a6c45a3e773c1b48"
+  }
+}

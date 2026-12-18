@@ -1,0 +1,5 @@
+{
+  "status": "insufficient_visibility",
+  "waypoints": [],
+  "reason": "The transparent cell culture flask is not visible in the image. The gripper's current position and the target object cannot be identified with sufficient clarity to propose a route."
+}

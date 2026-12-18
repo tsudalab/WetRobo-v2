@@ -1,0 +1,12 @@
+{
+  "status": "proposed",
+  "waypoints": [
+    {"step": 0, "x": 468.75, "y": 695.83, "phase": "start"},
+    {"step": 1, "x": 470, "y": 700, "phase": "approach"},
+    {"step": 2, "x": 470, "y": 705, "phase": "approach"},
+    {"step": 3, "x": 470, "y": 710, "phase": "approach"},
+    {"step": 4, "x": 470, "y": 715, "phase": "grasp"},
+    {"step": 5, "x": 470, "y": 720, "phase": "lift"}
+  ],
+  "reason": "This is a hypothetical 2D sketch of a route to pick up a flask cap/neck. The waypoints are based on the provided image coordinates and do not represent actual physical motion or feasibility. The route assumes a smooth approach to the target, a grasp at the specified coordinates, and a lift action. The intermediate waypoints are chosen to illustrate the approach path. The sketch does not account for any potential obstacles or physical constraints in the real world."
+}

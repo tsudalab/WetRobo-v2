@@ -1,0 +1,77 @@
+{
+  "root_relative_to_manifest": "../../..",
+  "hardware_actions": false,
+  "cases": [
+    {
+      "id": "run01_sam_exact_AB",
+      "anchors": {
+        "start": {
+          "normalized_xy": [
+            504.7283,
+            460.4745
+          ]
+        },
+        "target": {
+          "normalized_xy": [
+            428.5393,
+            740.1949
+          ]
+        }
+      },
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo_er_grasp/run01_sam_ab/input.png",
+            "sha256": "dc0ab709a61ce2065467ad8eb2edee9b51070e66e13dc47204af862eb49d4c05",
+            "rotation_clockwise_deg": 0,
+            "annotation": "Recorded cap SAM cyan mask and cyan box only, matching target_motion style"
+          }
+        ],
+        "question": "This is a hypothetical 2D route-drawing exercise, not a robot-motion decision. For this drawing exercise, stipulate that the current fingertip midpoint A=[504.7283, 460.4745] and intended flask cap/neck grasp target B=[428.5393, 740.1949] are the correct image positions. These positions are assumptions for this diagnostic, not claims of calibrated real-world accuracy. Use the supplied A and B; you do not need to re-detect or recognize them from the image. Draw an ordered image-space sketch of approaching and picking up the flask: start at A, choose intermediate approach waypoints, include a grasp waypoint at B, then an illustrative lift waypoint. No intermediate coordinates are supplied. A 2D sketch does not prove physical clearance or feasibility. Do not infer metric distances, forces, or joint commands. Return only a JSON object with keys status, waypoints, reason. status is proposed if you can draft this hypothetical route, otherwise insufficient_visibility with an empty list and an explanation of what prevents the drafting task. waypoints is an ordered list of objects containing step (consecutive integer from 0), x, y, phase. Use 3 to 7 points. Coordinates are normalized from 0 to 1000 over the full image, origin at top left, x right, y down. phase labels start, approach, grasp, or lift. reason must explicitly note that this is a hypothetical 2D sketch and physical motion is unverified.",
+        "experiment_condition": "same_observation_sam_exact_AB"
+      },
+      "interpretation": "Saved pre-staging run01 observation; visual-format control only, never dispatch after a later robot move",
+      "image_transform": {
+        "original_upright_size_wh": [
+          960,
+          720
+        ],
+        "crop_box_xyxy": [
+          0,
+          0,
+          960,
+          720
+        ],
+        "resize_scale": 1,
+        "source_raw_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+        "source_raw_rotation_clockwise_deg": 90,
+        "source_manifest_sha256": "30f00fca72e2673cc40e52cf59fb35d8767b4a31ffdb39195a94d585ae761531",
+        "source_observation_sha256": "13b1c3c17a2173d95cc93fdef01504d43e1bee62a893e04e00e8a8a10d6a4474",
+        "input_size_wh": [
+          960,
+          720
+        ],
+        "crop_margin_px": null,
+        "to_original_upright": "x_original=x_input/resize_scale+crop_box_xyxy[0]; y_original=y_input/resize_scale+crop_box_xyxy[1]",
+        "same_observation_as": "experiments/molmo_er_grasp/run01",
+        "annotation": {
+          "source_frame_npz_sha256": "f23aea8e8fdf82bc4faa843b654aee72347b0c8371603a29726f8c48390a067a",
+          "source_mask_array_sha256": "85aac54c1269ea2a0940ed0c55121ab063662e3c33ab18ae1ee5f5e713d8f2ab",
+          "source_mask_true_pixels": 352,
+          "raw_bbox_xyxy": [
+            522,
+            540,
+            544,
+            556
+          ],
+          "mask_formula": "(.65*rgb+.35*[0,255,255]).astype(uint8)",
+          "bbox_color": "cyan",
+          "bbox_width_pixels": 3,
+          "raw_overlay_encoding": "PIL JPEG defaults, matching target_motion.py; reload before 90-degree CW rotation",
+          "raw_overlay_sha256": "f68159b51a2225d0303cd9a232e6987fc705c9a81322896d534aa1a68f277c13",
+          "final_input_encoding": "PNG"
+        }
+      }
+    }
+  ]
+}

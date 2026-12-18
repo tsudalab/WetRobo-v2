@@ -1,0 +1,26 @@
+{
+  "status": "operator_approved_visual_alignment",
+  "operator_approved": true,
+  "operator_judgment": {
+    "approved": true,
+    "operator": "labowner",
+    "date": "2026-10-17",
+    "scope": "Visual direction alignment; proceed with API/skill packaging",
+    "exact_reply": "揃っている。この方法をAPI・スキル化して",
+    "reviewed_image_url": "http://100.64.0.1:8090/analysis/labowner/grasp-alignment-adjusted-detail.png"
+  },
+  "before_image_angle_difference_deg": 21.85688563043422,
+  "after_image_angle_difference_deg": 0.49962057719433517,
+  "actual_axis_tilt_from_down_deg": 14.328583913754706,
+  "fk_jaw_drift_m": 0.0017427496169495685,
+  "native_path_passed": true,
+  "articulated_sweep_passed": true,
+  "camera": "side",
+  "overhead_used": false,
+  "grasp_attempted": false,
+  "profile_modified": false,
+  "offline_ranking_reproduced_selected_candidate": true,
+  "before_source_sha256": "dd54749d34c577820f1d957d42ea4e247e818e1eb577312a8ed9913e691e7796",
+  "after_source_sha256": "31e8f88ff0f0a5ab73abefbd553cdb4eba036d1c7e1d37ceb95a779585fb4345",
+  "operator_approval_is_not_grasp_success": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "deterministic_flask_transfer",
+  "summary": "Grasp the lying culture flask, carry it about 50 mm, release it on the table, re-find it, grasp it again and carry it back — the deterministic transfer loop, with the LLM used only at unresolved checkpoints.",
+  "prompt": "Using the WetRobo hub, acquire arm1 and take it to the zero pose. Run the deterministic transfer loop on the culture flask (named objects culture_flask and flask_cap; it lies on its side on the table): observe → plan → approach → descend → close → lift → verify the lift in a fresh image → carry about 50 mm along the table → place → verify support → release over about one second → verify release → retreat; then observe the flask again where it now lies, grasp it again and carry it back to where it started, place it and release. The code of this workflow is on record: `recall m:deterministic_object_transfer_workflow` lists it (workflow.py, intervention.py, translate.py, place.py, release_after_return.py, visual_lift/verify_lift.py under methods/deterministic_object_transfer_workflow/code/); the grasp itself is the flask-level-grasp method (a near-level closing axis chosen by a tool_axis search, a bounded contact-seeking descent, a one-second close). Use hub.motion.Arm (move_to with tool_axis, hop, descend_until_contact, grip with duration_s) and the hub tools; do not set joint angles or gains. Measure the flask's displacement from fresh images before each grasp and replan if it moved. Report, for each of the two transfers: closing ratio, lift in millimetres, carry distance measured from the cap, and whether the release was seen in an image.",
+  "arm": "arm1",
+  "camera": "side",
+  "timeout_s": 3600,
+  "success": {
+    "ee_rose_at_least_mm": 30.0,
+    "gripper_held_above": 0.9,
+    "no_torque_fault": true,
+    "rose_while_closed_at_least_mm": 30.0
+  },
+  "note": "Nominated by the review from labowner's sessions of 2026-10-13: two supervised transfer/regrasp cycles, three visually successful grasps in four attempts, cap displacement 48.6 mm outbound; the workflow (experiments/flask_cycles/workflow.py) runs its normal transitions and bounded recoveries without an LLM. Not yet replayed from the zero pose. The hub can verify from the watcher alone that something was lifted at least 30 mm with the gripper closed on it (ratio 0.05-0.6), that the gripper opened again (release), and that no torque fault occurred; the carry distance and the second transfer are in the agent's images and report.",
+  "judge_note": "2026-10-16: success is a rise of 30 mm along the arm's vertical while the gripper was not open (replaces the closing-ratio window, which called the 10-13 lift a failure because the gripper closed fully on the flask)"
+}

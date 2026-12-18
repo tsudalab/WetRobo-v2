@@ -1,0 +1,12 @@
+[
+  {
+    "case_id": "current_raw_exact_AB",
+    "image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+    "question_sha256": "b1e2b5edecffa41df8bfe7fa03292ff03f1c0df45f16101cf4509a775120483f"
+  },
+  {
+    "case_id": "old_success_exact_AB_positive_control",
+    "image_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+    "question_sha256": "023b82e30ca70a37bd282545a3d7ea4c21060495206520615e43d18e164a94ed"
+  }
+]

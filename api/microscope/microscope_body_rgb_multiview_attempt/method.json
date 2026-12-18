@@ -1,0 +1,29 @@
+{
+ "created_s": 1793160116.0726688,
+ "updates": [],
+ "status": "interrupted",
+ "updated_s": 1793160116.0726714,
+ "updated_by": "labowner",
+ "name": "microscope_body_rgb_multiview_attempt",
+ "what": "Head RGB coarse guidance with accepted side/RealSense body-pad measurements, native level-closing paths, reviewed negative wrist roll, and per-finger contact review.",
+ "results": "body77 real -60deg roll reached -59.649deg after correcting shared verifier legacy executor import. body72 hover and multiple side-pad-relative approaches executed. body80 suspected rim contact displaced flask; body85 one pad on rim; body86 neighbouring D-PBS pose changed, suspected unintended contact. Events recorded by combined previous-event/move API. No closure, grasp, placement, or imaging request. body87 empty rise160mm cleared objects (3.05mm endpoint residual). Public parking underway.",
+ "verdict": "Coarse approach without head depth works, but current near-body correspondence did not yield opposing contact. Model levelness and partial-edge direction hypotheses were insufficient; do not claim body width or grasp from them.",
+ "setup": "Foreground clear flask beside D-PBS. User authorized body grasp; head depth/transform refused and unused. Own lease, normal zero/home startup, public APIs only.",
+ "tags": [
+  "body-grasp",
+  "contact-review",
+  "head-rgb",
+  "microscope-imaging-cycle"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-28",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/microscope-imaging-cycle",
+ "code_skipped": [],
+ "code_shared": {
+  "microscope_imaging_cycle_coordinator": 2,
+  "microscope_imaging_cycle_commissioning": 2,
+  "level_jaw_two_view_stage_approach": 1,
+  "microscope_level_route_commissioning": 1
+ }
+}

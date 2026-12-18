@@ -1,0 +1,13 @@
+{
+  "updated_s": 1791742122.268345,
+  "tasks": [
+    {
+      "task": "zero_and_lift",
+      "summary": "Return to the zero pose, raise the gripper 50 mm, hold, and come back.",
+      "claimed_by": "rin",
+      "clean_successes": 3,
+      "has_code": true,
+      "has_prompt": true
+    }
+  ]
+}

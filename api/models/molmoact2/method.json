@@ -1,0 +1,111 @@
+{
+ "created_s": 1791683290.6438553,
+ "updates": [
+  {
+   "when": "2026-10-11",
+   "by": "review",
+   "note": "no change since 2026-10-10: the model remains revision e432d85 (2026-05-23), the repository's latest commit is 6070080 (2026-10-02, ManiSkill asset registration), and the paper remains v2 (2026-05-08); no subsequent release, successor or breaking change was found. The Piper adaptation verdict stands: the published base still requires robot-specific fine-tuning, with no published Piper policy. [Model history](https://huggingface.co/allenai/MolmoAct2/commits/main), [repository commit](https://github.com/allenai/molmoact2/commit/6070080a20321b4f498ab30f28e1d09ac465edb7), [paper](https://arxiv.org/abs/2605.02881)."
+  },
+  {
+   "when": "2026-10-11",
+   "by": "review, from labowner's sessions (folded from a sub-record)",
+   "note": "[tried] Ran the published model on its official recorded Franka images and state to measure inference performance. Results: Six outputs were finite with shape [1,15,8]; median measured inference time was 227.3 ms for a 15-step output, excluding loading and warmup. No Piper motion or grasp success was evaluated. Verdict: Use for an inference installation and latency check under the official sample conditions; it does not establish compatibility with Piper."
+  },
+  {
+   "when": "2026-10-11",
+   "by": "review, from labowner's sessions (folded from a sub-record)",
+   "note": "[rejected] Tested direct Cartesian action predictions from current Piper observations using a provisional mapping into the Franka-trained interface. Results: Six A100 predictions tested up, down and hold twice each. Both down requests produced upward output, hold requests proposed motion, and 5 of 7 state dimensions clipped at normalization limits. No predictions were sent to the robot; this rejects the tested mapping, not the model's general capability. Verdict: Reconsider only after validating state conventions, action semantics and input normalization on the target robot."
+  },
+  {
+   "when": "2026-10-12",
+   "by": "review, from a session",
+   "note": "tried: Each condition was tried twice: downward requests produced upward outputs in both trials, and stationary requests proposed movement. Five of seven input components were outside Franka normalization ranges; no output was sent to the robot. Use these results to diagnose the transfer interface, not to judge the model's control capability; physical execution remains unsupported until action semantics and input mapping are resolved. Use instead: Molmo2-ER image-space route proposals with measured geometric conversion and physical validation.."
+  },
+  {
+   "when": "2026-10-13",
+   "by": "review, from a session",
+   "note": "tried: Median generation time was 227.3 ms for 15 steps. All six outputs had shape [1,15,8] and finite values; loading and warmup were separated from timing. This was neither a Piper execution nor a grasp-success evaluation. Use the official sample to verify inference operation and latency; Piper control requires validated state/action conventions and suitable adaptation data. Use instead: Use measured geometry and existing robot control for Piper execution while auditing or collecting adaptation data.."
+  },
+  {
+   "when": "2026-10-13",
+   "by": "review, from a session",
+   "note": "tried: Absolute action equals same-time state (RMSE 0); translation delta equals next-state XYZ minus current XYZ in the fixed state frame (RMSE 0), not a velocity (0.089) nor a tool-frame difference (0.006–0.009); rotation delta equals the difference of the three orientation components (RMSE 5.6e-8). Still undetermined from data: physical axes, length unit, Euler order, gripper polarity; the final all-zero actions could not be classified. A fixed TCP offset cancels in the translation delta while orientation is held, so a translation-only Piper test is conceivable; do not send anything to the"
+  },
+  {
+   "when": "2026-10-13",
+   "by": "review, from a session",
+   "note": "tried: The official-sample benchmark produced six finite outputs of shape [1,15,8], with median generation time 227.3 ms for 15 steps, excluding warmup and loading. The separate Piper input audit found normalization saturation in five of seven state dimensions; no Piper grasp performance was established. Use the official sample to verify inference execution and latency; validate state conventions, normalization and action semantics before evaluating Piper control. Use instead: molmo2_er for image-only perception and route proposals while the Piper action interface remains unvalidated.."
+  },
+  {
+   "when": "2026-10-13",
+   "by": "review, from a session",
+   "note": "tried: The DROID variant generated 15 action steps from official Franka recordings in approximately 0.23 seconds after warm-up on A100, using approximately 11.1 GiB peak VRAM. Six Piper shadow predictions tested up, down, and hold twice each: both down requests produced upward output, hold requests proposed motion, and five of seven state components clipped outside Franka normalization bounds. No predicted actions were sent to Piper. The source-domain benchmark establishes inference operation and speed only; Piper behavior cannot be judged independently of the unvalidated state/action mapping"
+  },
+  {
+   "when": "2026-10-20",
+   "by": "review",
+   "note": "no change since 2026-10-10: latest repository commit 6070080 (2026-10-02) registers ManiSkill assets, model revision e432d85 (2026-05-23) updates documentation, and paper v2 dates to 2026-05-08; no later release, successor, or breaking change found ([repository](https://github.com/allenai/molmoact2/commits/main/), [model history](https://huggingface.co/allenai/MolmoAct2/commits/main), [paper](https://arxiv.org/abs/2605.02881)). The published embodiments still exclude Piper, so the adaptation-and-validation verdict remains unchanged."
+  },
+  {
+   "when": "2026-10-27",
+   "by": "review",
+   "note": "no change since 2026-10-10: latest repository commit is 6070080 (2026-10-02, ManiSkill asset registration), checkpoint revision e432d85 is dated 2026-05-23, and the paper remains v2 (2026-05-08); no newer release, successor, or subsequent breaking change was found ([repository](https://github.com/allenai/molmoact2), [checkpoint history](https://huggingface.co/allenai/MolmoAct2/commits/main), [paper](https://arxiv.org/abs/2605.02881)). The verdict remains unchanged: published deployment checkpoints do not support Piper directly and require embodiment-specific adaptation."
+  },
+  {
+   "when": "2026-11-04",
+   "by": "review",
+   "note": "no change since 2026-10-10: latest repository commit is 6070080 (2026-10-02, ManiSkill asset registration), checkpoint revision is e432d85 (2026-05-23), and paper remains v2 (2026-05-08); no newer release, successor, or subsequent breaking change was found. The published embodiments still exclude Piper, so adaptation and guarded validation remain necessary ([repository](https://github.com/allenai/molmoact2), [checkpoint history](https://huggingface.co/allenai/MolmoAct2/commits/main), [paper](https://arxiv.org/abs/2605.02881))."
+  },
+  {
+   "when": "2026-11-11",
+   "by": "review",
+   "note": "no change since 2026-10-10: latest repository commit is 6070080 (2026-10-02, ManiSkill asset registration), model-card updates are dated 2026-05-23, and the paper remains v2 (2026-05-08); no newer release, successor, or subsequent breaking change was found ([repository](https://github.com/allenai/molmoact2), [model history](https://huggingface.co/allenai/MolmoAct2/commits/main), [paper](https://arxiv.org/abs/2605.02881)). The published checkpoints still do not establish Piper compatibility, so the adaptation and separate validation verdict stands."
+  },
+  {
+   "when": "2026-11-24",
+   "by": "review",
+   "note": "no change found since 2026-10-10 through 2026-11-24: the latest repository commit is 6070080a20 (2026-10-02), the checkpoint last changed 2026-05-23, and the paper remains v2 (2026-05-08), with no newer successor or breaking change identified ([repository](https://github.com/allenai/molmoact2), [checkpoint history](https://huggingface.co/allenai/MolmoAct2/commits/main), [paper](https://arxiv.org/abs/2605.02881)). The verdict stands: published deployment checkpoints still exclude Piper, and the foundation checkpoint requires embodiment-specific fine-tuning."
+  },
+  {
+   "when": "2026-12-01",
+   "by": "review",
+   "note": "no change since 2026-10-10: the latest repository commit is 6070080 (2026-10-02), the checkpoint last changed 2026-05-23, and the paper remains v2 (2026-05-08), with no newer successor or breaking change found ([repository](https://github.com/allenai/molmoact2), [checkpoint history](https://huggingface.co/allenai/MolmoAct2/commits/main), [paper](https://arxiv.org/abs/2605.02881)). The verdict stands: published robot-specific checkpoints still do not provide a ready-to-run Piper policy."
+  }
+ ],
+ "name": "MolmoAct2",
+ "what": "Successor VLA (allenai/MolmoAct2; also MolmoAct2-Think, which predicts a 10x10 depth representation before acting). Public real-robot checkpoints are for Franka / SO-100/101 / YAM; predict_action() requires a robot state and a registered norm_tag.",
+ "status": "interrupted",
+ "updated_s": 1791683290.6438563,
+ "updated_by": "labowner (sessions of 2026-10-10, recorded by the operator)",
+ "results": "DROID outputs are absolute Franka joint angles: unusable for the Piper. Base model, EE-delta mode, with the current Piper image and pose, 'up' / 'down' / 'stay' x2 each: 'down' produced an upward delta both times, 'stay' proposed motion, and 5 of 7 state inputs fell outside the Franka normalization range. Nothing was sent to the arm. What the Piper mapping needs and could not be established from the public code: the end-effector reference point and axes, the rx/ry/rz rotation convention, whether deltas are in the fixed or the tool frame, gripper polarity. The lab's 45 old demos have video+state but a different camera and tool and no flask success, so they cannot adapt it. Work stopped when the Codex usage limit ran out on the night of 2026-10-10.",
+ "verdict": "Cannot drive the Piper as published. The shortest route is to record short empty-gripper Cartesian moves with the current camera and tool (image, state, command, outcome) and adapt on those, then test predictions from a different start pose — separately from flask grasping. Official speed figures (0.18 s / 10 actions on H100, LIBERO) are not Piper measurements.",
+ "setup": "A100; DROID checkpoint smoke on the official recorded image+state (BF16, autocast, CUDA graph). Then the base model's franka_molmoact tag, which outputs 7-D end-effector deltas rather than joint angles, fed the current Piper side image and state under a hypothesised mapping. Vendored upstream repo left in the workspace (experiments/molmo2_er_offline/vendor_molmoact2), not copied here.",
+ "tried_on": "2026-10-10",
+ "upstream": [
+  "https://github.com/allenai/molmoact2",
+  "https://huggingface.co/allenai/MolmoAct2",
+  "https://arxiv.org/abs/2605.02881"
+ ],
+ "tags": [
+  "actions",
+  "needs-adaptation",
+  "vla"
+ ],
+ "tried_by": "labowner (sessions of 2026-10-10, recorded by the operator)",
+ "has_code": true,
+ "code_from": "workspaces/labowner/work/experiments/molmo2_er_offline",
+ "code_skipped": [
+  "action_interface_sources/episode_range_cache/13676638-27353272.bin",
+  "action_interface_sources/episode_range_cache/27353272-40579080.bin",
+  "action_interface_sources/episode_range_cache/4-13676638.bin",
+  "action_interface_sources/episode_range_cache/40579080-40665998.bin",
+  "action_interface_sources/episode_range_cache/40665998-40753321.bin",
+  "action_interface_sources/episode_range_cache/40753321-40778640.bin",
+  "action_interface_sources/episode_range_cache/40778640-43027953.bin",
+  "action_interface_sources/episode_range_cache/42970177-43035713.bin",
+  "assumed-inputs.tar.gz",
+  "grounded-inputs.tar.gz",
+  "offline-inputs.tar.gz"
+ ],
+ "last_checked": "2026-12-01"
+}

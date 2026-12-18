@@ -1,0 +1,126 @@
+{
+  "grasp_visually_verified": true,
+  "tube_followed_short_lift": true,
+  "fully_extracted_from_rack": false,
+  "visual_note": "Cap is between both jaws; tube followed the short lift. It remains partly inserted. Rack top shows slight displacement, so no further ascent was commanded.",
+  "job_id": "8625659744c14357b84dc97e62b17721",
+  "model_ascent_m": 0.01140150290436652,
+  "measured_pitch_error_deg": 1.0549450549450654,
+  "stop": {
+    "stopped": true,
+    "active_job": null,
+    "torque_disabled": false
+  },
+  "final_state": {
+    "unix_s": 1792479434.149253,
+    "position": {
+      "shoulder_pan": 33.0989010989011,
+      "shoulder_lift": -3.868131868131868,
+      "elbow_flex": -4.923076923076923,
+      "wrist_flex": 91.51648351648352,
+      "wrist_roll": -110.98901098901099,
+      "gripper": 19.812002892263195
+    },
+    "feedback": {
+      "Present_Position": {
+        "shoulder_pan": 2514,
+        "shoulder_lift": 1917,
+        "elbow_flex": 1939,
+        "wrist_flex": 3134,
+        "wrist_roll": 785,
+        "gripper": 2296
+      },
+      "Present_Velocity": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0,
+        "gripper": 0
+      },
+      "Present_Load": {
+        "shoulder_pan": -24,
+        "shoulder_lift": 20,
+        "elbow_flex": 68,
+        "wrist_flex": -24,
+        "wrist_roll": -20,
+        "gripper": 80
+      },
+      "Present_Voltage": {
+        "shoulder_pan": 119,
+        "shoulder_lift": 120,
+        "elbow_flex": 119,
+        "wrist_flex": 120,
+        "wrist_roll": 119,
+        "gripper": 120
+      },
+      "Present_Temperature": {
+        "shoulder_pan": 36,
+        "shoulder_lift": 36,
+        "elbow_flex": 34,
+        "wrist_flex": 31,
+        "wrist_roll": 32,
+        "gripper": 34
+      },
+      "Status": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0,
+        "gripper": 0
+      },
+      "Moving": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0,
+        "gripper": 0
+      },
+      "Feedback_Goal_Position": {
+        "shoulder_pan": 2517,
+        "shoulder_lift": 1915,
+        "elbow_flex": 1925,
+        "wrist_flex": 3137,
+        "wrist_roll": 787,
+        "gripper": 2279
+      },
+      "Present_Current": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 2,
+        "wrist_flex": 1,
+        "wrist_roll": 1,
+        "gripper": 3
+      }
+    },
+    "tip_model_m": [
+      0.2156307482526092,
+      -0.10672242712493357,
+      0.09899102177177285
+    ],
+    "tool_axis_model": [
+      0.10608480344265882,
+      -0.0691478446888001,
+      -0.9919498929146706
+    ],
+    "pose_frame": "robot_model; absolute fingertip/camera alignment is not validated",
+    "torque_enabled": {
+      "shoulder_pan": 1,
+      "shoulder_lift": 1,
+      "elbow_flex": 1,
+      "wrist_flex": 1,
+      "wrist_roll": 1,
+      "gripper": 1
+    },
+    "calibration_matches": true,
+    "registers_unix_s": 1792479434.1569579,
+    "age_s": 0.007794881999870995,
+    "stopped": true,
+    "active_job": null
+  },
+  "overview": "/home/user/.local/state/so101-control/observations/1792479434361353152-8d6a6d12/overview.jpg",
+  "unix_s": 1792479434.372355,
+  "api_related_tests_passed": 26
+}

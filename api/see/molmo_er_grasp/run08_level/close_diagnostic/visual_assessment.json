@@ -1,0 +1,23 @@
+{
+  "reviewed_at": "2026-10-12",
+  "kind": "saved_run08_empty_close_visual_and_projection_audit",
+  "hardware_actions": false,
+  "images_reviewed": ["comparison.jpg", "close_before_upright_roi.png", "close_after_upright_roi.png", "tip_projection_audit/comparison.png", "../pregrasp_views/views-side-1791766229472115935.png", "../pregrasp_views/views-overhead-1791766229553288228.png"],
+  "confirmed": [
+    "Closure reaches ratio 0.0014286 at the empty baseline and records no contact-load fault. No grasp is established.",
+    "Pregrasp and close-before show a small pink portion beside the front finger, while the cap center and opposing pads are occluded. Closed image hides the cap under/behind the distal silhouette; transparent body remains visible below.",
+    "Overhead pregrasp also does not expose opposing pad/cap contact. It is used only as qualitative RGB evidence, with no metric conversion.",
+    "Actual descent reported 10.538 mm jaw error to the explicit +6 mm goal. Saved-FK close geometry places the jaw 31.26 mm and lowest finger about16.30 mm above the saved bench, with the archived15 mm cap center about16.20 mm distal to jaw. This actual pose differs materially from the candidate65 nominal pose."
+  ],
+  "projection_comparison": {
+    "separate_report": "tip_projection_audit/report.json",
+    "FK_jaw_upright_px": [456.72808781259334, 516.8381129883016],
+    "FK_axis_tip_upright_px": [459.2653985279693, 528.948510937061],
+    "visible_outer_edge": "Manually marked original-image coordinates approximately x448-467,y532-535, with +/-2px annotation uncertainty. These are visible outer silhouette points, not inner contact pads.",
+    "distance": "Marked silhouette to projected CAD distal vertices is1.69-4.63px. Nearest-vertex distance is not a calibrated reprojection-error bound or full contour registration.",
+    "interpretation": "Broad silhouette overlap and a few-pixel lower visible edge do not show a gross transform/frame mismatch. They also do not certify calibration depth along the viewing ray or actual finger-pad geometry."
+  },
+  "motion_uncertainty": "No full cap is visible both immediately before and after closure, so cap translation/rotation cannot be quantified reliably. Transparent body/bench appearance and changed occlusion are insufficient to prove stationarity or assign movement to closure. Do not use archived target pixels as a new cap detection.",
+  "height_vs_calibration": "Unmeasured cap height and achieved high residual remain concrete uncertainties. With this view, a small height-prior error can cause large lateral inference error. The images cannot uniquely separate incorrect target height, target movement, along-ray calibration bias or hidden-pad mismatch. No numeric calibration correction or deeper motion is inferred.",
+  "next_step_constraint": "Do not interpret these overlays as justification for another blind closure. A new action needs fresh visible cap/pad evidence or independent height/relative alignment evidence, plus the existing public motion checks."
+}

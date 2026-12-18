@@ -1,0 +1,75 @@
+{
+  "kind": "current_abstention_vs_archived_positive_control",
+  "hardware_actions": false,
+  "old_route_copied_to_current_scene": false,
+  "current_observation_conditions": 6,
+  "current_abstentions": 6,
+  "records": [
+    {
+      "case_id": "current_raw_exact_AB",
+      "source_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+      "result_sha256": "67237ee5d9b40b387a020da82ae293ef337e559042fbcb1baee8ae4a80fcdf9e",
+      "generated_sha256": "cf2408b6f9f8e328b66f1ad959930bd8ccc71d2bb23729b2b1831e5703650c43",
+      "answer": {
+        "status": "insufficient_visibility",
+        "reason": "The image does not provide enough information to accurately determine the spatial relationship between the flask cap/neck (B) and the fingertip midpoint (A). Without clear visibility of the flask and its position relative to the robot's arm, it is impossible to draft a feasible route for approaching and picking up the flask.",
+        "waypoints": []
+      },
+      "old_output_byte_identical": null,
+      "source_image": "experiments/molmo_er_grasp/run01/raw_1.png",
+      "old_observation": false,
+      "physical_execution": false
+    },
+    {
+      "case_id": "old_success_exact_AB_positive_control",
+      "source_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+      "result_sha256": "9a8eb0703548c0a35c00327d4715cbf78035de3d8d731a122327ad379f82e557",
+      "generated_sha256": "5e63e939f22ab8827da58db9bfba531010d3afc115396505348cffa21dd5571e",
+      "answer": {
+        "status": "proposed",
+        "waypoints": [
+          {
+            "step": 0,
+            "x": 445.71,
+            "y": 683.56,
+            "phase": "start"
+          },
+          {
+            "step": 1,
+            "x": 450.71,
+            "y": 680.56,
+            "phase": "approach"
+          },
+          {
+            "step": 2,
+            "x": 455.71,
+            "y": 677.56,
+            "phase": "approach"
+          },
+          {
+            "step": 3,
+            "x": 460.42,
+            "y": 755.56,
+            "phase": "grasp"
+          },
+          {
+            "step": 4,
+            "x": 465.42,
+            "y": 752.56,
+            "phase": "lift"
+          }
+        ],
+        "reason": "This is a hypothetical 2D sketch of a proposed route. The actual feasibility of this motion in the real world cannot be verified from the provided information. The coordinates and waypoints are normalized from 0 to 1000 over the full image, with the origin at the top left. The x-axis represents the horizontal direction from left to right, and the y-axis represents the vertical direction from top to bottom. The phase labels indicate the different stages of the motion: start, approach, grasp, and lift. The intermediate approach waypoints are chosen to show a smooth transition from the starting point to the grasp point. The lift waypoint is an illustrative point to show the final position after picking up the flask cap/neck. Note that this sketch does not account for any potential obstacles, physical constraints, or the actual dimensions of the flask cap/neck in the real world."
+      },
+      "old_output_byte_identical": true,
+      "source_image": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+      "old_observation": true,
+      "physical_execution": false
+    }
+  ],
+  "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run01_exact_ab_controls/control_comparison.jpg",
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261010-150438-er-control-comparison-03be0a2e.jpg",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261010-150438-er-control-comparison-03be0a2e.json"
+  }
+}

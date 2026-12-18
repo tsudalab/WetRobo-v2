@@ -1,0 +1,7 @@
+{
+  "source_raw_sha256": "f33093dab1c2634320621ee58b4bcec6e7bc0a1783cdb37a21292d4b1657ff89",
+  "long_axis_body_to_neck_upright_xy": [[435, 579], [457, 540]],
+  "endpoint_uncertainty_pixels": 3,
+  "annotation_method": "Manual review of 6x upright crop: approximate centre of lower body edge toward centre of visible neck below pink cap. This is a visible image axis, not a calibrated 3D flask pose.",
+  "operator_confirmed_flask_contact": true
+}

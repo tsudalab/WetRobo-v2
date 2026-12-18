@@ -1,0 +1,34 @@
+{
+  "schema": "deterministic_visual_lift_v1",
+  "hardware_actions": false,
+  "status": "unknown",
+  "observed_lift": null,
+  "source_feature_count": 14,
+  "reviewed_mask_key": "cap_mask",
+  "evidence": {
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/destination_instance/frame_1.npz": "11c4299e7475caf865c540c9bcca4d6cbfbfcac9a9f8b2ea665828439e5566ca",
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/destination_instance/observation.json": "ff6bdf3952e794f25a0cc23407a6474a70c8aeb2c7c7b5641111d03792339334",
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/regrasp_lift_video/report.json": "734f182f141922a76ee4958b08960da7e3a947300089b88c9d84c2313d6fedfe",
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/destination_instance/retreat-1791868755392531137/report.json": "deab20bb26351ebc2271478210c14c0fefbd6081d22deadc4f417faa4e99a9c7"
+  },
+  "limitations": [
+    "Single-camera target co-motion; not independent depth clearance proof.",
+    "Reviewed rigidly attached target mask required; transparent body is not tracked.",
+    "Thresholds are conservative engineering hypotheses; no cross-lab validation.",
+    "Does not certify support contact, release safety, or permission to move."
+  ],
+  "background": {
+    "matched": 237,
+    "inliers": 173,
+    "inlier_fraction": 0.729957805907173,
+    "median_residual_px": 0.07384565163909741,
+    "maximum_camera_shift_px": 0.12677234508473573,
+    "ok": true
+  },
+  "initial_visible_features": 0,
+  "final_visible_features": 0,
+  "trace": [],
+  "reasons": [
+    "object_identity_or_visibility_insufficient"
+  ]
+}

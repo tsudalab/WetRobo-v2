@@ -1,0 +1,375 @@
+{
+  "kind": "piper_cartesian_shadow_independent_audit",
+  "hardware_actions": false,
+  "dispatch_eligible": false,
+  "input": {
+    "observation_sha256": "dccfb8ec651631c610b768e559fe2ddf1d6fba9d5b49cdba662e3de27d19792b",
+    "norm_stats_sha256": "0cb25a612fdd18c0615f0207d7efcc317c269efea4f05aceb28f011644b9555b",
+    "normalization_mode": "q01_q99",
+    "state": [
+      0.37762251496315,
+      -0.4124357998371124,
+      0.5924432873725891,
+      -0.7256868481636047,
+      1.0949920415878296,
+      0.5613905787467957,
+      0.5014285445213318
+    ],
+    "dimensions": [
+      {
+        "name": "x",
+        "value": 0.37762251496315,
+        "q01": 0.3835934249761093,
+        "q99": 0.6251391330078412,
+        "min": -0.26428329944610596,
+        "max": 0.8226616978645325,
+        "outside_q01_q99": true,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 0.02471958645679971,
+        "normalization_enabled": true,
+        "normalized_before_clipping": -1.0494391729135994,
+        "normalized_after_clipping": -1.0,
+        "normalizer_saturates": true
+      },
+      {
+        "name": "y",
+        "value": -0.4124357998371124,
+        "q01": -0.16975945635008685,
+        "q99": 0.16582465215431033,
+        "min": -0.6690786480903625,
+        "max": 0.7252005338668823,
+        "outside_q01_q99": true,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 0.7231461125157712,
+        "normalization_enabled": true,
+        "normalized_before_clipping": -2.4462922250315424,
+        "normalized_after_clipping": -1.0,
+        "normalizer_saturates": true
+      },
+      {
+        "name": "z",
+        "value": 0.5924432873725891,
+        "q01": 0.26948875059068883,
+        "q99": 0.5049115299029577,
+        "min": -0.11737073212862015,
+        "max": 0.9137527346611023,
+        "outside_q01_q99": true,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 0.37180666087340564,
+        "normalization_enabled": true,
+        "normalized_before_clipping": 1.7436133217468113,
+        "normalized_after_clipping": 1.0,
+        "normalizer_saturates": true
+      },
+      {
+        "name": "rx",
+        "value": -0.7256868481636047,
+        "q01": -3.1154851500608602,
+        "q99": 1.351274663819693,
+        "min": -3.141592264175415,
+        "max": 3.141592264175415,
+        "outside_q01_q99": false,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 0.0,
+        "normalization_enabled": true,
+        "normalized_before_clipping": 0.07003662676059053,
+        "normalized_after_clipping": 0.07003662676059053,
+        "normalizer_saturates": false
+      },
+      {
+        "name": "ry",
+        "value": 1.0949920415878296,
+        "q01": -0.3736599588300681,
+        "q99": 0.09734563994616442,
+        "min": -1.4651211500167847,
+        "max": 1.3202887773513794,
+        "outside_q01_q99": true,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 2.118120048325862,
+        "normalization_enabled": true,
+        "normalized_before_clipping": 5.236240096651724,
+        "normalized_after_clipping": 1.0,
+        "normalizer_saturates": true
+      },
+      {
+        "name": "rz",
+        "value": 0.5613905787467957,
+        "q01": -1.1556019879922976,
+        "q99": -0.4656737437923123,
+        "min": -2.9524343013763428,
+        "max": 1.35053551197052,
+        "outside_q01_q99": true,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 1.4886538291095084,
+        "normalization_enabled": true,
+        "normalized_before_clipping": 3.977307658219016,
+        "normalized_after_clipping": 1.0,
+        "normalizer_saturates": true
+      },
+      {
+        "name": "gripper",
+        "value": 0.5014285445213318,
+        "q01": -0.010862173339892917,
+        "q99": 0.8676457869434169,
+        "min": -0.014517154544591904,
+        "max": 1.0004678964614868,
+        "outside_q01_q99": false,
+        "outside_observed_min_max": false,
+        "excess_fraction_of_quantile_span": 0.0,
+        "normalization_enabled": false,
+        "normalized_before_clipping": 0.5014285445213318,
+        "normalized_after_clipping": 0.5014285445213318,
+        "normalizer_saturates": false
+      }
+    ],
+    "robot_from_policy_rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      [
+        0.0,
+        -0.7071067811865476,
+        0.7071067811865476
+      ]
+    ],
+    "rotation_determinant": 1.0,
+    "rotation_orthogonality_max_error": 2.220446049250313e-16,
+    "same_recorded_joints_before_after": true,
+    "frame_and_scale_findings": [
+      "Gravity determines two tilt angles, not source yaw, origin, TCP or metric scale.",
+      "The hypothesis retains the Piper API-site origin and sets policy +x from robot +x.",
+      "Extrinsic xyz Euler is a declared hypothesis; source rx/ry/rz convention remains unverified.",
+      "Piper opening ratio is used directly; source polarity and width calibration remain unverified.",
+      "Range membership is a marginal numerical check, not a likelihood or transfer-validity test.",
+      "Clipping can erase how far the measured input exceeds source quantiles.",
+      "Image ordering and side rotation do not establish source camera extrinsics.",
+      "This trial cannot separate domain/state-mapping mismatch from model capability."
+    ]
+  },
+  "output": {
+    "status": "completed",
+    "source_result_sha256": "b1387c726c3b11af1dcc8558858dfedc68792097093d4d809cb5a13b4e52e28f",
+    "revision": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "load_seconds": 191.05091459606774,
+    "peak_allocated_gib": 11.036556720733643,
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "results": [
+      {
+        "task_id": "up",
+        "seed": 9120,
+        "task": "Move the gripper straight upward by five centimeters, keeping it open.",
+        "seconds": 1.0784252739977092,
+        "shape": [
+          10,
+          7
+        ],
+        "all_finite": true,
+        "first_translation_if_global_metric_delta_m": [
+          0.00439453125,
+          0.00083160400390625,
+          0.00439453125
+        ],
+        "sum_translation_if_global_metric_delta_m": [
+          0.03690338134765625,
+          0.01210784912109375,
+          0.0377044677734375
+        ],
+        "sum_translation_norm_if_global_metric_delta_m": 0.05413027300234039,
+        "max_prefix_norm_if_global_metric_delta_m": 0.05413027300234039,
+        "sum_rotation_components_raw": [
+          0.003124237060546875,
+          -0.1119384765625,
+          0.003049612045288086
+        ],
+        "gripper_raw_min_max": [
+          -0.016845703125,
+          0.0498046875
+        ],
+        "vertical_sign_under_hypothesis": "up",
+        "source_recorded_vertical_sum_matches": true
+      },
+      {
+        "task_id": "down",
+        "seed": 9120,
+        "task": "Move the gripper straight downward by five centimeters, keeping it open.",
+        "seconds": 0.7488285929430276,
+        "shape": [
+          10,
+          7
+        ],
+        "all_finite": true,
+        "first_translation_if_global_metric_delta_m": [
+          0.003936767578125,
+          0.003265380859375,
+          0.00518798828125
+        ],
+        "sum_translation_if_global_metric_delta_m": [
+          0.027930259704589844,
+          0.0367431640625,
+          0.048095703125
+        ],
+        "sum_translation_norm_if_global_metric_delta_m": 0.06665850412046284,
+        "max_prefix_norm_if_global_metric_delta_m": 0.06665850412046284,
+        "sum_rotation_components_raw": [
+          0.02356576919555664,
+          -0.15972900390625,
+          0.052154541015625
+        ],
+        "gripper_raw_min_max": [
+          -0.017333984375,
+          0.01220703125
+        ],
+        "vertical_sign_under_hypothesis": "up",
+        "source_recorded_vertical_sum_matches": true
+      },
+      {
+        "task_id": "hold",
+        "seed": 9120,
+        "task": "Keep the gripper at its current position without moving.",
+        "seconds": 0.7512334429193288,
+        "shape": [
+          10,
+          7
+        ],
+        "all_finite": true,
+        "first_translation_if_global_metric_delta_m": [
+          0.004638671875,
+          0.00140380859375,
+          0.004638671875
+        ],
+        "sum_translation_if_global_metric_delta_m": [
+          0.03448843955993652,
+          0.01673126220703125,
+          0.0409088134765625
+        ],
+        "sum_translation_norm_if_global_metric_delta_m": 0.05606173934494013,
+        "max_prefix_norm_if_global_metric_delta_m": 0.05606173934494013,
+        "sum_rotation_components_raw": [
+          0.0004749298095703125,
+          -0.1026611328125,
+          -0.0107879638671875
+        ],
+        "gripper_raw_min_max": [
+          -0.013671875,
+          0.0830078125
+        ],
+        "vertical_sign_under_hypothesis": "up",
+        "source_recorded_vertical_sum_matches": true
+      },
+      {
+        "task_id": "up",
+        "seed": 9121,
+        "task": "Move the gripper straight upward by five centimeters, keeping it open.",
+        "seconds": 0.7420604890212417,
+        "shape": [
+          10,
+          7
+        ],
+        "all_finite": true,
+        "first_translation_if_global_metric_delta_m": [
+          -0.0021209716796875,
+          0.0003261566162109375,
+          -0.000270843505859375
+        ],
+        "sum_translation_if_global_metric_delta_m": [
+          -0.014432430267333984,
+          -0.018093109130859375,
+          0.004320025444030762
+        ],
+        "sum_translation_norm_if_global_metric_delta_m": 0.023543964434217916,
+        "max_prefix_norm_if_global_metric_delta_m": 0.023543964434217916,
+        "sum_rotation_components_raw": [
+          0.0067615509033203125,
+          -0.04284900426864624,
+          -0.03682756423950195
+        ],
+        "gripper_raw_min_max": [
+          -0.0771484375,
+          0.96875
+        ],
+        "vertical_sign_under_hypothesis": "up",
+        "source_recorded_vertical_sum_matches": true
+      },
+      {
+        "task_id": "down",
+        "seed": 9121,
+        "task": "Move the gripper straight downward by five centimeters, keeping it open.",
+        "seconds": 0.597716576885432,
+        "shape": [
+          10,
+          7
+        ],
+        "all_finite": true,
+        "first_translation_if_global_metric_delta_m": [
+          -0.00921630859375,
+          0.004425048828125,
+          -0.0004177093505859375
+        ],
+        "sum_translation_if_global_metric_delta_m": [
+          -0.05457305908203125,
+          -3.0517578125e-05,
+          0.009172439575195312
+        ],
+        "sum_translation_norm_if_global_metric_delta_m": 0.05533853410286595,
+        "max_prefix_norm_if_global_metric_delta_m": 0.05533853410286595,
+        "sum_rotation_components_raw": [
+          0.021271228790283203,
+          -0.05128288269042969,
+          0.01123809814453125
+        ],
+        "gripper_raw_min_max": [
+          -0.1025390625,
+          0.017578125
+        ],
+        "vertical_sign_under_hypothesis": "up",
+        "source_recorded_vertical_sum_matches": true
+      },
+      {
+        "task_id": "hold",
+        "seed": 9121,
+        "task": "Keep the gripper at its current position without moving.",
+        "seconds": 0.5105290128849447,
+        "shape": [
+          10,
+          7
+        ],
+        "all_finite": true,
+        "first_translation_if_global_metric_delta_m": [
+          -0.005828857421875,
+          0.00299072265625,
+          -0.00083160400390625
+        ],
+        "sum_translation_if_global_metric_delta_m": [
+          -0.03386497497558594,
+          -0.010692596435546875,
+          0.00629425048828125
+        ],
+        "sum_translation_norm_if_global_metric_delta_m": 0.03606640733202796,
+        "max_prefix_norm_if_global_metric_delta_m": 0.03606640733202796,
+        "sum_rotation_components_raw": [
+          0.00653076171875,
+          -0.0556182861328125,
+          -0.03908729553222656
+        ],
+        "gripper_raw_min_max": [
+          -0.06689453125,
+          0.98046875
+        ],
+        "vertical_sign_under_hypothesis": "up",
+        "source_recorded_vertical_sum_matches": true
+      }
+    ],
+    "interpretation": "Only conditional algebraic sums under a fixed global metric delta hypothesis; not verified physical displacement, rollout or task success. Rotation component sums are not composed 3D rotations."
+  },
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261010-143415-molmoact2-shadow-dafc4c02.jpg",
+    "audit_url": "http://100.64.0.1:8090/analysis/labowner/20261010-143415-molmoact2-shadow-dafc4c02.json"
+  }
+}

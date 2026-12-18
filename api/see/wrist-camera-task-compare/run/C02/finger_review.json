@@ -1,0 +1,36 @@
+{
+  "review": {
+    "image_path": "run/C02/down/d4050.png",
+    "image_sha256": "e882e2f3b348848a2d44039c1667b6c1283f8399455af66793c1946e9502f7eb",
+    "frame_s": 1797355217.778067,
+    "target_in_gap": false,
+    "opposing_sides": false,
+    "target_moved": false,
+    "bounded_trial_justified": false,
+    "fingers": {
+      "left": {
+        "placement": "unknown",
+        "evidence": "Left jaw next to empty space, no cap at pad."
+      },
+      "right": {
+        "placement": "unknown",
+        "evidence": "Right jaw by clear shoulder. No close. Flask shifted during approach."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "review_required",
+    "closure_candidate": false,
+    "reasons": [
+      "both_side_overlaps_not_reviewed",
+      "target_in_gap_not_established",
+      "opposing_sides_not_established",
+      "bounded_trial_justified_not_established"
+    ],
+    "grasp_confirmed": false,
+    "image_path": "run/C02/down/d4050.png",
+    "frame_s": 1797355217.778067,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

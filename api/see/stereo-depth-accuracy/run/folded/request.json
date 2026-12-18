@@ -1,0 +1,9 @@
+{
+  "id": "folded",
+  "action": "park",
+  "cams": [
+    "side",
+    "orbbec",
+    "d405"
+  ]
+}

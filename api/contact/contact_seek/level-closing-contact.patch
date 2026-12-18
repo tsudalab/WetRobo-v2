@@ -1,0 +1,130 @@
+diff --git a/hub/contact_seek.py b/hub/contact_seek.py
+index f6f210ad..bf7d9f18 100644
+--- a/hub/contact_seek.py
++++ b/hub/contact_seek.py
+@@ -6,6 +6,11 @@ Runtime surface geometry and progress qualify a candidate only. Native torque,
+ tracking, workspace, lease, stop, and finally/hold behavior remain in force.
+ The existing free-motion envelope is a conservative threshold hypothesis: it
+ does not compensate gravity/friction and may miss very light contact.
++
++Reuse audit2026-11-07: find_api returned contact_seek and contact_load. The
++optional level-closing descent below composes Arm.plan_path and the native
++waypoint sampler with this existing signed-load executor; it adds no detector,
++threshold or controller. Physical support remains a separate image judgment.
+ """
+ from __future__ import annotations
+ 
+@@ -172,7 +177,10 @@ def monitored_executor(base, detector, supervisor, check_stop, torque_limits=Non
+                 self.torque_limit = np.minimum(self.torque_limit, vector(torque_limits))
+             # Native torque/tracking fault must win on the exact trigger sample.
+             q = super().observe(command, phase)
+-            record = self.records[-1]
++            # Native observe may append a tracking warning after its sample.
++            # Consume the measured sample, never the trailing warning record.
++            record = next(row for row in reversed(self.records)
++                          if 'q' in row and 'torque_Nm' in row)
+             supervisor(q, command, phase)
+             if phase == 'motion_baseline':
+                 if np.max(abs(q-self._motion_baseline_anchor)) > .001:
+@@ -288,8 +296,22 @@ commands, load inference, or prediction of arm drift occur here.
+     return result
+ 
+ 
++def level_descent_path(arm, goal, level_closing):
++    """Plan a flange descent through the existing runtime level-path API."""
++    from hub.pointing import level_closing_settings
++    settings = level_closing_settings(arm, level_closing)
++    target = np.asarray(goal, float).copy()
++    if 'point_offset_site_m' in settings:
++        target += np.asarray(arm._fk_pose(arm.q()).rotation().as_matrix()) @ np.asarray(settings['point_offset_site_m'])
++    plan = arm.plan_path([target.tolist()], level_closing=settings)
++    if not plan['valid']:
++        raise ContactSeekRefused('Native level descent plan unavailable', plan)
++    return plan
++
++
+ def plan_contact_descent(arm, max_descent_m, camera, *, duration_s=5.,
+-                         ignore=None, table_point=None, reviewed_scene=None, planning_margin_m=None):
++                         ignore=None, table_point=None, reviewed_scene=None, planning_margin_m=None,
++                         level_closing=None):
+     """One bounded segment, no learned overshoot and no automatic correction.
+ 
+ Geometry includes current opening, mounted tool rotation, and fresh support.
+@@ -323,7 +345,14 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+         start_rotation = np.asarray(pose.rotation().as_matrix()).copy()
+         goal = origin-max_descent_m*up
+         arm.ik.update_configuration(start)
+-        if 5 in arm.profile['driven_joints']:
++        waypoints = None
++        if level_closing is not None:
++            level_plan = level_descent_path(arm, goal, level_closing)
++            targets = [stage['q'] for stage in level_plan['stages']]
++            solution, waypoints = targets[-1], targets[:-1]
++            report.update(solver='native_level_closing_path', level_plan=level_plan,
++                          joint_waypoints=waypoints)
++        elif 5 in arm.profile['driven_joints']:
+             from hub.pointing import solve_position_axis
+             pointing = solve_position_axis(arm, start, goal, arm.tool_axis())
+             solution = pointing['q']
+@@ -332,14 +361,15 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+             target = mink.SE3.from_rotation_and_translation(pose.rotation(), goal)
+             solution, _ = arm.ik.solve_ik(target, max_iter=200)
+         solution = vector(solution).copy()
+-        solution[5] = start[5]
++        if level_closing is None:
++            solution[5] = start[5]
+         report['target_q'] = solution.tolist()
+         report['goal_m'] = goal.tolist()
+         limits = arm.ik.model.jnt_range[arm.ik.dof_ids]
+         if np.any(solution < limits[:,0]) or np.any(solution > limits[:,1]):
+             _warn(report, 'Descent solution exceeds model joint limits')
+-        t = np.linspace(0,1,math.ceil(duration_s*30)+1)
+-        qs = start+(10*t**3-15*t**4+6*t**5)[:,None]*(solution-start)
++        from hub.rt.right_joint_motion import waypoint_commands
++        qs = waypoint_commands(start, solution, duration_s, 30, waypoints)
+         poses = [_pose(arm,q) for q in qs]
+         origins = np.asarray([p[0] for p in poses])
+         rotations = np.asarray([p[1] for p in poses])
+@@ -449,7 +479,7 @@ def _warn(report, text):
+ 
+ def descend_until_contact(arm, max_descent_m, camera, *, duration_s=5.,
+                          ignore=None, table_point=None, reviewed_scene=None,
+-                         motion_gain_baseline=False, planning_margin_m=None):
++                         motion_gain_baseline=False, planning_margin_m=None, level_closing=None):
+     """Fresh-plan then search once; load event is a candidate, never grasp proof."""
+     from hub import leases, motion, clearance, registry
+     from hub.rt.right_joint_motion import RightJointMotion, JointPathGuard
+@@ -460,7 +490,7 @@ def descend_until_contact(arm, max_descent_m, camera, *, duration_s=5.,
+         initial_stop = preflight_db.execute("SELECT COALESCE(MAX(rowid),0) FROM events WHERE arm=? AND kind='stop'",(arm.name,)).fetchone()[0]
+     plan = plan_contact_descent(arm,max_descent_m,camera,duration_s=duration_s,
+                                ignore=ignore,table_point=table_point,reviewed_scene=reviewed_scene,
+-                               planning_margin_m=planning_margin_m)
++                               planning_margin_m=planning_margin_m, level_closing=level_closing)
+     start = vector(plan['start_q'])
+     detector = SignedLoadDetector(arm.profile['torque_headroom']['rise_above_hold_Nm_p99'])
+     up = vector(plan['up'],3)
+@@ -519,8 +549,11 @@ def descend_until_contact(arm, max_descent_m, camera, *, duration_s=5.,
+         with arm._in_checkout():
+             result['dispatch_attempted'] = True
+             try:
++                path_options = ({'waypoints': plan['joint_waypoints']}
++                                if 'joint_waypoints' in plan else {})
+                 executor.execute(start, vector(plan['target_q']), duration_s=duration_s,
+-                    rate_hz=30, motion_kp=motion.MOTION_KP, path_validator=validate_path)
++                    rate_hz=30, motion_kp=motion.MOTION_KP, path_validator=validate_path,
++                    **path_options)
+                 result['status'] = 'contact_not_detected'
+             except LoadEventStop:
+                 stopped()  # Do not convert an external stop during cleanup to success.
+@@ -561,5 +594,11 @@ def descend_until_contact(arm, max_descent_m, camera, *, duration_s=5.,
+         raise ContactSeekRefused(str(exc),result) from exc
+     finally:
+         result['detector'] = detector.report()
++        if 'level_plan' in plan and log.is_file():
++            from hub.pointing import level_trace
++            try:
++                result['measured_level_trace'] = level_trace(arm, log, plan['level_plan']['level_closing'])
++            except Exception as exc:
++                result['level_trace_error'] = str(exc)
+         connection.close()
+         log.with_suffix('.result.json').write_text(json.dumps(result,indent=2)+'\n')

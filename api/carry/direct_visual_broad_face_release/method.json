@@ -1,0 +1,30 @@
+{
+ "created_s": 1792773176.208686,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(direct_visual_broad_face_release) rejected: A load change followed approximately 1.5 mm descent and the body appeared stationary, but the flask changed orientation after opening; stable placement was not verified. Do not reuse the archived failed release criterion as sufficient support evidence. Use instead: Current-placement support review and post-release stability verification; use operator-confirmed-fixture-release only when the confirmation applies to the current placement.."
+  }
+ ],
+ "status": "rejected",
+ "updated_s": 1792773176.2086878,
+ "updated_by": "labowner",
+ "name": "direct_visual_broad_face_release",
+ "what": "Experimental extension of release_supported for broad-face table placement using direct RGB contact interpretation plus bounded load event.",
+ "results": "Contact47 load event after1.495mm; aperture0.3857. Release49 opened0.9786, but flask shifted/rotated before resting on table. Thus sufficient pre-release face support was not established. Transparent-body depth returned table; attempted finger triangulations failed26.1/13.4mm ray residual. Shared release files restored; failed code archived in experiments/microscope_to_table_20261024/failed_broad_face.",
+ "verdict": "Do not reuse or promote this mode. Need independent physical support/height evidence and resolved actual tool projection before fast repeated placement.",
+ "tags": [
+  "failed",
+  "flask",
+  "placement",
+  "support"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_to_table_20261024/failed_broad_face",
+ "code_skipped": [],
+ "code_shared": {},
+ "last_checked": "2026-10-24"
+}

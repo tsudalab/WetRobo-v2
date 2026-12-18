@@ -1,0 +1,388 @@
+{
+  "hardware_actions": false,
+  "arm": "arm1",
+  "camera": "side",
+  "object": "flask_cap",
+  "localization": "fresh_raw_point_SAM_stationary_capture",
+  "target_point_raw_fractions": [
+    0.728,
+    0.533
+  ],
+  "target_negative_point_raw_fractions": [
+    0.768,
+    0.56
+  ],
+  "table_point_raw_fractions": [
+    0.88,
+    0.35
+  ],
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.48651,
+      2.03715,
+      -1.51341,
+      -0.48955,
+      1.02905,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3859,
+      0.1296,
+      0.6934
+    ],
+    "gripper_ratio": 0.7957,
+    "torque_Nm": [
+      0.012,
+      -1.873,
+      -1.005,
+      -0.463,
+      -0.107,
+      0.025
+    ],
+    "torque_headroom_Nm": 2.127,
+    "inside_workspace": true
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.48651,
+      2.03715,
+      -1.51341,
+      -0.48955,
+      1.02905,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3859,
+      0.1296,
+      0.6934
+    ],
+    "gripper_ratio": 0.7957,
+    "torque_Nm": [
+      0.017,
+      -1.876,
+      -1.003,
+      -0.468,
+      -0.092,
+      0.023
+    ],
+    "torque_headroom_Nm": 2.124,
+    "inside_workspace": true
+  },
+  "profile": {
+    "name": "arm1",
+    "label": "Right arm (Piper, stock gripper)",
+    "can_usb_port": "1-6:1.0",
+    "rpc_port": 8081,
+    "backend_port": 18081,
+    "checkout": "/home/user/src/google/wetrobo-jev",
+    "conda_env": "robot-test",
+    "server_args": [
+      "--right-only",
+      "--native-right-gripper",
+      "--hold-current"
+    ],
+    "side": "right",
+    "cameras": [
+      "00008101-0000000000000001",
+      "00008101-0000000000000002"
+    ],
+    "limits": {
+      "torque_Nm": [
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        5.0
+      ],
+      "torque_strikes": 3,
+      "max_segment_rad": 0.15,
+      "max_step_m": 0.04,
+      "workspace_min_m": [
+        -0.054,
+        -0.176,
+        0.549
+      ],
+      "workspace_max_m": [
+        0.589,
+        0.437,
+        1.102
+      ]
+    },
+    "home_q_rad": [
+      0.0,
+      1.58,
+      -0.58,
+      0.0,
+      -0.91,
+      2.35
+    ],
+    "home_note": "the working pose every task and replay starts from: upper arm up, forearm forward. Re-measure if the mount moves.",
+    "zero_q_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "zero_note": "the arm's own zero (every driven joint at 0: folded flat over its base, the maker's reference pose). go_zero visits it to reset accumulated joint error, then goes to home. Joint 6 is not driven and stays where it reads.",
+    "driven_joints": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "driven_joints_note": "joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads",
+    "gripper": {
+      "empty_closed_ratio": 0.0014,
+      "open_ratio": 0.99
+    },
+    "achieved_fraction": {
+      "+x": 0.987,
+      "-x": 0.9803,
+      "+y": 0.9769,
+      "-y": 0.9564,
+      "+z": 0.9931,
+      "-z": 0.9725
+    },
+    "achieved_fraction_note": "measured by hub/selftest.py on 2026-10-02; move_to aims past the goal by these fractions so the first pass lands close. Updated online after every move.",
+    "tool": {
+      "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+      "jaw_point_link6_m": [
+        0,
+        0,
+        0.121
+      ],
+      "jaw_tip_link6_m": [
+        0,
+        0,
+        0.1358
+      ],
+      "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+      "redo_when": "the gripper is replaced or a different tool is mounted",
+      "mount_rotation_deg": 42.10402277970761,
+      "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+    },
+    "frame": {
+      "vertical_m": [
+        0.0,
+        0.707,
+        0.707
+      ],
+      "note": "the kit's model mounts the arm as on a humanoid's shoulder, so the robot frame (move_to, ee(), vision.to_robot) is tilted 45 degrees: true up is this vector, not +z. 'Down' is minus this. From the joint-1 axis; the table normal measured by the side camera agrees within 0.1 degree after calibration refinement.",
+      "source": "hub/calibrate.py arm_vertical(), 2026-10-09"
+    },
+    "torque_headroom": {
+      "measured": "2026-10-09, 169 guarded segments in state/motion",
+      "normal_peak_Nm_p99": [
+        0.3,
+        2.18,
+        1.61,
+        0.63,
+        1.39,
+        1.8
+      ],
+      "limit_Nm": [
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        5.0
+      ],
+      "headroom_Nm": [
+        3.7,
+        1.82,
+        2.39,
+        2.37,
+        1.61,
+        3.2
+      ],
+      "rise_above_hold_Nm_p99": [
+        0.29,
+        0.54,
+        0.46,
+        0.25,
+        0.31,
+        1.75
+      ],
+      "torque_stops_seen": 0
+    }
+  },
+  "table_camera": {
+    "normal": [
+      -0.95493,
+      0.20102,
+      -0.21842
+    ],
+    "offset_m": 0.35635,
+    "other_surfaces": [
+      {
+        "normal": [
+          -0.04076726855141467,
+          -0.7310955902902804,
+          -0.6810559945209814
+        ],
+        "offset_m": 0.8548115723286241
+      }
+    ],
+    "distance_from_camera_m": 0.3563,
+    "share_of_points": 0.261,
+    "rms_mm": 2.1,
+    "chosen_as": "the plane through pixel (632.72, 335.65)",
+    "frame": "camera",
+    "selected_by_raw_table_point": [
+      0.88,
+      0.35
+    ],
+    "selected_table_pixel": [
+      632.72,
+      335.65
+    ],
+    "selected_frame_unix_s": 1791787933.486504
+  },
+  "camera_to_robot_rotation": [
+    [
+      -0.013951999999999992,
+      0.693038,
+      0.720766
+    ],
+    [
+      -0.464707,
+      0.633763,
+      -0.618378
+    ],
+    [
+      -0.885355,
+      -0.343573,
+      0.313217
+    ]
+  ],
+  "camera_origin_robot_m": [
+    -0.20443698292922355,
+    0.5751307809844292,
+    0.49181551683532293
+  ],
+  "jaw_robot_m": [
+    0.4244,
+    0.0277,
+    0.6408
+  ],
+  "jaw_uv_raw": [
+    476.6760684381585,
+    521.7757404399443
+  ],
+  "height_hypothesis_m": 0.015,
+  "target_observations": [
+    {
+      "frame_unix_s": 1791787933.486504,
+      "target_uv_raw": [
+        524.5448113207547,
+        512.7382075471698
+      ],
+      "target_robot_m": [
+        0.4217280740707764,
+        -0.009169678515570712,
+        0.596736061035323
+      ],
+      "box_raw_xyxy": [
+        513,
+        502,
+        539,
+        524
+      ],
+      "measurement": {
+        "mask_depth_pixels": 30,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          0.1775,
+          0.0312,
+          0.8752
+        ],
+        "extent_m": [
+          0.0134,
+          0.0186,
+          0.0615
+        ],
+        "height_above_table_m": 0.0025,
+        "table_under_mask_centre_m": [
+          0.1773,
+          0.0288,
+          0.8827
+        ],
+        "see_through": true,
+        "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+      },
+      "raw_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run16_contact_seek/fresh_target/raw_0.png",
+      "prompt_uv_raw": [
+        524.16,
+        511.68
+      ],
+      "negative_prompt_uv_raw": [
+        552.96,
+        537.6
+      ],
+      "sha256": "51c8c108a4ebcc5c59881966b029056d03416f1ca49239005a98ec01a0f2be8a"
+    },
+    {
+      "frame_unix_s": 1791787935.0120766,
+      "target_uv_raw": [
+        525.4774066797643,
+        512.4911591355599
+      ],
+      "target_robot_m": [
+        0.4195698912707764,
+        -0.008047754415570818,
+        0.5956164485353229
+      ],
+      "box_raw_xyxy": [
+        512,
+        501,
+        540,
+        524
+      ],
+      "measurement": {
+        "mask_depth_pixels": 37,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          0.1787,
+          0.0304,
+          0.874
+        ],
+        "extent_m": [
+          0.0142,
+          0.0226,
+          0.0676
+        ],
+        "height_above_table_m": 0.0017,
+        "table_under_mask_centre_m": [
+          0.1779,
+          0.0284,
+          0.8799
+        ],
+        "see_through": true,
+        "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+      },
+      "raw_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run16_contact_seek/fresh_target/raw_1.png",
+      "prompt_uv_raw": [
+        524.16,
+        511.68
+      ],
+      "negative_prompt_uv_raw": [
+        552.96,
+        537.6
+      ],
+      "sha256": "dfc5bd6c6440750c4bd857e37edc7c882a09c2925611e6aead1ae178d351e5fc"
+    }
+  ],
+  "paired_target_difference_m": 0.002677684851282081,
+  "display_rotation_cw": 90,
+  "manifest": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run16_contact_seek/fresh_target/manifest.json",
+  "anchor_image_url": "http://100.64.0.1:8090/analysis/labowner/er-anchors-1791787936445675006.jpg"
+}

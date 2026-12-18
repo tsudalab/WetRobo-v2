@@ -1,0 +1,243 @@
+--- a/hub/tool_roll.py
++++ b/hub/tool_roll.py
+@@ -116,6 +116,28 @@
+     return q, target, r0, desired, jaw, sign
+ 
+ 
++def _nearest_surface_pair(world, cloud, tree):
++    """Exact global vertex/cloud minimum using a conservative spatial broad phase.
++
++    Any pair closer than an already-known seed distance must be inside the mesh
++    axis-aligned box expanded by that distance. No rounded or approximate points
++    are used; all mesh vertices remain in the final query. Ties may select another
++    equally close obstacle, which is retained as the exact evidence pair.
++    """
++    from scipy.spatial import cKDTree
++    stride=max(1,len(world)//64)
++    bound=float(np.min(tree.query(world[::stride])[0]))+1e-9
++    keep=np.all((cloud>=world.min(axis=0)-bound)&(cloud<=world.max(axis=0)+bound),axis=1)
++    indices=np.flatnonzero(keep)
++    if not len(indices):
++        _refuse('Exact rotational broad phase produced no candidate obstacle')
++    distance, nearest=cKDTree(cloud[indices]).query(world,distance_upper_bound=bound)
++    vertex=int(np.argmin(distance))
++    if not np.isfinite(distance[vertex]):
++        _refuse('Exact rotational distance query produced no finite pair')
++    return float(distance[vertex]),vertex,int(indices[nearest[vertex]])
++
++
+ def _sweep(arm, qs, ratio, camera, margin_m, ignore, allow_table_contact, table_point):
+     from scipy.spatial import cKDTree
+     from hub import clearance, vision
+@@ -128,17 +150,17 @@
+     if cloud.ndim != 2 or cloud.shape[1] != 3 or not len(cloud) or not np.isfinite(cloud).all():
+         _refuse('No finite obstacle cloud available for roll preflight')
+     # Preserve all original surface vertices, with the measured finger opening.
+-    local = np.vstack(clearance.tool_parts(ratio)); tree = cKDTree(cloud)
++    local = np.unique(np.vstack(clearance.tool_parts(ratio)),axis=0); tree = cKDTree(cloud)
+     samples, models, origins = [], [], []
+     for i, q in enumerate(qs):
+-        r, origin, _ = _pose(arm, q); world = local @ r.T + origin
+-        dist, idx = tree.query(world); j = int(np.argmin(dist))
++        r, origin, _ = _pose(arm, q); world = np.einsum('ij,kj->ki',r,local)+origin
++        distance,j,obstacle = _nearest_surface_pair(world,cloud,tree)
+         inside = bool(np.all(origin >= arm.wmin) and np.all(origin <= arm.wmax))
+         # Sampling allowance covers rotation between checked orientations; the
+         # caller's 20 mm margin remains in addition to this allowance.
+-        ok = bool(dist[j] >= margin_m + .001 and inside)
++        ok = bool(distance >= margin_m + .001 and inside)
+         samples.append({'segment': i, 'fraction': i/max(1,len(qs)-1), 'origin_m': origin.tolist(),
+-                        'min_clearance_m': float(dist[j]), 'closest_obstacle_m': cloud[idx[j]].tolist(),
++                        'min_clearance_m': distance, 'closest_obstacle_m': cloud[obstacle].tolist(),
+                         'tool_point_m': world[j].tolist(), 'inside_workspace': inside, 'ok': ok})
+         models.append(world); origins.append(origin)
+     result = {'ok': all(s['ok'] for s in samples), 'segments': samples, 'margin_m': margin_m,
+@@ -204,10 +226,20 @@
+ 
+ 
+ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+-              allow_table_contact=False, table_point=None, duration_s=2.0):
+-    """Fresh preflight then guarded <=.14 rad segments; no tracking-stop bypass."""
++              allow_table_contact=False, table_point=None, duration_s=2.0,
++              max_segments=64, max_corrections=3):
++    """Correct measured underreach internally, within the original swept interval.
++
++    Wrong direction, insufficient progress, pose inconsistency and guard stops
++    remain failures. Deadband tails use a fresh checked backoff/reapproach, never
++    gains or unchecked angular overshoot. Pose checks remain between segments.
++    """
+     if not np.isfinite(duration_s) or duration_s < 1:
+         raise ValueError('Segment duration must be finite and at least one second')
++    if type(max_segments) is not int or not 1 <= max_segments <= 128:
++        raise ValueError('max_segments must be an integer in [1, 128]')
++    if type(max_corrections) is not int or not 0 <= max_corrections <= 8:
++        raise ValueError('max_corrections must be an integer in [0, 8]')
+     plan = plan_tool_roll(arm, angle_deg, camera, margin_m=margin_m, ignore=ignore,
+                           allow_table_contact=allow_table_contact, table_point=table_point)
+     if not plan['ok']:
+@@ -219,58 +251,140 @@
+         _refuse('Roll scene aged beyond 15 seconds during planning; no dispatch', plan)
+     q0 = np.array(plan['start_q_rad']); target = np.array(plan['target_q_rad'])
+     jaw = np.array(plan['jaw_target_m']); r0 = np.array(plan['start_rotation'])
+-    actual = _fresh_start(arm, q0, plan['gripper_ratio']); details=[]
++    actual = _fresh_start(arm, q0, plan['gripper_ratio']); details=[];refreshes=[];corrections=[]
++    active_sweep = plan['sweep']
++    interval = sorted([q0[5],target[5]])
++    direction = float(np.sign(target[5]-q0[5]))
+     runtime_step = float(arm.profile.get('limits', {}).get('max_segment_rad', .14))
+     if not np.isfinite(runtime_step) or runtime_step < .02:
+         _refuse('Runtime segment limit is incompatible with roll tracking', plan)
+     max_step = min(.14, runtime_step)
+-    for _ in range(int(np.ceil(abs(target[5]-q0[5])/.02))+2):
+-        # Keep q1..q5 targets at the original measured pose, never accumulate drift.
++
++    def report(failed=None):
++        return {'plan':plan,'segments':details,'corrections':corrections,'scene_refreshes':refreshes,
++                'budgets':{'max_segments':max_segments,'max_corrections':max_corrections},
++                'failed_criteria':failed or []}
++
++    def fail(name, message):
++        _refuse(message,report([name]))
++
++    def refresh(reason, future):
++        """Fresh obstacle check of the future polyline, all inside original range."""
++        nonlocal actual, active_sweep
++        from hub import clearance
++        start=actual.copy();local=np.vstack(clearance.tool_parts(plan['gripper_ratio']))
++        radius=float(np.linalg.norm(local[:,:2],axis=1).max())
++        spacing=min(.02,.001/max(radius,.001));qs=[start];previous=start
++        for endpoint in future:
++            if not interval[0]-1e-10 <= endpoint[5] <= interval[1]+1e-10:
++                fail('unchecked_command_interval','Correction would leave original swept interval')
++            count=max(2,int(np.ceil(abs(endpoint[5]-previous[5])/spacing))+1)
++            qs.extend(np.linspace(previous,endpoint,count)[1:]);previous=endpoint
++        try:
++            sweep=_sweep(arm,np.asarray(qs),plan['gripper_ratio'],camera,margin_m,ignore,allow_table_contact,table_point)
++        finally:
++            arm._fk_pose(arm.q())
++        refreshes.append({'reason':reason,'sweep':sweep,'start_q_rad':start.tolist(),
++                          'future_q_rad':[q.tolist() for q in future]})
++        if not sweep['ok']:
++            fail('fresh_rotational_sweep_refused','Fresh correction/remaining-path geometry refused; no next segment')
++        age=time.time()-sweep['frame_unix_s']
++        if not np.isfinite(age) or not 0 <= age <= 15:
++            fail('fresh_scene_expired','Fresh roll geometry aged beyond 15 seconds; no next segment')
++        actual=_fresh_start(arm,start,plan['gripper_ratio']);active_sweep=sweep
++
++    def send(command, phase):
++        nonlocal actual
++        if len(details)>=max_segments:
++            fail('segment_budget_exhausted','Roll segment budget exhausted')
++        actual=_fresh_start(arm,actual,plan['gripper_ratio'])
++        if not interval[0]-1e-6 <= actual[5] <= interval[1]+1e-6:
++            fail('outside_original_swept_interval','Measured start is outside original swept interval')
+         if np.max(abs(actual[:5]-q0[:5])) > .003:
+-            _refuse('Held joints changed during tool roll', {'plan': plan, 'segments': details})
+-        ratio = float(arm.gripper())
+-        if not np.isfinite(ratio) or not 0 <= ratio <= 1 or abs(ratio-plan['gripper_ratio']) > .01:
+-            _refuse('Measured finger opening changed during tool roll', {'plan': plan,'segments': details})
+-        remaining = target[5]-actual[5]
+-        if abs(remaining) <= JOINT6_ENDPOINT_TOLERANCE_RAD:
+-            break
+-        if abs(remaining) < .02:
+-            _refuse('Roll residual exceeds tolerance but is below tracking deadband', {'plan': plan,'segments': details})
+-        # Balanced chunks avoid a valid .15 rad roll leaving a deadband .01 rad tail.
+-        count = max(1, int(np.ceil(abs(remaining)/max_step)))
+-        command = q0.copy(); command[5] = actual[5]+remaining/count
++            fail('held_joint_drift','Held joints changed during tool roll')
++        age=time.time()-active_sweep['frame_unix_s']
++        if not np.isfinite(age) or age < 0:
++            fail('invalid_scene_timestamp','Invalid roll scene timestamp')
++        # Refresh before aging over the bound, including ordinary underreach
++        # corrections across a long roll, not only deadband backoffs.
++        if age > 10:
++            refresh('periodic_remaining_path',[command,target])
++        step=command[5]-actual[5]
++        if not .02-1e-10 <= abs(step) <= max_step+1e-10:
++            fail('untrackable_segment','Internal roll segment outside trackable bounds')
++        if not interval[0]-1e-10 <= command[5] <= interval[1]+1e-10:
++            fail('unchecked_command_interval','Internal roll command outside original swept interval')
+         before = actual.copy()
+         stream = arm._stream(command, duration_s)  # Existing lease, torque and 30 Hz tracking guards.
+         actual = np.asarray(arm.q(),float)
+         if actual.shape != (6,) or not np.isfinite(actual).all():
+             _refuse('Invalid measured feedback during tool roll', {'plan':plan,'segments':details})
+         r, _, point = _pose(arm, actual)
+-        expected = r0 @ Rotation.from_euler('z', plan['joint6_roll_sign']*(command[5]-q0[5])).as_matrix()
+-        record = {'commanded_q_rad':command.tolist(), 'measured_q_rad':actual.tolist(),
++        expected = r0 @ Rotation.from_euler('z', plan['joint6_roll_sign']*(actual[5]-q0[5])).as_matrix()
++        commanded = r0 @ Rotation.from_euler('z', plan['joint6_roll_sign']*(command[5]-q0[5])).as_matrix()
++        response=float(actual[5]-before[5]);signed_progress=float(response*np.sign(step))
++        record = {'phase':phase,'commanded_q_rad':command.tolist(), 'measured_q_rad':actual.tolist(),
+                   'joint6_response_rad':float(actual[5]-before[5]), 'joint6_residual_rad':float(command[5]-actual[5]),
+                   'full_orientation_error_deg':_angle(r,expected), 'jaw_error_m':float(np.linalg.norm(point-jaw)),
++                  'orientation_expected_from':'actual measured q6 displacement, original held pose',
++                  'commanded_orientation_residual_deg':_angle(r,commanded),
++                  'task_endpoint_remaining_rad':float(target[5]-actual[5]),
++                  'scene_frame_unix_s':active_sweep['frame_unix_s'],
+                   'held_joint_max_error_rad':float(np.max(abs(actual[:5]-q0[:5]))), 'stream':stream}
+         record['tolerances'] = {'joint6_endpoint_rad':JOINT6_ENDPOINT_TOLERANCE_RAD,
+                                 'full_orientation_deg':ORIENTATION_TOLERANCE_DEG,
+                                 'jaw_position_m':.002,'held_joint_rad':.003}
+         record['failed_criteria'] = [name for name, failed in (
+-            ('joint6_no_response_or_wrong_direction',record['joint6_response_rad']*(command[5]-before[5]) <= 0),
+-            ('joint6_endpoint_residual',abs(record['joint6_residual_rad']) > JOINT6_ENDPOINT_TOLERANCE_RAD),
+-            ('full_orientation_residual',record['full_orientation_error_deg'] > ORIENTATION_TOLERANCE_DEG),
++            ('joint6_no_response_or_wrong_direction',signed_progress <= 0),
++            ('insufficient_joint6_progress',signed_progress < max(.005,.25*abs(step))),
++            ('substantial_command_overshoot',signed_progress-abs(step) > JOINT6_ENDPOINT_TOLERANCE_RAD),
++            ('outside_original_swept_interval',not interval[0]-1e-6 <= actual[5] <= interval[1]+1e-6),
++            ('full_orientation_inconsistent_with_measured_q6',record['full_orientation_error_deg'] > ORIENTATION_TOLERANCE_DEG),
+             ('jaw_position_residual',record['jaw_error_m'] > .002),
+             ('held_joint_drift',record['held_joint_max_error_rad'] > .003)) if failed]
+         details.append(record)
+         if record['failed_criteria']:
+             _refuse('Measured tool roll failed: '+', '.join(record['failed_criteria']),
+-                    {'plan':plan,'segments':details,'failed_criteria':record['failed_criteria']})
+-    else:
+-        _refuse('Roll segment budget exhausted', {'plan':plan,'segments':details})
++                    report(record['failed_criteria']))
++
++    pending=None
++    while True:
++        remaining=float(target[5]-actual[5])
++        if abs(remaining)<=JOINT6_ENDPOINT_TOLERANCE_RAD:
++            break
++        if pending is not None:
++            improvement=pending['remaining_before_rad']-abs(remaining)
++            pending['remaining_after_rad']=abs(remaining);pending['improvement_rad']=improvement
++            if improvement < .001:
++                fail('correction_no_bounded_progress','Deadband correction did not improve endpoint by at least .001 rad')
++            pending=None
++        if abs(remaining)<.02:
++            if len(corrections)>=max_corrections:
++                fail('correction_budget_exhausted','Roll deadband correction budget exhausted')
++            available=direction*(actual[5]-q0[5])
++            distance=min(.025,available,max_step)
++            if distance<.020001:
++                fail('no_trackable_backoff_in_original_interval','No trackable backoff inside original swept interval')
++            backoff=q0.copy();backoff[5]=actual[5]-direction*distance
++            refresh('deadband_backoff_reapproach',[backoff,target])
++            pending={'remaining_before_rad':abs(remaining),'backoff_target_q6_rad':float(backoff[5]),'segment_index':len(details)}
++            corrections.append(pending)
++            send(backoff,'deadband_backoff')
++            remaining=float(target[5]-actual[5])
++            if abs(remaining)<.02:
++                fail('backoff_insufficient_lead_in','Measured backoff did not create a trackable reapproach')
++        count=max(1,int(np.ceil(abs(remaining)/max_step)))
++        command=q0.copy();command[5]=actual[5]+remaining/count
++        send(command,'deadband_reapproach' if pending is not None else 'advance_from_measured_angle')
+     r, _, point = _pose(arm, actual)
+     final_failed = [name for name, failed in (
+         ('final_full_orientation_residual',_angle(r,np.array(plan['target_rotation'])) > ORIENTATION_TOLERANCE_DEG),
+         ('final_jaw_position_residual',np.linalg.norm(point-jaw) > .002)) if failed]
+     if final_failed:
+-        _refuse('Final roll failed: '+', '.join(final_failed), {'plan':plan,'segments':details,'failed_criteria':final_failed})
+-    return {'ok':True,'plan':plan,'segments':details,'final_q_rad':actual.tolist(),
++        _refuse('Final roll failed: '+', '.join(final_failed), report(final_failed))
++    if pending is not None:
++        pending['remaining_after_rad']=abs(float(target[5]-actual[5]))
++        pending['improvement_rad']=pending['remaining_before_rad']-pending['remaining_after_rad']
++    return {'ok':True,**report(),'final_q_rad':actual.tolist(),
+             'final_orientation_error_deg':_angle(r,np.array(plan['target_rotation'])),
+             'final_jaw_error_m':float(np.linalg.norm(point-jaw)),'hardware_motion':bool(details)}

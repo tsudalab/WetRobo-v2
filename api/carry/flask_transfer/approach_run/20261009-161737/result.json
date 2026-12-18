@@ -1,0 +1,79 @@
+{
+  "created_s": 1791530261.5051265,
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00869,
+      1.6112,
+      -0.35903,
+      0.01676,
+      -1.17485,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.2649,
+      0.0125,
+      0.8008
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.008,
+      -0.887,
+      -0.738,
+      0.018,
+      -1.167,
+      0.016
+    ],
+    "torque_headroom_Nm": 1.833,
+    "inside_workspace": true
+  },
+  "source_frame_s": 1791530257.3056629,
+  "support_robot_m": [
+    0.3562587460000001,
+    -0.11175281000000004,
+    0.6754053260999999
+  ],
+  "step_m": [
+    -0.021884757522233213,
+    -0.013501521452809593,
+    -0.015452064802232062
+  ],
+  "goal_m": [
+    0.24304915351943676,
+    -0.0010420965890327455,
+    0.7853221138033493
+  ],
+  "compensated_m": [
+    0.2426070823105608,
+    -0.0012574515487087708,
+    0.7845549440068282
+  ],
+  "path": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.2426,
+          -0.0013,
+          0.7846
+        ],
+        "min_clearance_m": 0.0686,
+        "closest_obstacle_m": [
+          0.2042,
+          0.017,
+          0.8684
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "ik_solved": false,
+  "frozen_joint_change_rad": 0.002232873525019441,
+  "ik_residual_m": 0.0033123343909858428,
+  "executed": false
+}

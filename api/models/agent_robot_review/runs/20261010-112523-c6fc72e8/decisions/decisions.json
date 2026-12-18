@@ -1,0 +1,631 @@
+{
+  "fingerprint": "88402500623b1e365aa065bc080e2be8ce18053bf838a05f97889a9cf580048a",
+  "frame_id": "side_000",
+  "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112429-3b4f9d89/data",
+  "modes": [
+    "upright",
+    "crop"
+  ],
+  "live": true,
+  "complete": true,
+  "advisory_only": true,
+  "motion_ready": false,
+  "budget_usd": 0.1,
+  "requests": [
+    {
+      "mode": "upright",
+      "status": "done",
+      "request_sha256": "1d24ad899951d139ac32db540dfc55222e98cb4a32ac15f1b28e5ba43b763ccd",
+      "estimate": {
+        "input_tokens_estimate": 1278,
+        "text_tokens_estimate": 588,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          1278,
+          2658
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "questions": 8,
+      "attempts": 1,
+      "attempted_s": 1791599123.0819387,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.19
+          },
+          {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.0
+          },
+          {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "flask_cap",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.4
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.56
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.03
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.01
+              }
+            ],
+            "confidence": 0.41
+          },
+          {
+            "type": "score",
+            "name": "visual_proximity",
+            "score": 0.7,
+            "probabilities": [
+              {
+                "value": 0,
+                "label": "Far",
+                "probability": 0.55
+              },
+              {
+                "value": 1,
+                "label": "Near",
+                "probability": 0.2
+              },
+              {
+                "value": 2,
+                "label": "Very near",
+                "probability": 0.25
+              }
+            ],
+            "confidence": 0.0
+          },
+          {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          },
+          {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.0
+          },
+          {
+            "type": "predicate",
+            "name": "petri_dish_visible",
+            "probability": 0.06
+          },
+          {
+            "type": "predicate",
+            "name": "flask_visible",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 2067,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2067
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "44",
+          "x-ratelimit-remaining-tokens": "44806",
+          "x-ratelimit-reset-requests": "2h51m22.917s",
+          "x-ratelimit-reset-tokens": "397h23m32.516s"
+        }
+      },
+      "latency_s": 2.490443882998079,
+      "answers": [
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.19
+          },
+          "truth": {
+            "value": true,
+            "status": "visual_review",
+            "reason": "Clear flask body appears resting on the tabletop; visual support proxy, not measured contact.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": false,
+            "brier": 0.6561000000000001,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": true,
+            "status": "visual_review",
+            "reason": "Pink cap appears attached at the flask neck; thread engagement cannot be established.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": false,
+            "brier": 1.0,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "flask_cap",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.4
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.56
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.03
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.01
+              }
+            ],
+            "confidence": 0.41
+          },
+          "truth": {
+            "value": null,
+            "status": "unknown",
+            "reason": "No complete bounding-box measurements for all candidates.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": null,
+            "reason": "unknown ground truth"
+          }
+        },
+        {
+          "answer": {
+            "type": "score",
+            "name": "visual_proximity",
+            "score": 0.7,
+            "probabilities": [
+              {
+                "value": 0,
+                "label": "Far",
+                "probability": 0.55
+              },
+              {
+                "value": 1,
+                "label": "Near",
+                "probability": 0.2
+              },
+              {
+                "value": 2,
+                "label": "Very near",
+                "probability": 0.25
+              }
+            ],
+            "confidence": 0.0
+          },
+          "truth": {
+            "value": null,
+            "status": "unknown",
+            "reason": "No reviewed normalized pixel-distance target.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": null,
+            "reason": "unknown ground truth"
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": false,
+            "status": "visual_review",
+            "reason": "No identifiable blue cap visible in the reviewed image.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": true,
+            "brier": 0.0,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": false,
+            "status": "visual_review",
+            "reason": "Full frame shows gripper separated from the flask.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": true,
+            "brier": 0.0,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "petri_dish_visible",
+            "probability": 0.06
+          },
+          "truth": {
+            "value": false,
+            "status": "visual_review",
+            "reason": "No identifiable petri dish visible in the reviewed image.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": true,
+            "brier": 0.0036,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "flask_visible",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": true,
+            "status": "visual_review",
+            "reason": "Transparent rectangular culture flask and neck are visible.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": false,
+            "brier": 1.0,
+            "prediction": false
+          }
+        }
+      ],
+      "consistency_flags": []
+    },
+    {
+      "mode": "crop",
+      "status": "done",
+      "request_sha256": "540afbaee89738547bc2b860074ba11144da49090103e38f7215c5c7f334d0d0",
+      "estimate": {
+        "input_tokens_estimate": 720,
+        "text_tokens_estimate": 588,
+        "image_32px_patches": 132,
+        "sensitivity_range": [
+          720,
+          984
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "questions": 8,
+      "attempts": 1,
+      "attempted_s": 1791599129.2999208,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.06
+          },
+          {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.29
+          },
+          {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "flask_cap",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.01
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.98
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.0
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.01
+              }
+            ],
+            "confidence": 0.97
+          },
+          {
+            "type": "refusal",
+            "name": "visual_proximity"
+          },
+          {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          },
+          {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.0
+          },
+          {
+            "type": "predicate",
+            "name": "petri_dish_visible",
+            "probability": 0.03
+          },
+          {
+            "type": "predicate",
+            "name": "flask_visible",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 1333,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1333
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "43",
+          "x-ratelimit-remaining-tokens": "43296",
+          "x-ratelimit-reset-requests": "3h20m6.433s",
+          "x-ratelimit-reset-tokens": "408h15m47.233s"
+        }
+      },
+      "latency_s": 0.8381560579873621,
+      "answers": [
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.06
+          },
+          "truth": {
+            "value": true,
+            "status": "visual_review",
+            "reason": "Clear flask body appears resting on the tabletop; visual support proxy, not measured contact.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": false,
+            "brier": 0.8835999999999999,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.29
+          },
+          "truth": {
+            "value": true,
+            "status": "visual_review",
+            "reason": "Pink cap appears attached at the flask neck; thread engagement cannot be established.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": false,
+            "brier": 0.5041,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "flask_cap",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.01
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.98
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.0
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.01
+              }
+            ],
+            "confidence": 0.97
+          },
+          "truth": {
+            "value": null,
+            "status": "unknown",
+            "reason": "No complete bounding-box measurements for all candidates.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": null,
+            "reason": "unknown ground truth"
+          }
+        },
+        {
+          "answer": {
+            "type": "refusal",
+            "name": "visual_proximity"
+          },
+          "truth": {
+            "value": null,
+            "status": "unknown",
+            "reason": "No reviewed normalized pixel-distance target.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": null,
+            "reason": "unknown ground truth"
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": false,
+            "status": "visual_review",
+            "reason": "No identifiable blue cap visible in the reviewed image.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": true,
+            "brier": 0.0,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": null,
+            "status": "unknown",
+            "reason": "Gripper is outside this crop; do not import full-frame context.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": null,
+            "reason": "unknown ground truth"
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "petri_dish_visible",
+            "probability": 0.03
+          },
+          "truth": {
+            "value": false,
+            "status": "visual_review",
+            "reason": "No identifiable petri dish visible in the reviewed image.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": true,
+            "brier": 0.0009,
+            "prediction": false
+          }
+        },
+        {
+          "answer": {
+            "type": "predicate",
+            "name": "flask_visible",
+            "probability": 0.0
+          },
+          "truth": {
+            "value": true,
+            "status": "visual_review",
+            "reason": "Transparent rectangular culture flask and neck are visible.",
+            "evidence": {
+              "image_sha256": "8d19ca192b5409a0c355e3c5c7e3ff22c88b37e78046fb69db1afbc27c6dc1ce"
+            }
+          },
+          "assessment": {
+            "agreement": false,
+            "brier": 1.0,
+            "prediction": false
+          }
+        }
+      ],
+      "consistency_flags": []
+    }
+  ],
+  "pricing": {
+    "input_usd_per_million": 0.1,
+    "source": "https://developers.openai.com/api/docs/guides/decisions",
+    "basis": "response input tokens at standard rate; not an invoice"
+  },
+  "notes": [
+    "One frame is not a generalization benchmark.",
+    "Per-question answers share one batch latency and token usage.",
+    "Unreviewed and cropped labels remain unknown; predictions never authorize motion."
+  ],
+  "api_calls_completed": 2,
+  "api_attempts": 2,
+  "input_tokens": 3400,
+  "actual_usage_cost_usd": 0.00034,
+  "cost_accounting_complete": true,
+  "latency_p50_s": 1.6642999704927206
+}

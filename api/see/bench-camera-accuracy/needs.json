@@ -1,0 +1,34 @@
+{
+  "what": "Compare fixed and wrist camera points to closed fingertip contacts.",
+  "arm_profile": [
+    {
+      "path": "tool.jaw_tip_link6_m",
+      "why": "The contact reference and projected fingertip use the mounted closed tips.",
+      "get": "Check the mounted tool and measure its flange-to-tip offset for {arm}."
+    },
+    {
+      "path": "frame.vertical_m",
+      "why": "All horizontal and vertical errors use this arm's gravity direction.",
+      "get": "Verify the base orientation and vertical for {arm} in its site profile."
+    }
+  ],
+  "calibrated_cameras": {
+    "at_least": 3,
+    "why": "The study needs front, side and orbbec registered to the same arm.",
+    "get": "Use calibration_status and compare current stationary landmarks with projections for {arm}."
+  },
+  "arm_keyed_files": [
+    {
+      "file": "results/audit.json",
+      "key": "arms.{arm}.d405",
+      "why": "No audited local D405 camera-to-flange fit for this arm. Frame intrinsics alone cannot place a point.",
+      "get": "Capture tilted grid views on {arm}, then run geometry.py solve and anchor as in SKILL.md."
+    },
+    {
+      "file": "results/audit.json",
+      "key": "arms.{arm}.module2",
+      "why": "No audited metric module2 fit for this arm. A wrist centre overlay alone cannot produce a ray in the arm frame.",
+      "get": "Capture module2 with the grid views on {arm}, then run geometry.py module and include the fit in the audit."
+    }
+  ]
+}

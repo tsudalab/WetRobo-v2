@@ -1,0 +1,592 @@
+{
+  "report": "experiments/molmo_er_grasp/run08_level/robust_endpoint_probe.json",
+  "error": null,
+  "stationary": true,
+  "valid_grasp_count": 67,
+  "clearance_feasible_count": 9,
+  "compatible_hover_indices": [
+    {
+      "grasp_index": 65,
+      "hover_index": 79,
+      "hover_pose_valid": true
+    },
+    {
+      "grasp_index": 77,
+      "hover_index": 80,
+      "hover_pose_valid": true
+    },
+    {
+      "grasp_index": 68,
+      "hover_index": 81,
+      "hover_pose_valid": true
+    }
+  ],
+  "selected": [
+    {
+      "index": 0,
+      "label": "hover50_keep_current_orientation",
+      "tool_axis": null,
+      "jaw_offset_m": 0.0,
+      "pose_valid": true,
+      "closing_axis_level_deg": 4.8507037005656155,
+      "min_finger_height_m": 0.04410547602560807,
+      "closing_offsets_m": [
+        0.003370363708290084,
+        0.00546214138055717
+      ],
+      "axial_offsets_m": [
+        0.047360943388976506,
+        0.047562265660787195
+      ],
+      "pad_overlap_proxy_m": [
+        0.0,
+        0.0
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 27.836127058194343,
+        "projected_gap_endpoints_raw_px": [
+          [
+            479.23589901085853,
+            495.9993905565062
+          ],
+          [
+            500.02852907247797,
+            516.960684581767
+          ]
+        ],
+        "projected_gap_length_px": 29.524723742870066,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            0.010073609282889322,
+            -0.014121839684789538,
+            0.052569638811405514
+          ],
+          [
+            0.016601639418377008,
+            0.00739476382119861,
+            0.04222514620222912
+          ],
+          [
+            0.008699526660624703,
+            -0.016272534774701395,
+            0.052762116235321274
+          ],
+          [
+            0.015267590422594382,
+            0.005306728809007945,
+            0.04241201583432033
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.008978160315210464,
+          0.01570523617880139,
+          0.0068274652252986075,
+          0.01779327119099206
+        ],
+        "axial_center_margin_m_each_corner": [
+          -0.037769638811405506,
+          -0.027425146202229113,
+          -0.03796211623532127,
+          -0.027612015834320325
+        ],
+        "minimum_lateral_surface_margin_m": 0.0068274652252986075,
+        "minimum_axial_center_margin_m": -0.03796211623532127,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": false,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    },
+    {
+      "index": 1,
+      "label": "grasp_keep_current_orientation",
+      "tool_axis": null,
+      "jaw_offset_m": 0.0,
+      "pose_valid": true,
+      "closing_axis_level_deg": 5.621750193948429,
+      "min_finger_height_m": -0.00667359805040561,
+      "closing_offsets_m": [
+        0.0013986549521938622,
+        0.0006131053990520505
+      ],
+      "axial_offsets_m": [
+        -0.0010345897391952923,
+        -0.0008272913805425333
+      ],
+      "pad_overlap_proxy_m": [
+        0.0231,
+        0.0231
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 31.44754150439538,
+        "projected_gap_endpoints_raw_px": [
+          [
+            519.2599674292471,
+            485.93971192517614
+          ],
+          [
+            542.3397260164304,
+            509.0400215749995
+          ]
+        ],
+        "projected_gap_length_px": 32.65424263951597,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            -0.0031967637717421255,
+            -0.0091521066593071,
+            0.004195008517726025
+          ],
+          [
+            0.004464265040579644,
+            0.011967194676399786,
+            -0.006191120686815306
+          ],
+          [
+            -0.004685162612471159,
+            -0.011224770325841987,
+            0.004393437844289605
+          ],
+          [
+            0.003019230406835333,
+            0.009954917657439527,
+            -0.005998472559587292
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.013947893340692902,
+          0.011132805323600217,
+          0.011875229674158015,
+          0.013145082342560475
+        ],
+        "axial_center_margin_m_each_corner": [
+          0.010604991482273982,
+          0.008608879313184702,
+          0.010406562155710402,
+          0.008801527440412717
+        ],
+        "minimum_lateral_surface_margin_m": 0.011132805323600217,
+        "minimum_axial_center_margin_m": 0.008608879313184702,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": true,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    },
+    {
+      "index": 2,
+      "label": "hover50_explicit_current_axis",
+      "tool_axis": [
+        0.20362039894177572,
+        -0.5393643934020279,
+        -0.8170830950795975
+      ],
+      "jaw_offset_m": 0.0,
+      "pose_valid": true,
+      "closing_axis_level_deg": 4.850703700565557,
+      "min_finger_height_m": 0.04410547602560796,
+      "closing_offsets_m": [
+        0.00337036370828964,
+        0.0054621413805567235
+      ],
+      "axial_offsets_m": [
+        0.04736094338897636,
+        0.04756226566078705
+      ],
+      "pad_overlap_proxy_m": [
+        0.0,
+        0.0
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 27.8361270581944,
+        "projected_gap_endpoints_raw_px": [
+          [
+            479.2358990108585,
+            495.9993905565063
+          ],
+          [
+            500.0285290724779,
+            516.9606845817672
+          ]
+        ],
+        "projected_gap_length_px": 29.524723742870105,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            0.010073609282889516,
+            -0.014121839684789082,
+            0.052569638811405375
+          ],
+          [
+            0.016601639418377195,
+            0.007394763821199046,
+            0.042225146202228954
+          ],
+          [
+            0.008699526660624898,
+            -0.01627253477470094,
+            0.05276211623532114
+          ],
+          [
+            0.015267590422594571,
+            0.00530672880900838,
+            0.04241201583432017
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.00897816031521092,
+          0.015705236178800958,
+          0.006827465225299062,
+          0.01779327119099162
+        ],
+        "axial_center_margin_m_each_corner": [
+          -0.03776963881140537,
+          -0.027425146202228946,
+          -0.037962116235321135,
+          -0.027612015834320165
+        ],
+        "minimum_lateral_surface_margin_m": 0.006827465225299062,
+        "minimum_axial_center_margin_m": -0.037962116235321135,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": false,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    },
+    {
+      "index": 3,
+      "label": "grasp_explicit_current_axis",
+      "tool_axis": [
+        0.20362039894177572,
+        -0.5393643934020279,
+        -0.8170830950795975
+      ],
+      "jaw_offset_m": 0.0,
+      "pose_valid": true,
+      "closing_axis_level_deg": 5.621750193948411,
+      "min_finger_height_m": -0.006673598050405887,
+      "closing_offsets_m": [
+        0.0013986549521938384,
+        0.0006131053990520763
+      ],
+      "axial_offsets_m": [
+        -0.001034589739195685,
+        -0.0008272913805429255
+      ],
+      "pad_overlap_proxy_m": [
+        0.0231,
+        0.0231
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 31.44754150439538,
+        "projected_gap_endpoints_raw_px": [
+          [
+            519.2599674292475,
+            485.9397119251762
+          ],
+          [
+            542.3397260164307,
+            509.04002157499957
+          ]
+        ],
+        "projected_gap_length_px": 32.65424263951597,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            -0.003196763771742139,
+            -0.009152106659307132,
+            0.004195008517725637
+          ],
+          [
+            0.004464265040579625,
+            0.011967194676399768,
+            -0.006191120686815702
+          ],
+          [
+            -0.004685162612471172,
+            -0.011224770325842019,
+            0.004393437844289218
+          ],
+          [
+            0.0030192304068353145,
+            0.009954917657439506,
+            -0.005998472559587688
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.013947893340692871,
+          0.011132805323600234,
+          0.011875229674157984,
+          0.013145082342560496
+        ],
+        "axial_center_margin_m_each_corner": [
+          0.01060499148227437,
+          0.008608879313184305,
+          0.01040656215571079,
+          0.00880152744041232
+        ],
+        "minimum_lateral_surface_margin_m": 0.011132805323600234,
+        "minimum_axial_center_margin_m": 0.008608879313184305,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": true,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    },
+    {
+      "index": 65,
+      "label": "clearance_fraction_1.0_azimuth_-40.0_jaw_offset_0.006",
+      "tool_axis": [
+        0.0,
+        -0.7071067811865477,
+        -0.7071067811865477
+      ],
+      "jaw_offset_m": 0.006,
+      "pose_valid": true,
+      "closing_axis_level_deg": 0.00010247743709879092,
+      "min_finger_height_m": 0.0056196205082604655,
+      "closing_offsets_m": [
+        0.0010788996213327603,
+        0.0012308011043968997
+      ],
+      "axial_offsets_m": [
+        0.005457183210461201,
+        0.005449882028855388
+      ],
+      "pad_overlap_proxy_m": [
+        0.020892816789538804,
+        0.02090011797114462
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 27.05605227837452,
+        "projected_gap_endpoints_raw_px": [
+          [
+            512.2919709073121,
+            494.4156872859793
+          ],
+          [
+            539.5640283346657,
+            503.46982598920494
+          ]
+        ],
+        "projected_gap_length_px": 28.73573635698452,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            -0.0015916179562352377,
+            -0.009911973688541017,
+            0.010483522384299693
+          ],
+          [
+            0.003814449693202355,
+            0.012071766773745921,
+            0.00047964718108197964
+          ],
+          [
+            -0.0025801994424186543,
+            -0.012272767239045279,
+            0.010482860288596898
+          ],
+          [
+            0.0028546703338514934,
+            0.009779754478219231,
+            0.0004790043754069337
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.013188026311458986,
+          0.011028233226254082,
+          0.010827232760954724,
+          0.013320245521780771
+        ],
+        "axial_center_margin_m_each_corner": [
+          0.0043164776157003145,
+          0.014320352818918029,
+          0.004317139711403109,
+          0.014320995624593075
+        ],
+        "minimum_lateral_surface_margin_m": 0.010827232760954724,
+        "minimum_axial_center_margin_m": 0.0043164776157003145,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": true,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    },
+    {
+      "index": 77,
+      "label": "clearance_fraction_1.0_azimuth_40.0_jaw_offset_0.006",
+      "tool_axis": [
+        0.0,
+        -0.7071067811865477,
+        -0.7071067811865477
+      ],
+      "jaw_offset_m": 0.006,
+      "pose_valid": true,
+      "closing_axis_level_deg": 0.00010247743709879092,
+      "min_finger_height_m": 0.0056196205082604655,
+      "closing_offsets_m": [
+        0.0010788996213327603,
+        0.0012308011043968997
+      ],
+      "axial_offsets_m": [
+        0.005457183210461201,
+        0.005449882028855388
+      ],
+      "pad_overlap_proxy_m": [
+        0.020892816789538804,
+        0.02090011797114462
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 27.05605227837452,
+        "projected_gap_endpoints_raw_px": [
+          [
+            512.2919709073121,
+            494.4156872859793
+          ],
+          [
+            539.5640283346657,
+            503.46982598920494
+          ]
+        ],
+        "projected_gap_length_px": 28.73573635698452,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            -0.0015916179562352377,
+            -0.009911973688541017,
+            0.010483522384299693
+          ],
+          [
+            0.003814449693202355,
+            0.012071766773745921,
+            0.00047964718108197964
+          ],
+          [
+            -0.0025801994424186543,
+            -0.012272767239045279,
+            0.010482860288596898
+          ],
+          [
+            0.0028546703338514934,
+            0.009779754478219231,
+            0.0004790043754069337
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.013188026311458986,
+          0.011028233226254082,
+          0.010827232760954724,
+          0.013320245521780771
+        ],
+        "axial_center_margin_m_each_corner": [
+          0.0043164776157003145,
+          0.014320352818918029,
+          0.004317139711403109,
+          0.014320995624593075
+        ],
+        "minimum_lateral_surface_margin_m": 0.010827232760954724,
+        "minimum_axial_center_margin_m": 0.0043164776157003145,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": true,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    },
+    {
+      "index": 68,
+      "label": "clearance_fraction_1.0_azimuth_-20.0_jaw_offset_0.006",
+      "tool_axis": [
+        0.0,
+        -0.7071067811865476,
+        -0.7071067811865476
+      ],
+      "jaw_offset_m": 0.006,
+      "pose_valid": true,
+      "closing_axis_level_deg": 0.00010247743717830478,
+      "min_finger_height_m": 0.005619620508260521,
+      "closing_offsets_m": [
+        0.0010788996213332755,
+        0.001230801104396386
+      ],
+      "axial_offsets_m": [
+        0.005457183210461301,
+        0.005449882028855491
+      ],
+      "pad_overlap_proxy_m": [
+        0.020892816789538707,
+        0.020900117971144515
+      ],
+      "gap_visibility": {
+        "closing_axis_angle_to_view_ray_deg": 27.056052278374576,
+        "projected_gap_endpoints_raw_px": [
+          [
+            512.2919709073119,
+            494.4156872859795
+          ],
+          [
+            539.5640283346654,
+            503.4698259892051
+          ]
+        ],
+        "projected_gap_length_px": 28.735736356984397,
+        "both_gap_ends_in_front_of_camera": true,
+        "note": "Larger angle means less depth foreshortening; no image visibility or opposing-pad verification."
+      },
+      "cap_height_envelope_fit": {
+        "local_tool_offsets_m": [
+          [
+            -0.0015916179562349214,
+            -0.009911973688540505,
+            0.010483522384299811
+          ],
+          [
+            0.003814449693202666,
+            0.01207176677374644,
+            0.0004796471810820624
+          ],
+          [
+            -0.002580199442418339,
+            -0.012272767239044769,
+            0.010482860288597016
+          ],
+          [
+            0.0028546703338518044,
+            0.009779754478219747,
+            0.0004790043754070194
+          ]
+        ],
+        "lateral_surface_margin_m_each_corner": [
+          0.013188026311459497,
+          0.011028233226253563,
+          0.010827232760955234,
+          0.013320245521780256
+        ],
+        "axial_center_margin_m_each_corner": [
+          0.0043164776157001965,
+          0.014320352818917945,
+          0.004317139711402991,
+          0.014320995624592988
+        ],
+        "minimum_lateral_surface_margin_m": 0.010827232760955234,
+        "minimum_axial_center_margin_m": 0.0043164776157001965,
+        "declared_extra_margin_m": 0.0,
+        "fits_with_declared_margin": true,
+        "scope": "Cap diameter prior plus inferred pad-center span. Corner cases span fixed-ray height interpolation; not full cap thickness/contact-patch containment or systematic calibration uncertainty."
+      }
+    }
+  ]
+}

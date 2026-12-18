@@ -1,0 +1,7 @@
+{
+  "realsense_serial": "000000000000",
+  "record3d_udid": "00008101-0000000000000003",
+  "record3d_python": "/home/labowner/.local/share/so101-control/record3d-env/bin/python",
+  "note": "Discovered on 2026-10-20. SDK serial differs from D405 USB descriptor; exactly one RealSense was enumerated. No robot-frame extrinsics are established.",
+  "realsense_optional": true
+}

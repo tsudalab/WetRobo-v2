@@ -1,0 +1,238 @@
+--- a/hub/clearance.py
++++ b/hub/clearance.py
+@@ -124,7 +124,8 @@
+ 
+ 
+ def obstacles(arm, camera: str = "side", ignore: list[str] | None = None,
+-              *, frame=None, opening_ratio: float | None = None) -> dict:
++              *, frame=None, opening_ratio: float | None = None,
++              allow_table_contact: bool = False) -> dict:
+     """Everything the camera's depth sees, in robot coordinates, minus the arm itself."""
+     import cv2
+     from hub import objects, vision
+@@ -132,6 +133,15 @@
+     if frame.camera != camera:
+         raise ValueError('Obstacle frame belongs to a different camera')
+     valid = vision.valid_depth(frame.depth)
++    support = None
++    support_pixels = np.zeros_like(valid)
++    if allow_table_contact:
++        support = vision.table_plane(frame)
++        rows, cols = np.nonzero(valid)
++        distances = np.abs(vision.height_above(support, vision.backproject(frame, rows, cols)))
++        # The table fitter already defines plane inliers with a 6 mm tolerance.
++        # Only that measured surface is contact-permitted; walls and objects stay.
++        support_pixels[rows, cols] = distances <= .006
+     removed = np.zeros_like(valid)
+     for label in ["gripper"] + list(ignore or []):
+         try:
+@@ -142,7 +152,7 @@
+             pass
+     # Depth at the mask's edge mixes object and background; grow the removal a little.
+     removed = cv2.dilate(removed.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+-    rows, cols = np.nonzero(valid & ~removed)
++    rows, cols = np.nonzero(valid & ~removed & ~support_pixels)
+     # Transform a coordinate basis in the same call, retaining the exact camera
+     # transform used for this cloud without a later calibration-file reread.
+     transformed = vision.to_robot(camera, np.vstack([vision.backproject(frame, rows, cols),
+@@ -158,6 +168,8 @@
+     own = cKDTree(model).query(cloud)[0] < 0.015
+     own |= _near_segments(cloud, _arm_segments(arm), ARM_EXCLUDE_M)
+     return {"points": cloud[~own], "camera": camera, "frame_age_s": round(frame.age_s, 2),
++            "table_contact": {'allowed': allow_table_contact, 'plane': support,
++                              'excluded_depth_pixels': int(support_pixels.sum())},
+             "evidence_frame": frame,
+             "evidence_transform": camera_transform,
+             "removed_as_arm": int(own.sum())}
+@@ -180,7 +192,8 @@
+ 
+ 
+ def check_path(arm, waypoints, margin_m: float = DEFAULT_MARGIN_M, camera: str = "side",
+-               ignore: list[str] | None = None, final_ignore: list[str] | None = None) -> dict:
++               ignore: list[str] | None = None, final_ignore: list[str] | None = None,
++               *, allow_table_contact: bool = False) -> dict:
+     """Sweep the gripper along straight segments from where it is through `waypoints`.
+ 
+     `ignore`: labelled objects left out of the cloud for the whole path. `final_ignore`:
+@@ -193,9 +206,10 @@
+     ratio = arm.gripper()
+     model = tool_model(ratio) @ r6.T
+     frame = vision.snapshot(camera)
+-    base = obstacles(arm, camera, ignore, frame=frame, opening_ratio=ratio)
++    base = obstacles(arm, camera, ignore, frame=frame, opening_ratio=ratio,
++                     allow_table_contact=allow_table_contact)
+     final = obstacles(arm, camera, list(ignore or []) + list(final_ignore or []),
+-                      frame=frame, opening_ratio=ratio) \
++                      frame=frame, opening_ratio=ratio, allow_table_contact=allow_table_contact) \
+         if final_ignore else base
+     points = [origin] + [np.asarray(w, float) for w in waypoints]
+     report, ok = [], True
+@@ -230,6 +244,8 @@
+                        f"an obstacle at {bad['closest_obstacle_m']} (margin {margin_m * 1000:.0f} mm, "
+                        f"inside workspace: {bad['inside_workspace']})", arm=arm.name)
+     result = {"ok": ok, "margin_m": margin_m, "camera": camera, "segments": report,
++              "contact_policy": 'tabletop_load_guard_required' if allow_table_contact else 'no_support_contact',
++              "table_contact": base.get('table_contact'),
+               "gripper_opening_ratio": ratio, "frame_unix_s": frame.unix_s,
+               "note": "front surfaces only: what is hidden behind objects is not checked"}
+     if not ok:
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -155,6 +155,25 @@
+ 
+     # ---- the guarded primitive ----------------------------------------
+     @contextlib.contextmanager
++    def tabletop_contact(self, phase):
++        """Monitor arm-load rises during an explicitly authorized contact phase.
++
++        Use check_path(..., allow_table_contact=True) separately for the measured
++        support surface. This changes no absolute torque or tracking guard.
++        """
++        if phase not in ('approach', 'align', 'descend', 'close', 'open', 'retreat'):
++            raise ValueError('Unknown tabletop contact phase')
++        if getattr(self, '_contact_load_guard', None) is not None:
++            raise RuntimeError('Nested contact phases are not supported')
++        from hub.contact_load import LoadRiseGuard
++        guard = LoadRiseGuard(self.profile, phase)
++        self._contact_load_guard = guard
++        try:
++            yield guard
++        finally:
++            self._contact_load_guard = None
++
++    @contextlib.contextmanager
+     def _in_checkout(self):
+         """The kit resolves src/configs/safety.json against the working directory."""
+         previous = os.getcwd()
+@@ -187,6 +206,10 @@
+     def _stream(self, target_q: np.ndarray, duration_s: float) -> dict:
+         """One segment, through the kit's guarded executor."""
+         from rollout.right_joint_motion import RightJointMotion
++        load_guard = getattr(self, '_contact_load_guard', None)
++        if load_guard is not None:
++            from hub.contact_load import monitored_executor
++            RightJointMotion = monitored_executor(RightJointMotion, load_guard)
+         settled = self._wait_still()
+         for attempt in range(3):
+             log = ROOT / "state" / "motion" / f"{self.name}-{time.time():.3f}"
+@@ -450,10 +473,29 @@
+     def grip(self, ratio: float, settle_s: float = 1.2) -> dict:
+         """0 closed, 1 open. Returns what the gripper actually did."""
+         ratio = float(np.clip(ratio, 0.0, 1.0))
++        load_guard = getattr(self, '_contact_load_guard', None)
++        if load_guard is not None:
++            for _ in range(30):
++                load_guard.add_baseline(self.torque())
++                time.sleep(1 / 30)
+         q = self.q()
+         getattr(self.rpc, f"set_{self.side}_joint_target")(q, gripper_target=ratio,
+                                                            preview_time=0.3)
+-        time.sleep(settle_s)
++        if load_guard is None:
++            time.sleep(settle_s)
++        else:
++            try:
++                deadline = time.monotonic() + settle_s
++                while time.monotonic() < deadline:
++                    load_guard.observe(self.torque())
++                    time.sleep(min(1 / 30, max(0., deadline - time.monotonic())))
++            except BaseException:
++                try:
++                    getattr(self.rpc, f"set_{self.side}_joint_target")(
++                        self.q(), gripper_target=self.gripper(), preview_time=.1)
++                finally:
++                    self.hold()
++                raise
+         measured = self.gripper()
+         empty = self.profile.get("gripper", {}).get("empty_closed_ratio", 0.0014)
+         return {"commanded": ratio, "measured": round(measured, 4),
+--- /dev/null
++++ b/hub/contact_load.py
+@@ -0,0 +1,87 @@
++"""Arm-load monitoring for operator-authorized tabletop contact, 2026-10-10.
++
++Joint torque is a contact proxy, not finger pressure. Never classifies a torque
++rise as a successful grasp. Uses measured quiet load plus site-recorded normal
++motion variation; the executor's absolute torque/tracking stops stay active.
++"""
++import numpy as np
++
++
++class LoadRiseGuard:
++    def __init__(self, profile, phase):
++        self.phase = phase
++        self.normal = np.asarray(profile.get('torque_headroom', {}).get('rise_above_hold_Nm_p99', []), float)
++        self.absolute = np.asarray(profile.get('limits', {}).get('torque_Nm', []), float)
++        if self.normal.shape != (6,) or self.absolute.shape != (6,) or not np.isfinite(self.normal).all() or not np.isfinite(self.absolute).all() or np.any(self.normal <= 0) or np.any(self.absolute <= 0):
++            raise RuntimeError('Contact mode requires measured normal-load variation and torque limits')
++        self.baseline = []
++        self.reference = None
++        self.threshold = None
++        self.strikes = 0
++        self.absolute_strikes = 0
++        self.peak_rise = np.zeros(6)
++        self.samples = 0
++        self.fault = None
++
++    @staticmethod
++    def vector(torque):
++        value = np.asarray(torque, float)
++        if value.shape != (6,) or not np.isfinite(value).all():
++            raise RuntimeError('Missing or invalid arm-load feedback')
++        return np.abs(value)
++
++    def add_baseline(self, torque):
++        if self.reference is not None:
++            return
++        value = self.vector(torque)
++        if np.any(value >= self.absolute):
++            raise RuntimeError('Initial arm load exceeds absolute torque limit')
++        self.baseline.append(value)
++        if len(self.baseline) >= 30:
++            values = np.asarray(self.baseline)
++            self.reference = np.median(values, axis=0)
++            noise = 1.4826 * np.median(np.abs(values - self.reference), axis=0)
++            # Twice the recorded normal-motion rise, or six baseline noise MADs.
++            # This detects sustained excess load, not a calibrated contact force.
++            self.threshold = np.maximum(2 * self.normal, 6 * noise)
++
++    def observe(self, torque):
++        if self.fault:
++            raise RuntimeError(self.fault)
++        if self.reference is None:
++            raise RuntimeError('No complete contact-load baseline')
++        value = self.vector(torque)
++        rise = np.maximum(value - self.reference, 0.)
++        self.peak_rise = np.maximum(self.peak_rise, rise)
++        self.samples += 1
++        self.strikes = self.strikes + 1 if np.any(rise > self.threshold) else 0
++        self.absolute_strikes = self.absolute_strikes + 1 if np.any(value > self.absolute) else 0
++        if self.strikes >= 3 or self.absolute_strikes >= 3:
++            self.fault = f'Contact-load stop during {self.phase}: arm torque rise {rise.tolist()} Nm; not evidence of a grasp'
++            raise RuntimeError(self.fault)
++
++    def report(self):
++        return {'phase': self.phase, 'sensor': 'arm_joint_torque',
++                'finger_pressure_available': False, 'baseline_samples': len(self.baseline),
++                'baseline_abs_Nm': None if self.reference is None else self.reference.tolist(),
++                'rise_threshold_Nm': None if self.threshold is None else self.threshold.tolist(),
++                'peak_rise_Nm': self.peak_rise.tolist(), 'observations': self.samples,
++                'fault': self.fault}
++
++
++def monitored_executor(base_class, load_guard):
++    """Add monitoring to the existing executor's measured torque records.
++
++No extra RPC reads or replacement command loop; original cleanup and all original
++guards still run. Exceptions from observe are handled by execute's normal hold.
++"""
++    class ContactMonitoredExecutor(base_class):
++        def record(self, **data):
++            super().record(**data)
++            if 'torque_Nm' not in data:
++                return
++            if data.get('phase') == 'baseline':
++                load_guard.add_baseline(data['torque_Nm'])
++            else:
++                load_guard.observe(data['torque_Nm'])
++    return ContactMonitoredExecutor

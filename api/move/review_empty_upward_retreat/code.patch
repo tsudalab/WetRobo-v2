@@ -1,0 +1,60 @@
+diff --git a/experiments/position_calibration/collect_empirical.py b/experiments/position_calibration/collect_empirical.py
+index 5aade4ce..9e5d459e 100644
+--- a/experiments/position_calibration/collect_empirical.py
++++ b/experiments/position_calibration/collect_empirical.py
+@@ -48,7 +48,15 @@ def main():
+         if old!=design:raise RuntimeError('Resume design differs; never replay changed waypoints')
+     else:(a.output/'design.json').write_text(json.dumps(design,indent=2)+'\n')
+     folder=Path(__file__).resolve().parent
+-    timing=json.loads((a.output/'timing.json').read_text()) if a.resume else dict(started_s=time.time(),stages=[])
++    timing_path=a.output/'timing.json'
++    if a.resume and not timing_path.exists():
++        receipts=[json.loads(path.read_text()) for path in a.output.glob('move*/report.json')]
++        if list(a.output.glob('pose*/report.json')) or any(x.get('motion_commanded') for x in receipts):
++            raise RuntimeError('Missing timing after possible motion requires separate recovery')
++        timing=dict(started_s=min([x.get('preflight_started_s',time.time()) for x in receipts] or [time.time()]),stages=[])
++    else:
++        timing=json.loads(timing_path.read_text()) if a.resume else dict(started_s=time.time(),stages=[])
++    timing_path.write_text(json.dumps(timing,indent=2)+'\n')
+     self_reviews={int(stage):path for stage,path in a.self_review_stage}
+     previous=r
+     for i,offset in enumerate(offsets,1):
+diff --git a/experiments/position_calibration/move_capture.py b/experiments/position_calibration/move_capture.py
+index 26e21f14..acf4d415 100644
+--- a/experiments/position_calibration/move_capture.py
++++ b/experiments/position_calibration/move_capture.py
+@@ -48,6 +48,7 @@ def main():
+     p.add_argument('--contact-target',action='append',default=[],
+         help='Visually reviewed native target label permitted for contact in a bounded final approach; requires table point and <=50 mm displacement')
+     p.add_argument('--review-monotonic-retreat',action='store_true',help='Reviewed exception: only the occupied start is below static margin and the entire path increases clearance; articulated audit must pass')
++    p.add_argument('--review-empty-upward-retreat',action='store_true',help='Explicit geometric review of an empty upward escape: clearance increases until it clears the existing margin, then stays clear')
+     a=p.parse_args();sys.path.insert(0,str(a.hub_root))
+     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'molmo_er_grasp'))
+     from hub.motion import Arm
+@@ -109,6 +110,17 @@ def main():
+     if reviewed is not None:report['reviewed_approach']=dict(path=str(a.approach_report),candidate=a.candidate)
+     if a.jaw_target_report:report['jaw_target']=dict(source=str(a.jaw_target_report),key=a.jaw_target_key,vertical_standoff_m=a.jaw_lift_m)
+     path_accepted=bool(check['ok'])
++    audit_accepted=bool(audit['ok'])
++    if a.review_empty_upward_retreat and plan['valid'] and not a.contact_target and a.table_point is None:
++        from clearance_retreat import review_empty_upward_retreat
++        native_evidence=check.get('refusal_evidence',{}).get('arrays_path')
++        sweep_evidence=audit.get('evidence',{}).get('arrays_path')
++        if sweep_evidence and (check['ok'] or native_evidence):
++            native_samples=[] if check['ok'] else [x['clearance_m'] for x in json.loads(Path(native_evidence).with_suffix('.json').read_text())['samples']]
++            accepted=review_empty_upward_retreat(report,arm.profile['frame']['vertical_m'],native_samples,np.load(sweep_evidence))
++            report['empty_retreat_review']=dict(accepted=accepted,runtime_guards_unchanged=True,
++                reason='Empty upward escape; clearance must increase until the existing margin is cleared and remain clear thereafter')
++            if accepted:path_accepted=audit_accepted=True
+     if a.review_monotonic_retreat and not path_accepted and audit['ok']:
+         evidence=check.get('refusal_evidence',{}).get('arrays_path')
+         if evidence:
+@@ -123,7 +135,7 @@ def main():
+     if f.age_s>1:
+         raise RuntimeError('Stale camera')
+     Image.fromarray(f.rgb).save(a.output/'before.png')
+-    if not(plan['valid'] and path_accepted and audit['ok']):
++    if not(plan['valid'] and path_accepted and audit_accepted):
+         print(json.dumps(report,indent=2));return
+     if a.execute:
+         if np.max(abs(arm.q()-np.array(plan['start_q'])))>.0015:

@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-12",
+  "hardware_calls_by_patch_author": false,
+  "tests": {
+    "command": "python3 -m unittest test_table_point_support test_resume_validation test_task_pose_acceptance -v",
+    "cwd": "experiments/molmo_er_grasp",
+    "passed": 15,
+    "support_specific_passed": 6,
+    "scope": "Synthetic clouds and mocked Hub; exact 6 mm boundary, default 20 mm margin, unchanged automatic behavior, missing capability rejection, invalid/stale input rejection, selected-plane failure propagation and same-frame processing latency. No physical clearance certification."
+  },
+  "compiled_runners": ["prepare.py", "finish_grasp.py", "execute_route.py", "validate_pose.py"],
+  "installation": {
+    "status": "applied_by_parent_root_after_review",
+    "evidence": "Parent reported independently rerunning six support tests and git apply --check, then applying shared hub/clearance.py. Patch author did not modify shared Hub.",
+    "note": "The patch-author final apply --check happened after parent installation and therefore reported patch does not apply; it was not a failed pre-install review."
+  },
+  "cli": {
+    "finish_grasp.py": "--table-point U V (retreat only)",
+    "execute_route.py": "--table-point U V",
+    "prepare.py": "--table-point U V",
+    "coordinate_contract": "Full unrotated raw analysis image fractions, finite values in [0,1], converted by (width-1,height-1). Fresh visible bare support point must be reviewed for each new capture context."
+  },
+  "unchanged": ["6 mm support surface removal", "20 mm default clearance", "workspace limits", "load and torque guards", "target route coordinates", "default automatic support selection when option omitted"],
+  "freshness": "Public obstacles validates explicit-point frame age. check_path validates its captured frame once before either cloud; private implementation reuses that validated capture for both clouds without mistaking SAM computation time for stale capture."
+}

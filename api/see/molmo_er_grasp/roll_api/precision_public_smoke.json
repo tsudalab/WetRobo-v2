@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "hardware_calls": false,
+  "rpc_constructed": false,
+  "arm_constructed": false,
+  "tested_class_module": "/home/user/src/google/wetrobo-hub/hub/motion.py",
+  "tested_roll_module": "/home/user/src/google/wetrobo-hub/hub/tool_roll.py",
+  "runtime_driven_joints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "refusals": {
+    "plan_tool_roll": "Mounted-tool roll unavailable: runtime driven_joints does not include joint 6 (index 5). Registry/actuator enablement is not changed by this API. joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads",
+    "roll_tool": "Mounted-tool roll unavailable: runtime driven_joints does not include joint 6 (index 5). Registry/actuator enablement is not changed by this API. joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads"
+  }
+}

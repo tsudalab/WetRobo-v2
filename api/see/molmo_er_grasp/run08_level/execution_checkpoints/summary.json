@@ -1,0 +1,777 @@
+{
+  "kind": "actual_saved_checkpoint_photographs",
+  "continuous_video": false,
+  "caller_reviewed_outcome": "empty",
+  "motion_frames_interpolated": false,
+  "model_waypoints_drawn_over_photos": false,
+  "grasp_success_inferred": false,
+  "records": [
+    {
+      "report_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-1-1791765509118342692/report.json",
+      "report_sha256": "7a5eb7cf2dab25d083140a13443dc138680e13f58a755038aecfcb7b1c1729f8",
+      "stage": "1: approach",
+      "step": 1,
+      "action": null,
+      "time_unix_s": 1791765561.0016057,
+      "images": [
+        {
+          "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-1-1791765509118342692/er-partial-motion-after-1791765561208551059.jpg",
+          "sha256": "6c4854c75c656e6d2809f9bb989b95ff46eefbc8b7d7ac2a37675627a5c4b595",
+          "reference": {
+            "frame_unix_s": 1791765561.0016057,
+            "local": "experiments/molmo_er_grasp/run08_level/step-1-1791765509118342692/er-partial-motion-after-1791765561208551059.jpg",
+            "url": "http://100.64.0.1:8090/analysis/labowner/er-partial-motion-after-1791765561208551059.jpg",
+            "raw_unrotated": true,
+            "image_quality": {
+              "mean": 126.36477816358024,
+              "fraction_pixels_below_8": 0.0009736689814814815,
+              "near_black": false
+            }
+          },
+          "display_rotation_cw": 90
+        }
+      ],
+      "representative_after_image": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-1-1791765509118342692/er-partial-motion-after-1791765561208551059.jpg",
+        "sha256": "6c4854c75c656e6d2809f9bb989b95ff46eefbc8b7d7ac2a37675627a5c4b595",
+        "reference": {
+          "frame_unix_s": 1791765561.0016057,
+          "local": "experiments/molmo_er_grasp/run08_level/step-1-1791765509118342692/er-partial-motion-after-1791765561208551059.jpg",
+          "url": "http://100.64.0.1:8090/analysis/labowner/er-partial-motion-after-1791765561208551059.jpg",
+          "raw_unrotated": true,
+          "image_quality": {
+            "mean": 126.36477816358024,
+            "fraction_pixels_below_8": 0.0009736689814814815,
+            "near_black": false
+          }
+        },
+        "display_rotation_cw": 90
+      },
+      "dispatch_attempted": true,
+      "error": "RuntimeError: Target missing or ambiguous; no stale-target dispatch",
+      "jaw_after": {
+        "jaw_point_m": [
+          0.3941,
+          0.0315,
+          0.6286
+        ],
+        "jaw_tip_m": [
+          0.3943,
+          0.0212,
+          0.618
+        ],
+        "tool_axis": [
+          0.016,
+          -0.696,
+          -0.718
+        ],
+        "ee_m": [
+          0.3921,
+          0.1157,
+          0.7155
+        ]
+      },
+      "jaw_endpoint_error_m": 0.003621478956924035,
+      "contact_load": {
+        "phase": "approach",
+        "sensor": "arm_joint_torque",
+        "finger_pressure_available": false,
+        "baseline_samples": 30,
+        "baseline_abs_Nm": [
+          0.004725000224425457,
+          1.4694749504327773,
+          0.9703968789428472,
+          0.15143352696955203,
+          0.2894488667464256,
+          0.02539866059269756
+        ],
+        "rise_threshold_Nm": [
+          0.58,
+          1.08,
+          0.92,
+          0.5,
+          0.62,
+          3.5
+        ],
+        "peak_rise_Nm": [
+          0.2740500014653662,
+          0.5457375146448613,
+          0.3821343485265969,
+          0.004792195429801943,
+          0.04217135977149011,
+          0.026357100749798114
+        ],
+        "observations": 1272,
+        "fault": null
+      },
+      "after": {
+        "arm": "arm1",
+        "q_rad": [
+          0.33221,
+          2.05588,
+          -1.60567,
+          0.01028,
+          1.18808,
+          -1.04969
+        ],
+        "ee_xyz_m": [
+          0.3921,
+          0.1157,
+          0.7155
+        ],
+        "gripper_ratio": 0.9914,
+        "torque_Nm": [
+          0.013,
+          -1.902,
+          -0.967,
+          0.026,
+          -0.046,
+          0.023
+        ],
+        "torque_headroom_Nm": 2.098,
+        "inside_workspace": true
+      },
+      "target_after": {},
+      "motion": {
+        "goal_m": [
+          0.3912,
+          0.1152,
+          0.7152
+        ],
+        "reached_m": [
+          0.3921,
+          0.1157,
+          0.7155
+        ],
+        "residual_mm": 1.12,
+        "within_tolerance": true,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              53.0,
+              26.4,
+              -19.1
+            ],
+            "achieved_mm": [
+              54.0,
+              26.9,
+              -18.8
+            ],
+            "residual_mm": 1.12,
+            "seconds": 4.0
+          }
+        ],
+        "tool_axis_wanted": [
+          0.0,
+          -0.707,
+          -0.707
+        ],
+        "tool_axis_reached": [
+          0.016,
+          -0.696,
+          -0.718
+        ],
+        "tool_axis_error_deg": 1.3
+      },
+      "metric_point_source": "explicit_fresh_target_recovery_approach",
+      "grasp_success": "not_inferred_by_renderer",
+      "declared_run_outcome": "empty_caller_reviewed"
+    },
+    {
+      "report_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-2-1791766182302945308/report.json",
+      "report_sha256": "2b2d550246bca308c4d37a64e876d3da8a60cca1511f4d92ea339808762142e5",
+      "stage": "2: adapter\u5b9f\u6e2c\u76ee\u6a19\u3078\u306e\u4e0b\u964d\uff08\u628a\u6301\u6210\u529f\u5224\u5b9a\u3067\u306f\u306a\u3044\uff09",
+      "step": 2,
+      "action": null,
+      "time_unix_s": 1791766219.0619724,
+      "images": [
+        {
+          "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-2-1791766182302945308/er-partial-motion-after-1791766219277370896.jpg",
+          "sha256": "ad1cbccafc07b1e8093e992ee83eb16ebca569d86bb6d8d7c94e1a98977e2f00",
+          "reference": {
+            "frame_unix_s": 1791766219.0619724,
+            "local": "experiments/molmo_er_grasp/run08_level/step-2-1791766182302945308/er-partial-motion-after-1791766219277370896.jpg",
+            "url": "http://100.64.0.1:8090/analysis/labowner/er-partial-motion-after-1791766219277370896.jpg",
+            "raw_unrotated": true,
+            "image_quality": {
+              "mean": 120.49267554012346,
+              "fraction_pixels_below_8": 0.0011617476851851851,
+              "near_black": false
+            }
+          },
+          "display_rotation_cw": 90
+        }
+      ],
+      "representative_after_image": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-2-1791766182302945308/er-partial-motion-after-1791766219277370896.jpg",
+        "sha256": "ad1cbccafc07b1e8093e992ee83eb16ebca569d86bb6d8d7c94e1a98977e2f00",
+        "reference": {
+          "frame_unix_s": 1791766219.0619724,
+          "local": "experiments/molmo_er_grasp/run08_level/step-2-1791766182302945308/er-partial-motion-after-1791766219277370896.jpg",
+          "url": "http://100.64.0.1:8090/analysis/labowner/er-partial-motion-after-1791766219277370896.jpg",
+          "raw_unrotated": true,
+          "image_quality": {
+            "mean": 120.49267554012346,
+            "fraction_pixels_below_8": 0.0011617476851851851,
+            "near_black": false
+          }
+        },
+        "display_rotation_cw": 90
+      },
+      "dispatch_attempted": true,
+      "error": "RuntimeError: Target missing or ambiguous; no stale-target dispatch",
+      "jaw_after": {
+        "jaw_point_m": [
+          0.393,
+          0.0067,
+          0.6049
+        ],
+        "jaw_tip_m": [
+          0.3932,
+          -0.0037,
+          0.5943
+        ],
+        "tool_axis": [
+          0.012,
+          -0.699,
+          -0.715
+        ],
+        "ee_m": [
+          0.3916,
+          0.0912,
+          0.6914
+        ]
+      },
+      "jaw_endpoint_error_m": 0.01053789597623031,
+      "contact_load": {
+        "phase": "descend",
+        "sensor": "arm_joint_torque",
+        "finger_pressure_available": false,
+        "baseline_samples": 30,
+        "baseline_abs_Nm": [
+          0.004725000224425457,
+          1.900040629506111,
+          0.9656718693673609,
+          0.02827397927876562,
+          0.041212921399623154,
+          0.02491944051414728
+        ],
+        "rise_threshold_Nm": [
+          0.58,
+          1.08,
+          0.92,
+          0.5,
+          0.62,
+          3.5
+        ],
+        "peak_rise_Nm": [
+          0.06142500181740615,
+          0.1116280607879161,
+          0.03839065879583359,
+          0.07715442014995963,
+          0.28273979814335704,
+          0.01821036119967699
+        ],
+        "observations": 810,
+        "fault": null
+      },
+      "after": {
+        "arm": "arm1",
+        "q_rad": [
+          0.33221,
+          2.09691,
+          -1.53163,
+          0.0088,
+          1.07846,
+          -1.04969
+        ],
+        "ee_xyz_m": [
+          0.3916,
+          0.0912,
+          0.6914
+        ],
+        "gripper_ratio": 0.9914,
+        "torque_Nm": [
+          0.005,
+          -1.853,
+          -0.978,
+          0.018,
+          -0.04,
+          0.024
+        ],
+        "torque_headroom_Nm": 2.147,
+        "inside_workspace": true
+      },
+      "target_after": {},
+      "motion": {
+        "goal_m": [
+          0.3912,
+          0.0841,
+          0.6841
+        ],
+        "reached_m": [
+          0.3916,
+          0.0912,
+          0.6914
+        ],
+        "residual_mm": 10.23,
+        "within_tolerance": false,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              -0.9,
+              -31.7,
+              -31.4
+            ],
+            "achieved_mm": [
+              -0.5,
+              -24.5,
+              -24.1
+            ],
+            "residual_mm": 10.23,
+            "seconds": 3.21
+          }
+        ],
+        "tool_axis_wanted": [
+          0.0,
+          -0.707,
+          -0.707
+        ],
+        "tool_axis_reached": [
+          0.012,
+          -0.699,
+          -0.715
+        ],
+        "tool_axis_error_deg": 1.0
+      },
+      "metric_point_source": "explicit_fresh_target_recovery_grasp",
+      "grasp_success": "not_inferred_by_renderer",
+      "declared_run_outcome": "empty_caller_reviewed"
+    },
+    {
+      "report_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/report.json",
+      "report_sha256": "61e2b170b4f045152fbcc1063bc38262b218dd226b1cc28140bf3abd76e2eeb9",
+      "stage": "\u7a7a\u628a\u6301\u306e\u9589\u52d5\u4f5c / EMPTY",
+      "step": null,
+      "action": "close",
+      "time_unix_s": 1791766303.6604614,
+      "images": [
+        {
+          "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+          "sha256": "05f6dcdf71170f07b955b835648152388b2a33715cdcc9ce254c87cfb69b0d60",
+          "reference": {
+            "frame_unix_s": 1791766303.6604614,
+            "local": "experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+            "url": "http://100.64.0.1:8090/analysis/labowner/er-close-after-1791766303715145909.jpg",
+            "raw_unrotated": true,
+            "image_quality": {
+              "mean": 123.40858458719136,
+              "fraction_pixels_below_8": 0.0008492476851851852,
+              "near_black": false
+            }
+          },
+          "display_rotation_cw": 90
+        }
+      ],
+      "representative_after_image": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+        "sha256": "05f6dcdf71170f07b955b835648152388b2a33715cdcc9ce254c87cfb69b0d60",
+        "reference": {
+          "frame_unix_s": 1791766303.6604614,
+          "local": "experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+          "url": "http://100.64.0.1:8090/analysis/labowner/er-close-after-1791766303715145909.jpg",
+          "raw_unrotated": true,
+          "image_quality": {
+            "mean": 123.40858458719136,
+            "fraction_pixels_below_8": 0.0008492476851851852,
+            "near_black": false
+          }
+        },
+        "display_rotation_cw": 90
+      },
+      "dispatch_attempted": true,
+      "error": null,
+      "jaw_after": null,
+      "jaw_endpoint_error_m": null,
+      "contact_load": {
+        "phase": "close",
+        "sensor": "arm_joint_torque",
+        "finger_pressure_available": false,
+        "baseline_samples": 30,
+        "baseline_abs_Nm": [
+          0.004724999949394259,
+          1.8510187167674301,
+          0.9745312359184026,
+          0.02491944051414728,
+          0.03833759914308786,
+          0.02396100035704672
+        ],
+        "rise_threshold_Nm": [
+          0.58,
+          1.08,
+          0.92,
+          0.5,
+          0.62,
+          3.5
+        ],
+        "peak_rise_Nm": [
+          0.015356251141929532,
+          0.04134378097951408,
+          0.005906244367361091,
+          0.008625959628671409,
+          0.01437660057127476,
+          0.009584399785771969
+        ],
+        "observations": 35,
+        "fault": null
+      },
+      "after": {
+        "arm": "arm1",
+        "q_rad": [
+          0.33221,
+          2.09691,
+          -1.53163,
+          0.01054,
+          1.07846,
+          -1.04969
+        ],
+        "ee_xyz_m": [
+          0.3916,
+          0.0913,
+          0.6913
+        ],
+        "gripper_ratio": 0.0014,
+        "torque_Nm": [
+          0.004,
+          -1.873,
+          -0.983,
+          0.018,
+          -0.035,
+          0.025
+        ],
+        "torque_headroom_Nm": 2.127,
+        "inside_workspace": true
+      },
+      "target_after": {},
+      "motion": null,
+      "metric_point_source": null,
+      "grasp_success": "not_inferred_by_renderer",
+      "declared_run_outcome": "empty_caller_reviewed"
+    },
+    {
+      "report_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/retreat-1791766459574590587/report.json",
+      "report_sha256": "65152a751de23ad51129c7d44fb2326eff6cab0b7fe056e016d1b3d60179bee6",
+      "stage": "\u7a7a\u628a\u6301\u5f8c\u306e\u56de\u5fa9\u9000\u907f\uff08\u7269\u4f53\u306e\u6301\u4e0a\u3052\u3067\u306f\u306a\u3044\uff09",
+      "step": null,
+      "action": "retreat",
+      "time_unix_s": 1791766475.3712435,
+      "images": [
+        {
+          "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/retreat-1791766459574590587/er-retreat-after-1791766475478231640.jpg",
+          "sha256": "ac99afae63d227fbd026e09b8d2b5fc70cd047733c0591e244c4ddfc8afcf1d9",
+          "reference": {
+            "frame_unix_s": 1791766475.3712435,
+            "local": "experiments/molmo_er_grasp/run08_level/retreat-1791766459574590587/er-retreat-after-1791766475478231640.jpg",
+            "url": "http://100.64.0.1:8090/analysis/labowner/er-retreat-after-1791766475478231640.jpg",
+            "raw_unrotated": true,
+            "image_quality": {
+              "mean": 122.26132716049382,
+              "fraction_pixels_below_8": 0.0012702546296296296,
+              "near_black": false
+            }
+          },
+          "display_rotation_cw": 90
+        }
+      ],
+      "representative_after_image": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/retreat-1791766459574590587/er-retreat-after-1791766475478231640.jpg",
+        "sha256": "ac99afae63d227fbd026e09b8d2b5fc70cd047733c0591e244c4ddfc8afcf1d9",
+        "reference": {
+          "frame_unix_s": 1791766475.3712435,
+          "local": "experiments/molmo_er_grasp/run08_level/retreat-1791766459574590587/er-retreat-after-1791766475478231640.jpg",
+          "url": "http://100.64.0.1:8090/analysis/labowner/er-retreat-after-1791766475478231640.jpg",
+          "raw_unrotated": true,
+          "image_quality": {
+            "mean": 122.26132716049382,
+            "fraction_pixels_below_8": 0.0012702546296296296,
+            "near_black": false
+          }
+        },
+        "display_rotation_cw": 90
+      },
+      "dispatch_attempted": true,
+      "error": null,
+      "jaw_after": {
+        "jaw_point_m": [
+          0.3947,
+          0.0415,
+          0.6384
+        ],
+        "jaw_tip_m": [
+          0.3959,
+          0.0315,
+          0.6275
+        ],
+        "tool_axis": [
+          0.083,
+          -0.677,
+          -0.731
+        ],
+        "ee_m": [
+          0.3847,
+          0.1235,
+          0.7268
+        ]
+      },
+      "jaw_endpoint_error_m": null,
+      "contact_load": {
+        "phase": "retreat",
+        "sensor": "arm_joint_torque",
+        "finger_pressure_available": false,
+        "baseline_samples": 30,
+        "baseline_abs_Nm": [
+          0.005906249867985025,
+          1.8799593564122914,
+          0.9780750107020139,
+          0.022523340121395886,
+          0.03162851982861757,
+          0.024440220435597
+        ],
+        "rise_threshold_Nm": [
+          0.58,
+          1.08,
+          0.92,
+          0.5,
+          0.62,
+          3.5
+        ],
+        "peak_rise_Nm": [
+          0.0673312489350792,
+          0.6372844431549309,
+          0.28349994085729124,
+          0.0349830585932359,
+          0.0987193272551894,
+          0.01773113933589309
+        ],
+        "observations": 284,
+        "fault": null
+      },
+      "after": {
+        "arm": "arm1",
+        "q_rad": [
+          0.33221,
+          1.99191,
+          -1.55416,
+          0.01054,
+          1.12961,
+          -1.04969
+        ],
+        "ee_xyz_m": [
+          0.3847,
+          0.1235,
+          0.7268
+        ],
+        "gripper_ratio": 0.0014,
+        "torque_Nm": [
+          -0.001,
+          -1.928,
+          -1.016,
+          0.021,
+          -0.076,
+          0.028
+        ],
+        "torque_headroom_Nm": 2.072,
+        "inside_workspace": true
+      },
+      "target_after": {},
+      "motion": {
+        "goal_m": [
+          0.3836,
+          0.1244,
+          0.7283
+        ],
+        "reached_m": [
+          0.3847,
+          0.1235,
+          0.7268
+        ],
+        "residual_mm": 2.05,
+        "within_tolerance": false,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              -8.0,
+              33.2,
+              36.9
+            ],
+            "achieved_mm": [
+              -6.9,
+              32.2,
+              35.5
+            ],
+            "residual_mm": 2.05,
+            "seconds": 3.46
+          }
+        ],
+        "tool_axis_wanted": [
+          0.077,
+          -0.679,
+          -0.73
+        ],
+        "tool_axis_reached": [
+          0.083,
+          -0.677,
+          -0.731
+        ],
+        "tool_axis_error_deg": 0.4
+      },
+      "metric_point_source": null,
+      "grasp_success": "not_inferred_by_renderer",
+      "declared_run_outcome": "empty_caller_reviewed"
+    },
+    {
+      "report_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/report.json",
+      "report_sha256": "fae48e4bf8dcf489ec4a8340b06f72b5579893acb9f756e2c141ddb8f16e2b65",
+      "stage": "\u7a7a\u628a\u6301\u30fb\u9000\u907f\u78ba\u8a8d\u5f8c\u306e\u518d\u958b\u53e3",
+      "step": null,
+      "action": "reopen_after_verified_empty_retreat",
+      "time_unix_s": 1791766524.5920103,
+      "images": [
+        {
+          "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/er-reopen-after-1791766524684296376.jpg",
+          "sha256": "144ddad0701842f97b37cd6e9221ceebe8bf5796ae9affd29bc3a23e7267c1da",
+          "reference": {
+            "frame_unix_s": 1791766524.5920103,
+            "local": "experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/er-reopen-after-1791766524684296376.jpg",
+            "url": "http://100.64.0.1:8090/analysis/labowner/er-reopen-after-1791766524684296376.jpg",
+            "raw_unrotated": true,
+            "image_quality": {
+              "mean": 127.73328221450618,
+              "fraction_pixels_below_8": 0.0007190393518518519,
+              "near_black": false
+            }
+          },
+          "display_rotation_cw": 90
+        }
+      ],
+      "representative_after_image": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/er-reopen-after-1791766524684296376.jpg",
+        "sha256": "144ddad0701842f97b37cd6e9221ceebe8bf5796ae9affd29bc3a23e7267c1da",
+        "reference": {
+          "frame_unix_s": 1791766524.5920103,
+          "local": "experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/er-reopen-after-1791766524684296376.jpg",
+          "url": "http://100.64.0.1:8090/analysis/labowner/er-reopen-after-1791766524684296376.jpg",
+          "raw_unrotated": true,
+          "image_quality": {
+            "mean": 127.73328221450618,
+            "fraction_pixels_below_8": 0.0007190393518518519,
+            "near_black": false
+          }
+        },
+        "display_rotation_cw": 90
+      },
+      "dispatch_attempted": true,
+      "error": null,
+      "jaw_after": null,
+      "jaw_endpoint_error_m": null,
+      "contact_load": null,
+      "after": {
+        "arm": "arm1",
+        "q_rad": [
+          0.33221,
+          1.99191,
+          -1.55416,
+          0.01054,
+          1.12961,
+          -1.04969
+        ],
+        "ee_xyz_m": [
+          0.3847,
+          0.1235,
+          0.7268
+        ],
+        "gripper_ratio": 0.4929,
+        "torque_Nm": [
+          0.008,
+          -1.882,
+          -0.96,
+          0.021,
+          -0.163,
+          0.023
+        ],
+        "torque_headroom_Nm": 2.118,
+        "inside_workspace": true
+      },
+      "target_after": {},
+      "motion": null,
+      "metric_point_source": null,
+      "grasp_success": "not_inferred_by_renderer",
+      "declared_run_outcome": "empty_caller_reviewed"
+    }
+  ],
+  "excluded_non_dispatch_reports": [
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/broad_endpoint_visibility/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/close_diagnostic/tip_projection_audit/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/endpoint_visibility/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/hover_motion_audit/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/hover_motion_audit_final/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/hover_views/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/pregrasp_views/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/retreat-1791766328883156699/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/step-2-1791765599118813614/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/step-2-1791765982421277528/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/step-2-1791766017740207009/mask_comparison/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/step-2-1791766017740207009/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    },
+    {
+      "path": "experiments/molmo_er_grasp/run08_level/transverse_pad_audit/report.json",
+      "reason": "dispatch_attempted is not explicitly true"
+    }
+  ],
+  "gif_frame_duration_ms": 1800,
+  "gif": "experiments/molmo_er_grasp/run08_level/execution_checkpoints/checkpoints.gif",
+  "contact_sheet": "experiments/molmo_er_grasp/run08_level/execution_checkpoints/contact_sheet.jpg",
+  "publication": {
+    "contact_sheet_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005601-er-execution-4500f4ea.jpg",
+    "gif_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005601-er-execution-4500f4ea.gif",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005601-er-execution-4500f4ea.json"
+  }
+}

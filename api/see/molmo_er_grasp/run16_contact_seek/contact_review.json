@@ -1,0 +1,9 @@
+{
+  "source_report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run16_contact_seek/contact_trial/report.json",
+  "arrays_sha256": "a9f688cb7e82f27cd6e272b2d1d3ae9329ef153a982df8383f9f1040a3d41b87",
+  "raw_pixels": [[515.125,515.125],[518.875,515.125],[515.125,518.875],[518.875,518.875],[522.625,518.875],[515.125,522.625],[518.875,522.625],[522.625,522.625],[518.875,526.375]],
+  "reviewed_views": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run16_contact_seek/contact_review_views2/report.json",
+  "classification": "operator_authorized_target_contact",
+  "reason": "All nine exact archived blockers project onto the pink flask cap or its boundary in the inspected enlarged RGB. Target contact is explicitly permitted by labowner. Fresh side/overhead stationary images agree with the archived scene. No unrelated obstacle removed; retain all native guards and re-audit full articulated tool against every remaining point.",
+  "reviewer": "labowner task agent"
+}

@@ -1,0 +1,9 @@
+{
+  "reviewed_at": "2026-10-12",
+  "image": "comparison.png",
+  "finding": "Both overlays select the same visible pink cap and exclude transparent neck/body. The new mask is slightly contracted at the lower/left edge rather than selecting another object.",
+  "numeric": "IoU 0.872690; centroid shift 0.5634 pixels; new area 436 versus reviewed 476; 97.477% of new pixels lie inside reviewed mask; symmetric boundary p95 2.236 pixels.",
+  "original_score_preserved": 0.7840279340744019,
+  "acceptance_changed": false,
+  "limitation": "Supports same-cap semantic identity on these saved images, not exact whole-cap boundaries, absolute 3D accuracy or physical stationarity. No additional capture, segmentation, threshold change or dispatch is performed."
+}

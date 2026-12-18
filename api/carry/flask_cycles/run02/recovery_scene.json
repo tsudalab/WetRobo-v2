@@ -1,0 +1,8 @@
+{
+  "source_report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/recovery_descent/report.json",
+  "arrays_sha256": "db02a196b5931f9b305e6fb001e56df6afe58546979009e807663de4d43b9350",
+  "raw_pixels": [[511.375, 560.125]],
+  "reviewed_views": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/recovery_low/report.json",
+  "classification": "Visually reviewed exposed support pixel next to transparent flask neck; no independent obstacle visible. Operator-authorized tabletop/target contact, native load guards retained.",
+  "evidence": "http://100.64.0.1:8090/analysis/labowner/recovery_descent-all-path-blockers.png"
+}

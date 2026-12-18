@@ -1,0 +1,25 @@
+{
+ "created_s": 1797342911.062432,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1797342911.062434,
+ "updated_by": "labowner",
+ "name": "reviewed_stage_flask_unload",
+ "what": "Supervised open-side stage unload with unload_phase.py, reviewedPhase, wrist and fixed-camera inspection and stage_reach.py per-arm table projection.",
+ "results": "Arm2 closed on the pink cap at 37.5 mm, raised the jaw 20.2 mm before lateral exit, carried at 37.4 mm, opened to 65.6 mm on support and parked. Head and phone5 verified the broad face down. Centre radii from the two base axes were estimated as 237 and 428 mm. Both within the 60–450 mm model ring for 30 mm fingertip height.",
+ "verdict": "One supervised success. Use wrist imagery near the cap and preserve lift height on withdrawal. No automatic replay, cap turning, or tested empty retrace.",
+ "setup": "Use current accepted camera per arm, existing local table frame, wrist camera and reviewed grasp adapter. Read microscope/microscope_to_table/SKILL.md.",
+ "tags": [
+  "255",
+  "259",
+  "carry",
+  "grasp",
+  "microscope"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-12-15",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/microscope/microscope_to_table/unload_1215/method_source",
+ "code_skipped": [],
+ "code_shared": {}
+}

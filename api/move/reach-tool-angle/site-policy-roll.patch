@@ -1,0 +1,66 @@
+diff --git a/hub/clearance.py b/hub/clearance.py
+index 31c92b93..1cee2f26 100644
+--- a/hub/clearance.py
++++ b/hub/clearance.py
+@@ -248,7 +248,7 @@ def skipped_check(camera: str | None = None, arm=None, targets=()) -> dict:
+             bool(np.all(np.asarray(b, float) >= arm.wmin) and np.all(np.asarray(b, float) <= arm.wmax))
+         ok &= inside
+         segments.append({"segment": k, "to_m": None if b is None else np.asarray(b, float).round(4).tolist(),
+-                         "min_clearance_m": float("inf"), "closest_obstacle_m": None,
++                         "min_clearance_m": None, "closest_obstacle_m": None,
+                          "inside_workspace": inside, "ok": inside})
+     return {"ok": ok, "skipped": "path_check is off for this site (registry/site.json)",
+             "segments": segments, "camera": camera, "frame_unix_s": None,
+diff --git a/hub/tool_roll.py b/hub/tool_roll.py
+index 7b4b76f5..231c98db 100644
+--- a/hub/tool_roll.py
++++ b/hub/tool_roll.py
+@@ -195,6 +195,21 @@ def _nearest_surface_pair(world, cloud, tree):
+     return float(distance[obstacle]),int(nearest[obstacle]),int(indices[obstacle])
+ 
+ 
++def scene_age_s(sweep):
++    """Collision-frame age, or zero when the current site explicitly skips it.
++
++    A skipped check has no camera timestamp. Do not invent one or subtract None.
++    Enabling collision checks again invalidates a previously skipped receipt.
++    """
++    from hub import clearance
++    if sweep.get('skipped') and not clearance.path_check_enabled():
++        return 0.
++    timestamp = sweep.get('frame_unix_s')
++    if timestamp is None or not np.isfinite(timestamp):
++        raise RuntimeError('Missing measured roll scene timestamp')
++    return time.time()-timestamp
++
++
+ def _sweep(arm, qs, ratio, camera, margin_m, ignore, allow_table_contact, table_point):
+     from scipy.spatial import cKDTree
+     from hub import clearance, vision
+@@ -356,7 +371,7 @@ def _run_tool_roll(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+         _refuse('Mounted-tool rotational sweep refused before motion', plan)
+     if allow_table_contact and getattr(arm, '_contact_load_guard', None) is None:
+         _refuse('Roll with support contact requires active arm.tabletop_contact phase', plan)
+-    scene_age = time.time()-plan['sweep']['frame_unix_s']
++    scene_age = scene_age_s(plan['sweep'])
+     if not np.isfinite(scene_age) or not 0 <= scene_age <= 15:
+         _refuse('Roll scene aged beyond 15 seconds during planning; no dispatch', plan)
+     q0 = np.array(plan['start_q_rad']); target = np.array(plan['target_q_rad'])
+@@ -414,7 +429,7 @@ def _run_tool_roll(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+                           'future_q_rad':[q.tolist() for q in future]})
+         if not sweep['ok']:
+             fail('fresh_rotational_sweep_refused','Fresh correction/remaining-path geometry refused; no next segment')
+-        age=time.time()-sweep['frame_unix_s']
++        age=scene_age_s(sweep)
+         if not np.isfinite(age) or not 0 <= age <= 15:
+             fail('fresh_scene_expired','Fresh roll geometry aged beyond 15 seconds; no next segment')
+         actual=_fresh_start(arm,start,plan['gripper_ratio']);active_sweep=sweep
+@@ -431,7 +446,7 @@ def _run_tool_roll(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+         held_error = float(np.max(abs(actual[:5]-q0[:5])))
+         if held_error > precision['held_joint_rad']:
+             fail('held_joint_drift','Held joints changed during tool roll')
+-        age=time.time()-active_sweep['frame_unix_s']
++        age=scene_age_s(active_sweep)
+         if not np.isfinite(age) or age < 0:
+             fail('invalid_scene_timestamp','Invalid roll scene timestamp')
+         # Refresh before aging over the bound, including ordinary underreach

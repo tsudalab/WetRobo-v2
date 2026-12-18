@@ -1,0 +1,14 @@
+--- a/rollout/right_joint_motion.py
++++ b/rollout/right_joint_motion.py
+@@ -149,6 +149,11 @@
+         if not np.isfinite(duration_s) or duration_s <= 0 or not 0 < rate_hz <= 30:
+             raise ValueError('Invalid duration or rate')
+         start = vector(self.rpc.get_right_joint_positions())
++        self.record(phase="segment_preflight", expected_start=expected_start.tolist(),
++                    measured_start=start.tolist(), target=target.tolist(),
++                    max_segment_rad=float(np.max(np.abs(target-start))),
++                    segment_limit_rad=MAX_JOINT_SEGMENT_RAD,
++                    start_error_rad=float(np.max(np.abs(start-expected_start))))
+         if np.max(np.abs(start-expected_start)) > START_ERROR_RAD:
+             raise RuntimeError('Start-pose guard failed')
+         if np.max(np.abs(target-start)) > MAX_JOINT_SEGMENT_RAD + 1e-9:

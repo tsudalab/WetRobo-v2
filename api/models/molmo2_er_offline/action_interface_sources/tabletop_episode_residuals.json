@@ -1,0 +1,485 @@
+{
+  "source": {
+    "dataset": "allenai/MolmoAct2-MolmoAct-Dataset-Tabletop",
+    "revision": "fe932b71549b3f01fc5b89ef8be452ca8f51de68",
+    "file": "data/chunk-000/file-000.parquet",
+    "size": 43035713,
+    "lfs_sha256": "a21d35a12e6e0e0f186033e9144b9d29fc6d3becea3c507c70446ee5f64917ae"
+  },
+  "source_url": "https://huggingface.co/datasets/allenai/MolmoAct2-MolmoAct-Dataset-Tabletop/resolve/fe932b71549b3f01fc5b89ef8be452ca8f51de68/data/chunk-000/file-000.parquet",
+  "episode": 0,
+  "frames": 156,
+  "compared_transitions": 155,
+  "timestamp_interval_min_max": [
+    0.04999971389770508,
+    0.05000019073486328
+  ],
+  "selected_parquet_row_groups": [
+    0
+  ],
+  "total_parquet_row_groups": 1,
+  "range_reads": [
+    {
+      "start": 42970177,
+      "end_exclusive": 43035713,
+      "bytes": 65536
+    },
+    {
+      "start": 40753321,
+      "end_exclusive": 40778640,
+      "bytes": 25319
+    },
+    {
+      "start": 4,
+      "end_exclusive": 13676638,
+      "bytes": 13676634
+    },
+    {
+      "start": 13676638,
+      "end_exclusive": 27353272,
+      "bytes": 13676634
+    },
+    {
+      "start": 27353272,
+      "end_exclusive": 40579080,
+      "bytes": 13225808
+    },
+    {
+      "start": 40579080,
+      "end_exclusive": 40665998,
+      "bytes": 86918
+    },
+    {
+      "start": 40665998,
+      "end_exclusive": 40753321,
+      "bytes": 87323
+    },
+    {
+      "start": 40753321,
+      "end_exclusive": 40778640,
+      "bytes": 25319
+    },
+    {
+      "start": 40778640,
+      "end_exclusive": 43027953,
+      "bytes": 2249313
+    }
+  ],
+  "bytes_read": 43118804,
+  "extracted_episode_sha256": "9644d1106b97243a4391ab926d042cf1d0371cbb743f9b1bca12e8d93ab0073a",
+  "state_component_min": [
+    0.40794795751571655,
+    0.008619939908385277,
+    0.4322652816772461,
+    -3.1278042793273926,
+    -0.5776216983795166,
+    -0.7858532071113586,
+    -0.012908294796943665
+  ],
+  "state_component_max": [
+    0.7619131803512573,
+    0.29161715507507324,
+    0.6377583146095276,
+    -2.810046672821045,
+    -0.08440765738487244,
+    -0.2830776870250702,
+    -0.012752391397953033
+  ],
+  "translation_total_excursion": [
+    0.35396522283554077,
+    0.28299721516668797,
+    0.2054930329322815
+  ],
+  "residuals": {
+    "absolute_action_vs_current_state": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 1092
+    },
+    "forward_fixed_coordinate_translation": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 465
+    },
+    "backward_fixed_coordinate_translation": {
+      "rmse": 0.0011987487744401259,
+      "max_abs": 0.004270315170288086,
+      "median_l2": 0.0013865951880165602,
+      "components": 465
+    },
+    "forward_translation_velocity": {
+      "rmse": 0.08894356867388094,
+      "max_abs": 0.3340180965302875,
+      "median_l2": 0.13139271060331598,
+      "components": 465
+    },
+    "forward_wrapped_component_rotation_difference": {
+      "rmse": 5.5516373044375694e-08,
+      "max_abs": 2.174347173422575e-07,
+      "median_l2": 7.498310901465505e-08,
+      "components": 465
+    },
+    "forward_unwrapped_component_rotation_difference": {
+      "rmse": 5.5516373044375694e-08,
+      "max_abs": 2.174347173422575e-07,
+      "median_l2": 7.498310901465505e-08,
+      "components": 465
+    }
+  },
+  "alternative_rotation_conventions": {
+    "xyz": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.007203812977156449,
+        "max_abs": 0.02227723551669513,
+        "median_l2": 0.010554747364408344,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.01265898013183094,
+        "max_abs": 0.046389021431062716,
+        "median_l2": 0.017228076128613243,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.0035321648370557055,
+        "max_abs": 0.01462752619118228,
+        "median_l2": 0.004948140598452942,
+        "components": 465
+      }
+    },
+    "XYZ": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.006159547072901234,
+        "max_abs": 0.02218220689676276,
+        "median_l2": 0.008643492160954154,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.0032837644169547552,
+        "max_abs": 0.011841362763201552,
+        "median_l2": 0.00477099528866432,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.01263562241458268,
+        "max_abs": 0.048325815759011403,
+        "median_l2": 0.017218619718180752,
+        "components": 465
+      }
+    },
+    "xzy": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.006901999398369537,
+        "max_abs": 0.02181401094404608,
+        "median_l2": 0.009579971914825748,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.01263562241458268,
+        "max_abs": 0.048325815759011403,
+        "median_l2": 0.017218619718180752,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.0032837644169547544,
+        "max_abs": 0.01184136276320155,
+        "median_l2": 0.00477099528866432,
+        "components": 465
+      }
+    },
+    "XZY": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.006521461117026249,
+        "max_abs": 0.021478952463438707,
+        "median_l2": 0.009482786652205243,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.0035321648370557055,
+        "max_abs": 0.01462752619118228,
+        "median_l2": 0.004948140598452942,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.01265898013183094,
+        "max_abs": 0.046389021431062716,
+        "median_l2": 0.017228076128613243,
+        "components": 465
+      }
+    },
+    "yxz": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.00836096772675973,
+        "max_abs": 0.03694239908138082,
+        "median_l2": 0.011064974206472051,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.01263562241458268,
+        "max_abs": 0.048325815759011403,
+        "median_l2": 0.017218619718180752,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.0032837644169547552,
+        "max_abs": 0.011841362763201552,
+        "median_l2": 0.00477099528866432,
+        "components": 465
+      }
+    },
+    "YXZ": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.008394918806921768,
+        "max_abs": 0.030318486103169364,
+        "median_l2": 0.012710614259533529,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.003532164837055706,
+        "max_abs": 0.01462752619118228,
+        "median_l2": 0.004948140598452942,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.012658980131830944,
+        "max_abs": 0.046389021431062716,
+        "median_l2": 0.017228076128613243,
+        "components": 465
+      }
+    },
+    "yzx": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.008565595773799357,
+        "max_abs": 0.03592996415576701,
+        "median_l2": 0.011730559885918567,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.012658980131830944,
+        "max_abs": 0.046389021431062716,
+        "median_l2": 0.017228076128613243,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.0035321648370557055,
+        "max_abs": 0.01462752619118228,
+        "median_l2": 0.004948140598452942,
+        "components": 465
+      }
+    },
+    "YZX": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.008180129372222854,
+        "max_abs": 0.031869998920786846,
+        "median_l2": 0.011884732413528108,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.003283764416954756,
+        "max_abs": 0.01184136276320155,
+        "median_l2": 0.00477099528866432,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.012635622414582682,
+        "max_abs": 0.048325815759011403,
+        "median_l2": 0.017218619718180752,
+        "components": 465
+      }
+    },
+    "zxy": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.007424677637522245,
+        "max_abs": 0.031017241225898204,
+        "median_l2": 0.010371985874491434,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.012658980131830946,
+        "max_abs": 0.046389021431062716,
+        "median_l2": 0.017228076128613243,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.003532164837055706,
+        "max_abs": 0.01462752619118228,
+        "median_l2": 0.004948140598452942,
+        "components": 465
+      }
+    },
+    "ZXY": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.007906821506451335,
+        "max_abs": 0.034855147996010374,
+        "median_l2": 0.010464675572707784,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.0032837644169547552,
+        "max_abs": 0.01184136276320155,
+        "median_l2": 0.00477099528866432,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.012635622414582682,
+        "max_abs": 0.048325815759011403,
+        "median_l2": 0.017218619718180752,
+        "components": 465
+      }
+    },
+    "zyx": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.007058964938392837,
+        "max_abs": 0.031019321849223205,
+        "median_l2": 0.009463870663884072,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.01263562241458268,
+        "max_abs": 0.048325815759011403,
+        "median_l2": 0.017218619718180752,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.0032837644169547544,
+        "max_abs": 0.01184136276320155,
+        "median_l2": 0.00477099528866432,
+        "components": 465
+      }
+    },
+    "ZYX": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.008208902089524878,
+        "max_abs": 0.036084010786519405,
+        "median_l2": 0.010986828375676987,
+        "components": 465
+      },
+      "relative_rotation_local_euler": {
+        "rmse": 0.003532164837055707,
+        "max_abs": 0.01462752619118228,
+        "median_l2": 0.004948140598452942,
+        "components": 465
+      },
+      "relative_rotation_global_euler": {
+        "rmse": 0.012658980131830944,
+        "max_abs": 0.046389021431062716,
+        "median_l2": 0.017228076128613243,
+        "components": 465
+      }
+    },
+    "rotvec": {
+      "translation_in_current_tool_frame": {
+        "rmse": 0.006642802273471666,
+        "max_abs": 0.02068047172758984,
+        "median_l2": 0.008930153195912817,
+        "components": 465
+      },
+      "relative_rotation_local_rotvec": {
+        "rmse": 0.007689556867871494,
+        "max_abs": 0.027003138409655816,
+        "median_l2": 0.010412332821756472,
+        "components": 465
+      },
+      "relative_rotation_global_rotvec": {
+        "rmse": 0.007689556341506415,
+        "max_abs": 0.03020070865021706,
+        "median_l2": 0.010412393886039492,
+        "components": 465
+      }
+    }
+  },
+  "gripper_threshold_residuals": {
+    "current_threshold_0.1_inverted_False": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 155
+    },
+    "current_threshold_0.1_inverted_True": {
+      "rmse": 1.0,
+      "max_abs": 1.0,
+      "median_l2": 1.0,
+      "components": 155
+    },
+    "current_threshold_0.5_inverted_False": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 155
+    },
+    "current_threshold_0.5_inverted_True": {
+      "rmse": 1.0,
+      "max_abs": 1.0,
+      "median_l2": 1.0,
+      "components": 155
+    },
+    "current_threshold_0.9_inverted_False": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 155
+    },
+    "current_threshold_0.9_inverted_True": {
+      "rmse": 1.0,
+      "max_abs": 1.0,
+      "median_l2": 1.0,
+      "components": 155
+    },
+    "next_threshold_0.1_inverted_False": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 155
+    },
+    "next_threshold_0.1_inverted_True": {
+      "rmse": 1.0,
+      "max_abs": 1.0,
+      "median_l2": 1.0,
+      "components": 155
+    },
+    "next_threshold_0.5_inverted_False": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 155
+    },
+    "next_threshold_0.5_inverted_True": {
+      "rmse": 1.0,
+      "max_abs": 1.0,
+      "median_l2": 1.0,
+      "components": 155
+    },
+    "next_threshold_0.9_inverted_False": {
+      "rmse": 0.0,
+      "max_abs": 0.0,
+      "median_l2": 0.0,
+      "components": 155
+    },
+    "next_threshold_0.9_inverted_True": {
+      "rmse": 1.0,
+      "max_abs": 1.0,
+      "median_l2": 1.0,
+      "components": 155
+    }
+  },
+  "gripper_action_unique": [
+    0.0
+  ],
+  "interpretation": {
+    "translation": "Episode zero exactly matches forward differences of the source state XYZ; it is not velocity or local-tool displacement under the tested pose interpretations.",
+    "rotation": "Delta rotation matches forward component differences to float32 numerical error, but no independent orientation measurements identify Euler sequence or physical orientation semantics.",
+    "gripper": "All episode-zero gripper actions are zero; no open/close transition permits polarity identification.",
+    "length_units": "The equality identifies common state/action units, not their metric meaning. Multiplying both state and action by the same scale preserves these residual comparisons."
+  },
+  "limitations": [
+    "The source file has one row group: approximately 43.1 MB were read despite filtering analysis and extracted data to episode zero",
+    "One episode, not a complete source-dataset contract",
+    "Matching same-coordinate differences does not identify physical frame axes, origin or TCP",
+    "Componentwise angle differences cannot determine Euler order without independent orientation measurements",
+    "Numeric arrays alone cannot prove metric length units or open/closed polarity",
+    "TCP offsets cancel for translation only when orientation is held constant",
+    "No measured Piper state was supplied or any robot action executed"
+  ]
+}

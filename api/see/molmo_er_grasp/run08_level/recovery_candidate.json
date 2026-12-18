@@ -1,0 +1,123 @@
+{
+  "kind": "explicit_fresh_target_recovery_not_new_ER_output",
+  "observation_sha256": "4263dad8a42745a4f7b89772249b8d57ed60338b24bd301b084375b539a7a860",
+  "motion_candidate": true,
+  "hardware_actions": false,
+  "dispatch_eligible": false,
+  "prior_ER_candidate": {
+    "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run07_cap/recovery_candidate.json",
+    "sha256": "1e16b88991c20f9c2f1756b44db81d5e743ecdf9c3b78e73f09f835991146c88"
+  },
+  "empty_close_report": {
+    "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run07_cap/close-1791764541749774687/report.json",
+    "sha256": "40fcf78ae4c4ac9a987b377872f00e76f615d7a83afa9c05d73105f1131695fe"
+  },
+  "fixed_fresh_cap_mean_m": [
+    0.39118840897077645,
+    -0.005739571765570828,
+    0.594287452685323
+  ],
+  "cap_height_hypothesis_m": 0.015,
+  "jaw_true_up_offset_m": 0.006,
+  "requested_tool_axis": [
+    0.0,
+    -0.7071067811865476,
+    -0.7071067811865476
+  ],
+  "reason": "Relocalized after empty closure. Explicit recovery with 6 mm true-up jaw offset and requested tool direction, under permitted table contact and live load guards.",
+  "waypoints": [
+    {
+      "model_waypoint": {
+        "step": 0,
+        "phase": "start",
+        "not_model_prediction": true
+      },
+      "execution_step": 0,
+      "robot_jaw_xyz_m": [
+        0.3628,
+        0.0235,
+        0.6354
+      ],
+      "raw_pixel_uv": [
+        488.96497790682236,
+        483.4014213667666
+      ],
+      "upright_pixel_xy": [
+        475.5985786332334,
+        488.96497790682236
+      ],
+      "metric_point_source": "explicit_fresh_target_recovery_start"
+    },
+    {
+      "model_waypoint": {
+        "step": 1,
+        "phase": "approach",
+        "not_model_prediction": true
+      },
+      "execution_step": 1,
+      "robot_jaw_xyz_m": [
+        0.39118840897077645,
+        0.029615767293756555,
+        0.6296427917446504
+      ],
+      "raw_pixel_uv": [
+        488.593427156051,
+        506.5707866340759
+      ],
+      "upright_pixel_xy": [
+        452.4292133659241,
+        488.593427156051
+      ],
+      "metric_point_source": "explicit_fresh_target_recovery_approach"
+    },
+    {
+      "model_waypoint": {
+        "step": 2,
+        "phase": "grasp",
+        "not_model_prediction": true
+      },
+      "execution_step": 2,
+      "robot_jaw_xyz_m": [
+        0.39118840897077645,
+        -0.001496931078451542,
+        0.5985300933724423
+      ],
+      "raw_pixel_uv": [
+        524.8244808106083,
+        498.2993595756094
+      ],
+      "upright_pixel_xy": [
+        460.7006404243906,
+        524.8244808106083
+      ],
+      "metric_point_source": "explicit_fresh_target_recovery_grasp"
+    },
+    {
+      "model_waypoint": {
+        "step": 3,
+        "phase": "lift",
+        "not_model_prediction": true
+      },
+      "execution_step": 3,
+      "robot_jaw_xyz_m": [
+        0.39118840897077645,
+        0.03385840798087584,
+        0.6338854324317698
+      ],
+      "raw_pixel_uv": [
+        483.586900224929,
+        507.71375980625726
+      ],
+      "upright_pixel_xy": [
+        451.28624019374274,
+        483.586900224929
+      ],
+      "metric_point_source": "explicit_fresh_target_recovery_lift"
+    }
+  ],
+  "limitations": [
+    "Not a new ER prediction.",
+    "Height remains a prior; cap depth is mixed with table.",
+    "Table proximity alone is not a veto; live load/kinematic checks required."
+  ]
+}

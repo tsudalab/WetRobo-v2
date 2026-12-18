@@ -1,0 +1,40 @@
+{
+  "stamp": 1797355692.8882444,
+  "wait_s": 0.22951102256774902,
+  "cw": 0,
+  "shape": [
+    480,
+    640,
+    3
+  ],
+  "intr": {
+    "fx": 391.9679870605469,
+    "fy": 391.44677734375,
+    "cx": 321.16693115234375,
+    "cy": 237.48287963867188,
+    "rgb_size": [
+      640,
+      480
+    ],
+    "depth_size": [
+      640,
+      480
+    ],
+    "depth_to_rgb_scale": [
+      1.0,
+      1.0
+    ],
+    "distortion": {
+      "model": "distortion.inverse_brown_conrady",
+      "coeffs": [
+        -0.05143548920750618,
+        0.05416562035679817,
+        -0.000965323590207845,
+        -0.0007799503509886563,
+        -0.01757803000509739
+      ]
+    },
+    "frame": "camera (x right, y down, z forward, metres); depth aligned to colour"
+  },
+  "T": null
+}

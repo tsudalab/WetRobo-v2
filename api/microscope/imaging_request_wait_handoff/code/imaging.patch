@@ -1,0 +1,86 @@
+diff --git a/hub/imaging.py b/hub/imaging.py
+index 46626526..17ed8d65 100644
+--- a/hub/imaging.py
++++ b/hub/imaging.py
+@@ -67,9 +67,11 @@ def done(sample: str = "", by: str = "pc") -> dict:
+     now = time.time()
+     state = status()
+     if state.get("state") == "waiting":
+-        state.update(state="done", done_s=now, done_by=by, waited_s=round(now - state["requested_s"], 3))
+         if sample and state.get("sample") and sample != state["sample"]:
+             state["sample_mismatch"] = sample
++        else:
++            state.pop("sample_mismatch", None)
++            state.update(state="done", done_s=now, done_by=by, waited_s=round(now - state["requested_s"], 3))
+     else:
+         state = {**state, "state": state.get("state", "idle"), "late_done_s": now, "late_done_by": by}
+     _write(state)
+@@ -87,6 +89,12 @@ def wait_done(timeout_s: float = 600.0, request_id: str | None = None) -> dict:
+         if rid and state.get("id") != rid:
+             return {"done": False, "reason": "a newer request replaced this one", "request": rid}
+         if state.get("state") == "done":
++            # Older running PC/monitor processes may still write the former
++            # done+sample_mismatch representation. It is not this sample's done.
++            if state.get("sample_mismatch"):
++                return {"done": False, "request": rid,
++                        "reason": "completion named a different sample",
++                        "sample_mismatch": state["sample_mismatch"]}
+             return {"done": True, "request": rid, "sample": state.get("sample"),
+                     "waited_s": state.get("waited_s"), "by": state.get("done_by")}
+         if state.get("state") != "waiting":
+@@ -97,6 +105,31 @@ def wait_done(timeout_s: float = 600.0, request_id: str | None = None) -> dict:
+         time.sleep(POLL_S)
+ 
+ 
++def request_and_wait(sample: str = "", by: str = "", timeout_s: float = 600.0,
++                     request_id: str | None = None) -> dict:
++    """Request imaging once and wait, or resume waiting for an explicit request.
++
++    Reuse audit2026-10-28: find_api found imaging, flask-cycles and the microscope
++    commissioning skill; none composed this request-ID-bound handoff. Call the
++    existing request/wait_done APIs. No motion, pose, camera transform or local
++    copy of the signal protocol. A timeout is unfinished imaging, not permission
++    to retrieve a sample. Persist the returned request ID before resuming.
++    Tested with isolated state files only; no physical imaging-cycle claim.
++    """
++    requested_now = request_id is None
++    observed = request(sample, by=by) if requested_now else status()
++    rid = observed['id'] if requested_now else request_id
++    record = observed if observed.get('id') == rid else {'id': rid, 'sample': sample}
++    if (observed.get('id') == rid and sample and observed.get('sample')
++            and sample != observed['sample']):
++        waited = {'done': False, 'request': rid,
++                  'reason': 'sample does not match the imaging request'}
++    else:
++        waited = wait_done(timeout_s=timeout_s, request_id=rid)
++    return {'done': waited['done'], 'requested_now': requested_now,
++            'request': record, 'wait': waited}
++
++
+ def auto(after_s: float, loops: int | None = None) -> None:
+     """Stand-in for an imaging PC: every request is done after_s seconds after it was made."""
+     n = 0
+@@ -110,9 +143,10 @@ def auto(after_s: float, loops: int | None = None) -> None:
+ 
+ def main() -> int:
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    parser.add_argument("command", nargs="?", choices=["done", "request", "status", "wait"], default="status")
++    parser.add_argument("command", nargs="?", choices=["done", "request", "status", "wait", "request-wait"], default="status")
+     parser.add_argument("--sample", default="")
+     parser.add_argument("--timeout", type=float, default=600.0)
++    parser.add_argument("--request-id", help="Resume this request without issuing another imaging request")
+     parser.add_argument("--auto-after", type=float, default=None)
+     args = parser.parse_args()
+     if args.auto_after is not None:
+@@ -124,7 +158,10 @@ def main() -> int:
+     elif args.command == "request":
+         out = request(args.sample, by=os.environ.get("USER", ""))
+     elif args.command == "wait":
+-        out = wait_done(args.timeout)
++        out = wait_done(args.timeout, request_id=args.request_id)
++    elif args.command == "request-wait":
++        out = request_and_wait(args.sample, by=os.environ.get("USER", ""),
++                               timeout_s=args.timeout, request_id=args.request_id)
+     else:
+         out = status()
+     print(json.dumps(out, ensure_ascii=False, indent=1))

@@ -1,0 +1,5 @@
+{
+ "what": "the lab's smoke task: from the working pose raise the end-effector 50 mm, hold 2 s, come back, release",
+ "task_dir": "api/tasks/proven/zero_and_lift",
+ "needs": "the arm's table free; nothing within 10 cm above the arm's working pose"
+}

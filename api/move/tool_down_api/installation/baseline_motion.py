@@ -1,0 +1,573 @@
+"""The one motion surface agents are meant to use: say where, not how.
+
+Writing joint targets and gains by hand is how a lab of agents wastes its arms.
+Everything an agent should need is here, in displacements and poses, with the
+parts that bite already handled:
+
+* **IK that refuses to jump branches.** Asking for +25 mm once returned a solution
+  25 cm away in joint space — correct kinematics, wrong arm. A solution whose
+  joint change is out of proportion to the Cartesian move is rejected, with the
+  joint-space alternative named in the message.
+* **Segments the arm can actually track.** A command larger than ~0.15 rad per
+  joint is split and chained from measured feedback.
+* **Undershoot, corrected.** This arm reaches 30–100% of a commanded step
+  depending on direction and size, so every move measures the residual and
+  re-commands it until it is inside the tolerance the caller asked for.
+* **The deadband, respected.** Below roughly 20 mrad or 10 mm nothing moves at
+  all; such a request is reported as such instead of looking like a fault.
+* **Guards untouched.** Torque limits, tracking stops, workspace clamp and
+  keep-outs are the kit's, and this module never relaxes them.
+
+    from hub.motion import Arm
+    arm = Arm("arm1")                       # lease is presented automatically
+    arm.go_zero()                           # known start, before anything else
+    arm.move_by(dz=0.05)                    # metres, in the robot frame
+    arm.grip(1.0)                           # 0 closed, 1 open
+    print(arm.state())
+"""
+from __future__ import annotations
+
+import contextlib
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from hub import armclient, registry  # noqa: E402
+
+HOLD_KP, HOLD_KD = np.full(6, 2.5), np.full(6, 0.2)
+MOTION_KP = np.array([7.0, 8.0, 8.0, 8.0, 9.0, 8.0])
+MOTION_KD = np.array([0.4, 0.4, 0.4, 0.3, 0.3, 0.3])
+TOOL_AXIS_TOLERANCE_DEG = 2.0
+STOPS_RAD = 0.1                          # how far short of 0 the stops hold the arm
+SITE_IN_LINK6 = (0.0, -1.57, 0.0)        # the MJCF *_arm_ee site, on link6
+MAX_SEGMENT_RAD = 0.14   # the kit refuses anything above 0.15; stay clear of the edge
+DEADBAND_RAD = 0.02
+STICTION_RAD = 0.004     # a segment that moves no joint more than this did not move: static friction
+SEGMENT_RATE_RAD_S = 0.10  # pace of a joint-space segment; 0.14 rad in 1.4 s, not 4 s
+DEADBAND_M = 0.010
+# A Cartesian move should cost joint motion of the same order. Well above this and
+# the solver has walked to a different arm configuration.
+BRANCH_JUMP_RAD_PER_METRE = 40.0
+
+
+class MotionRefused(RuntimeError):
+    """The request was understood and declined, with the reason in the message.
+
+    Every refusal is also recorded for the lab: a pitfall one member keeps hitting
+    is one the next member should be told about before they hit it too.
+    """
+
+    def __init__(self, message: str = ""):
+        super().__init__(message)
+        from hub import identity, lessons
+        lessons.record(identity.current_member(), "motion refused", message)
+
+
+class Arm:
+    def __init__(self, name: str, token: str | None = None, host: str = "localhost"):
+        self.name = name
+        self.profile = {a["name"]: a for a in registry.arms()}[name]
+        self.side = self.profile.get("side", "right")
+        self.rpc = armclient.connect(name, token=token, host=host)
+        checkout = self.profile["checkout"]
+        if checkout not in sys.path:
+            sys.path.insert(0, checkout)
+        from robot.arm.ik_solver import SingleArmIK
+        mjcf = str(Path(checkout) / "robot/cone-e-description/robot-welded-base-and-lift.mjcf")
+        self.ik = SingleArmIK(mjcf, solver_dt=0.01,
+                              joint_names=[f"left_arm_joint{i}" for i in range(1, 7)],
+                              ee_frame="left_arm_ee")
+        self.ik.init(self.q())
+        limits = self.profile.get("limits", {})
+        self.torque_limit = np.asarray(limits.get("torque_Nm", [4, 4, 4, 3, 3, 5]), float)
+        self.wmin = np.asarray(limits.get("workspace_min_m", [-9, -9, -9]), float)
+        self.wmax = np.asarray(limits.get("workspace_max_m", [9, 9, 9]), float)
+
+    # ---- reading -------------------------------------------------------
+    def q(self) -> np.ndarray:
+        """Measured joint angles, radians, six of them."""
+        return np.asarray(getattr(self.rpc, f"get_{self.side}_joint_positions")(), float)
+
+    def torque(self) -> np.ndarray:
+        """Measured joint torques, N m; the guard stops a move when these exceed the limits."""
+        return np.asarray(getattr(self.rpc, f"get_{self.side}_joint_torque")(), float)
+
+    def ee(self) -> np.ndarray:
+        """Flange position in the robot frame, metres (the jaw point is 121 mm further along tool_axis)."""
+        pose = getattr(self.rpc, f"get_{self.side}_ee_pose")()
+        return np.asarray(pose.translation(), float)
+
+    def gripper(self) -> float:
+        """Opening ratio, 0 closed to 1 open; empty-closed reads about 0.0014."""
+        return float(getattr(self.rpc, f"get_{self.side}_gripper_exact")())
+
+    def fk(self, q) -> np.ndarray:
+        """Flange position for a joint vector, without moving."""
+        self.ik.update_configuration(np.asarray(q, float))
+        return np.asarray(self.ik.forward_kinematics().translation(), float)
+
+    def state(self) -> dict:
+        """One reading of everything: joints, flange, gripper, torque."""
+        q, torque, ee = self.q(), self.torque(), self.ee()
+        return {"arm": self.name, "q_rad": [round(v, 5) for v in q.tolist()],
+                "ee_xyz_m": [round(v, 4) for v in ee.tolist()],
+                "gripper_ratio": round(self.gripper(), 4),
+                "torque_Nm": [round(v, 3) for v in torque.tolist()],
+                "torque_headroom_Nm": round(float(np.min(self.torque_limit - np.abs(torque))), 3),
+                "inside_workspace": bool(np.all(ee >= self.wmin) and np.all(ee <= self.wmax))}
+
+    # ---- learned reach ---------------------------------------------------
+    def _gain(self, axis: int, positive: bool) -> float:
+        """What fraction of a commanded step this direction actually delivers."""
+        table = self._learned().get("achieved_fraction") or self.profile.get("achieved_fraction", {})
+        return float(table.get(f"{'+' if positive else '-'}{'xyz'[axis]}", 1.0))
+
+    def _learned_path(self) -> Path:
+        return ROOT / "state" / "learned" / f"{self.name}.json"
+
+    def _learned(self) -> dict:
+        try:
+            return json.loads(self._learned_path().read_text())
+        except (OSError, ValueError):
+            return {}
+
+    def _learn(self, commanded: np.ndarray, achieved: np.ndarray) -> None:
+        """Update the direction table so the next first pass lands closer.
+
+        The arm reaches between 91% and 99% of a commanded step depending on
+        direction; measuring that once and aiming past it beats discovering it
+        again on every move.
+        """
+        table = dict(self._learned().get("achieved_fraction")
+                     or self.profile.get("achieved_fraction", {}))
+        for axis in range(3):
+            if abs(commanded[axis]) < 0.005:
+                continue
+            key = f"{'+' if commanded[axis] > 0 else '-'}{'xyz'[axis]}"
+            observed = float(np.clip(achieved[axis] / commanded[axis], 0.5, 1.2))
+            table[key] = round(0.7 * table.get(key, observed) + 0.3 * observed, 4)
+        # Shared measurement, written to state/ where every member may write, not
+        # into the arm's committed profile.
+        path = self._learned_path()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"achieved_fraction": table,
+                                   "updated_s": time.time()}, indent=2) + "\n")
+        os.replace(tmp, path)
+
+    # ---- the guarded primitive ----------------------------------------
+    @contextlib.contextmanager
+    def tabletop_contact(self, phase):
+        """Monitor arm-load rises during an explicitly authorized contact phase.
+
+        Use check_path(..., allow_table_contact=True) separately for the measured
+        support surface. This changes no absolute torque or tracking guard.
+        """
+        if phase not in ('approach', 'align', 'descend', 'close', 'open', 'retreat'):
+            raise ValueError('Unknown tabletop contact phase')
+        if getattr(self, '_contact_load_guard', None) is not None:
+            raise RuntimeError('Nested contact phases are not supported')
+        from hub.contact_load import LoadRiseGuard
+        guard = LoadRiseGuard(self.profile, phase)
+        self._contact_load_guard = guard
+        try:
+            yield guard
+        finally:
+            self._contact_load_guard = None
+
+    @contextlib.contextmanager
+    def _in_checkout(self):
+        """The kit resolves src/configs/safety.json against the working directory."""
+        previous = os.getcwd()
+        os.chdir(self.profile["checkout"])
+        try:
+            yield
+        finally:
+            os.chdir(previous)
+
+    def _wait_still(self, tolerance_rad: float = 0.0008, timeout_s: float = 6.0) -> bool:
+        """Let the arm finish settling before the next segment measures its start.
+
+        The executor rejects a segment whose start pose moves while it takes its
+        baseline, and after a segment this arm is still creeping by a millirad or
+        two. Waiting is the difference between a clean chain of segments and a
+        spurious fault every other move.
+        """
+        deadline = time.monotonic() + timeout_s
+        anchor = self.q()
+        stable_since = time.monotonic()
+        while time.monotonic() < deadline:
+            time.sleep(0.25)
+            current = self.q()
+            now = time.monotonic()
+            if float(np.max(np.abs(current - anchor))) >= tolerance_rad:
+                anchor = current
+                stable_since = now
+            elif now - stable_since >= 1.0:
+                return True
+        return False
+
+    def _stream(self, target_q: np.ndarray, duration_s: float) -> dict:
+        """One segment, through the kit's guarded executor."""
+        from rollout.right_joint_motion import RightJointMotion
+        load_guard = getattr(self, '_contact_load_guard', None)
+        if load_guard is not None:
+            from hub.contact_load import monitored_executor
+            RightJointMotion = monitored_executor(RightJointMotion, load_guard)
+        settled = self._wait_still()
+        if not settled:
+            raise MotionRefused('Arm did not remain still for the baseline; no segment dispatched')
+        for attempt in range(3):
+            log = ROOT / "state" / "motion" / f"{self.name}-{time.time():.3f}"
+            start = self.q()
+            try:
+                with self._in_checkout():
+                    RightJointMotion(self.rpc, self._fk_pose, log).execute(
+                        start, target_q, duration_s=duration_s, rate_hz=30.0,
+                        motion_kp=MOTION_KP)
+                return {"log": str(log), "settled_first": settled, "attempt": attempt}
+            except RuntimeError as exc:
+                transient = ("Start pose moved" in str(exc)
+                             or "Start-pose guard" in str(exc))
+                if not (transient and attempt < 2):
+                    if not (getattr(self, "_expect_stall", False) and "No tracking response" in str(exc)):
+                        from hub import identity, lessons
+                        lessons.record(identity.current_member(), "safety guard tripped",
+                                       str(exc), arm=self.name)
+                    raise
+                # The arm is still creeping. Wait for two consecutive still reads
+                # rather than one, which is what makes the next baseline hold.
+                if not self._wait_still(tolerance_rad=0.0008, timeout_s=10.0):
+                    raise MotionRefused('Arm did not settle after the start-pose rejection') from exc
+        raise RuntimeError("unreachable")
+
+    def _fk_pose(self, q):
+        self.ik.update_configuration(np.asarray(q, float))
+        return self.ik.forward_kinematics()
+
+    def move_joints_to(self, target_q, duration_s: float = 4.0) -> dict:
+        """Joint space, chained in trackable segments from measured feedback.
+
+        A segment is paced by its size (SEGMENT_RATE_RAD_S), so a long joint-space
+        move does not crawl at the pace of its last millimetre. The loop stops when
+        two consecutive segments move no joint more than STICTION_RAD: static
+        friction has the last few milliradians and re-commanding them 24 times
+        (170 s for a 15 mm descent, 7 min for a hover on 2026-10-16) buys nothing.
+        """
+        target_q = np.asarray(target_q, float)
+        segments, attempted, stuck = [], 0, 0
+        while attempted < 24:
+            q = self.q()
+            remaining = target_q - q
+            if float(np.max(np.abs(remaining))) < 1e-3:
+                break
+            step = np.clip(remaining, -MAX_SEGMENT_RAD, MAX_SEGMENT_RAD)
+            if float(np.max(np.abs(step))) < DEADBAND_RAD and segments:
+                break                      # the rest is inside the deadband
+            seconds = float(np.clip(np.max(np.abs(step)) / SEGMENT_RATE_RAD_S, 1.0, duration_s))
+            self._stream(q + step, seconds)
+            achieved = self.q() - q
+            segments.append({"commanded_rad": [round(v, 5) for v in step.tolist()],
+                             "achieved_rad": [round(v, 5) for v in achieved.tolist()],
+                             "seconds": round(seconds, 2)})
+            attempted += 1
+            stuck = stuck + 1 if float(np.max(np.abs(achieved))) < STICTION_RAD else 0
+            if stuck >= 2:
+                break                      # static friction holds the rest; it is within tolerance of use
+        final = self.q()
+        return {"segments": len(segments), "detail": segments,
+                "residual_rad": [round(v, 5) for v in (target_q - final).tolist()],
+                "q_rad": [round(v, 5) for v in final.tolist()]}
+
+    def plan_contact_descent(self, max_descent_m, camera, **options):
+        """Preview a bounded contact search; no actuator commands."""
+        from hub.contact_seek import plan_contact_descent
+        return plan_contact_descent(self, max_descent_m, camera, **options)
+
+    def descend_until_contact(self, max_descent_m, camera, **options):
+        """Stop at a load-change candidate; does not certify table contact."""
+        from hub.contact_seek import descend_until_contact
+        return descend_until_contact(self, max_descent_m, camera, **options)
+
+    def plan_tool_roll(self, angle_deg, camera, **options):
+        """Check a mounted-z roll without movement; requires driven joint 6."""
+        from hub.tool_roll import plan_tool_roll
+        return plan_tool_roll(self, angle_deg, camera, **options)
+
+    def roll_tool(self, angle_deg, camera, **options):
+        """Roll while preserving jaw position through the guarded public adapter."""
+        from hub.tool_roll import roll_tool
+        return roll_tool(self, angle_deg, camera, **options)
+
+    def move_to(self, xyz, tolerance_m: float = 0.0015, passes: int = 5,
+                duration_s: float | None = None, tool_axis=None) -> dict:
+        """Move the end-effector to xyz (robot frame); see _move_to.
+
+        `tool_axis`: the robot-frame direction the gripper should point (its tool
+        axis), e.g. straight down for a top grasp; None keeps the orientation as is.
+        Rotation about the tool axis is joint 6's, which is not driven here, so only
+        the pointing direction is commanded.
+        """
+        try:
+            return self._move_to(xyz, tolerance_m=tolerance_m, passes=passes, duration_s=duration_s,
+                                 tool_axis=tool_axis)
+        except Exception as exc:                        # noqa: BLE001 - recorded, then re-raised
+            self._lease_lost(exc)
+            raise
+
+    def tool_axis(self) -> np.ndarray:
+        """Where the gripper points now, in the robot frame."""
+        from scipy.spatial.transform import Rotation
+        pose = getattr(self.rpc, f"get_{self.side}_ee_pose")()
+        site = np.asarray(pose.rotation().as_matrix())
+        return site @ Rotation.from_euler("xyz", SITE_IN_LINK6).as_matrix().T[:, 2]
+
+    def _rotation_pointing(self, axis) -> np.ndarray:
+        """A site rotation whose tool axis is `axis`, turned as little as possible from now."""
+        from scipy.spatial.transform import Rotation
+        axis = np.asarray(axis, float)
+        axis /= np.linalg.norm(axis)
+        current = self.tool_axis()
+        cross = np.cross(current, axis)
+        angle = float(np.arctan2(np.linalg.norm(cross), np.dot(current, axis)))
+        if angle < 1e-6:
+            return np.asarray(getattr(self.rpc, f"get_{self.side}_ee_pose")().rotation().as_matrix())
+        turn = Rotation.from_rotvec(cross / np.linalg.norm(cross) * angle).as_matrix()
+        return turn @ np.asarray(getattr(self.rpc, f"get_{self.side}_ee_pose")().rotation().as_matrix())
+
+    def _move_to(self, xyz, tolerance_m: float = 0.0015, passes: int = 5,
+                duration_s: float | None = None, tool_axis=None) -> dict:
+        """Put the end-effector at `xyz` (robot frame, metres), pointing along tool_axis if given."""
+        goal = np.asarray(xyz, float)
+        wanted_axis = None if tool_axis is None else np.asarray(tool_axis, float) / np.linalg.norm(tool_axis)
+        if np.any(goal < self.wmin) or np.any(goal > self.wmax):
+            raise MotionRefused(
+                f"{goal.tolist()} is outside the workspace box "
+                f"{self.wmin.tolist()}..{self.wmax.tolist()}")
+        history = []
+        for attempt in range(passes):
+            start_q, start_ee = self.q(), self.ee()
+            delta = goal - start_ee
+            distance = float(np.linalg.norm(delta))
+            turn = 0.0 if wanted_axis is None else float(np.degrees(np.arccos(
+                np.clip(np.dot(self.tool_axis(), wanted_axis), -1, 1))))
+            if distance < tolerance_m and turn < TOOL_AXIS_TOLERANCE_DEG:
+                break
+            if distance < DEADBAND_M and attempt == 0 and turn < TOOL_AXIS_TOLERANCE_DEG:
+                raise MotionRefused(
+                    f"{distance * 1000:.1f} mm is inside this arm's measured deadband "
+                    f"({DEADBAND_M * 1000:.0f} mm); it will not move. Ask for a larger "
+                    f"move, or approach the point from further away.")
+            import mink
+            pose = getattr(self.rpc, f"get_{self.side}_ee_pose")()
+            # Aim past the goal by the shortfall this direction is known to have,
+            # so the first pass lands close instead of systematically short.
+            compensated = start_ee + np.array([
+                delta[i] / max(self._gain(i, delta[i] >= 0), 0.6) for i in range(3)])
+            compensated = np.clip(compensated, self.wmin, self.wmax)
+            rotation = pose.rotation() if wanted_axis is None else \
+                mink.SO3.from_matrix(self._rotation_pointing(wanted_axis))
+            target = mink.SE3.from_rotation_and_translation(rotation, compensated)
+            self.ik.update_configuration(start_q)
+            solution, _ = self.ik.solve_ik(target, max_iter=10 if wanted_axis is None else 200)
+            solution = np.asarray(solution, float)
+            solution[5] = start_q[5]                      # joint 6 is not driven
+            joint_change = float(np.max(np.abs(solution - start_q)))
+            allowed = BRANCH_JUMP_RAD_PER_METRE * max(distance, 1e-3) + np.radians(turn) * 1.5
+            if joint_change > allowed:
+                raise MotionRefused(
+                    f"the solver answered this {distance * 1000:.0f} mm move with a "
+                    f"{joint_change:.2f} rad joint change — that is a different arm "
+                    f"configuration, not a small step. Use move_joint_by() for a "
+                    f"deliberate reconfiguration, or move in stages.")
+            seconds = duration_s if duration_s is not None else \
+                float(np.clip(1.2 + distance * 45.0, 1.5, 5.0))
+            if wanted_axis is not None:
+                seconds = max(seconds, 1.5 + turn / 15.0)
+            self.move_joints_to(solution, seconds)
+            reached = self.ee()
+            residual_mm = round(float(np.linalg.norm(goal - reached)) * 1000, 2)
+            history.append({"pass": attempt, "commanded_mm": [round(v * 1000, 1) for v in delta],
+                            "achieved_mm": [round(v * 1000, 1) for v in (reached - start_ee)],
+                            "residual_mm": residual_mm, "seconds": round(seconds, 2)})
+            if attempt == 0:
+                self._learn(delta, reached - start_ee)
+            if len(history) > 1 and history[-2]["residual_mm"] - residual_mm < 0.2 \
+                    and wanted_axis is None:
+                break        # the arm has stopped improving; chasing it only costs time
+        final = self.ee()
+        out = {"goal_m": [round(v, 4) for v in goal.tolist()],
+               "reached_m": [round(v, 4) for v in final.tolist()],
+               "residual_mm": round(float(np.linalg.norm(goal - final)) * 1000, 2),
+               "within_tolerance": bool(np.linalg.norm(goal - final) <= tolerance_m),
+               "passes": history}
+        if wanted_axis is not None:
+            axis_now = self.tool_axis()
+            out["tool_axis_wanted"] = [round(v, 3) for v in wanted_axis.tolist()]
+            out["tool_axis_reached"] = [round(v, 3) for v in axis_now.tolist()]
+            out["tool_axis_error_deg"] = round(float(np.degrees(np.arccos(
+                np.clip(np.dot(axis_now, wanted_axis), -1, 1)))), 1)
+        return out
+
+    def _lease_lost(self, exc: Exception) -> None:
+        if "does not hold the lease" in str(exc) or "lease" in str(exc).lower() and "token" in str(exc).lower():
+            from hub import identity, lessons
+            lessons.record(identity.current_member(), "lease lost mid-task",
+                           f"{type(exc).__name__}: {str(exc)[:200]}", arm=self.name)
+
+    def move_by(self, dx: float = 0.0, dy: float = 0.0, dz: float = 0.0, **kw) -> dict:
+        """Displace the end-effector by metres in the robot frame (tool_axis=... to also point it)."""
+        return self.move_to(self.ee() + np.array([dx, dy, dz], float), **kw)
+
+    def hop(self, dx: float = 0.0, dy: float = 0.0, dz: float = 0.0, lift_m: float = 0.05,
+            **kw) -> dict:
+        """Lift clear, translate, come back down: how to move sideways near a surface.
+
+        Sliding while pressing on the table drags whatever is beside the gripper along
+        (labowner, 2026-10-10, after a descent landed 10 cm beside the flask). "Up" is
+        the arm's true vertical from its profile, not +z.
+        """
+        up = np.asarray((self.profile.get("frame") or {}).get("vertical_m", [0, 0, 1]), float)
+        up /= np.linalg.norm(up)
+        start = self.ee().copy()
+        raised = self.move_to(start + up * lift_m, **kw)
+        across = self.move_to(start + up * lift_m + np.array([dx, dy, dz], float), **kw)
+        landed = self.move_to(start + np.array([dx, dy, dz], float), **kw)
+        return {"lift": raised["residual_mm"], "translate": across["residual_mm"],
+                "descend": landed["residual_mm"], "reached_m": landed["reached_m"],
+                "residual_mm": landed["residual_mm"]}
+
+    def point_tool(self, axis, **kw) -> dict:
+        """Turn the gripper to point along `axis` (robot frame) without moving the flange."""
+        return self.move_to(self.ee(), tool_axis=axis, tolerance_m=0.004, **kw)
+
+    def move_joint_by(self, joint: int, delta_rad: float, duration_s: float = 4.0) -> dict:
+        """One joint, by a signed amount. `joint` is 1-6, as the hardware numbers them."""
+        if not 1 <= joint <= 6:
+            raise MotionRefused("joints are numbered 1 to 6")
+        if abs(delta_rad) < DEADBAND_RAD:
+            raise MotionRefused(
+                f"{delta_rad:.4f} rad is inside the measured static-friction band "
+                f"({DEADBAND_RAD} rad); the joint will not move")
+        target = self.q()
+        target[joint - 1] += delta_rad
+        return self.move_joints_to(target, duration_s)
+
+    # ---- fixed poses and the gripper ------------------------------------
+    def _drive_to(self, pose: list, duration_s: float, label: str) -> dict:
+        """Move the driven joints to a recorded pose; joint 6 stays where it reads."""
+        driven = self.profile.get("driven_joints", list(range(len(pose))))
+        target = self.q().copy()
+        for index in driven:
+            target[index] = float(pose[index])
+        result = self.move_joints_to(target, duration_s)
+        reached = self.q()
+        worst = max(abs(float(pose[i]) - reached[i]) for i in driven)
+        result.update({"pose": label, "reached": bool(worst < 0.02),
+                       "worst_joint_error_rad": round(worst, 4), "driven_joints": list(driven)})
+        return result
+
+    def go_home(self, duration_s: float = 6.0) -> dict:
+        """The working pose every task starts from (home_q_rad)."""
+        home = self.profile.get("home_q_rad") or self.profile.get("zero_q_rad")
+        if home is None:
+            raise MotionRefused(f"{self.name} has no home_q_rad in its profile; measure the pose "
+                                f"you want as home and record it there before relying on it")
+        return self._drive_to(home, duration_s, "home")
+
+    def park(self, duration_s: float = 4.0) -> dict:
+        """Leave the arm at its zero: folded over the base, resting on its stops.
+
+        This is where an idle arm waits — the end of every replay trial, and the
+        pose a session finds it in. Starting work is go_zero (zero, then home).
+        """
+        return self._to_zero(duration_s)
+
+    def go_zero(self, duration_s: float = 4.0) -> dict:
+        """Reset the arm: to its own zero (every driven joint at 0), then to home.
+
+        The zero visit is what clears accumulated joint error, so starting work means
+        zero and then home — home being the working pose a task begins from. Every
+        reproducibility run starts this way, and so does every new session. An arm
+        that is finished with is left at zero (`park`).
+        """
+        at_zero = self._to_zero(duration_s)
+        time.sleep(0.5)
+        at_home = self.go_home(duration_s)
+        return {"zero": at_zero, "home": at_home, "at_home": at_home["reached"],
+                "at_zero": at_home["reached"],            # kept for callers that read the old key
+                "worst_joint_error_rad": at_home["worst_joint_error_rad"]}
+
+    def _to_zero(self, duration_s: float) -> dict:
+        zero = self.profile.get("zero_q_rad")
+        if zero is None:
+            raise MotionRefused(f"{self.name} has no zero_q_rad in its profile")
+        driven = self.profile.get("driven_joints", list(range(len(zero))))
+        # The zero is defined by the arm's mechanical stops: it comes to rest a few
+        # hundredths of a radian short of 0 and the joints stop answering commands.
+        # That stall, within STOPS_RAD of zero, is the arm arriving, not a fault.
+        self._expect_stall = True
+        try:
+            at_zero = self._drive_to(zero, duration_s, "zero")
+        except RuntimeError as exc:
+            short = max(abs(float(zero[i]) - self.q()[i]) for i in driven)
+            if "No tracking response" not in str(exc) or short > STOPS_RAD:
+                raise
+            at_zero = {"pose": "zero", "reached": True, "resting_on_stops": True,
+                       "worst_joint_error_rad": round(short, 4), "driven_joints": list(driven)}
+        finally:
+            self._expect_stall = False
+        self.hold()
+        return at_zero
+
+    def grip(self, ratio: float, settle_s: float = 1.2, *, duration_s: float | None = None) -> dict:
+        """0 closed, 1 open; optional timed aperture ramp with guarded settling.
+
+        duration_s controls the command ramp, not a guaranteed hardware travel
+        time. settle_s is the subsequent feedback observation budget.
+        """
+        if duration_s is not None:
+            from hub.gripper_motion import grip
+            return grip(self, ratio, duration_s=duration_s, settle_s=settle_s)
+        ratio = float(np.clip(ratio, 0.0, 1.0))
+        load_guard = getattr(self, '_contact_load_guard', None)
+        if load_guard is not None:
+            for _ in range(30):
+                load_guard.add_baseline(self.torque())
+                time.sleep(1 / 30)
+        q = self.q()
+        getattr(self.rpc, f"set_{self.side}_joint_target")(q, gripper_target=ratio,
+                                                           preview_time=0.3)
+        if load_guard is None:
+            time.sleep(settle_s)
+        else:
+            try:
+                deadline = time.monotonic() + settle_s
+                while time.monotonic() < deadline:
+                    load_guard.observe(self.torque())
+                    time.sleep(min(1 / 30, max(0., deadline - time.monotonic())))
+            except BaseException:
+                try:
+                    getattr(self.rpc, f"set_{self.side}_joint_target")(
+                        self.q(), gripper_target=self.gripper(), preview_time=.1)
+                finally:
+                    self.hold()
+                raise
+        measured = self.gripper()
+        empty = self.profile.get("gripper", {}).get("empty_closed_ratio", 0.0014)
+        return {"commanded": ratio, "measured": round(measured, 4),
+                "holding_something": bool(ratio < 0.2 and measured > empty + 0.05)}
+
+    def hold(self) -> dict:
+        """Hold here and drop to holding gains."""
+        q = self.q()
+        getattr(self.rpc, f"set_{self.side}_joint_target")(q, gripper_target=None,
+                                                           preview_time=0.2)
+        getattr(self.rpc, f"set_{self.side}_gain")(HOLD_KP, HOLD_KD)
+        return {"holding_at": [round(v, 5) for v in q.tolist()]}

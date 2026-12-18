@@ -1,0 +1,1188 @@
+{
+  "kind": "published_saved_diagnostic",
+  "hardware_actions": false,
+  "image_unchanged": true,
+  "source_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/hover_motion_audit/candidate2.png",
+  "source_image_sha256": "c3a7671a6d829ff2deaf362b6d73d4dbbeee82e3619ec9bd0199b2aacc60ed70",
+  "source_report_sha256": "5ce3fa69479843cb166035f8152c6a632f87b1a42a3d5cf4610d9a496c068450",
+  "source_visual_review_sha256": "03ff23c5f17fe8a2b92dc40c926f4b4715d512a9dd1cd564eac882d9c883e278",
+  "numeric_evidence": {
+    "hardware_actions": false,
+    "capture_actions": false,
+    "rotation_clockwise_deg": 90,
+    "source_images": [
+      {
+        "path": "experiments/molmo_er_grasp/run08_level/raw_0.png",
+        "sha256": "1a0fddc1e2363a5739242ae9c53740025ca5c89595e659694be7bff3746f74c2"
+      },
+      {
+        "path": "experiments/molmo_er_grasp/run08_level/raw_1.png",
+        "sha256": "d5cb0f198e2bdf24c1b060d4cca62982ee3edd3fbedaead20008c73c1a0f0121"
+      },
+      {
+        "path": "experiments/molmo_er_grasp/run08_level/hover_views/side-raw.png",
+        "sha256": "f3c3c7c0881a34617c11c0e2a835b6203ec0e47a6b76731c9c3adc613df84f14"
+      }
+    ],
+    "source_cap_centroids_raw": [
+      [
+        530.1276595744681,
+        496.92198581560285
+      ],
+      [
+        529.316504854369,
+        497.4640776699029
+      ]
+    ],
+    "source_pair_centroid_distance_px": 0.9756206016877469,
+    "after_frame_unix_s": 1791765578.8164551,
+    "roi_upright": [
+      386,
+      489,
+      506,
+      624
+    ],
+    "sam_candidates": [
+      {
+        "index": 0,
+        "positive_raw_fractions": [
+          0.735,
+          0.52
+        ],
+        "negative_raw_fractions": [
+          0.759,
+          0.54
+        ],
+        "accepted": false,
+        "error": "RuntimeError: Fresh cap point segmentation is uncertain",
+        "score": 0.81500643491745,
+        "area_pixels": 484,
+        "centroid_raw": [
+          528.5661157024794,
+          498.6136363636364
+        ],
+        "centroid_upright": [
+          460.3863636363636,
+          528.5661157024794
+        ],
+        "delta_from_source_centroid_raw": [
+          -0.7503891518896353,
+          1.1495586937334679
+        ],
+        "source_to_hover_centroid_distance_px": 1.372796077213161,
+        "all_scores": [
+          0.81500643491745,
+          0.9032875299453735,
+          0.8121477365493774
+        ],
+        "all_areas": [
+          484,
+          3020,
+          181560
+        ]
+      },
+      {
+        "index": 1,
+        "positive_raw_fractions": [
+          0.727,
+          0.518
+        ],
+        "negative_raw_fractions": [
+          0.762,
+          0.52
+        ],
+        "accepted": false,
+        "error": "RuntimeError: Fresh cap point segmentation is uncertain",
+        "score": 0.8294714093208313,
+        "area_pixels": 466,
+        "centroid_raw": [
+          528.1738197424893,
+          498.71030042918454
+        ],
+        "centroid_upright": [
+          460.28969957081546,
+          528.1738197424893
+        ],
+        "delta_from_source_centroid_raw": [
+          -1.1426851118797003,
+          1.2462227592816362
+        ],
+        "source_to_hover_centroid_distance_px": 1.690798755222826,
+        "all_scores": [
+          0.8294714093208313,
+          0.9341676235198975,
+          0.7887368202209473
+        ],
+        "all_areas": [
+          466,
+          3118,
+          181892
+        ]
+      },
+      {
+        "index": 2,
+        "positive_raw_fractions": [
+          0.733,
+          0.515
+        ],
+        "negative_raw_fractions": [
+          0.762,
+          0.52
+        ],
+        "accepted": false,
+        "error": "RuntimeError: Fresh cap point segmentation is uncertain",
+        "score": 0.8356255292892456,
+        "area_pixels": 476,
+        "centroid_raw": [
+          528.2836134453781,
+          498.7079831932773
+        ],
+        "centroid_upright": [
+          460.2920168067227,
+          528.2836134453781
+        ],
+        "delta_from_source_centroid_raw": [
+          -1.0328914089908494,
+          1.2439055233743943
+        ],
+        "source_to_hover_centroid_distance_px": 1.61683815326347,
+        "all_scores": [
+          0.8356255292892456,
+          0.9282608032226562,
+          0.800593376159668
+        ],
+        "all_areas": [
+          476,
+          3098,
+          181653
+        ]
+      },
+      {
+        "index": 3,
+        "positive_raw_fractions": [
+          0.733,
+          0.521
+        ],
+        "negative_raw_fractions": [
+          0.762,
+          0.52
+        ],
+        "accepted": false,
+        "error": "RuntimeError: Fresh cap point segmentation is uncertain",
+        "score": 0.8325260281562805,
+        "area_pixels": 484,
+        "centroid_raw": [
+          528.4958677685951,
+          498.64669421487605
+        ],
+        "centroid_upright": [
+          460.35330578512395,
+          528.4958677685951
+        ],
+        "delta_from_source_centroid_raw": [
+          -0.8206370857739103,
+          1.1826165449731434
+        ],
+        "source_to_hover_centroid_distance_px": 1.439453757156412,
+        "all_scores": [
+          0.8325260281562805,
+          0.9448614120483398,
+          0.7891479730606079
+        ],
+        "all_areas": [
+          484,
+          3106,
+          181674
+        ]
+      }
+    ],
+    "flow": [
+      {
+        "region": "cap",
+        "interval": "stationary_pair",
+        "seed_features": 16,
+        "surviving_features": 16,
+        "coherent_features": 16,
+        "coherent_seed_spread_px_xy": [
+          25.0,
+          19.0
+        ],
+        "median_flow_raw_pixels_xy": [
+          0.039276123046875,
+          0.00921630859375
+        ],
+        "old_close_occluded_body_flow_rules_pass": true,
+        "seed_points": [
+          [
+            528.0,
+            490.0
+          ],
+          [
+            523.0,
+            503.0
+          ],
+          [
+            528.0,
+            494.0
+          ],
+          [
+            533.0,
+            489.0
+          ],
+          [
+            525.0,
+            497.0
+          ],
+          [
+            519.0,
+            506.0
+          ],
+          [
+            538.0,
+            497.0
+          ],
+          [
+            519.0,
+            494.0
+          ],
+          [
+            526.0,
+            504.0
+          ],
+          [
+            519.0,
+            501.0
+          ],
+          [
+            535.0,
+            496.0
+          ],
+          [
+            524.0,
+            487.0
+          ],
+          [
+            536.0,
+            500.0
+          ],
+          [
+            537.0,
+            493.0
+          ],
+          [
+            532.0,
+            503.0
+          ],
+          [
+            544.0,
+            501.0
+          ]
+        ],
+        "tracked_points": [
+          [
+            528.293212890625,
+            490.179443359375
+          ],
+          [
+            523.115478515625,
+            502.80596923828125
+          ],
+          [
+            528.1633911132812,
+            494.2278137207031
+          ],
+          [
+            532.8951416015625,
+            489.0415344238281
+          ],
+          [
+            525.0779418945312,
+            497.04449462890625
+          ],
+          [
+            519.0618286132812,
+            505.9413146972656
+          ],
+          [
+            537.876220703125,
+            497.0107421875
+          ],
+          [
+            519.0305786132812,
+            494.010986328125
+          ],
+          [
+            526.2681884765625,
+            503.75836181640625
+          ],
+          [
+            519.0479736328125,
+            500.9530944824219
+          ],
+          [
+            534.8862915039062,
+            496.0256652832031
+          ],
+          [
+            524.0195922851562,
+            487.0076904296875
+          ],
+          [
+            535.8360595703125,
+            500.0057678222656
+          ],
+          [
+            536.9701538085938,
+            493.15789794921875
+          ],
+          [
+            532.21728515625,
+            502.8240966796875
+          ],
+          [
+            543.6961059570312,
+            500.8573913574219
+          ]
+        ],
+        "status": "primitive_correspondences_not_visibility_or_identity_proof",
+        "median_flow_upright_pixels_xy": [
+          -0.00921630859375,
+          0.039276123046875
+        ]
+      },
+      {
+        "region": "cap",
+        "interval": "source_to_hover",
+        "seed_features": 14,
+        "surviving_features": 8,
+        "coherent_features": 3,
+        "coherent_seed_spread_px_xy": [
+          8.0,
+          7.0
+        ],
+        "median_flow_raw_pixels_xy": [
+          -0.006317138671875,
+          2.865234375
+        ],
+        "old_close_occluded_body_flow_rules_pass": false,
+        "seed_points": [
+          [
+            528.0,
+            503.0
+          ],
+          [
+            536.0,
+            497.0
+          ],
+          [
+            534.0,
+            504.0
+          ]
+        ],
+        "tracked_points": [
+          [
+            527.7435302734375,
+            505.3661193847656
+          ],
+          [
+            535.9495239257812,
+            498.7853698730469
+          ],
+          [
+            534.082275390625,
+            506.2419128417969
+          ]
+        ],
+        "status": "primitive_correspondences_not_visibility_or_identity_proof",
+        "median_flow_upright_pixels_xy": [
+          -2.865234375,
+          -0.006317138671875
+        ]
+      },
+      {
+        "region": "body",
+        "interval": "stationary_pair",
+        "seed_features": 73,
+        "surviving_features": 61,
+        "coherent_features": 60,
+        "coherent_seed_spread_px_xy": [
+          53.0,
+          55.0
+        ],
+        "median_flow_raw_pixels_xy": [
+          -0.01043701171875,
+          -0.18841552734375
+        ],
+        "old_close_occluded_body_flow_rules_pass": true,
+        "seed_points": [
+          [
+            543.0,
+            538.0
+          ],
+          [
+            581.0,
+            513.0
+          ],
+          [
+            565.0,
+            512.0
+          ],
+          [
+            549.0,
+            540.0
+          ],
+          [
+            549.0,
+            544.0
+          ],
+          [
+            541.0,
+            509.0
+          ],
+          [
+            580.0,
+            517.0
+          ],
+          [
+            560.0,
+            519.0
+          ],
+          [
+            544.0,
+            543.0
+          ],
+          [
+            545.0,
+            503.0
+          ],
+          [
+            560.0,
+            553.0
+          ],
+          [
+            565.0,
+            518.0
+          ],
+          [
+            578.0,
+            511.0
+          ],
+          [
+            578.0,
+            514.0
+          ],
+          [
+            551.0,
+            521.0
+          ],
+          [
+            560.0,
+            558.0
+          ],
+          [
+            576.0,
+            531.0
+          ],
+          [
+            564.0,
+            515.0
+          ],
+          [
+            539.0,
+            504.0
+          ],
+          [
+            557.0,
+            526.0
+          ],
+          [
+            545.0,
+            507.0
+          ],
+          [
+            552.0,
+            527.0
+          ],
+          [
+            566.0,
+            536.0
+          ],
+          [
+            575.0,
+            527.0
+          ],
+          [
+            561.0,
+            550.0
+          ],
+          [
+            545.0,
+            512.0
+          ],
+          [
+            558.0,
+            512.0
+          ],
+          [
+            583.0,
+            527.0
+          ],
+          [
+            554.0,
+            553.0
+          ],
+          [
+            574.0,
+            518.0
+          ],
+          [
+            569.0,
+            538.0
+          ],
+          [
+            577.0,
+            546.0
+          ],
+          [
+            575.0,
+            552.0
+          ],
+          [
+            553.0,
+            550.0
+          ],
+          [
+            567.0,
+            505.0
+          ],
+          [
+            557.0,
+            550.0
+          ],
+          [
+            576.0,
+            508.0
+          ],
+          [
+            549.0,
+            504.0
+          ],
+          [
+            573.0,
+            543.0
+          ],
+          [
+            560.0,
+            537.0
+          ],
+          [
+            559.0,
+            523.0
+          ],
+          [
+            579.0,
+            549.0
+          ],
+          [
+            561.0,
+            504.0
+          ],
+          [
+            585.0,
+            531.0
+          ],
+          [
+            543.0,
+            529.0
+          ],
+          [
+            567.0,
+            547.0
+          ],
+          [
+            569.0,
+            522.0
+          ],
+          [
+            548.0,
+            508.0
+          ],
+          [
+            592.0,
+            552.0
+          ],
+          [
+            582.0,
+            553.0
+          ],
+          [
+            566.0,
+            523.0
+          ],
+          [
+            580.0,
+            535.0
+          ],
+          [
+            568.0,
+            542.0
+          ],
+          [
+            546.0,
+            547.0
+          ],
+          [
+            564.0,
+            548.0
+          ],
+          [
+            550.0,
+            557.0
+          ],
+          [
+            557.0,
+            505.0
+          ],
+          [
+            556.0,
+            544.0
+          ],
+          [
+            590.0,
+            535.0
+          ],
+          [
+            584.0,
+            536.0
+          ]
+        ],
+        "tracked_points": [
+          [
+            543.1232299804688,
+            537.71630859375
+          ],
+          [
+            580.5502319335938,
+            512.4806518554688
+          ],
+          [
+            564.8837280273438,
+            511.316162109375
+          ],
+          [
+            549.2208251953125,
+            539.8115844726562
+          ],
+          [
+            549.2877197265625,
+            543.8316040039062
+          ],
+          [
+            541.2022705078125,
+            509.02838134765625
+          ],
+          [
+            579.6301879882812,
+            516.760498046875
+          ],
+          [
+            560.0540161132812,
+            518.8455810546875
+          ],
+          [
+            544.2447509765625,
+            542.8179321289062
+          ],
+          [
+            544.8723754882812,
+            503.1117248535156
+          ],
+          [
+            559.4943237304688,
+            552.7767333984375
+          ],
+          [
+            565.0130615234375,
+            517.6425170898438
+          ],
+          [
+            577.5084228515625,
+            510.5829772949219
+          ],
+          [
+            577.6007080078125,
+            513.62109375
+          ],
+          [
+            551.6022338867188,
+            520.5317993164062
+          ],
+          [
+            559.0960083007812,
+            557.6387939453125
+          ],
+          [
+            575.7839965820312,
+            531.1383666992188
+          ],
+          [
+            563.9895629882812,
+            514.490234375
+          ],
+          [
+            538.8483276367188,
+            504.0859069824219
+          ],
+          [
+            557.3471069335938,
+            525.382568359375
+          ],
+          [
+            545.251953125,
+            507.06884765625
+          ],
+          [
+            552.3320922851562,
+            526.9552612304688
+          ],
+          [
+            566.6221923828125,
+            536.0462646484375
+          ],
+          [
+            574.7741088867188,
+            527.1845703125
+          ],
+          [
+            560.6616821289062,
+            549.5819702148438
+          ],
+          [
+            545.939453125,
+            511.8394470214844
+          ],
+          [
+            557.9247436523438,
+            511.2577209472656
+          ],
+          [
+            582.7243041992188,
+            527.54443359375
+          ],
+          [
+            554.20068359375,
+            552.9277954101562
+          ],
+          [
+            573.808837890625,
+            517.830078125
+          ],
+          [
+            569.2476806640625,
+            537.6726684570312
+          ],
+          [
+            577.1328735351562,
+            545.9102172851562
+          ],
+          [
+            575.3533935546875,
+            551.6770629882812
+          ],
+          [
+            553.5147094726562,
+            549.9964599609375
+          ],
+          [
+            566.9387817382812,
+            504.46502685546875
+          ],
+          [
+            556.7864990234375,
+            549.571533203125
+          ],
+          [
+            575.1055908203125,
+            507.6034851074219
+          ],
+          [
+            548.9320678710938,
+            504.2086181640625
+          ],
+          [
+            573.4022827148438,
+            543.2037353515625
+          ],
+          [
+            560.2682495117188,
+            536.8255615234375
+          ],
+          [
+            559.2044067382812,
+            522.7822875976562
+          ],
+          [
+            579.0955200195312,
+            548.1411743164062
+          ],
+          [
+            560.4419555664062,
+            503.0538635253906
+          ],
+          [
+            584.8493041992188,
+            531.1962890625
+          ],
+          [
+            543.059326171875,
+            528.9490356445312
+          ],
+          [
+            566.6756591796875,
+            546.5033569335938
+          ],
+          [
+            569.0014038085938,
+            521.8739013671875
+          ],
+          [
+            548.3051147460938,
+            508.15911865234375
+          ],
+          [
+            592.0249633789062,
+            552.021728515625
+          ],
+          [
+            581.9970703125,
+            552.13720703125
+          ],
+          [
+            565.7908935546875,
+            522.6431884765625
+          ],
+          [
+            579.9600219726562,
+            535.2929077148438
+          ],
+          [
+            567.9713745117188,
+            541.6077880859375
+          ],
+          [
+            546.4358520507812,
+            546.92041015625
+          ],
+          [
+            563.5350341796875,
+            547.6347045898438
+          ],
+          [
+            549.781982421875,
+            556.9390869140625
+          ],
+          [
+            556.4468994140625,
+            504.58966064453125
+          ],
+          [
+            556.2001342773438,
+            543.5796508789062
+          ],
+          [
+            590.7793579101562,
+            535.0828247070312
+          ],
+          [
+            583.9425048828125,
+            536.0904541015625
+          ]
+        ],
+        "status": "primitive_correspondences_not_visibility_or_identity_proof",
+        "median_flow_upright_pixels_xy": [
+          0.18841552734375,
+          -0.01043701171875
+        ]
+      },
+      {
+        "region": "body",
+        "interval": "source_to_hover",
+        "seed_features": 64,
+        "surviving_features": 9,
+        "coherent_features": 2,
+        "coherent_seed_spread_px_xy": [
+          6.0,
+          5.0
+        ],
+        "median_flow_raw_pixels_xy": [
+          0.646484375,
+          3.75152587890625
+        ],
+        "old_close_occluded_body_flow_rules_pass": false,
+        "seed_points": [
+          [
+            542.0,
+            513.0
+          ],
+          [
+            548.0,
+            508.0
+          ]
+        ],
+        "tracked_points": [
+          [
+            541.7754516601562,
+            516.7515258789062
+          ],
+          [
+            548.646484375,
+            511.6403503417969
+          ]
+        ],
+        "status": "primitive_correspondences_not_visibility_or_identity_proof",
+        "median_flow_upright_pixels_xy": [
+          -3.75152587890625,
+          0.646484375
+        ]
+      },
+      {
+        "region": "background_bench",
+        "interval": "stationary_pair",
+        "seed_features": 80,
+        "surviving_features": 28,
+        "coherent_features": 17,
+        "coherent_seed_spread_px_xy": [
+          78.0,
+          79.0
+        ],
+        "median_flow_raw_pixels_xy": [
+          0.1055908203125,
+          0.915802001953125
+        ],
+        "old_close_occluded_body_flow_rules_pass": true,
+        "seed_points": [
+          [
+            564.0,
+            368.0
+          ],
+          [
+            564.0,
+            371.0
+          ],
+          [
+            584.0,
+            423.0
+          ],
+          [
+            598.0,
+            424.0
+          ],
+          [
+            566.0,
+            360.0
+          ],
+          [
+            568.0,
+            367.0
+          ],
+          [
+            559.0,
+            431.0
+          ],
+          [
+            520.0,
+            408.0
+          ],
+          [
+            535.0,
+            407.0
+          ],
+          [
+            536.0,
+            400.0
+          ],
+          [
+            567.0,
+            352.0
+          ],
+          [
+            558.0,
+            372.0
+          ],
+          [
+            569.0,
+            363.0
+          ],
+          [
+            543.0,
+            399.0
+          ],
+          [
+            561.0,
+            375.0
+          ],
+          [
+            556.0,
+            358.0
+          ],
+          [
+            561.0,
+            422.0
+          ]
+        ],
+        "tracked_points": [
+          [
+            563.9644165039062,
+            368.8390197753906
+          ],
+          [
+            563.9429321289062,
+            371.95196533203125
+          ],
+          [
+            584.253662109375,
+            425.3832092285156
+          ],
+          [
+            598.3403930664062,
+            424.66986083984375
+          ],
+          [
+            566.1318359375,
+            360.70050048828125
+          ],
+          [
+            568.020263671875,
+            367.879638671875
+          ],
+          [
+            559.56298828125,
+            430.90789794921875
+          ],
+          [
+            520.0038452148438,
+            408.00494384765625
+          ],
+          [
+            534.9951171875,
+            407.0042724609375
+          ],
+          [
+            536.0,
+            399.9958190917969
+          ],
+          [
+            567.0072021484375,
+            352.0018615722656
+          ],
+          [
+            558.1383056640625,
+            373.2587890625
+          ],
+          [
+            568.9218139648438,
+            363.8260803222656
+          ],
+          [
+            543.0009155273438,
+            399.0046691894531
+          ],
+          [
+            561.043212890625,
+            376.79364013671875
+          ],
+          [
+            556.079345703125,
+            358.4801025390625
+          ],
+          [
+            560.896240234375,
+            422.3174743652344
+          ]
+        ],
+        "status": "primitive_correspondences_not_visibility_or_identity_proof",
+        "median_flow_upright_pixels_xy": [
+          -0.915802001953125,
+          0.1055908203125
+        ]
+      },
+      {
+        "region": "background_bench",
+        "interval": "source_to_hover",
+        "seed_features": 74,
+        "surviving_features": 1,
+        "coherent_features": 1,
+        "coherent_seed_spread_px_xy": [
+          0.0,
+          0.0
+        ],
+        "median_flow_raw_pixels_xy": [
+          79.995849609375,
+          96.00006103515625
+        ],
+        "old_close_occluded_body_flow_rules_pass": false,
+        "seed_points": [
+          [
+            528.0,
+            351.0
+          ]
+        ],
+        "tracked_points": [
+          [
+            607.995849609375,
+            447.00006103515625
+          ]
+        ],
+        "status": "primitive_correspondences_not_visibility_or_identity_proof",
+        "median_flow_upright_pixels_xy": [
+          -96.00006103515625,
+          79.995849609375
+        ]
+      }
+    ],
+    "limits": [
+      "No overhead pre-hover frame exists in this run, so overhead alone cannot measure before/after displacement.",
+      "SAM centroid changes can reflect visibility/mask changes; optical flow can track table seen through transparent body.",
+      "No robot-coordinate conversion, runtime motion guard or correction is produced."
+    ]
+  },
+  "visual_review": {
+    "reviewed_at": "2026-10-12",
+    "source": "run08 source raw_0/raw_1 and saved hover side RGB; 90CW from capture metadata. Saved overhead viewed at recorded 0 rotation.",
+    "capture_or_motion": false,
+    "image_review": "No conspicuous large cap/body translation or rotation is visible across the upright source and hover crops. The cap becomes less hidden as the front finger changes position. Overhead confirms a visible pink portion near the fingers but has no saved pre-hover counterpart in this run.",
+    "best_cap_mask": {
+      "candidate": 2,
+      "mask_file": "candidate2.npz",
+      "overlay": "candidate2.png",
+      "score": 0.8356255292892456,
+      "default_threshold": 0.85,
+      "default_acceptance": false,
+      "area_pixels": 476,
+      "positive_raw_fractions": [
+        0.733,
+        0.515
+      ],
+      "negative_raw_fractions": [
+        0.762,
+        0.52
+      ],
+      "centroid_upright_px": [
+        460.2920168067227,
+        528.2836134453781
+      ],
+      "visual_containment": "Mask covers the visible pink top and front and excludes the long transparent neck/body. Soft boundary pixels and the adjacent finger leave exact physical whole-cap containment unverified; this is a visual assessment, not a ground-truth mask.",
+      "source_to_hover_centroid_distance_px": 1.61683815326347,
+      "source_stationary_pair_centroid_distance_px": 0.9756206016877469
+    },
+    "bounded_prompt_audit": "Four initial candidates plus three final reviewed exclusion-point variants. None passes unchanged .85 threshold. The gripper-exclusion candidate leaks neck (729 pixels, score .791), so its centroid is not used. All original scores and masks preserved in hover_motion_audit and hover_motion_audit_final.",
+    "motion_conclusion": "Small apparent centroid change is observed, but post-hover pair repeatability is unavailable and source visibility differs. Cannot identify a physical shift beyond segmentation uncertainty or estimate rotation reliably. No evidence here of a large relocation; this is not proof of stationarity.",
+    "optical_flow_limit": "Source-to-hover cap/body matches retain only 3/2 coherent features; smooth-bench control only 1. This is insufficient for a robust rigid displacement or rotation estimate. Table seen through transparent body can contaminate tracks.",
+    "next_evidence": "If a supervising caller uses the visually reviewed mask despite heuristic score, keep explicit acceptance rationale and original score/default failure; require a fresh stationary pair rather than copying these saved points after motion. No threshold change or runtime acceptance override implemented here.",
+    "calibration_claim": "None. All reported displacements are image pixels; overhead is not used for metric conversion."
+  },
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261012-004326-saved-diagnostic-8a1aade8.png",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261012-004326-saved-diagnostic-8a1aade8.json"
+  }
+}

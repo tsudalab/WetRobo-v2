@@ -1,0 +1,7 @@
+[
+ "--hub-root","/home/user/src/google/wetrobo-hub","--arm","arm1","--camera","side",
+ "--review-camera","head","--review-camera","side","--review-camera","realsense",
+ "--run","experiments/microscope_to_table_20261027/approach830","--body-fits-opening",
+ "--continue-args","experiments/microscope_to_table_20261027/next830.json",
+ "transfer-reviewed","--options","experiments/microscope_to_table_20261027/approach830_options.json"
+]

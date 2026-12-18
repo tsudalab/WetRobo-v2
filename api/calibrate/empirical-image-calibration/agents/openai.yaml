@@ -1,0 +1,5 @@
+interface:
+  display_name: "WetRobo calibration readiness"
+  short_description: "Check calibration within robot tasks and run Python correction"
+policy:
+  allow_implicit_invocation: true

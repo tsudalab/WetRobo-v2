@@ -1,0 +1,28 @@
+{
+ "created_s": 1792871690.880518,
+ "updates": [],
+ "status": "tried",
+ "updated_s": 1792871690.880519,
+ "updated_by": "labowner",
+ "name": "grasp_from_above_reviewed_roll_direction",
+ "what": "Reuse existing TopGrasp search-before-action command and forward an optional reviewed axial-roll direction to existing HubAlignmentAdapter; no copied controller or fixed angle.",
+ "results": "79 robot-free tests passed. Actual675 requested+70deg, achieved+2.715deg and native torque5.252Nm stopped roll; marked stalled. Actual676 runtime negative candidate-66.394deg achieved-65.782deg, residual0.612deg, native9.659s. Both returned search, verdicts and images in receipt.json. Body face remains misaligned; no descent, closure or transfer.",
+ "verdict": "Direction forwarding works; physical grasp and ten-second transfer unproven. No promotion. Use integrated search flag without an additional standalone search each attempt.",
+ "setup": "Commit ebbfc16b. Entry skills/grasp-from-above/scripts/grasp_from_above.py --find-api-query QUERY --face-auto-roll --face-roll-direction {-1,1}; runtime camera, arm and target selections.",
+ "tags": [
+  "alignment",
+  "composition",
+  "find_api",
+  "grasp"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-25",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/grasp-from-above",
+ "code_skipped": [],
+ "code_shared": {
+  "grasp_from_above_reviewed_pointing_tolerance": 1,
+  "grasp_from_above": 4,
+  "triangulate_and_top_grasp": 2
+ }
+}

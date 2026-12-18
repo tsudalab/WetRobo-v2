@@ -1,0 +1,16 @@
+{
+ "created_s": 1792280680.2765589,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792280680.2765598,
+ "updated_by": "review, from labowner",
+ "name": "Point the gripper downward",
+ "what": "Orient the tool downward at its current flange position using the robot's own vertical direction and existing motion guards.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "Arm.point_down",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-18",
+ "has_code": false
+}

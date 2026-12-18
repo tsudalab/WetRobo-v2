@@ -1,0 +1,19 @@
+{
+  "events": [
+    {
+      "unix_s": 1791869036.1151426,
+      "arm": "arm1",
+      "kind": "renew",
+      "holder": "labowner",
+      "detail": ""
+    },
+    {
+      "unix_s": 1791867886.9779332,
+      "arm": "arm1",
+      "kind": "acquire",
+      "holder": "labowner",
+      "detail": "Fresh-localized flask grasp, approximately 50 mm placement and regrasp optimization; supervised warm start"
+    }
+  ],
+  "stop_events": []
+}

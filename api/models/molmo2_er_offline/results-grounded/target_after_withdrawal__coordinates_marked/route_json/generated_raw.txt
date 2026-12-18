@@ -1,0 +1,5 @@
+{
+  "status": "insufficient_visibility",
+  "waypoints": [],
+  "reason": "The transparent cell culture flask is not clearly visible in the image. The provided A and B markers are not related to the flask, and there are no other identifiable objects that could indicate the flask's location. Without a clear view of the flask, it is impossible to propose a route for picking it up."
+}<|im_end|>

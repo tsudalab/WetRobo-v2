@@ -1,0 +1,103 @@
+[
+  {
+    "match": 0.885,
+    "sam_score": 0.939,
+    "box_rgb_xyxy": [
+      481,
+      383,
+      537,
+      448
+    ],
+    "measurement": {
+      "mask_depth_pixels": 184,
+      "valid_fraction": 1.0,
+      "frame": "camera",
+      "centroid_m": [
+        0.1571,
+        -0.0872,
+        0.8694
+      ],
+      "extent_m": [
+        0.0338,
+        0.0667,
+        0.114
+      ],
+      "height_above_table_m": 0.0004,
+      "table_under_mask_centre_m": [
+        0.1549,
+        -0.089,
+        0.873
+      ],
+      "see_through": true,
+      "note": "the depth inside this mask lies on the table — the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+    },
+    "checks": {},
+    "accepted": true
+  },
+  {
+    "match": 0.793,
+    "sam_score": 0.947,
+    "box_rgb_xyxy": [
+      158,
+      188,
+      193,
+      211
+    ],
+    "measurement": {
+      "mask_depth_pixels": 51,
+      "valid_fraction": 1.0,
+      "frame": "camera",
+      "centroid_m": [
+        -0.3634,
+        -0.5204,
+        1.3281
+      ],
+      "extent_m": [
+        0.0492,
+        0.0521,
+        0.0576
+      ],
+      "height_above_table_m": 0.3315,
+      "table_under_mask_centre_m": [
+        -2.6153,
+        -3.7433,
+        9.5029
+      ]
+    },
+    "checks": {},
+    "accepted": false
+  },
+  {
+    "match": 0.739,
+    "sam_score": 0.944,
+    "box_rgb_xyxy": [
+      128,
+      26,
+      169,
+      58
+    ],
+    "measurement": {
+      "mask_depth_pixels": 85,
+      "valid_fraction": 1.0,
+      "frame": "camera",
+      "centroid_m": [
+        -0.2165,
+        -0.4259,
+        0.7036
+      ],
+      "extent_m": [
+        0.0582,
+        0.0681,
+        0.0876
+      ],
+      "height_above_table_m": 0.3416,
+      "table_under_mask_centre_m": [
+        -2.4575,
+        -4.7978,
+        7.8799
+      ]
+    },
+    "checks": {},
+    "accepted": false
+  }
+]

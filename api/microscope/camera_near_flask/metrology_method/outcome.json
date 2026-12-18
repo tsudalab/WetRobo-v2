@@ -1,0 +1,16 @@
+{
+ "status":"held_after_unresolved_object_base_measurement",
+ "task_complete":false,
+ "user_resumed":true,
+ "successful_loaded_motions":["carry2","carry8","carry9","view_carry"],
+ "microscope_placement":false,
+ "release_commanded":false,
+ "cap_down_observed":false,
+ "blocker":"Precise base geometry could not be verified. Transported source-plane and measured-face base projections disagree with actual outlines; transparent depth varies across stationary frames. A different guarded viewing pose did not yield enough foreground depth for the visible end face in five consecutive frames. Overhead camera has no fresh stream.",
+ "evidence":{"source_plane_projection":"base9.png","measured_face_projection":"view_base_projection.png","stationary_face_depth":"body_stability/summary.json","post_view_end_face":"end_face_stability/summary.json","holding_stability":"hold_check/report.json"},
+ "held_state":{"q_rad":[0.17497,1.16276,-0.86776,1.72257,0.8003,-2.02116],"ee_xyz_m":[0.2273,0.2142,0.8552],"gripper_ratio":0.5071,"moving":false,"observed_aperture_range_ratio":0.0,"observed_joint_range_rad":0.0,"observation_seconds":1.9853721722},
+ "latest_observation":"end_face_stability/frame4",
+ "lease_retained":true,
+ "resume_requirements":"Current held state is evidence, not a replay target. Obtain fresh images and own lease without reset; resolve actual object envelope/base correspondence before loaded approach or supported release. Do not home, park or open while unsupported. Existing user task authorization persists; this is a measurement blocker, not a permission request.",
+ "calibration":"Accepted native side calibration retained; no transform modifications or guard bypass. No external stop or SIGTERM recurred during successful loaded motions."
+}

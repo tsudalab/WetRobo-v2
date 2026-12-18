@@ -1,0 +1,9 @@
+{
+  "hub_root": "/home/user/src/google/wetrobo-hub",
+  "arm": "arm1",
+  "camera": "head",
+  "cameras": ["side", "head", "realsense"],
+  "duration_s": 5,
+  "tolerance_deg": 1,
+  "endpoint_review": "Empty-hand continuous commissioning accepts <=1 degree endpoint residual; actual unwrapped encoder angle is always reported. This does not relax native tracking or load stops."
+}

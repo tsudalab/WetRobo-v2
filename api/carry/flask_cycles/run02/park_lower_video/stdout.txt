@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/contact_seek/run.py", line 72, in <module>
+    main()
+  File "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/contact_seek/run.py", line 34, in main
+    arm = Arm(a.arm)
+  File "/home/user/src/google/wetrobo-hub/hub/motion.py", line 75, in __init__
+    self.rpc = armclient.connect(name, token=token, host=host)
+  File "/home/user/src/google/wetrobo-hub/hub/armclient.py", line 44, in connect
+    client._send_get("__auth__", [], {"token": token})
+  File "/home/user/src/google/wetrobo-jev/robot/rpc.py", line 180, in _send_get
+    return self._recv_result()
+  File "/home/user/src/google/wetrobo-jev/robot/rpc.py", line 212, in _recv_result
+    raise RPCException(
+robot.rpc.RPCException: <class 'PermissionError'>: that token does not hold the lease on arm1
+refused by the WetRobo hub arm proxy
+

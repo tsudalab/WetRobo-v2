@@ -1,0 +1,196 @@
+{
+  "created_s": 1791531254.7449372,
+  "measured_start": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00869,
+      1.6112,
+      -0.35903,
+      0.01676,
+      -1.17485,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.2649,
+      0.0125,
+      0.8008
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.022,
+      -0.888,
+      -0.744,
+      0.023,
+      -1.17,
+      0.031
+    ],
+    "torque_headroom_Nm": 1.83,
+    "inside_workspace": true
+  },
+  "goal_jaw_m": [
+    0.35683677159999994,
+    -0.05541434370507621,
+    0.7324243696949239
+  ],
+  "axis": [
+    -0.0,
+    -0.7071067811865476,
+    -0.7071067811865476
+  ],
+  "frozen_joints_preserved": true,
+  "envelope": {
+    "radius_m": 0.07505648287819972,
+    "z_min_m": -0.006000000189989805,
+    "z_max_m": 0.1378
+  },
+  "audit": {
+    "ok": true,
+    "margin_m": 0.02,
+    "segments": [
+      {
+        "clearance_m": 0.03828888449484298,
+        "table_clearance_m": 0.06152687560243335,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.037877363249847314,
+        "table_clearance_m": 0.03483209756384914,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.037877363249847314,
+        "table_clearance_m": 0.03483209756384914,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05746083397019577,
+        "table_clearance_m": 0.05475333054356957,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.08122308482356641,
+        "table_clearance_m": 0.07853109262799522,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.10681392742786235,
+        "table_clearance_m": 0.10570010038855127,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09392129568379233,
+        "table_clearance_m": 0.1357287104755548,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09298900471964254,
+        "table_clearance_m": 0.13739234389223498,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0937009007375143,
+        "table_clearance_m": 0.11313616947276331,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09507355577048894,
+        "table_clearance_m": 0.09237948176736932,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.07850087543293743,
+        "table_clearance_m": 0.07552844694437452,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.06609908018709901,
+        "table_clearance_m": 0.0629128045683853,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05689157557504274,
+        "table_clearance_m": 0.054779414222303945,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0527440039360995,
+        "table_clearance_m": 0.051287421487686294,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05250705770251419,
+        "table_clearance_m": 0.05114966902856803,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05377959439331377,
+        "table_clearance_m": 0.05250512665473181,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0590690410705216,
+        "table_clearance_m": 0.058408430442823976,
+        "inside_workspace": true,
+        "ok": true
+      }
+    ]
+  },
+  "hub_check": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3028,
+          -0.0032,
+          0.7848
+        ],
+        "min_clearance_m": 0.0703,
+        "closest_obstacle_m": [
+          0.2109,
+          0.0081,
+          0.8743
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "target_q_preview": [
+    0.0039466749616281415,
+    1.8517497904157127,
+    -1.331437955637198,
+    1.1232892654180882e-05,
+    1.1382514903992407,
+    -1.079416275024414
+  ],
+  "next_q_preview": [
+    0.0039466749616281415,
+    1.7512006902694703,
+    -0.49903167724609376,
+    1.123289265417965e-05,
+    -1.0348509407043456,
+    -1.079416275024414
+  ],
+  "motion_ready": true,
+  "executed": false
+}

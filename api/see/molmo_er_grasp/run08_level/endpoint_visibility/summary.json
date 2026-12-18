@@ -1,0 +1,76 @@
+{
+  "feasible_indices": [
+    41,
+    65,
+    53,
+    56,
+    38
+  ],
+  "rejection_counts_among_unique_valid_poses": {
+    "closing_axis_tilt": 41,
+    "height_envelope_axial_center_margin": 16,
+    "open_finger_height": 28
+  },
+  "shortlist_or_nearest_failures": [
+    {
+      "index": 41,
+      "offset_mm": 6.0,
+      "level_deg": 1.6652873255314902,
+      "lowest_mm": 3.208472197592064,
+      "worst_occluded_fraction": 0.7378640776699029,
+      "lowest_housing_mm": 74.49376138504499,
+      "lateral_envelope_margin_mm": 10.936258213530197,
+      "axial_center_envelope_margin_mm": 4.343012764171853,
+      "view_angle_deg": 28.297003810375923,
+      "reasons": []
+    },
+    {
+      "index": 65,
+      "offset_mm": 6.0,
+      "level_deg": 0.00010247743709879092,
+      "lowest_mm": 5.619620508260465,
+      "worst_occluded_fraction": 0.7825242718446602,
+      "lowest_housing_mm": 78.3953562654072,
+      "lateral_envelope_margin_mm": 10.827232760954724,
+      "axial_center_envelope_margin_mm": 4.316477615700315,
+      "view_angle_deg": 27.05605227837452,
+      "reasons": []
+    },
+    {
+      "index": 53,
+      "offset_mm": 6.0,
+      "level_deg": 0.8992291012391019,
+      "lowest_mm": 4.3233951896106655,
+      "worst_occluded_fraction": 0.7980582524271844,
+      "lowest_housing_mm": 76.4719388440796,
+      "lateral_envelope_margin_mm": 11.029828569144914,
+      "axial_center_envelope_margin_mm": 4.008102977585732,
+      "view_angle_deg": 28.07160921906733,
+      "reasons": []
+    },
+    {
+      "index": 56,
+      "offset_mm": 6.0,
+      "level_deg": 0.7035386855283692,
+      "lowest_mm": 3.6863820722568597,
+      "worst_occluded_fraction": 0.8019417475728156,
+      "lowest_housing_mm": 76.01112473357361,
+      "lateral_envelope_margin_mm": 10.545325654278985,
+      "axial_center_envelope_margin_mm": 5.128586070527993,
+      "view_angle_deg": 27.55625444329942,
+      "reasons": []
+    },
+    {
+      "index": 38,
+      "offset_mm": 6.0,
+      "level_deg": 1.7171815787489273,
+      "lowest_mm": 3.117948909179648,
+      "worst_occluded_fraction": 0.8349514563106796,
+      "lowest_housing_mm": 74.3129718722193,
+      "lateral_envelope_margin_mm": 11.06302802599298,
+      "axial_center_envelope_margin_mm": 3.7275354937581393,
+      "view_angle_deg": 29.112192700742117,
+      "reasons": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "review": "Same archived capture02 reviewed in the earlier corrected microscope model. Reuse the reviewed part segmentation and two RGB stage-edge correspondences, but measure dimensions, native volume fitting and plane height again. Base, column and horizontal arm are structural hypotheses; thin plate thickness and hidden faces remain hypotheses. This is a replay input, never a new-scene default.",
+  "specialization": "microscope",
+  "object": {"name": "microscope", "label": "顕微鏡：構造を補ったモデル", "transparent": false},
+  "selection": "experiments/microscope_free_space/selection02.json",
+  "parts": "experiments/microscope_free_space/parts03.json",
+  "landmarks": "experiments/microscope_free_space/stage_landmarks01.json",
+  "landmark_part": "stage",
+  "image_sha256": {
+    "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+    "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+    "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+  }
+}

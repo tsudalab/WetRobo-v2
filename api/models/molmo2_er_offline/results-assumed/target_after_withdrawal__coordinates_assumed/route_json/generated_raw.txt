@@ -1,0 +1,11 @@
+{
+  "status": "proposed",
+  "waypoints": [
+    {"step": 0, "x": 445.71, "y": 683.56, "phase": "start"},
+    {"step": 1, "x": 450.71, "y": 680.56, "phase": "approach"},
+    {"step": 2, "x": 455.71, "y": 677.56, "phase": "approach"},
+    {"step": 3, "x": 460.42, "y": 755.56, "phase": "grasp"},
+    {"step": 4, "x": 465.42, "y": 752.56, "phase": "lift"}
+  ],
+  "reason": "This is a hypothetical 2D sketch of a proposed route. The actual feasibility of this motion in the real world cannot be verified from the provided information. The coordinates and waypoints are normalized from 0 to 1000 over the full image, with the origin at the top left. The x-axis represents the horizontal direction from left to right, and the y-axis represents the vertical direction from top to bottom. The phase labels indicate the different stages of the motion: start, approach, grasp, and lift. The intermediate approach waypoints are chosen to show a smooth transition from the starting point to the grasp point. The lift waypoint is an illustrative point to show the final position after picking up the flask cap/neck. Note that this sketch does not account for any potential obstacles, physical constraints, or the actual dimensions of the flask cap/neck in the real world."
+}<|im_end|>

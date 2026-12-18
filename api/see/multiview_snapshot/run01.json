@@ -1,0 +1,104 @@
+{
+  "kind": "stationary_multicamera_RGB_review",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      1.22812,
+      1.06315,
+      -0.32919,
+      1.16304,
+      -0.71942,
+      -1.9965
+    ],
+    "ee_xyz_m": [
+      0.1169,
+      0.1534,
+      0.7304
+    ],
+    "gripper_ratio": 0.9829,
+    "torque_Nm": [
+      -0.005,
+      -0.219,
+      -1.063,
+      -0.598,
+      -0.795,
+      0.012
+    ],
+    "torque_headroom_Nm": 2.205,
+    "inside_workspace": true
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      1.22812,
+      1.06315,
+      -0.32919,
+      1.16304,
+      -0.71942,
+      -1.9965
+    ],
+    "ee_xyz_m": [
+      0.1169,
+      0.1534,
+      0.7304
+    ],
+    "gripper_ratio": 0.9829,
+    "torque_Nm": [
+      0.009,
+      -0.203,
+      -1.067,
+      -0.593,
+      -0.797,
+      0.025
+    ],
+    "torque_headroom_Nm": 2.203,
+    "inside_workspace": true
+  },
+  "frames": [
+    {
+      "camera": "head",
+      "frame_unix_s": 1792595596.9693058,
+      "raw": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/head-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/snapshot-1792595595689549245-head.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1792595595689549245-head.png"
+    },
+    {
+      "camera": "side",
+      "frame_unix_s": 1792595596.9045014,
+      "raw": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/side-raw.png",
+      "display_rotated_cw_deg": 90,
+      "image": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/snapshot-1792595595689549245-side.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1792595595689549245-side.png"
+    },
+    {
+      "camera": "realsense",
+      "frame_unix_s": 1792595596.9036162,
+      "raw": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/realsense-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/snapshot-1792595595689549245-realsense.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1792595595689549245-realsense.png"
+    }
+  ],
+  "hardware_motion": false,
+  "unavailable_cameras": [],
+  "max_joint_change_rad": 0.0,
+  "stationary": true,
+  "timestamp_span_s": 0.0656895637512207,
+  "note": "Parallel broker reads, not hardware synchronized; endpoint pose check only.",
+  "snapshot": {
+    "image": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/snapshot.png",
+    "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1792595595689549245.png",
+    "source": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/report.json",
+    "originals": [
+      "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/head-raw.png",
+      "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/side-raw.png",
+      "/home/user/src/google/wetrobo-hub/state/analysis/labowner/snapshot-1792595595689549245/realsense-raw.png"
+    ],
+    "overview_reduced": true,
+    "regions": {},
+    "compose_s": 0.20945065887644887
+  },
+  "elapsed_s": 1.908664456102997,
+  "image_mime": "image/png"
+}

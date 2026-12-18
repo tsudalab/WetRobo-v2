@@ -1,0 +1,224 @@
+{
+  "action": "lift",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.1383,
+      1.9599,
+      -1.23726,
+      0.03163,
+      0.98693,
+      -1.04912
+    ],
+    "ee_xyz_m": [
+      0.3542,
+      0.0231,
+      0.7407
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.025,
+      -1.637,
+      -0.876,
+      0.033,
+      0.027,
+      0.035
+    ],
+    "torque_headroom_Nm": 2.363,
+    "inside_workspace": true
+  },
+  "jaw_before": {
+    "jaw_point_m": [
+      0.3476,
+      -0.0607,
+      0.6536
+    ],
+    "jaw_tip_m": [
+      0.3468,
+      -0.071,
+      0.643
+    ],
+    "tool_axis": [
+      -0.054,
+      -0.692,
+      -0.72
+    ],
+    "ee_m": [
+      0.3542,
+      0.0231,
+      0.7407
+    ]
+  },
+  "goal_m": [
+    0.3541514912430352,
+    0.05841515691645265,
+    0.7760331519745999
+  ],
+  "ik": {
+    "solved": true,
+    "position_error_m": 0.00014657616969904503,
+    "axis_error_deg": 0.026219884636887084,
+    "within_limits": true
+  },
+  "path": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3542,
+          0.0584,
+          0.776
+        ],
+        "min_clearance_m": 0.1118,
+        "closest_obstacle_m": [
+          0.4832,
+          -0.1259,
+          0.6787
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "contact_policy": "tabletop_load_guard_required",
+    "table_contact": {
+      "allowed": true,
+      "plane": {
+        "normal": [
+          -0.95375,
+          0.20463,
+          -0.22019
+        ],
+        "offset_m": 0.35903,
+        "other_surfaces": [
+          {
+            "normal": [
+              -0.03983010602184316,
+              -0.7356837034241583,
+              -0.6761531270136993
+            ],
+            "offset_m": 0.8521628219805709
+          }
+        ],
+        "distance_from_camera_m": 0.359,
+        "share_of_points": 0.251,
+        "rms_mm": 2.56,
+        "chosen_as": "the most horizontal plane (tilted 16.0 degrees)",
+        "frame": "camera"
+      },
+      "excluded_depth_pixels": 12206
+    },
+    "gripper_opening_ratio": 0.9914285714285714,
+    "frame_unix_s": 1791614781.6329267,
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "motion": {
+    "goal_m": [
+      0.3542,
+      0.0584,
+      0.776
+    ],
+    "reached_m": [
+      0.3546,
+      0.0585,
+      0.7757
+    ],
+    "residual_mm": 0.59,
+    "within_tolerance": true,
+    "passes": [
+      {
+        "pass": 0,
+        "commanded_mm": [
+          0.0,
+          35.4,
+          35.4
+        ],
+        "achieved_mm": [
+          0.5,
+          35.5,
+          35.0
+        ],
+        "residual_mm": 0.59,
+        "seconds": 3.45
+      }
+    ],
+    "tool_axis_wanted": [
+      -0.054,
+      -0.692,
+      -0.72
+    ],
+    "tool_axis_reached": [
+      -0.051,
+      -0.69,
+      -0.722
+    ],
+    "tool_axis_error_deg": 0.2
+  },
+  "vertical_achieved_m": 0.04985636941268984,
+  "lateral_achieved_m": [
+    0.00048082341624017255,
+    0.00021794796011198603,
+    -0.00021794796011198603
+  ],
+  "contact_load": {
+    "phase": "retreat",
+    "sensor": "arm_joint_torque",
+    "finger_pressure_available": false,
+    "baseline_samples": 30,
+    "baseline_abs_Nm": [
+      0.015356250316835938,
+      1.6407563187181948,
+      0.8776687156409024,
+      0.022523340121395886,
+      0.03067008145675063,
+      0.02779475920021534
+    ],
+    "rise_threshold_Nm": [
+      0.58,
+      1.08,
+      0.92,
+      0.5,
+      0.62,
+      3.5
+    ],
+    "peak_rise_Nm": [
+      0.0472499989438802,
+      0.6036186531186105,
+      0.3402000557631255,
+      0.027315540906898677,
+      0.21181523008838296,
+      0.02108567988574505
+    ],
+    "observations": 568,
+    "fault": null
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.1383,
+      1.88291,
+      -1.33612,
+      0.03163,
+      1.1593,
+      -1.04912
+    ],
+    "ee_xyz_m": [
+      0.3546,
+      0.0585,
+      0.7757
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.039,
+      -1.857,
+      -1.104,
+      0.004,
+      0.143,
+      0.018
+    ],
+    "torque_headroom_Nm": 2.143,
+    "inside_workspace": true
+  }
+}

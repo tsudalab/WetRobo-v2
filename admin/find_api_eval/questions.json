@@ -1,0 +1,522 @@
+[
+ {
+  "id": "cap1",
+  "lang": "en",
+  "query": "open the screw cap of a 50 mL tube standing in the rack",
+  "accept": [
+   "supported-cap-loop",
+   "supported_cap_loop",
+   "reviewed-cap-turn",
+   "supported-turn-cycle",
+   "cap_rotation",
+   "turn_and_review"
+  ]
+ },
+ {
+  "id": "cap2",
+  "lang": "en",
+  "query": "after letting go of the cap, turn the empty wrist back so it can grab again",
+  "accept": [
+   "reviewed_empty_wrist_reset",
+   "find_and_prepare_supported_grasp",
+   "supported-cap-loop",
+   "supported_cap_loop"
+  ]
+ },
+ {
+  "id": "cap3",
+  "lang": "en",
+  "query": "the gripper closed on air when it tried to grab the lid; recover from that",
+  "accept": [
+   "reviewed_close_empty_recovery",
+   "supported-cap-loop",
+   "supported_cap_loop",
+   "recover_empty_close"
+  ]
+ },
+ {
+  "id": "gr1",
+  "lang": "en",
+  "query": "pick up a bottle from directly above",
+  "accept": [
+   "grasp-from-above",
+   "triangulate_and_top_grasp"
+  ]
+ },
+ {
+  "id": "gr2",
+  "lang": "en",
+  "query": "before closing, check that one finger is on each side of the bottle",
+  "accept": [
+   "review-grasp-contact",
+   "finger_contact_review"
+  ]
+ },
+ {
+  "id": "gr3",
+  "lang": "en",
+  "query": "turn the gripper so its fingers line up with the flat face of the object",
+  "accept": [
+   "align-grasp-direction",
+   "inspect-grasp-alignment",
+   "grasp_alignment"
+  ]
+ },
+ {
+  "id": "gr4",
+  "lang": "en",
+  "query": "grab a flask that is lying on its side",
+  "accept": [
+   "flask-level-grasp",
+   "flask-grasp-and-lift",
+   "flask_grasp_and_lift",
+   "flask_grasp"
+  ]
+ },
+ {
+  "id": "gr5",
+  "lang": "en",
+  "query": "close the gripper slowly over a couple of seconds",
+  "accept": [
+   "timed_gripper_close",
+   "motion",
+   "gripper_motion"
+  ]
+ },
+ {
+  "id": "mv1",
+  "lang": "en",
+  "query": "point the gripper straight down",
+  "accept": [
+   "point-tool-down",
+   "tool_down_api",
+   "public_downward_tool_api",
+   "point_the_gripper_downward",
+   "move_with_the_gripper_pointing_downward",
+   "motion"
+  ]
+ },
+ {
+  "id": "mv2",
+  "lang": "en",
+  "query": "lower the arm 3 cm straight down",
+  "accept": [
+   "reviewed-vertical-move",
+   "motion",
+   "reviewed_vertical_move"
+  ]
+ },
+ {
+  "id": "mv3",
+  "lang": "en",
+  "query": "rotate the wrist by 90 degrees",
+  "accept": [
+   "reach-tool-angle",
+   "angle_target_api",
+   "measured_tool_angle_goal_api",
+   "measured_angular_goal_rotation",
+   "fast_tool_roll",
+   "maximum_tool_roll_goal",
+   "continuous_tool_roll_20261023",
+   "joint6_continuous",
+   "guarded_tool_roll",
+   "motion"
+  ]
+ },
+ {
+  "id": "mv4",
+  "lang": "en",
+  "query": "a joint ended past its limit and every move is refused now",
+  "accept": [
+   "arm_recover_joint_bounds",
+   "recover_joint_bounds"
+  ]
+ },
+ {
+  "id": "mv5",
+  "lang": "en",
+  "query": "the empty hand is too close to the microscope; back it away upward",
+  "accept": [
+   "review-empty-upward-retreat",
+   "review_empty_upward_retreat",
+   "empty-jaw-relief"
+  ]
+ },
+ {
+  "id": "ct1",
+  "lang": "en",
+  "query": "move down until the fingertips touch the table, then stop",
+  "accept": [
+   "contact-seek",
+   "contact_seek",
+   "tabletop_contact",
+   "bounded_contact_search",
+   "motion"
+  ]
+ },
+ {
+  "id": "ct2",
+  "lang": "en",
+  "query": "find the height of the table by touching it",
+  "accept": [
+   "contact-seek",
+   "contact_seek",
+   "tabletop_contact",
+   "bounded_contact_search",
+   "table"
+  ]
+ },
+ {
+  "id": "se1",
+  "lang": "en",
+  "query": "take one picture from every camera",
+  "accept": [
+   "multiview-snapshot",
+   "multiview_snapshot",
+   "snapshot_all",
+   "snapshot_report",
+   "capture"
+  ]
+ },
+ {
+  "id": "se2",
+  "lang": "en",
+  "query": "where is the tube in 3D, from two camera views",
+  "accept": [
+   "capture_and_triangulate_reviewed_point",
+   "locate",
+   "measure",
+   "saved_mount_frame_triangulation"
+  ]
+ },
+ {
+  "id": "se3",
+  "lang": "en",
+  "query": "build a 3D model of the bench and the objects on it",
+  "accept": [
+   "reconstruct-3d-scene",
+   "reviewed_open_vocabulary_object_reconstruction"
+  ]
+ },
+ {
+  "id": "se4",
+  "lang": "en",
+  "query": "wait until the room lights are on before starting",
+  "accept": [
+   "watch-task-brightness",
+   "task_region_brightness_watch",
+   "light_on"
+  ]
+ },
+ {
+  "id": "se5",
+  "lang": "en",
+  "query": "segment the object at this pixel and measure its size",
+  "accept": [
+   "locate",
+   "measure",
+   "label_object"
+  ]
+ },
+ {
+  "id": "ca1",
+  "lang": "en",
+  "query": "calibrate the side camera against arm4",
+  "accept": [
+   "calibrate_tip",
+   "calibrate",
+   "calibrate_camera",
+   "allow_calibration",
+   "empirical-image-calibration"
+  ]
+ },
+ {
+  "id": "ca2",
+  "lang": "en",
+  "query": "has the camera been moved since it was calibrated?",
+  "accept": [
+   "native_calibration_reference_and_mark_review",
+   "calibration_status",
+   "calibrate"
+  ]
+ },
+ {
+  "id": "ca3",
+  "lang": "en",
+  "query": "measure how the gripper is rotated on the wrist (its mounting angle)",
+  "accept": [
+   "calibrate_mount",
+   "actual_moving_finger_review"
+  ]
+ },
+ {
+  "id": "mi1",
+  "lang": "en",
+  "query": "put the flask on the microscope stage, take an image, and bring it back",
+  "accept": [
+   "microscope-imaging-cycle",
+   "microscope_imaging_cycle"
+  ]
+ },
+ {
+  "id": "mi2",
+  "lang": "en",
+  "query": "ask the microscope PC to take a picture and wait until it is done",
+  "accept": [
+   "microscope-imaging-cycle",
+   "microscope_imaging_cycle",
+   "imaging_request",
+   "imaging_wait_done",
+   "imaging"
+  ]
+ },
+ {
+  "id": "mi3",
+  "lang": "en",
+  "query": "check that everything is ready before carrying the flask to the microscope",
+  "accept": [
+   "camera-near-flask-preflight"
+  ]
+ },
+ {
+  "id": "cr1",
+  "lang": "en",
+  "query": "carry the bottle to the front of the table and put it down",
+  "accept": [
+   "bring-culture-bottle-front",
+   "culture_medium_bottle_front_transfer",
+   "carry-reviewed-payload"
+  ]
+ },
+ {
+  "id": "cr2",
+  "lang": "en",
+  "query": "a bottle fell over; stand it back up",
+  "accept": [
+   "right-bottle-from-reviewed-cap",
+   "reviewed_deep_cap_bottle_righting"
+  ]
+ },
+ {
+  "id": "cr3",
+  "lang": "en",
+  "query": "open the gripper only part of the way to let go",
+  "accept": [
+   "reviewed_supported_partial_release"
+  ]
+ },
+ {
+  "id": "sy1",
+  "lang": "en",
+  "query": "my script cannot connect to the arm",
+  "accept": [
+   "inspect_connection",
+   "rpc_diagnostics",
+   "public_arm_client_transport_diagnosis",
+   "arm_status"
+  ]
+ },
+ {
+  "id": "sy2",
+  "lang": "en",
+  "query": "record a video of the session",
+  "accept": [
+   "recoverable_session_recorder",
+   "recorder"
+  ]
+ },
+ {
+  "id": "sy3",
+  "lang": "en",
+  "query": "the arm did not move when commanded; find out why",
+  "accept": [
+   "motion_response_diagnostic"
+  ]
+ },
+ {
+  "id": "hb1",
+  "lang": "en",
+  "query": "who is using arm2 right now",
+  "accept": [
+   "list_arms",
+   "arm_queue",
+   "arm_status"
+  ]
+ },
+ {
+  "id": "hb2",
+  "lang": "en",
+  "query": "stop the arm immediately",
+  "accept": [
+   "stop_arm",
+   "verify-public-stop"
+  ]
+ },
+ {
+  "id": "hb3",
+  "lang": "en",
+  "query": "fold the arm back to its zero pose",
+  "accept": [
+   "motion"
+  ]
+ },
+ {
+  "id": "hb4",
+  "lang": "en",
+  "query": "make the gripper squeeze harder",
+  "accept": [
+   "motion"
+  ]
+ },
+ {
+  "id": "hk1",
+  "lang": "hook",
+  "query": "unscrew.py <strokes> \u2014 arm4 turns the cap in the loosening direction (wrist from +95 to -78 degrees), opening and\nrewinding between strokes, while arm3 holds the tube's body. Prints one line per step; stops if a grip is lost.",
+  "accept": [
+   "supported-cap-loop",
+   "supported_cap_loop",
+   "reviewed-cap-turn",
+   "supported-turn-cycle"
+  ]
+ },
+ {
+  "id": "hk2",
+  "lang": "hook",
+  "query": "record2.py <arm> <fwd list> <left list> <jaw_h list> <camera> [camera ...]      (lists: comma separated, metres)\nA calibration recording with the tool pointing STRAIGHT DOWN and the gripper closed, on a grid of jaw positions in\nthe arm's table coordinates. Pointing down, the closed fingers' end is the lowest thing the arm has in every\ncamera's picture, so it can be found without a person marking it (tipfind.py). A grid point the arm cannot reach\npointing straight down is skipped. Saves <camera>_NN.jpg/.npz and run.json like record.py; the arm ends folded.",
+  "accept": [
+   "calibrate_tip",
+   "calibrate"
+  ]
+ },
+ {
+  "id": "hk3",
+  "lang": "hook",
+  "query": "tipfind.py <run_dir> <camera> [--thr 45] [--open 7] [--tip-m 0.1358] [--drop 3,7]\nFind the closed gripper's end in every picture of a straight-down recording, without anyone marking it.",
+  "accept": [
+   "calibrate_tip",
+   "calibrate"
+  ]
+ },
+ {
+  "id": "ng1",
+  "lang": "neg",
+  "query": "count the bacterial colonies on an agar plate from a photo",
+  "accept": []
+ },
+ {
+  "id": "ng2",
+  "lang": "neg",
+  "query": "aspirate 1 mL with a pipette held in the gripper",
+  "accept": []
+ },
+ {
+  "id": "ng3",
+  "lang": "neg",
+  "query": "pour liquid from one bottle into another",
+  "accept": []
+ },
+ {
+  "id": "ng4",
+  "lang": "neg",
+  "query": "read the barcode on the tube label",
+  "accept": []
+ },
+ {
+  "id": "ng5",
+  "lang": "neg",
+  "query": "weigh the bottle on the balance",
+  "accept": []
+ },
+ {
+  "id": "ng6",
+  "lang": "neg",
+  "query": "open the incubator door",
+  "accept": []
+ },
+ {
+  "id": "rt1",
+  "lang": "rare",
+  "query": "check that the colour and depth pictures line up pixel for pixel",
+  "accept": [
+   "rgbd_correspondence",
+   "rgbd_correspondence_audit"
+  ]
+ },
+ {
+  "id": "rt2",
+  "lang": "rare",
+  "query": "draw the planned gripper path over the camera picture so I can look at it before moving",
+  "accept": [
+   "render_candidate_route",
+   "molmo_er_grasp"
+  ]
+ },
+ {
+  "id": "rt3",
+  "lang": "rare",
+  "query": "which way is the bottle's label facing, from the depth image",
+  "accept": [
+   "label_depth_plane_orientation"
+  ]
+ },
+ {
+  "id": "rt4",
+  "lang": "rare",
+  "query": "depth points that are really the robot's own fingers are blocking my planned move",
+  "accept": [
+   "reviewed_robot_self_depth"
+  ]
+ },
+ {
+  "id": "rt5",
+  "lang": "rare",
+  "query": "move along a path while keeping the jaws level",
+  "accept": [
+   "level_jaw_api",
+   "public_level_closing_path",
+   "cartesian_path"
+  ]
+ },
+ {
+  "id": "rt6",
+  "lang": "rare",
+  "query": "before letting go on the stage, check the whole bottom of the flask is inside the stage area",
+  "accept": [
+   "metric_support_envelope_review",
+   "stage_support_review"
+  ]
+ },
+ {
+  "id": "rt7",
+  "lang": "rare",
+  "query": "let go of the flask on the stage once a person confirms it is resting there",
+  "accept": [
+   "operator_confirmed_fixture_release"
+  ]
+ },
+ {
+  "id": "rt8",
+  "lang": "rare",
+  "query": "has anyone tried MolmoAct on our pictures?",
+  "accept": [
+   "molmoact",
+   "molmoact_offline"
+  ]
+ },
+ {
+  "id": "rt9",
+  "lang": "rare",
+  "query": "is the way the flask is held compatible with keeping its broad face level?",
+  "accept": [
+   "rigid_face_level_jaw_compatibility"
+  ]
+ },
+ {
+  "id": "rt10",
+  "lang": "rare",
+  "query": "find a clear way to pull the empty gripper back using all depth pictures together",
+  "accept": [
+   "empty_tool_withdrawal_union_cloud"
+  ]
+ }
+]

@@ -1,0 +1,252 @@
+{
+  "hardware_actions": false,
+  "lease_acquired": false,
+  "policy_inference": false,
+  "arm": "arm1",
+  "profile": {
+    "name": "arm1",
+    "label": "Right arm (Piper, stock gripper)",
+    "can_usb_port": "1-6:1.0",
+    "rpc_port": 8081,
+    "backend_port": 18081,
+    "checkout": "/home/user/src/google/wetrobo-jev",
+    "conda_env": "robot-test",
+    "server_args": [
+      "--right-only",
+      "--native-right-gripper",
+      "--hold-current"
+    ],
+    "side": "right",
+    "cameras": [
+      "00008101-0000000000000001",
+      "00008101-0000000000000002"
+    ],
+    "limits": {
+      "torque_Nm": [
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        5.0
+      ],
+      "torque_strikes": 3,
+      "max_segment_rad": 0.15,
+      "max_step_m": 0.04,
+      "workspace_min_m": [
+        -0.054,
+        -0.176,
+        0.549
+      ],
+      "workspace_max_m": [
+        0.589,
+        0.437,
+        1.102
+      ]
+    },
+    "home_q_rad": [
+      0.0,
+      1.58,
+      -0.58,
+      0.0,
+      -0.91,
+      2.35
+    ],
+    "home_note": "the working pose every task and replay starts from: upper arm up, forearm forward. Re-measure if the mount moves.",
+    "zero_q_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "zero_note": "the arm's own zero (every driven joint at 0: folded flat over its base, the maker's reference pose). go_zero visits it to reset accumulated joint error, then goes to home. Joint 6 is not driven and stays where it reads.",
+    "driven_joints": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "driven_joints_note": "joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads",
+    "gripper": {
+      "empty_closed_ratio": 0.0014,
+      "open_ratio": 0.99
+    },
+    "achieved_fraction": {
+      "+x": 0.987,
+      "-x": 0.9803,
+      "+y": 0.9769,
+      "-y": 0.9564,
+      "+z": 0.9931,
+      "-z": 0.9725
+    },
+    "achieved_fraction_note": "measured by hub/selftest.py on 2026-10-02; move_to aims past the goal by these fractions so the first pass lands close. Updated online after every move.",
+    "tool": {
+      "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+      "jaw_point_link6_m": [
+        0,
+        0,
+        0.121
+      ],
+      "jaw_tip_link6_m": [
+        0,
+        0,
+        0.1358
+      ],
+      "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+      "redo_when": "the gripper is replaced or a different tool is mounted",
+      "mount_rotation_deg": 42.10402277970761,
+      "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+    },
+    "frame": {
+      "vertical_m": [
+        0.0,
+        0.707,
+        0.707
+      ],
+      "note": "the kit's model mounts the arm as on a humanoid's shoulder, so the robot frame (move_to, ee(), vision.to_robot) is tilted 45 degrees: true up is this vector, not +z. 'Down' is minus this. From the joint-1 axis; the table normal measured by the side camera agrees within 0.1 degree after calibration refinement.",
+      "source": "hub/calibrate.py arm_vertical(), 2026-10-09"
+    },
+    "torque_headroom": {
+      "measured": "2026-10-09, 169 guarded segments in state/motion",
+      "normal_peak_Nm_p99": [
+        0.3,
+        2.18,
+        1.61,
+        0.63,
+        1.39,
+        1.8
+      ],
+      "limit_Nm": [
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        5.0
+      ],
+      "headroom_Nm": [
+        3.7,
+        1.82,
+        2.39,
+        2.37,
+        1.61,
+        3.2
+      ],
+      "rise_above_hold_Nm_p99": [
+        0.29,
+        0.54,
+        0.46,
+        0.25,
+        0.31,
+        1.75
+      ],
+      "torque_stops_seen": 0
+    }
+  },
+  "source_policy_state_mapping": null,
+  "before": {
+    "read_started_unix_s": 1791642301.5024965,
+    "q_rad": [
+      0.35156166553497314,
+      1.8974171876907349,
+      -1.3267120122909546,
+      0.16634732484817505,
+      0.6272713541984558,
+      -1.0496933460235596
+    ],
+    "ee_translation_robot_m": [
+      0.377622510286618,
+      0.12728452306965607,
+      0.7105568058546882
+    ],
+    "ee_rotation_matrix_robot_from_api_site": [
+      [
+        0.38774952917107086,
+        -0.8976200386158253,
+        0.20959143327660013
+      ],
+      [
+        -0.4561357846643106,
+        0.01073677098207372,
+        0.8898454178662463
+      ],
+      [
+        -0.8009934135661098,
+        -0.44063929468921076,
+        -0.40527344275132104
+      ]
+    ],
+    "gripper_ratio": 0.5014285714285714,
+    "read_finished_unix_s": 1791642301.724635
+  },
+  "images": [
+    {
+      "camera": "side",
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo2_er_offline/piper_live_20261010/side.png",
+      "timestamp_unix_s": 1791642301.6303952,
+      "age_at_read_s": 0.14885759353637695,
+      "raw_unrotated": true,
+      "size_wh": [
+        720,
+        960
+      ],
+      "sha256": "c386e689233d7f7f096d9c2f2e50481d16609737750024e17ff13081bca03ef7"
+    },
+    {
+      "camera": "overhead",
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo2_er_offline/piper_live_20261010/overhead.png",
+      "timestamp_unix_s": 1791642301.6327248,
+      "age_at_read_s": 0.16572117805480957,
+      "raw_unrotated": true,
+      "size_wh": [
+        480,
+        640
+      ],
+      "sha256": "f8c34a8495a6309558a87cfc527f2c98aeded64a16d0c033c065170fbee15ecf"
+    }
+  ],
+  "after": {
+    "read_started_unix_s": 1791642301.798819,
+    "q_rad": [
+      0.35156166553497314,
+      1.8974171876907349,
+      -1.3267120122909546,
+      0.16634732484817505,
+      0.6272713541984558,
+      -1.0496933460235596
+    ],
+    "ee_translation_robot_m": [
+      0.377622510286618,
+      0.12728452306965607,
+      0.7105568058546882
+    ],
+    "ee_rotation_matrix_robot_from_api_site": [
+      [
+        0.38774952917107086,
+        -0.8976200386158253,
+        0.20959143327660013
+      ],
+      [
+        -0.4561357846643106,
+        0.01073677098207372,
+        0.8898454178662463
+      ],
+      [
+        -0.8009934135661098,
+        -0.44063929468921076,
+        -0.40527344275132104
+      ]
+    ],
+    "gripper_ratio": 0.5014285714285714,
+    "read_finished_unix_s": 1791642301.8021698
+  },
+  "max_joint_difference_rad": 0.0,
+  "limitations": [
+    "No hardware synchronization asserted",
+    "API site reference is preserved; source-model TCP and frame mapping unresolved",
+    "This is an observation, not a demonstration or a model command"
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "frame_s": 1792307837.0405133,
+    "removed": 0,
+    "retained": 41404,
+    "background": {
+      "matched": 350,
+      "inliers": 346,
+      "inlier_fraction": 0.9885714285714285,
+      "median_residual_px": 0.055844645817279215,
+      "maximum_camera_shift_px": 0.047134184145348285,
+      "ok": true
+    },
+    "review": "experiments/camera_near_flask/run07/self3.json",
+    "overlay": "mask-0.png",
+    "created_s": 1792307839.8091316
+  },
+  {
+    "frame_s": 1792307840.8048437,
+    "removed": 0,
+    "retained": 41367,
+    "background": {
+      "matched": 349,
+      "inliers": 345,
+      "inlier_fraction": 0.9885386819484241,
+      "median_residual_px": 0.06637687946063706,
+      "maximum_camera_shift_px": 0.04016948942578645,
+      "ok": true
+    },
+    "review": "experiments/camera_near_flask/run07/self3.json",
+    "overlay": "mask-1.png",
+    "created_s": 1792307843.3009112
+  }
+]

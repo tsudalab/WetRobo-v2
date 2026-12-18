@@ -1,0 +1,166 @@
+{
+  "result": {
+    "ok": false,
+    "reasons": [
+      "intermediate_flange_outside_workspace"
+    ],
+    "kind": "nominal_articulated_geometric_prediction",
+    "robot_motion_executed": false,
+    "minimum_sample": 305,
+    "min_clearance_m": 0.14963268403858998,
+    "margin_m": 0.02,
+    "sampling_allowance_m": 0.0010085011609376573,
+    "sample_count": 1180,
+    "nearest_neighbor_query": {
+      "eps": 0,
+      "method": "exact_expanded_AABB_broad_phase",
+      "exact_duplicate_vertices_removed": true,
+      "all_unique_tool_vertices_retained": true,
+      "all_poses_retained": true
+    },
+    "nominal_segments": 9,
+    "camera": "side",
+    "frame_unix_s": 1792307993.6909955,
+    "capture_age_s": 0.21078753471374512,
+    "cloud_and_sweep_processing_s": 6.918667982099578,
+    "contact_policy": {
+      "allow_table_contact": false,
+      "ignore_labels": [
+        "labowner_camera_near_flask_cap",
+        "labowner_camera_near_flask_tag",
+        "labowner_camera_near_flask_body"
+      ]
+    },
+    "table_contact": {
+      "allowed": false,
+      "plane": null,
+      "excluded_depth_pixels": 0
+    },
+    "closest_tool_m": [
+      0.5555085073957137,
+      0.05573531231468647,
+      1.1302897693022287
+    ],
+    "closest_obstacle_m": [
+      0.7042209231714035,
+      0.052542149872415456,
+      1.1140305798892192
+    ],
+    "opening_ratio": 0.5071428571428571,
+    "limitations": [
+      "perfect joint feedback assumed; actual receding segments can differ",
+      "only first Cartesian pass covered; not a replacement for hub path/load guards",
+      "visible-cloud tool vertices only; no full-arm/self-collision or unseen surfaces",
+      "between-sample allowance is a rigid-pose endpoint estimate, not certified joint-curve bound"
+    ],
+    "evidence": {
+      "arrays_path": "/dev/shm/labowner-flask-run07/reverse4/sweep/articulated-sweep-1792308000820505038.npz",
+      "metadata_path": "/dev/shm/labowner-flask-run07/reverse4/sweep/articulated-sweep-1792308000820505038.json",
+      "animation_path": "/dev/shm/labowner-flask-run07/reverse4/sweep/articulated-sweep-1792308000820505038.gif",
+      "animation_url": "http://100.64.0.1:8090/analysis/labowner/articulated-sweep-1792308000820505038.gif",
+      "evidence_url": "http://100.64.0.1:8090/analysis/labowner/articulated-sweep-1792308000820505038.json",
+      "page_url": "http://100.64.0.1:8090/analysis/labowner"
+    }
+  },
+  "plan": {
+    "valid": true,
+    "reasons": [],
+    "start_q": [
+      -0.22113321721553802,
+      1.7586984634399414,
+      -1.449757695198059,
+      0.7500203251838684,
+      -0.5228657126426697,
+      -1.9633731842041016
+    ],
+    "predicted_q": [
+      -0.35492642295560367,
+      1.8332013463497498,
+      -2.0290952179668666,
+      -0.016121408549824356,
+      0.6646022147959578,
+      -1.9633731842041016
+    ],
+    "nominal_terminal_q": [
+      -0.35492642295560367,
+      1.8332013463497498,
+      -2.0290952179668666,
+      -0.016121408549824356,
+      0.6646022147959578,
+      -1.9633731842041016
+    ],
+    "goal": [
+      0.4069445856404861,
+      0.0888870951261091,
+      1.0878897436245731
+    ],
+    "start_m": [
+      0.4116592195907768,
+      0.06018287273670305,
+      1.0244632004902117
+    ],
+    "compensated_goal": [
+      0.4068256805808417,
+      0.08951779597574858,
+      1.0918235903950135
+    ],
+    "tool_axis": [
+      0.8660453638650375,
+      -0.4992407196852803,
+      -0.0269096922315803
+    ],
+    "residuals": {
+      "solver": {
+        "position_to_compensated_m": 2.8673014274627478e-05,
+        "position_to_goal_m": 0.003971874159673509,
+        "tool_axis_deg": 0.025779781168416258,
+        "site_rotation_deg": 44.69432984793123,
+        "flange_m": [
+          0.40680114196998945,
+          0.08951451813821834,
+          1.091809124776943
+        ]
+      },
+      "nominal_terminal": {
+        "position_to_compensated_m": 2.8673014274627478e-05,
+        "position_to_goal_m": 0.003971874159673509,
+        "tool_axis_deg": 0.025779781168416258,
+        "site_rotation_deg": 44.69432984793123,
+        "flange_m": [
+          0.40680114196998945,
+          0.08951451813821834,
+          1.091809124776943
+        ]
+      }
+    },
+    "solver_converged": true,
+    "branch_jump_rad": 1.1874679274386275,
+    "branch_allowance_rad": 3.6686391176609416,
+    "duration_s_per_segment": 4.340047805963705,
+    "nominal_segments": 9,
+    "no_op": false,
+    "opening_ratio": 0.5071428571428571,
+    "arm": "arm1",
+    "created_unix_s": 1792307990.9339414,
+    "execution_contract": "public move_to, passes=1, default duration; nominal perfect segment feedback",
+    "tool_profile": {
+      "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+      "jaw_point_link6_m": [
+        0,
+        0,
+        0.121
+      ],
+      "jaw_tip_link6_m": [
+        0,
+        0,
+        0.1358
+      ],
+      "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+      "redo_when": "the gripper is replaced or a different tool is mounted",
+      "mount_rotation_deg": 42.10402277970761,
+      "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+    },
+    "position_tolerance_m": 0.0015,
+    "axis_tolerance_deg": 2.0
+  }
+}

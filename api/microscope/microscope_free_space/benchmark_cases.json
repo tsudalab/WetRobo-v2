@@ -1,0 +1,8 @@
+[
+  {"id":"microscope","target":"The optical microscope on the table, including its stage and illumination","specialization":"microscope"},
+  {"id":"bottle","target":"The D-PBS bottle with pink liquid on the table","specialization":"generic"},
+  {"id":"cap","target":"The white screw cap on the D-PBS bottle, excluding the bottle body","specialization":"generic"},
+  {"id":"clamp","target":"The red clamp holding the robot base to the edge of the table","specialization":"generic"},
+  {"id":"tripod","target":"The black camera tripod behind the microscope, including the visible thin legs","specialization":"generic"},
+  {"id":"absent_teapot","target":"A yellow ceramic teapot with a spout and handle","specialization":"generic"}
+]

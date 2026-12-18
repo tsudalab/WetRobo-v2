@@ -1,0 +1,15 @@
+{
+  "id": "bh",
+  "tip": [
+    68,
+    -873,
+    56
+  ],
+  "seconds": 5,
+  "cams": [
+    "d405",
+    "module2",
+    "side",
+    "orbbec"
+  ]
+}

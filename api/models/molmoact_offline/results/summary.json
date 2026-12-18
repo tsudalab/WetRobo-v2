@@ -1,0 +1,27 @@
+[
+  {
+    "case_id": "pre_approach",
+    "trace_status": "unvalidated_model_proposal",
+    "generation_seconds": 9.335056785028428
+  },
+  {
+    "case_id": "occluded_before_close",
+    "trace_status": "unvalidated_model_proposal",
+    "generation_seconds": 5.014827043982223
+  },
+  {
+    "case_id": "empty_close",
+    "trace_status": "unvalidated_model_proposal",
+    "generation_seconds": 5.104147296864539
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "trace_status": "unvalidated_model_proposal",
+    "generation_seconds": 5.108124874997884
+  },
+  {
+    "case_id": "dark_uncertain_cap",
+    "trace_status": "unvalidated_model_proposal",
+    "generation_seconds": 4.9287483328953385
+  }
+]

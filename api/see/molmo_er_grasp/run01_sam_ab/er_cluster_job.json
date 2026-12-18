@@ -1,0 +1,37 @@
+{
+  "job_id": "41763",
+  "remote_workspace": "/home/user/wetrobo/labowner/molmo2-er-offline-20261010",
+  "remote_run": "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo_er_grasp/run01_sam_ab",
+  "resources": {
+    "gpu": "A100:1",
+    "cpus": 4,
+    "memory": "48G",
+    "time_limit": "00:20:00"
+  },
+  "input_validation": [
+    {
+      "case_id": "run01_sam_exact_AB",
+      "image_sha256": "dc0ab709a61ce2065467ad8eb2edee9b51070e66e13dc47204af862eb49d4c05",
+      "question_sha256": "b1e2b5edecffa41df8bfe7fa03292ff03f1c0df45f16101cf4509a775120483f"
+    }
+  ],
+  "submitted_command": [
+    "sbatch",
+    "--parsable",
+    "--job-name=molmo-er-fresh",
+    "--partition=all",
+    "--gres=gpu:A100:1",
+    "--cpus-per-task=4",
+    "--mem=48G",
+    "--time=00:20:00",
+    "--chdir=/home/user/wetrobo/labowner/molmo2-er-offline-20261010",
+    "--output=/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo_er_grasp/run01_sam_ab/er-%j.log",
+    "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo2_er_offline/cluster_fresh_variants.sh",
+    "/home/user/wetrobo/labowner/molmo2-er-offline-20261010",
+    "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo_er_grasp/run01_sam_ab/manifest.json",
+    "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo_er_grasp/run01_sam_ab/results"
+  ],
+  "robot_actions": false,
+  "collected": true,
+  "not_in_slurm_queue_at_collection": true
+}

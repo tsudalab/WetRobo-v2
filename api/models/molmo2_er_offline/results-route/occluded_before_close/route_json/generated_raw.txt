@@ -1,0 +1,5 @@
+{
+  "status": "insufficient_visibility",
+  "waypoints": [],
+  "reason": "The transparent cell culture flask is not visible in the image. The robot gripper's current position and the flask's location cannot be determined with enough clarity to propose a route."
+}<|im_end|>

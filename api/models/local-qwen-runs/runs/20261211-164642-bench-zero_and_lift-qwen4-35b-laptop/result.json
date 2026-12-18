@@ -1,0 +1,50 @@
+{
+ "run": "/home/member_d/wetrobo/local_qwen_runs/runs/20261211-164642-bench-zero_and_lift-qwen4-35b-laptop",
+ "model": "qwen4:35b-a3b",
+ "steps": 6,
+ "tool_calls": 6,
+ "scripts": 2,
+ "finished": {
+  "outcome": "success",
+  "report": "Task completed on arm1 using hub.motion.Arm with displacement commands only (no joint angles or gains set).\n\nSequence: acquired lease → arm.go_zero() (fold to zero pose, then rise to working pose) → move_by(0,0,+50 mm) → held 2 s → move_by(0,0,−50 mm) → released lease.\n\nMeasured numbers (arm frame, metres → mm):\n- Start (after go_zero): ee = [0.3055, 0.0379, 0.8274] m\n- Raise: commanded +50.0 mm in z; achieved +47.5 mm in z (Δ = [+0.4, −1.7, +47.5] mm, residual 3.0 mm after the correction pass). ee = [0.3059, 0.0362, 0.8749] m\n- Hold: ee unchanged at [0.3059, 0.0362, 0.8749] m for the full 2 s (arm.hold()).\n- Lower: commanded −50.0 mm in z; achieved −48.5 mm in z (Δ = [+0.4, +0.5, −48.5] mm, residual 1.6 mm). ee = [0.3063, 0.0367, 0.8263] m\n- Net displacement from start: [+0.8, −1.2, −1.0] mm — the arm ended within ~1.6 mm of where it started.\n\nNote: the first attempt failed because the 120 s lease expired mid-script; re-acquired with a 600 s TTL and the run completed cleanly. Arm released afterwards."
+ },
+ "tokens_in": 40328,
+ "tokens_out": 1427,
+ "model_s": 71.5,
+ "errors": [],
+ "measured": {
+  "samples": 358,
+  "min_torque_headroom_nm": 1.573,
+  "start_ee_m": [
+   0.3056,
+   0.0375,
+   0.827
+  ],
+  "end_ee_m": [
+   0.3063,
+   0.0367,
+   0.8263
+  ],
+  "rose_mm": 62.4,
+  "rose_while_closed_mm": 62.4,
+  "returned_mm": 1.3,
+  "gripper_min": 0.695,
+  "gripper_max": 0.695,
+  "torque_faults": 0
+ },
+ "judged": {
+  "ok": true,
+  "why": "rose 62.4 mm, needed 40.0; ended 1.3 mm from start, allowed 12.0; 0 torque fault sample(s)",
+  "rule": {
+   "ee_rose_at_least_mm": 40.0,
+   "returned_within_mm": 12.0,
+   "no_torque_fault": true
+  }
+ },
+ "parked": {
+  "which": "end",
+  "ok": true,
+  "why": ""
+ },
+ "wall_s": 446.3
+}

@@ -1,0 +1,28 @@
+{
+  "task": "zero_and_lift",
+  "adopted_s": 1791742122.2677314,
+  "definition": {
+    "name": "zero_and_lift",
+    "summary": "Return to the zero pose, raise the gripper 50 mm, hold, and come back.",
+    "prompt": "Using the WetRobo hub, acquire arm1, return it to the zero pose, raise the end-effector 50 mm, hold it there for two seconds, then lower it back to where it started and release the arm. Use hub.motion.Arm and displacement commands only; do not set joint angles or gains directly. Report the commanded and achieved displacement in millimetres.",
+    "arm": "arm1",
+    "timeout_s": 420,
+    "success": {
+      "ee_rose_at_least_mm": 40.0,
+      "returned_within_mm": 12.0,
+      "no_torque_fault": true
+    },
+    "note": "The smoke task. It exists to prove the scheduler end to end \u2014 zero pose, clean prompt, measured end state \u2014 without depending on anything being on the bench."
+  },
+  "reproduce_s": {
+    "best": 243.4,
+    "median": 560.1,
+    "previous_median": null
+  },
+  "certified_by": {
+    "clean_runs": 5,
+    "clean_successes": 3,
+    "verdict": "certified: 3 clean successes in 5 replays from the zero pose"
+  },
+  "claimed_by": "rin"
+}

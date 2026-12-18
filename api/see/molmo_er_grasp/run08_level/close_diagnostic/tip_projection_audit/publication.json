@@ -1,0 +1,104 @@
+{
+  "kind": "published_saved_diagnostic",
+  "hardware_actions": false,
+  "image_unchanged": true,
+  "source_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close_diagnostic/tip_projection_audit/comparison.png",
+  "source_image_sha256": "13e8bd3f91fcfd12dac20dd5d8fe5549f7c82da33ec79ccf0f54faf03b91769e",
+  "source_report_sha256": "7793e31b3653ba726d060a4eabe29639eac444c4fd307bfd58405c0183f2647b",
+  "source_visual_review_sha256": "7d6509cf3d7be189dead756048f505ff652c3859ea9f0927b5947419ba4d467b",
+  "numeric_evidence": {
+    "hardware_actions": false,
+    "capture_actions": false,
+    "annotation_source": "experiments/molmo_er_grasp/run08_level/close_diagnostic/tip_annotation.json",
+    "annotation_sha256": "97b32994e456e33b9bf34a9c1a94a14d946d3b5d8b6e66ef43855f8d46e7c194",
+    "image_source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+    "image_sha256": "05f6dcdf71170f07b955b835648152388b2a33715cdcc9ce254c87cfb69b0d60",
+    "FK_jaw_projected_upright_px": [
+      456.72808781259334,
+      516.8381129883016
+    ],
+    "FK_axis_tip_projected_upright_px": [
+      459.2653985279693,
+      528.948510937061
+    ],
+    "CAD_distal_vertices_bbox_upright_px": [
+      [
+        449.7512279582407,
+        525.3006771493215
+      ],
+      [
+        468.68994110812463,
+        532.6424873509736
+      ]
+    ],
+    "manually_marked_visible_outer_edge_upright_px": [
+      [
+        447.6666666666667,
+        534.3333333333334
+      ],
+      [
+        454.3333333333333,
+        535.3333333333334
+      ],
+      [
+        465.0,
+        534.3333333333334
+      ],
+      [
+        467.3333333333333,
+        532.0
+      ]
+    ],
+    "manual_annotation_uncertainty_original_px": 2,
+    "manual_edge_to_CAD_distal_vertex_distance_px": [
+      2.905843892319848,
+      4.632976293703586,
+      3.6066242184918074,
+      1.6932763385777272
+    ],
+    "CAD_distal_model_is_not_measured_contact_pad": true,
+    "FK_jaw_height_saved_plane_m": 0.03125961652919939,
+    "minimum_CAD_finger_height_saved_plane_m": 0.016302064898364936,
+    "interpretation": "Compares only visible distal outline with projected CAD. Broad agreement cannot resolve depth along viewing ray, cap height or hidden opposing-pad contact."
+  },
+  "visual_review": {
+    "reviewed_at": "2026-10-12",
+    "kind": "saved_run08_empty_close_visual_and_projection_audit",
+    "hardware_actions": false,
+    "images_reviewed": [
+      "comparison.jpg",
+      "close_before_upright_roi.png",
+      "close_after_upright_roi.png",
+      "tip_projection_audit/comparison.png",
+      "../pregrasp_views/views-side-1791766229472115935.png",
+      "../pregrasp_views/views-overhead-1791766229553288228.png"
+    ],
+    "confirmed": [
+      "Closure reaches ratio 0.0014286 at the empty baseline and records no contact-load fault. No grasp is established.",
+      "Pregrasp and close-before show a small pink portion beside the front finger, while the cap center and opposing pads are occluded. Closed image hides the cap under/behind the distal silhouette; transparent body remains visible below.",
+      "Overhead pregrasp also does not expose opposing pad/cap contact. It is used only as qualitative RGB evidence, with no metric conversion.",
+      "Actual descent reported 10.538 mm jaw error to the explicit +6 mm goal. Saved-FK close geometry places the jaw 31.26 mm and lowest finger about16.30 mm above the saved bench, with the archived15 mm cap center about16.20 mm distal to jaw. This actual pose differs materially from the candidate65 nominal pose."
+    ],
+    "projection_comparison": {
+      "separate_report": "tip_projection_audit/report.json",
+      "FK_jaw_upright_px": [
+        456.72808781259334,
+        516.8381129883016
+      ],
+      "FK_axis_tip_upright_px": [
+        459.2653985279693,
+        528.948510937061
+      ],
+      "visible_outer_edge": "Manually marked original-image coordinates approximately x448-467,y532-535, with +/-2px annotation uncertainty. These are visible outer silhouette points, not inner contact pads.",
+      "distance": "Marked silhouette to projected CAD distal vertices is1.69-4.63px. Nearest-vertex distance is not a calibrated reprojection-error bound or full contour registration.",
+      "interpretation": "Broad silhouette overlap and a few-pixel lower visible edge do not show a gross transform/frame mismatch. They also do not certify calibration depth along the viewing ray or actual finger-pad geometry."
+    },
+    "motion_uncertainty": "No full cap is visible both immediately before and after closure, so cap translation/rotation cannot be quantified reliably. Transparent body/bench appearance and changed occlusion are insufficient to prove stationarity or assign movement to closure. Do not use archived target pixels as a new cap detection.",
+    "height_vs_calibration": "Unmeasured cap height and achieved high residual remain concrete uncertainties. With this view, a small height-prior error can cause large lateral inference error. The images cannot uniquely separate incorrect target height, target movement, along-ray calibration bias or hidden-pad mismatch. No numeric calibration correction or deeper motion is inferred.",
+    "next_step_constraint": "Do not interpret these overlays as justification for another blind closure. A new action needs fresh visible cap/pad evidence or independent height/relative alignment evidence, plus the existing public motion checks."
+  },
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005539-saved-diagnostic-4335dda3.png",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005539-saved-diagnostic-4335dda3.json"
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "action": "hover",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.00175,
+      1.57649,
+      -0.57694,
+      0.01,
+      -0.90569,
+      -1.06439
+    ],
+    "ee_xyz_m": [
+      0.3068,
+      0.037,
+      0.8284
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.0,
+      -0.998,
+      -0.901,
+      0.016,
+      -1.164,
+      0.038
+    ],
+    "torque_headroom_Nm": 1.836,
+    "inside_workspace": true
+  },
+  "support_m": [
+    0.3616174752,
+    -0.11614680109999992,
+    0.6789825948999999
+  ],
+  "jaw_now": {
+    "jaw_point_m": [
+      0.4278,
+      0.0355,
+      0.8289
+    ],
+    "jaw_tip_m": [
+      0.4426,
+      0.0353,
+      0.829
+    ],
+    "tool_axis": [
+      1.0,
+      -0.013,
+      0.004
+    ],
+    "ee_m": [
+      0.3068,
+      0.037,
+      0.8284
+    ]
+  },
+  "candidates": [
+    {
+      "orientation": "current",
+      "target": {
+        "ee_target_m": [
+          0.2406,
+          -0.058,
+          0.7351
+        ],
+        "jaw_point_m": [
+          0.3616174752,
+          -0.05957825860507611,
+          0.7355511373949237
+        ],
+        "tool_axis": [
+          1.0,
+          -0.013,
+          0.004
+        ],
+        "inside_workspace": true,
+        "note": "valid for the current wrist orientation; move_to keeps it"
+      },
+      "ik_solved": false,
+      "frozen_change_rad": 0.005698274629318378,
+      "endpoint_error_m": 0.015021312806030392,
+      "within_joint_limits": true,
+      "axis_error_deg": null,
+      "path": {
+        "ok": true,
+        "margin_m": 0.02,
+        "camera": "side",
+        "segments": [
+          {
+            "segment": 0,
+            "to_m": [
+              0.2406,
+              -0.058,
+              0.7351
+            ],
+            "min_clearance_m": 0.0454,
+            "closest_obstacle_m": [
+              0.3034,
+              -0.0717,
+              0.6351
+            ],
+            "inside_workspace": true,
+            "ok": true
+          }
+        ],
+        "note": "front surfaces only: what is hidden behind objects is not checked"
+      }
+    },
+    {
+      "orientation": "down",
+      "target": {
+        "ee_target_m": [
+          0.3616174752,
+          0.025981661918496143,
+          0.8211110579184959
+        ],
+        "jaw_point_m": [
+          0.3616174752,
+          -0.05957825860507611,
+          0.7355511373949237
+        ],
+        "tool_axis": [
+          1.0,
+          -0.013,
+          0.004
+        ],
+        "inside_workspace": true,
+        "note": "valid for the current wrist orientation; move_to keeps it"
+      },
+      "ik_solved": true,
+      "frozen_change_rad": 0.0056148429388476195,
+      "endpoint_error_m": 1.2172824109065398e-05,
+      "within_joint_limits": true,
+      "axis_error_deg": 0.016331829350307,
+      "path": {
+        "ok": true,
+        "margin_m": 0.02,
+        "camera": "side",
+        "segments": [
+          {
+            "segment": 0,
+            "to_m": [
+              0.3616,
+              0.026,
+              0.8211
+            ],
+            "min_clearance_m": 0.1084,
+            "closest_obstacle_m": [
+              0.3101,
+              -0.0569,
+              0.9746
+            ],
+            "inside_workspace": true,
+            "ok": true
+          }
+        ],
+        "note": "front surfaces only: what is hidden behind objects is not checked"
+      },
+      "rotating_sweep": {
+        "ok": true,
+        "margin_m": 0.02,
+        "segments": [
+          {
+            "clearance_m": 0.09740042047363848,
+            "table_clearance_m": 0.09818349306704374,
+            "closest_obstacle_m": [
+              0.22201964483758782,
+              -0.04953729373022542,
+              0.9299870535892734
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.05683235527433225,
+            "table_clearance_m": 0.0553769304722907,
+            "closest_obstacle_m": [
+              0.49122089253909973,
+              -0.11830804018435859,
+              0.6798275404018994
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.05683235527433225,
+            "table_clearance_m": 0.0553769304722907,
+            "closest_obstacle_m": [
+              0.49122089253909973,
+              -0.11830804018435859,
+              0.6798275404018994
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.07526900378967263,
+            "table_clearance_m": 0.0732596880645071,
+            "closest_obstacle_m": [
+              0.5139525143552249,
+              -0.11398479774781234,
+              0.6750265637288457
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.09473514981623977,
+            "table_clearance_m": 0.10163227234732145,
+            "closest_obstacle_m": [
+              0.690114706312069,
+              0.09106535075051503,
+              0.8615442461187599
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.08772761849825696,
+            "table_clearance_m": 0.132636981573864,
+            "closest_obstacle_m": [
+              0.690114706312069,
+              0.09106535075051503,
+              0.8615442461187599
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.08772761849825696,
+            "table_clearance_m": 0.11500345132620779,
+            "closest_obstacle_m": [
+              0.690114706312069,
+              0.09106535075051503,
+              0.8615442461187599
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.0911312555538821,
+            "table_clearance_m": 0.09389124218661236,
+            "closest_obstacle_m": [
+              0.689847470016753,
+              0.06784614479043022,
+              0.8443786188597908
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.07796954542046895,
+            "table_clearance_m": 0.07664879511869621,
+            "closest_obstacle_m": [
+              0.47465910595851446,
+              -0.12159911379943522,
+              0.6833809240471732
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.06544669686515159,
+            "table_clearance_m": 0.06361350361949357,
+            "closest_obstacle_m": [
+              0.44100153308202017,
+              -0.12227986876614516,
+              0.6831015237854318
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.05671308472063014,
+            "table_clearance_m": 0.05504042813788746,
+            "closest_obstacle_m": [
+              0.40786894981444977,
+              -0.12170886312863105,
+              0.6825264358251798
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.051665790912257446,
+            "table_clearance_m": 0.05109729126362517,
+            "closest_obstacle_m": [
+              0.37227430805150863,
+              -0.11207295526126271,
+              0.6743351665570569
+            ],
+            "closest_fraction": 1.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.051077550438103185,
+            "table_clearance_m": 0.05082804448698408,
+            "closest_obstacle_m": [
+              0.36285212749582985,
+              -0.11405835686934795,
+              0.6765082438211509
+            ],
+            "closest_fraction": 0.35000000000000003,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.05182295921615754,
+            "table_clearance_m": 0.05186113094208219,
+            "closest_obstacle_m": [
+              0.3422226455915037,
+              -0.11103603718856003,
+              0.6738258867987053
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          },
+          {
+            "clearance_m": 0.05692169757503965,
+            "table_clearance_m": 0.05731609037659694,
+            "closest_obstacle_m": [
+              0.3119022673647037,
+              -0.10340836180526558,
+              0.6666809747156308
+            ],
+            "closest_fraction": 0.0,
+            "inside_workspace": true,
+            "ok": true
+          }
+        ]
+      }
+    }
+  ],
+  "motion": {
+    "goal_m": [
+      0.3616,
+      0.026,
+      0.8211
+    ],
+    "reached_m": [
+      0.3634,
+      0.0271,
+      0.8187
+    ],
+    "residual_mm": 3.19,
+    "within_tolerance": true,
+    "passes": [
+      {
+        "pass": 0,
+        "commanded_mm": [
+          54.8,
+          -11.0,
+          -7.3
+        ],
+        "achieved_mm": [
+          56.6,
+          -9.9,
+          -9.7
+        ],
+        "residual_mm": 3.19,
+        "seconds": 7.48
+      }
+    ],
+    "tool_axis_wanted": [
+      -0.0,
+      -0.707,
+      -0.707
+    ],
+    "tool_axis_reached": [
+      0.012,
+      -0.702,
+      -0.712
+    ],
+    "tool_axis_error_deg": 0.8
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.00531,
+      1.87174,
+      -1.3545,
+      0.00813,
+      1.12949,
+      -1.06439
+    ],
+    "ee_xyz_m": [
+      0.3634,
+      0.0271,
+      0.8187
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      -0.197,
+      -1.732,
+      -1.084,
+      -0.091,
+      0.126,
+      0.013
+    ],
+    "torque_headroom_Nm": 2.268,
+    "inside_workspace": true
+  }
+}

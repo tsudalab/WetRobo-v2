@@ -1,0 +1,51 @@
+diff --git a/WORKSPACE.md b/WORKSPACE.md
+new file mode 100644
+index 0000000..aeebd45
+--- /dev/null
++++ b/WORKSPACE.md
+@@ -0,0 +1,17 @@
++# rin's workspace
++
++This copy is yours. Nothing here is visible to the rest of the lab until
++you submit it, and submitting is what puts a task in front of the
++scheduler — which replays it from the zero pose and decides for itself.
++
++## What you start with
++
++Nothing is certified yet, so `proven/` is empty. The first task to
++survive replay lands here and every later workspace starts with it.
++
++## The loop
++
++1. `read_notes`, then `acquire_arm` before touching anything
++2. work here; use displacement commands (`hub.motion.Arm`), not joint angles
++3. `report_success` when it works, or submit with `hub/workspace.py submit`
++4. the scheduler replays it; you get back a certification or feedback
+diff --git a/prompts/zero_and_lift.md b/prompts/zero_and_lift.md
+new file mode 100644
+index 0000000..2ffcccd
+--- /dev/null
++++ b/prompts/zero_and_lift.md
+@@ -0,0 +1,5 @@
++# The prompt that worked
++
++Acquire arm1, return it to the zero pose, raise the end-effector 50 mm, hold two
++seconds, lower it back, release. Use hub.motion.Arm displacement commands only.
++Report commanded and achieved millimetres.
+diff --git a/skills/zero_and_lift/SKILL.md b/skills/zero_and_lift/SKILL.md
+new file mode 100644
+index 0000000..68094b1
+--- /dev/null
++++ b/skills/zero_and_lift/SKILL.md
+@@ -0,0 +1,11 @@
++# zero_and_lift
++
++Prove the arm answers a displacement command before trusting it with glassware.
++
++## How to do it
++1. `acquire_arm`, then `Arm("arm1").go_zero()`.
++2. `arm.move_by(dz=0.05)` — metres, never joint angles.
++3. `arm.hold()`, then `arm.move_by(dz=-0.05)`.
++
++## What goes wrong
++- A move under 10 mm will be refused: static friction eats it.

@@ -1,0 +1,73 @@
+{
+ "created_s": 1792780978.6529944,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(capture-and-find-api) in_use: Eighteen tests passed. Live camera/catalog trials126 and128 completed in 3.189 s and 3.472 s, with actual images reviewed. Commits 6411f6651 and 14769e5fa; promotion 20261024-labowner-eea848 pending. Use for current observation plus discovery; successful camera/catalog execution does not validate a grasp or transfer."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing capture_views.py::capture_and_find_api extended with search_first=True; imports hub catalog and existing capture API, preserves both stage results/timings and fresh arm/images. Default capture-first remains compatible."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(capture-and-find-api) in_use: Search-first capture427 completed in 2.880 s. Existing capture/search implementations were reused rather than duplicated; discovery results were not executed automatically. Use when current observation and relevant API discovery are both needed, retaining separate search and physical-state judgments."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "review, from a session",
+   "note": "(capture-and-find-api) in_use: 2.88–2.98 s for search plus three views; 20 no-arm tests pass. Use instead of calling find_api and then snapshot_all by hand."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792839105.876893,
+ "updated_by": "labowner",
+ "name": "capture-and-find-api",
+ "what": "Entry experiments/molmo_er_grasp/capture_views.py::capture_and_find_api; CLI --find-api-query. Composes current capture_views or capture_and_triangulate with imported hub.apis.search (MCP find_api implementation). One durable capture_search.json retains every stage verdict, current state, images, measurement numbers, search hits/errors and elapsed time. No motion or result dispatch.",
+ "results": "Commit2abeffc8;20 robot-free composition/triangulation tests. Actual search_capture419 completed catalog first0.677s then snapshot stage2.307s, total2.985s; three current cameras, stationary arm, image links reviewed. Promotion20261024-labowner-00a159 requested only after live composition success.",
+ "verdict": "Use search_first=True or CLI --search-first for recurring find_api -> snapshot sequence. Read-only composition does not certify object support or10second transfers.",
+ "tags": [
+  "api",
+  "capture",
+  "composition",
+  "find_api",
+  "no-motion",
+  "runtime-state",
+  "snapshot"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp",
+ "code_skipped": [
+  "run12_reverse_range/hover_alignment_actual.json"
+ ],
+ "code_shared": {
+  "capture_and_triangulate_reviewed_point": 235,
+  "molmo2_er": 418,
+  "deterministic_object_transfer_workflow": 111,
+  "reviewed_robot_self_depth": 1,
+  "guarded_tool_roll": 16,
+  "timed_gripper_close": 10,
+  "bounded_signed_contact_seek": 1
+ },
+ "last_checked": "2026-10-25",
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "18 relevant robot-free tests pass. Live capture_search126 completed stationary three-camera capture plus catalog search in3.189s; actual images reviewed, empty closed hand raised clear and flasks table-supported. Returned open_empty_recovery was used as open127. Live optional measured branch capture_search128 completed in3.472s with2.716mm ray residual per view and search results. Marked head/side images inspected. Capture status remains needs_image_review; not automatic identity/grasp or transfer proof."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use this entry for the next capture followed by catalog lookup. Search failure never erases camera evidence or repeats capture. Existing output refused. No ten-second transfer claim."
+  }
+ ],
+ "setup": "experiments/molmo_er_grasp/capture_views.py; test_capture_and_find_api.py; skills/multiview-snapshot/SKILL.md"
+}

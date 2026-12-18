@@ -1,0 +1,99 @@
+{
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.22113,
+      1.7587,
+      -1.44976,
+      0.75002,
+      -0.52287,
+      -1.96337
+    ],
+    "ee_xyz_m": [
+      0.4117,
+      0.0602,
+      1.0245
+    ],
+    "gripper_ratio": 0.5071,
+    "torque_Nm": [
+      -0.011,
+      -1.636,
+      -1.244,
+      -0.377,
+      -0.847,
+      0.035
+    ],
+    "torque_headroom_Nm": 2.153,
+    "inside_workspace": true
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.22113,
+      1.7587,
+      -1.44976,
+      0.75002,
+      -0.52287,
+      -1.96337
+    ],
+    "ee_xyz_m": [
+      0.4117,
+      0.0602,
+      1.0245
+    ],
+    "gripper_ratio": 0.5071,
+    "torque_Nm": [
+      0.006,
+      -1.63,
+      -1.247,
+      -0.366,
+      -0.85,
+      0.023
+    ],
+    "torque_headroom_Nm": 2.15,
+    "inside_workspace": true
+  },
+  "camera": "side",
+  "frame_s": 1792307849.5967147,
+  "rotation_cw_deg": 90,
+  "tool_axis": [
+    0.8270814469204871,
+    -0.26201574126043736,
+    0.4972766146639698
+  ],
+  "vertical": [
+    0.0,
+    0.707,
+    0.707
+  ],
+  "motion_commanded": false,
+  "settling": {
+    "after_s": 1792307848.8472044,
+    "stable_since_s": 1792307848.847216,
+    "stable_confirmed_s": 1792307849.4020598,
+    "stable_window_s": 0.5,
+    "joint_tolerance_rad": 0.0008,
+    "frame_s": 1792307849.5967147,
+    "post_boundary_frames": 3,
+    "elapsed_s": 0.8083085310645401,
+    "frame_after_boundary_s": 0.7495102882385254,
+    "timestamp_basis": "host publication, not sensor exposure",
+    "q_before": [
+      -0.22113321721553802,
+      1.7586984634399414,
+      -1.449757695198059,
+      0.7500203251838684,
+      -0.5228657126426697,
+      -1.9633731842041016
+    ],
+    "q_after": [
+      -0.22113321721553802,
+      1.7586984634399414,
+      -1.449757695198059,
+      0.7500203251838684,
+      -0.5228657126426697,
+      -1.9633731842041016
+    ]
+  },
+  "analysis_image": "empirical-observation-observation-1792307849742362473.jpg"
+}

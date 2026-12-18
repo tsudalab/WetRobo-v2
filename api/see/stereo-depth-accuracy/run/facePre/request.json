@@ -1,0 +1,11 @@
+{
+  "id": "facePre",
+  "tip": [
+    159,
+    -539,
+    50
+  ],
+  "surface_mm": 27,
+  "feedback": true,
+  "passes": 2
+}

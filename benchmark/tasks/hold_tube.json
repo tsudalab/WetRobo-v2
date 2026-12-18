@@ -1,0 +1,24 @@
+{
+ "what": "grip a capped 50 mL tube standing in a rack by its cap from above with the lab's units - the cap found by SAM 3 in two cameras, the hover corrected by where the same cameras see the fingertips - lift it 3 cm, hold 2 s, put it back, let go",
+ "prompt": "Hold a tube. A capped 50 mL tube stands in a rack in reach of {arm}; its blue cap is roughly at {near_m} (metres, {arm}'s robot frame; a rough place, not to be gone to). The cap is {cap_diameter_mm} mm wide. A place from the cameras is 1.5-4 cm off when an arm goes there: the lab's units find the cap and correct for that.\n\n1. acquire_arm {arm}. In one script:\n       import sys; sys.path[:0] = [\"{hub}/api/see/tip-in-cameras\", \"{hub}/api/cap/grip-cap-from-above\"]\n       import tip_in_cameras as tic, grip_cap\n       from hub.motion import Arm\n       arm = Arm(\"{arm}\")\n       cap = tic.point_of(\"{arm}\", \"blue cap\", near_m={near_m}, cameras={cameras}, within_m=0.08)\n       print(cap)\n   If cap[\"ok\"] is not true, look (snapshot_all(arm=\"{arm}\")), say what you see, release the arm and finish with outcome fail.\n2. In one script: arm.go_zero(); result = grip_cap.grip(arm, cap[\"point_m\"], {cap_diameter_mm}); print(result). The step touches the cap's top, opens, comes down around the cap and closes. result[\"ok\"] says whether the jaws stopped on the cap.\n3. If ok: raise 30 mm along true up (up = -arm.down_axis(); grip_cap._to(arm, arm.ee() + up * 0.03, pointing=arm.tool_axis())), print arm.ee() and arm.gripper(), wait 2 s, lower it the same way, then grip_cap.release(arm).\n   If not ok: grip_cap.release(arm) if the gripper is not closed.\n4. Look: snapshot_all(arm=\"{arm}\"). Is the tube standing in its rack as before? If it has fallen or moved, report_fallen.\n5. arm.park(), release_arm, unit_result(unit=\"cap/grip-cap-from-above\", result=\"worked\" or \"failed\", note=the measured numbers), and finish with: the cap point and its ray gap, aim (moved_mm, left_mm), closed_mm, how far the tube rose, and whether it stands in its rack again.",
+ "arm": "arm2",
+ "place_file": "hold_tube.json",
+ "tools": [
+  "list_arms",
+  "arm_status",
+  "acquire_arm",
+  "release_arm",
+  "snapshot_all",
+  "unit_result",
+  "report_fallen"
+ ],
+ "success": {
+  "no_torque_fault": true
+ },
+ "held_lift": {
+  "at_least_mm": 20
+ },
+ "script_timeout_s": 1200,
+ "max_steps": 20,
+ "needs": "one capped 50 mL tube (blue cap) standing in a rack inside the arm's reach from above (move/top-down-reach; the cap-grip step leans when straight down has no pose), two cameras calibrated for the arm that both see the cap (head and phone5 for arm2), SAM 3 registered with the hub (textseg.live()), and the rough place of the cap in state/benchmark/places/hold_tube.json: {\"arm\": ..., \"near_m\": [x, y, z], \"cameras\": [..], \"cap_diameter_mm\": 34, \"hub\": \"<path of the hub>\", \"measured\": \"how and when\"}."
+}

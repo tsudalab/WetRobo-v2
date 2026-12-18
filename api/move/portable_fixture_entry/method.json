@@ -1,0 +1,47 @@
+{
+ "created_s": 1793254082.8309271,
+ "updates": [
+  {
+   "when": "2026-10-29",
+   "by": "review, from a session",
+   "note": "(portable_fixture_entry) tried: 163 tests passed and a 29-file package passed 35 tests after installation into an empty directory; no robot motion occurred. Real-image review rejected inconsistent boundary-ray geometry, and the final code returned needs_selection_review. Planning from the stored posture returned native plan_unavailable. SO-101 lacked native plan_path/move_path and jaw/mount implementations. Use as a tested software interface and portability starting point; new execution branches and other robot implementations still require physical qualification. Use instead: Use the previously image-verified empty-f"
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1793254082.8309283,
+ "updated_by": "labowner",
+ "name": "portable_fixture_entry",
+ "what": "Existing reviewed_vertical_move.approach_fixture / retreat_fixture compose runtime hardware capabilities, current multiview selection and same-exposure correction, model-plane centre measurement, accepted-camera reprojection, whole-tool height descriptions and native approach/withdrawal. New helper imports existing APIs rather than another planner; supports injected reasoner/backend/geometry provider.",
+ "results": "163 offline tests passed in 1.18 s, including synthetic 5/6/7-joint settings, rotated gravity, custom meshes, native jaw offsets, same-frame correction, native missing capabilities and failure receipts. Real read-only runs: live_observe 87.6 s exposed underside misidentification; annotated same-frame correction ran in live_observe_reviewed; live_portable_plan 139.3 s reached native planning and preserved plan_unavailable; live_final_observe 137.5 s rejected a lateral-only centre after reprojection exposed model-plane rays at 1.03/2.13 m versus observed centre depth 1.13 m. found:false correction receipt bug fixed and regression-tested. Real captures retained in experiments/microscope_free_space/portability01.",
+ "verdict": "Portable software composition and recorded evidence available. Automatic localization can remain unresolved in grazing/occluded views. New high-level execute/retreat and other robots NOT physically qualified; no promotion claimed for those branches. Existing lower-layer Piper stage entry remains the prior physical baseline. SO101 native adapter still lacks path and tool-geometry interfaces.",
+ "setup": "Workspace commit e9888806. skills/reviewed-vertical-move/references/portability.md documents robot-independent interface and hardware boundary. No arm lease or motion in this portability task. Current Piper with unaccepted head RGB-only; accepted side/Realsense.",
+ "tags": [
+  "api",
+  "applies-255",
+  "applies-259",
+  "experimental",
+  "fixture",
+  "multiview",
+  "portable",
+  "reconstruction"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-29",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "runtime_tool_reference_approach": 9,
+  "reviewed_move_and_find_api": 4260,
+  "fitted_reviewed_move_and_capture": 5,
+  "reviewed_motion_import_orchestration": 1,
+  "reviewed_vertical_move": 4,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239,
+  "multiview_body_direction_review": 2
+ },
+ "last_checked": "2026-10-29"
+}

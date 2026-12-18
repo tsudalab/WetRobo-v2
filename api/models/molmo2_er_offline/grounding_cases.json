@@ -1,0 +1,447 @@
+{
+  "description": "Build controlled image-only / coordinates / marked-coordinates route inputs.\n\nLast checked 2026-10-10. Reads independently inspected coarse 2D landmarks,\nnot calibrated jaw-center truth. Only endpoints/regions are supplied, never\nintermediate waypoints or a reference trajectory. Does not call a robot/model.\n",
+  "root_relative_to_manifest": "../..",
+  "cases": [
+    {
+      "id": "pre_approach__image_only",
+      "base_case": "pre_approach",
+      "condition": "image_only",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+        "sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            450,
+            501
+          ],
+          "region_xyxy": [
+            425,
+            476,
+            470,
+            522
+          ],
+          "normalized_xy": [
+            468.75,
+            695.83
+          ],
+          "normalized_region_xyxy": [
+            442.71,
+            661.11,
+            489.58,
+            725.0
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            450,
+            556
+          ],
+          "region_xyxy": [
+            438,
+            541,
+            464,
+            572
+          ],
+          "normalized_xy": [
+            468.75,
+            772.22
+          ],
+          "normalized_region_xyxy": [
+            456.25,
+            751.39,
+            483.33,
+            794.44
+          ]
+        }
+      },
+      "anchors_provided_to_model": false,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21",
+            "annotation": "existing cyan SAM"
+          }
+        ],
+        "experiment_condition": "image_only",
+        "question": "The task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points."
+      }
+    },
+    {
+      "id": "pre_approach__coordinates",
+      "base_case": "pre_approach",
+      "condition": "coordinates",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+        "sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            450,
+            501
+          ],
+          "region_xyxy": [
+            425,
+            476,
+            470,
+            522
+          ],
+          "normalized_xy": [
+            468.75,
+            695.83
+          ],
+          "normalized_region_xyxy": [
+            442.71,
+            661.11,
+            489.58,
+            725.0
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            450,
+            556
+          ],
+          "region_xyxy": [
+            438,
+            541,
+            464,
+            572
+          ],
+          "normalized_xy": [
+            468.75,
+            772.22
+          ],
+          "normalized_region_xyxy": [
+            456.25,
+            751.39,
+            483.33,
+            794.44
+          ]
+        }
+      },
+      "anchors_provided_to_model": true,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21",
+            "annotation": "existing cyan SAM"
+          }
+        ],
+        "experiment_condition": "coordinates",
+        "question": "Additional coarse 2D landmarks visually inspected in this exact image are supplied below. They are approximate image anchors, not calibrated 3D positions or verified grasp poses. A is the current distal fingertip-region center, used as an approximate start; B is the intended flask cap/neck region, used as the grasp target. Coordinates and region bounds use the same 0-to-1000 full-image scale as your output. A center=[468.75, 695.83], rough region [xmin,ymin,xmax,ymax]=[442.71, 661.11, 489.58, 725.0]. B center=[468.75, 772.22], rough region [xmin,ymin,xmax,ymax]=[456.25, 751.39, 483.33, 794.44]. Use these as positional hints for the 2D route sketch. No intermediate route points, metric depths, physical clearances or demonstrated successful path have been supplied.\n\nThe task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points."
+      }
+    },
+    {
+      "id": "pre_approach__coordinates_marked",
+      "base_case": "pre_approach",
+      "condition": "coordinates_marked",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+        "sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            450,
+            501
+          ],
+          "region_xyxy": [
+            425,
+            476,
+            470,
+            522
+          ],
+          "normalized_xy": [
+            468.75,
+            695.83
+          ],
+          "normalized_region_xyxy": [
+            442.71,
+            661.11,
+            489.58,
+            725.0
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            450,
+            556
+          ],
+          "region_xyxy": [
+            438,
+            541,
+            464,
+            572
+          ],
+          "normalized_xy": [
+            468.75,
+            772.22
+          ],
+          "normalized_region_xyxy": [
+            456.25,
+            751.39,
+            483.33,
+            794.44
+          ]
+        }
+      },
+      "anchors_provided_to_model": true,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/pre_approach-marked.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "dea3f192a3181833536ee1bc488529e1b8c104b055f8540860b5b43dc5148a2c",
+            "annotation": "existing cyan SAM plus supplied A/B anchor markers"
+          }
+        ],
+        "experiment_condition": "coordinates_marked",
+        "question": "Additional coarse 2D landmarks visually inspected in this exact image are supplied below. They are approximate image anchors, not calibrated 3D positions or verified grasp poses. A is the current distal fingertip-region center, used as an approximate start; B is the intended flask cap/neck region, used as the grasp target. Coordinates and region bounds use the same 0-to-1000 full-image scale as your output. A center=[468.75, 695.83], rough region [xmin,ymin,xmax,ymax]=[442.71, 661.11, 489.58, 725.0]. B center=[468.75, 772.22], rough region [xmin,ymin,xmax,ymax]=[456.25, 751.39, 483.33, 794.44]. Use these as positional hints for the 2D route sketch. No intermediate route points, metric depths, physical clearances or demonstrated successful path have been supplied.\n\nThe visible A/B markers indicate exactly these same supplied anchors.\n\nThe task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points."
+      }
+    },
+    {
+      "id": "target_after_withdrawal__image_only",
+      "base_case": "target_after_withdrawal",
+      "condition": "image_only",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618717015303111.jpg",
+        "sha256": "6fead7c93a88f90e0c7ff7953427d27632564bee114fef038f70000e02929d5d"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            425,
+            490
+          ],
+          "region_xyxy": [
+            396,
+            465,
+            451,
+            509
+          ],
+          "normalized_xy": [
+            442.71,
+            680.56
+          ],
+          "normalized_region_xyxy": [
+            412.5,
+            645.83,
+            469.79,
+            706.94
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            442,
+            544
+          ],
+          "region_xyxy": [
+            429,
+            529,
+            455,
+            561
+          ],
+          "normalized_xy": [
+            460.42,
+            755.56
+          ],
+          "normalized_region_xyxy": [
+            446.88,
+            734.72,
+            473.96,
+            779.17
+          ]
+        }
+      },
+      "anchors_provided_to_model": false,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+            "annotation": "existing cyan SAM"
+          }
+        ],
+        "experiment_condition": "image_only",
+        "question": "The task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points."
+      }
+    },
+    {
+      "id": "target_after_withdrawal__coordinates",
+      "base_case": "target_after_withdrawal",
+      "condition": "coordinates",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618717015303111.jpg",
+        "sha256": "6fead7c93a88f90e0c7ff7953427d27632564bee114fef038f70000e02929d5d"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            425,
+            490
+          ],
+          "region_xyxy": [
+            396,
+            465,
+            451,
+            509
+          ],
+          "normalized_xy": [
+            442.71,
+            680.56
+          ],
+          "normalized_region_xyxy": [
+            412.5,
+            645.83,
+            469.79,
+            706.94
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            442,
+            544
+          ],
+          "region_xyxy": [
+            429,
+            529,
+            455,
+            561
+          ],
+          "normalized_xy": [
+            460.42,
+            755.56
+          ],
+          "normalized_region_xyxy": [
+            446.88,
+            734.72,
+            473.96,
+            779.17
+          ]
+        }
+      },
+      "anchors_provided_to_model": true,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+            "annotation": "existing cyan SAM"
+          }
+        ],
+        "experiment_condition": "coordinates",
+        "question": "Additional coarse 2D landmarks visually inspected in this exact image are supplied below. They are approximate image anchors, not calibrated 3D positions or verified grasp poses. A is the current distal fingertip-region center, used as an approximate start; B is the intended flask cap/neck region, used as the grasp target. Coordinates and region bounds use the same 0-to-1000 full-image scale as your output. A center=[442.71, 680.56], rough region [xmin,ymin,xmax,ymax]=[412.5, 645.83, 469.79, 706.94]. B center=[460.42, 755.56], rough region [xmin,ymin,xmax,ymax]=[446.88, 734.72, 473.96, 779.17]. Use these as positional hints for the 2D route sketch. No intermediate route points, metric depths, physical clearances or demonstrated successful path have been supplied.\n\nThe task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points."
+      }
+    },
+    {
+      "id": "target_after_withdrawal__coordinates_marked",
+      "base_case": "target_after_withdrawal",
+      "condition": "coordinates_marked",
+      "comparison_source": {
+        "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal.png",
+        "rotation_clockwise_deg": 0
+      },
+      "original_source": {
+        "path": "experiments/flask_grasp/target-1791618717015303111.jpg",
+        "sha256": "6fead7c93a88f90e0c7ff7953427d27632564bee114fef038f70000e02929d5d"
+      },
+      "anchors": {
+        "start": {
+          "pixel_xy": [
+            425,
+            490
+          ],
+          "region_xyxy": [
+            396,
+            465,
+            451,
+            509
+          ],
+          "normalized_xy": [
+            442.71,
+            680.56
+          ],
+          "normalized_region_xyxy": [
+            412.5,
+            645.83,
+            469.79,
+            706.94
+          ]
+        },
+        "target": {
+          "pixel_xy": [
+            442,
+            544
+          ],
+          "region_xyxy": [
+            429,
+            529,
+            455,
+            561
+          ],
+          "normalized_xy": [
+            460.42,
+            755.56
+          ],
+          "normalized_region_xyxy": [
+            446.88,
+            734.72,
+            473.96,
+            779.17
+          ]
+        }
+      },
+      "anchors_provided_to_model": true,
+      "input": {
+        "images": [
+          {
+            "path": "experiments/molmo2_er_offline/grounded_inputs/target_after_withdrawal-marked.png",
+            "camera": "side",
+            "rotation_clockwise_deg": 0,
+            "sha256": "1524a8e1996cbe8b56562d2f1a1848b0384914e6010d94703b606631174dd390",
+            "annotation": "existing cyan SAM plus supplied A/B anchor markers"
+          }
+        ],
+        "experiment_condition": "coordinates_marked",
+        "question": "Additional coarse 2D landmarks visually inspected in this exact image are supplied below. They are approximate image anchors, not calibrated 3D positions or verified grasp poses. A is the current distal fingertip-region center, used as an approximate start; B is the intended flask cap/neck region, used as the grasp target. Coordinates and region bounds use the same 0-to-1000 full-image scale as your output. A center=[442.71, 680.56], rough region [xmin,ymin,xmax,ymax]=[412.5, 645.83, 469.79, 706.94]. B center=[460.42, 755.56], rough region [xmin,ymin,xmax,ymax]=[446.88, 734.72, 473.96, 779.17]. Use these as positional hints for the 2D route sketch. No intermediate route points, metric depths, physical clearances or demonstrated successful path have been supplied.\n\nThe visible A/B markers indicate exactly these same supplied anchors.\n\nThe task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points."
+      }
+    }
+  ],
+  "landmarks_sha256": "9a86492c581b4fc8d57129ce03571b7347bb39228fa387cf45a0eb00c6387f7e",
+  "baseline_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+  "hardware_actions": false
+}

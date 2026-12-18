@@ -1,0 +1,1688 @@
+{
+  "experiments/molmo_er_grasp/run08_level/endpoint_visibility/report.json": {
+    "source_probe": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/robust_endpoint_probe.json",
+    "unique_numerically_valid_grasp_count": 53,
+    "original_filters": [
+      {
+        "index": 41,
+        "tool_axis": [
+          0.10286605516728592,
+          -0.6296990541027466,
+          -0.769998490879318
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 1.6652873255314902,
+        "minimum_finger_height_mm": 3.208472197592064,
+        "minimum_housing_height_mm": 74.49376138504499,
+        "minimum_full_tool_height_mm": 3.208472197592064,
+        "predicted_cap_uncovered_fraction_range": [
+          0.2621359223300971,
+          0.3528368794326241
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7039007092198581
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6879432624113475
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6471631205673759
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7378640776699029
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7242718446601941
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7087378640776699
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 65,
+        "tool_axis": [
+          0.0,
+          -0.7071067811865477,
+          -0.7071067811865477
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.00010247743709879092,
+        "minimum_finger_height_mm": 5.619620508260465,
+        "minimum_housing_height_mm": 78.3953562654072,
+        "minimum_full_tool_height_mm": 5.619620508260465,
+        "predicted_cap_uncovered_fraction_range": [
+          0.21747572815533978,
+          0.3085106382978723
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7570921985815603
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7411347517730497
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6914893617021277
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7825242718446602
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7689320388349514
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7533980582524272
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 53,
+        "tool_axis": [
+          0.06546478333120986,
+          -0.6847163051200369,
+          -0.7258635847362521
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.8992291012391019,
+        "minimum_finger_height_mm": 4.3233951896106655,
+        "minimum_housing_height_mm": 76.4719388440796,
+        "minimum_full_tool_height_mm": 4.3233951896106655,
+        "predicted_cap_uncovered_fraction_range": [
+          0.20194174757281558,
+          0.2836879432624113
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7712765957446809
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7624113475177305
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7163120567375887
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7980582524271844
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7922330097087379
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7766990291262136
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 56,
+        "tool_axis": [
+          0.05156551974529275,
+          -0.670124732431221,
+          -0.7404551574250681
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.7035386855283692,
+        "minimum_finger_height_mm": 3.6863820722568597,
+        "minimum_housing_height_mm": 76.01112473357361,
+        "minimum_full_tool_height_mm": 3.6863820722568597,
+        "predicted_cap_uncovered_fraction_range": [
+          0.19805825242718444,
+          0.28546099290780147
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.774822695035461
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7606382978723404
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7145390070921985
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8019417475728156
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7902912621359224
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7766990291262136
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 38,
+        "tool_axis": [
+          0.13059315695692922,
+          -0.6588072164678165,
+          -0.7408903285142481
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 1.7171815787489273,
+        "minimum_finger_height_mm": 3.117948909179648,
+        "minimum_housing_height_mm": 74.3129718722193,
+        "minimum_full_tool_height_mm": 3.117948909179648,
+        "predicted_cap_uncovered_fraction_range": [
+          0.16504854368932043,
+          0.24468085106382975
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8049645390070922
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8014184397163121
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7553191489361702
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8194174757281554
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      }
+    ],
+    "ignore_level_only_keep_2mm_finger_clearance": [
+      {
+        "index": 62,
+        "tool_axis": [
+          0.007534931824767209,
+          -0.6549142962032602,
+          -0.7556655936530288
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 3.1983861981632833,
+        "minimum_finger_height_mm": 2.9859179704274625,
+        "minimum_housing_height_mm": 73.93769587723324,
+        "minimum_full_tool_height_mm": 2.9859179704274625,
+        "predicted_cap_uncovered_fraction_range": [
+          0.29902912621359223,
+          0.400709219858156
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6737588652482269
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6471631205673759
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.599290780141844
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7009708737864078
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6757281553398058
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6563106796116505
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 59,
+        "tool_axis": [
+          0.031446693452073446,
+          -0.6597746033527973,
+          -0.7508052865034919
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.0744847283417567,
+        "minimum_finger_height_mm": 3.6256805884531396,
+        "minimum_housing_height_mm": 75.18824419877102,
+        "minimum_full_tool_height_mm": 3.6256805884531396,
+        "predicted_cap_uncovered_fraction_range": [
+          0.2757281553398059,
+          0.3705673758865248
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6950354609929078
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6737588652482269
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6294326241134752
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7242718446601941
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7048543689320388
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6893203883495146
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 41,
+        "tool_axis": [
+          0.10286605516728592,
+          -0.6296990541027466,
+          -0.769998490879318
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 1.6652873255314902,
+        "minimum_finger_height_mm": 3.208472197592064,
+        "minimum_housing_height_mm": 74.49376138504499,
+        "minimum_full_tool_height_mm": 3.208472197592064,
+        "predicted_cap_uncovered_fraction_range": [
+          0.2621359223300971,
+          0.3528368794326241
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7039007092198581
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6879432624113475
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6471631205673759
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7378640776699029
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7242718446601941
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7087378640776699
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 65,
+        "tool_axis": [
+          0.0,
+          -0.7071067811865477,
+          -0.7071067811865477
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.00010247743709879092,
+        "minimum_finger_height_mm": 5.619620508260465,
+        "minimum_housing_height_mm": 78.3953562654072,
+        "minimum_full_tool_height_mm": 5.619620508260465,
+        "predicted_cap_uncovered_fraction_range": [
+          0.21747572815533978,
+          0.3085106382978723
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7570921985815603
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7411347517730497
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6914893617021277
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7825242718446602
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7689320388349514
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7533980582524272
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 53,
+        "tool_axis": [
+          0.06546478333120986,
+          -0.6847163051200369,
+          -0.7258635847362521
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.8992291012391019,
+        "minimum_finger_height_mm": 4.3233951896106655,
+        "minimum_housing_height_mm": 76.4719388440796,
+        "minimum_full_tool_height_mm": 4.3233951896106655,
+        "predicted_cap_uncovered_fraction_range": [
+          0.20194174757281558,
+          0.2836879432624113
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7712765957446809
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7624113475177305
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7163120567375887
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7980582524271844
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7922330097087379
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7766990291262136
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 56,
+        "tool_axis": [
+          0.05156551974529275,
+          -0.670124732431221,
+          -0.7404551574250681
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.7035386855283692,
+        "minimum_finger_height_mm": 3.6863820722568597,
+        "minimum_housing_height_mm": 76.01112473357361,
+        "minimum_full_tool_height_mm": 3.6863820722568597,
+        "predicted_cap_uncovered_fraction_range": [
+          0.19805825242718444,
+          0.28546099290780147
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.774822695035461
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7606382978723404
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7145390070921985
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8019417475728156
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7902912621359224
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7766990291262136
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 38,
+        "tool_axis": [
+          0.13059315695692922,
+          -0.6588072164678165,
+          -0.7408903285142481
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 1.7171815787489273,
+        "minimum_finger_height_mm": 3.117948909179648,
+        "minimum_housing_height_mm": 74.3129718722193,
+        "minimum_full_tool_height_mm": 3.117948909179648,
+        "predicted_cap_uncovered_fraction_range": [
+          0.16504854368932043,
+          0.24468085106382975
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8049645390070922
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8014184397163121
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7553191489361702
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8194174757281554
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 50,
+        "tool_axis": [
+          0.07146802789007974,
+          -0.7017893624042962,
+          -0.708790527451993
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.3201488995449813,
+        "minimum_finger_height_mm": 3.4483018585171017,
+        "minimum_housing_height_mm": 74.8181175660383,
+        "minimum_full_tool_height_mm": 3.4483018585171017,
+        "predicted_cap_uncovered_fraction_range": [
+          0.16504854368932043,
+          0.2429078014184397
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8085106382978723
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8014184397163121
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7570921985815603
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8310679611650486
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8155339805825242
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 23,
+        "tool_axis": [
+          0.19505043991014648,
+          -0.6295126565684732,
+          -0.7521097932555869
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.40025485338778,
+        "minimum_finger_height_mm": 2.0776532859821115,
+        "minimum_housing_height_mm": 72.02130340767637,
+        "minimum_full_tool_height_mm": 2.0776532859821115,
+        "predicted_cap_uncovered_fraction_range": [
+          0.13009708737864079,
+          0.2092198581560284
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8368794326241135
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8368794326241135
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7907801418439716
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8699029126213592
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8699029126213592
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8543689320388349
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      }
+    ],
+    "ignore_level_keep_no_tool_interpenetration": [
+      {
+        "index": 18,
+        "tool_axis": [
+          0.029753715888769645,
+          -0.47930187278526387,
+          -0.8771456156963614
+        ],
+        "jaw_offset_mm": 12.0,
+        "level_deg": 14.982680821563319,
+        "minimum_finger_height_mm": 0.4103562876003769,
+        "minimum_housing_height_mm": 62.47011659673954,
+        "minimum_full_tool_height_mm": 0.4103562876003769,
+        "predicted_cap_uncovered_fraction_range": [
+          0.8077669902912621,
+          0.8528368794326241
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.17553191489361702
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.14716312056737588
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.14716312056737588
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.19223300970873786
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.1669902912621359
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.1669902912621359
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt",
+          "open_finger_height"
+        ]
+      },
+      {
+        "index": 44,
+        "tool_axis": [
+          0.06273178898318024,
+          -0.609051983074885,
+          -0.7906455619071797
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 4.642916221474729,
+        "minimum_finger_height_mm": 1.3147870517865157,
+        "minimum_housing_height_mm": 70.9739063489327,
+        "minimum_full_tool_height_mm": 1.3147870517865157,
+        "predicted_cap_uncovered_fraction_range": [
+          0.3553398058252427,
+          0.4485815602836879
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6134751773049646
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.5851063829787234
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.5514184397163121
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6446601941747573
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6194174757281553
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6038834951456311
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt",
+          "open_finger_height"
+        ]
+      },
+      {
+        "index": 26,
+        "tool_axis": [
+          0.15363798364119355,
+          -0.5860374852303967,
+          -0.7955849645936637
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 3.2299679469974705,
+        "minimum_finger_height_mm": 1.579250806486189,
+        "minimum_housing_height_mm": 71.14297391673027,
+        "minimum_full_tool_height_mm": 1.579250806486189,
+        "predicted_cap_uncovered_fraction_range": [
+          0.3203883495145631,
+          0.4078014184397163
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6453900709219859
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6223404255319149
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.5921985815602837
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6796116504854369
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6621359223300971
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6485436893203883
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt",
+          "open_finger_height"
+        ]
+      },
+      {
+        "index": 62,
+        "tool_axis": [
+          0.007534931824767209,
+          -0.6549142962032602,
+          -0.7556655936530288
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 3.1983861981632833,
+        "minimum_finger_height_mm": 2.9859179704274625,
+        "minimum_housing_height_mm": 73.93769587723324,
+        "minimum_full_tool_height_mm": 2.9859179704274625,
+        "predicted_cap_uncovered_fraction_range": [
+          0.29902912621359223,
+          0.400709219858156
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6737588652482269
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6471631205673759
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.599290780141844
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7009708737864078
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6757281553398058
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6563106796116505
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 59,
+        "tool_axis": [
+          0.031446693452073446,
+          -0.6597746033527973,
+          -0.7508052865034919
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.0744847283417567,
+        "minimum_finger_height_mm": 3.6256805884531396,
+        "minimum_housing_height_mm": 75.18824419877102,
+        "minimum_full_tool_height_mm": 3.6256805884531396,
+        "predicted_cap_uncovered_fraction_range": [
+          0.2757281553398059,
+          0.3705673758865248
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.6950354609929078
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6737588652482269
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6294326241134752
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7242718446601941
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7048543689320388
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6893203883495146
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 41,
+        "tool_axis": [
+          0.10286605516728592,
+          -0.6296990541027466,
+          -0.769998490879318
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 1.6652873255314902,
+        "minimum_finger_height_mm": 3.208472197592064,
+        "minimum_housing_height_mm": 74.49376138504499,
+        "minimum_full_tool_height_mm": 3.208472197592064,
+        "predicted_cap_uncovered_fraction_range": [
+          0.2621359223300971,
+          0.3528368794326241
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7039007092198581
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.6879432624113475
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6471631205673759
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7378640776699029
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7242718446601941
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7087378640776699
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 65,
+        "tool_axis": [
+          0.0,
+          -0.7071067811865477,
+          -0.7071067811865477
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.00010247743709879092,
+        "minimum_finger_height_mm": 5.619620508260465,
+        "minimum_housing_height_mm": 78.3953562654072,
+        "minimum_full_tool_height_mm": 5.619620508260465,
+        "predicted_cap_uncovered_fraction_range": [
+          0.21747572815533978,
+          0.3085106382978723
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7570921985815603
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7411347517730497
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.6914893617021277
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7825242718446602
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7689320388349514
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7533980582524272
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 53,
+        "tool_axis": [
+          0.06546478333120986,
+          -0.6847163051200369,
+          -0.7258635847362521
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.8992291012391019,
+        "minimum_finger_height_mm": 4.3233951896106655,
+        "minimum_housing_height_mm": 76.4719388440796,
+        "minimum_full_tool_height_mm": 4.3233951896106655,
+        "predicted_cap_uncovered_fraction_range": [
+          0.20194174757281558,
+          0.2836879432624113
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7712765957446809
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7624113475177305
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7163120567375887
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.7980582524271844
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7922330097087379
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7766990291262136
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 56,
+        "tool_axis": [
+          0.05156551974529275,
+          -0.670124732431221,
+          -0.7404551574250681
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 0.7035386855283692,
+        "minimum_finger_height_mm": 3.6863820722568597,
+        "minimum_housing_height_mm": 76.01112473357361,
+        "minimum_full_tool_height_mm": 3.6863820722568597,
+        "predicted_cap_uncovered_fraction_range": [
+          0.19805825242718444,
+          0.28546099290780147
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.774822695035461
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7606382978723404
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7145390070921985
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8019417475728156
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.7902912621359224
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7766990291262136
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 38,
+        "tool_axis": [
+          0.13059315695692922,
+          -0.6588072164678165,
+          -0.7408903285142481
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 1.7171815787489273,
+        "minimum_finger_height_mm": 3.117948909179648,
+        "minimum_housing_height_mm": 74.3129718722193,
+        "minimum_full_tool_height_mm": 3.117948909179648,
+        "predicted_cap_uncovered_fraction_range": [
+          0.16504854368932043,
+          0.24468085106382975
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8049645390070922
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8014184397163121
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7553191489361702
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8194174757281554
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": []
+      },
+      {
+        "index": 50,
+        "tool_axis": [
+          0.07146802789007974,
+          -0.7017893624042962,
+          -0.708790527451993
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.3201488995449813,
+        "minimum_finger_height_mm": 3.4483018585171017,
+        "minimum_housing_height_mm": 74.8181175660383,
+        "minimum_full_tool_height_mm": 3.4483018585171017,
+        "predicted_cap_uncovered_fraction_range": [
+          0.16504854368932043,
+          0.2429078014184397
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8085106382978723
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8014184397163121
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7570921985815603
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8349514563106796
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8310679611650486
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8155339805825242
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 23,
+        "tool_axis": [
+          0.19505043991014648,
+          -0.6295126565684732,
+          -0.7521097932555869
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.40025485338778,
+        "minimum_finger_height_mm": 2.0776532859821115,
+        "minimum_housing_height_mm": 72.02130340767637,
+        "minimum_full_tool_height_mm": 2.0776532859821115,
+        "predicted_cap_uncovered_fraction_range": [
+          0.13009708737864079,
+          0.2092198581560284
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8368794326241135
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8368794326241135
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.7907801418439716
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8699029126213592
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8699029126213592
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8543689320388349
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt"
+        ]
+      },
+      {
+        "index": 8,
+        "tool_axis": [
+          0.2585053998171851,
+          -0.5969831639828448,
+          -0.7594643244987805
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 2.8690963811817785,
+        "minimum_finger_height_mm": 1.2578103852127258,
+        "minimum_housing_height_mm": 69.6988299137177,
+        "minimum_full_tool_height_mm": 1.2578103852127258,
+        "predicted_cap_uncovered_fraction_range": [
+          0.09902912621359228,
+          0.17198581560283688
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8670212765957447
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8670212765957447
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8280141843971631
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.9009708737864077
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.9009708737864077
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.8893203883495145
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt",
+          "open_finger_height"
+        ]
+      },
+      {
+        "index": 35,
+        "tool_axis": [
+          0.1425687966678387,
+          -0.6928655961981434,
+          -0.7068319487839214
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 4.8411811508332985,
+        "minimum_finger_height_mm": 1.1947618503199213,
+        "minimum_housing_height_mm": 70.68102074454603,
+        "minimum_full_tool_height_mm": 1.1947618503199213,
+        "predicted_cap_uncovered_fraction_range": [
+          0.07766990291262132,
+          0.150709219858156
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.8971631205673759
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.8971631205673759
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.849290780141844
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 0.9223300970873787
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 0.9223300970873787
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 0.9067961165048544
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt",
+          "open_finger_height"
+        ]
+      }
+    ],
+    "limits": [
+      "Level and clearance thresholds are preferences; this comparison does not change any live guard.",
+      "Uncovered pixels are CAD predictions on archived side masks, not observed current or future visibility.",
+      "Cap height and axial pad span remain explicit geometric hypotheses; all trajectories need fresh checks."
+    ]
+  },
+  "experiments/molmo_er_grasp/run08_level/broad_endpoint_visibility/report.json": {
+    "source_probe": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/broad_endpoint_probe.json",
+    "unique_numerically_valid_grasp_count": 35,
+    "original_filters": [],
+    "ignore_level_only_keep_2mm_finger_clearance": [],
+    "ignore_level_keep_no_tool_interpenetration": [
+      {
+        "index": 74,
+        "tool_axis": [
+          0.8658834354430202,
+          -0.36464113665352443,
+          -0.34246564453302314
+        ],
+        "jaw_offset_mm": 6.0,
+        "level_deg": 3.616725891164652,
+        "minimum_finger_height_mm": 0.5942627984650322,
+        "minimum_housing_height_mm": 28.1054126767687,
+        "minimum_full_tool_height_mm": 0.5942627984650322,
+        "predicted_cap_uncovered_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "frames": [
+          {
+            "frame_index": 0,
+            "mask_pixels": 564,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 1.0
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 1.0
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "frame_index": 1,
+            "mask_pixels": 515,
+            "height_cases": [
+              {
+                "cap_height_m": 0.01,
+                "occluded_fraction": 1.0
+              },
+              {
+                "cap_height_m": 0.015,
+                "occluded_fraction": 1.0
+              },
+              {
+                "cap_height_m": 0.02,
+                "occluded_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "original_filter_reasons": [
+          "closing_axis_tilt",
+          "open_finger_height"
+        ]
+      }
+    ],
+    "limits": [
+      "Level and clearance thresholds are preferences; this comparison does not change any live guard.",
+      "Uncovered pixels are CAD predictions on archived side masks, not observed current or future visibility.",
+      "Cap height and axial pad span remain explicit geometric hypotheses; all trajectories need fresh checks."
+    ]
+  }
+}

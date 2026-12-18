@@ -1,0 +1,545 @@
+{
+  "current_q": [
+    -0.22113321721553802,
+    1.7586984634399414,
+    -1.449757695198059,
+    0.7500203251838684,
+    -0.5228657126426697,
+    -1.9633731842041016
+  ],
+  "target": [
+    0.44720922494906945,
+    -0.25505137665906563,
+    1.0354479788105435
+  ],
+  "direction": [
+    -0.3628631737344105,
+    -0.658912102312361,
+    0.6589121023123613
+  ],
+  "current_cap_robot": [
+    -0.5166228317629856,
+    0.7865854991864208,
+    -0.3382071882305935
+  ],
+  "current_body_inward_projection": 0.5536761139743399,
+  "hypotheses": "Rigid cap/body axis is approximate; body-inward projection ranks support overlap, not support certification. Verify direction in real images.",
+  "candidates": [
+    {
+      "delta_m": [
+        -0.006650010439790845,
+        0.024478555545315448,
+        0.050479890489483606
+      ],
+      "tool_axis": [
+        0.8820402108857007,
+        -0.46431785320519314,
+        0.08008743706493174
+      ],
+      "jaw_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan": {
+        "valid": true,
+        "reasons": [],
+        "start_q": [
+          -0.22113321721553802,
+          1.7586984634399414,
+          -1.449757695198059,
+          0.7500203251838684,
+          -0.5228657126426697,
+          -1.9633731842041016
+        ],
+        "predicted_q": [
+          -0.3272219001927035,
+          1.772677366484863,
+          -1.8512949856902001,
+          -0.18185703342246248,
+          0.4487457476904062,
+          -1.9633731842041016
+        ],
+        "nominal_terminal_q": [
+          -0.3272219001927035,
+          1.772677366484863,
+          -1.8512949856902001,
+          -0.18185703342246248,
+          0.4487457476904062,
+          -1.9633731842041016
+        ],
+        "goal": [
+          0.4050092091509859,
+          0.0846614282820185,
+          1.0749430909796953
+        ],
+        "start_m": [
+          0.4116592195907768,
+          0.06018287273670305,
+          1.0244632004902117
+        ],
+        "compensated_goal": [
+          0.4048414930787911,
+          0.08519928106099069,
+          1.0780739592938264
+        ],
+        "tool_axis": [
+          0.8820402108857007,
+          -0.46431785320519314,
+          0.08008743706493174
+        ],
+        "residuals": {
+          "solver": {
+            "position_to_compensated_m": 1.676295244211224e-05,
+            "position_to_goal_m": 0.003188182894057407,
+            "tool_axis_deg": 0.0312207414763341,
+            "site_rotation_deg": 53.618321536615916,
+            "flange_m": [
+              0.4048299159089146,
+              0.08519020913862393,
+              1.0780820008071665
+            ]
+          },
+          "nominal_terminal": {
+            "position_to_compensated_m": 1.676295244211224e-05,
+            "position_to_goal_m": 0.003188182894057407,
+            "tool_axis_deg": 0.0312207414763341,
+            "site_rotation_deg": 53.618321536615916,
+            "flange_m": [
+              0.4048299159089146,
+              0.08519020913862393,
+              1.0780820008071665
+            ]
+          }
+        },
+        "solver_converged": true,
+        "branch_jump_rad": 0.9716114603330759,
+        "branch_allowance_rad": 2.9666536827382806,
+        "duration_s_per_segment": 3.7422577308636473,
+        "nominal_segments": 7,
+        "no_op": false,
+        "opening_ratio": 0.5071428571428571,
+        "arm": "arm1",
+        "created_unix_s": 1792308179.5070326,
+        "execution_contract": "public move_to, passes=1, default duration; nominal perfect segment feedback",
+        "tool_profile": {
+          "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+          "jaw_point_link6_m": [
+            0,
+            0,
+            0.121
+          ],
+          "jaw_tip_link6_m": [
+            0,
+            0,
+            0.1358
+          ],
+          "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+          "redo_when": "the gripper is replaced or a different tool is mounted",
+          "mount_rotation_deg": 42.10402277970761,
+          "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+        },
+        "position_tolerance_m": 0.0015,
+        "axis_tolerance_deg": 2.0
+      },
+      "cap_minimum_elevation_deg": 2.9164249573575,
+      "cap_terminal_elevation_deg": 10.651944635346752,
+      "cap_terminal_robot": [
+        -0.4772473682429443,
+        0.7381851038004159,
+        -0.47677846221526543
+      ],
+      "body_inward_projection": 0.6273787028192861,
+      "inward_distance_m": 0.0,
+      "rise_m": 0.0,
+      "axis_fraction": 0.8
+    },
+    {
+      "delta_m": [
+        -0.004714633950290595,
+        0.02870422238940599,
+        0.06342654313436157
+      ],
+      "tool_axis": [
+        0.8660453638650375,
+        -0.4992407196852803,
+        -0.0269096922315803
+      ],
+      "jaw_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan": {
+        "valid": true,
+        "reasons": [],
+        "start_q": [
+          -0.22113321721553802,
+          1.7586984634399414,
+          -1.449757695198059,
+          0.7500203251838684,
+          -0.5228657126426697,
+          -1.9633731842041016
+        ],
+        "predicted_q": [
+          -0.3549264229556043,
+          1.8332013463497507,
+          -2.0290952179668684,
+          -0.016121408549822934,
+          0.6646022147959587,
+          -1.9633731842041016
+        ],
+        "nominal_terminal_q": [
+          -0.3549264229556043,
+          1.8332013463497507,
+          -2.0290952179668684,
+          -0.016121408549822934,
+          0.6646022147959587,
+          -1.9633731842041016
+        ],
+        "goal": [
+          0.4069445856404862,
+          0.08888709512610904,
+          1.0878897436245731
+        ],
+        "start_m": [
+          0.4116592195907768,
+          0.06018287273670305,
+          1.0244632004902117
+        ],
+        "compensated_goal": [
+          0.4068256805808418,
+          0.08951779597574852,
+          1.0918235903950135
+        ],
+        "tool_axis": [
+          0.8660453638650375,
+          -0.4992407196852803,
+          -0.0269096922315803
+        ],
+        "residuals": {
+          "solver": {
+            "position_to_compensated_m": 2.8673014274604127e-05,
+            "position_to_goal_m": 0.003971874159673741,
+            "tool_axis_deg": 0.025779781182553876,
+            "site_rotation_deg": 44.69432984793114,
+            "flange_m": [
+              0.40680114196998945,
+              0.08951451813821834,
+              1.0918091247769433
+            ]
+          },
+          "nominal_terminal": {
+            "position_to_compensated_m": 2.8673014274604127e-05,
+            "position_to_goal_m": 0.003971874159673741,
+            "tool_axis_deg": 0.025779781182553876,
+            "site_rotation_deg": 44.69432984793114,
+            "flange_m": [
+              0.40680114196998945,
+              0.08951451813821834,
+              1.0918091247769433
+            ]
+          }
+        },
+        "solver_converged": true,
+        "branch_jump_rad": 1.1874679274386284,
+        "branch_allowance_rad": 3.6686391176609408,
+        "duration_s_per_segment": 4.340047805963704,
+        "nominal_segments": 9,
+        "no_op": false,
+        "opening_ratio": 0.5071428571428571,
+        "arm": "arm1",
+        "created_unix_s": 1792308179.540365,
+        "execution_contract": "public move_to, passes=1, default duration; nominal perfect segment feedback",
+        "tool_profile": {
+          "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+          "jaw_point_link6_m": [
+            0,
+            0,
+            0.121
+          ],
+          "jaw_tip_link6_m": [
+            0,
+            0,
+            0.1358
+          ],
+          "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+          "redo_when": "the gripper is replaced or a different tool is mounted",
+          "mount_rotation_deg": 42.10402277970761,
+          "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+        },
+        "position_tolerance_m": 0.0015,
+        "axis_tolerance_deg": 2.0
+      },
+      "cap_minimum_elevation_deg": 0.04676012782924718,
+      "cap_terminal_elevation_deg": 21.121629657753573,
+      "cap_terminal_robot": [
+        -0.457489770989631,
+        0.8296320171712553,
+        -0.3200216016524663
+      ],
+      "body_inward_projection": 0.5915144926578261,
+      "inward_distance_m": 0.0,
+      "rise_m": 0.0,
+      "axis_fraction": 1
+    },
+    {
+      "delta_m": [
+        -0.0037428265978573048,
+        0.006778676317023881,
+        0.011369193181042923
+      ],
+      "tool_axis": [
+        0.8580138981424483,
+        -0.3180378595829488,
+        0.40331634044047454
+      ],
+      "jaw_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan": {
+        "valid": true,
+        "reasons": [],
+        "start_q": [
+          -0.22113321721553802,
+          1.7586984634399414,
+          -1.449757695198059,
+          0.7500203251838684,
+          -0.5228657126426697,
+          -1.9633731842041016
+        ],
+        "predicted_q": [
+          -0.24331169943369502,
+          1.732971382603499,
+          -1.507062865633315,
+          0.9805947787372696,
+          -0.35157766611675756,
+          -1.9633731842041016
+        ],
+        "nominal_terminal_q": [
+          -0.24331169943369502,
+          1.732971382603499,
+          -1.507062865633315,
+          0.9805947787372696,
+          -0.35157766611675756,
+          -1.9633731842041016
+        ],
+        "goal": [
+          0.4079163929929195,
+          0.06696154905372693,
+          1.0358323936712546
+        ],
+        "start_m": [
+          0.4116592195907768,
+          0.06018287273670305,
+          1.0244632004902117
+        ],
+        "compensated_goal": [
+          0.4078219973251859,
+          0.0671104928869574,
+          1.0365375347946328
+        ],
+        "tool_axis": [
+          0.8580138981424484,
+          -0.31803785958294883,
+          0.4033163404404746
+        ],
+        "residuals": {
+          "solver": {
+            "position_to_compensated_m": 1.1417143163346357e-05,
+            "position_to_goal_m": 0.0007194090541880833,
+            "tool_axis_deg": 0.013941511906425369,
+            "site_rotation_deg": 13.376677987250678,
+            "flange_m": [
+              0.407818801866778,
+              0.06710149232938603,
+              1.0365312793836168
+            ]
+          },
+          "nominal_terminal": {
+            "position_to_compensated_m": 1.1417143163346357e-05,
+            "position_to_goal_m": 0.0007194090541880833,
+            "tool_axis_deg": 0.013941511906425369,
+            "site_rotation_deg": 13.376677987250678,
+            "flange_m": [
+              0.407818801866778,
+              0.06710149232938603,
+              1.0365312793836168
+            ]
+          }
+        },
+        "solver_converged": true,
+        "branch_jump_rad": 0.23057445355340123,
+        "branch_allowance_rad": 0.7208422615028439,
+        "duration_s_per_segment": 1.9344712968008717,
+        "nominal_segments": 2,
+        "no_op": false,
+        "opening_ratio": 0.5071428571428571,
+        "arm": "arm1",
+        "created_unix_s": 1792308179.18816,
+        "execution_contract": "public move_to, passes=1, default duration; nominal perfect segment feedback",
+        "tool_profile": {
+          "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+          "jaw_point_link6_m": [
+            0,
+            0,
+            0.121
+          ],
+          "jaw_tip_link6_m": [
+            0,
+            0,
+            0.1358
+          ],
+          "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+          "redo_when": "the gripper is replaced or a different tool is mounted",
+          "mount_rotation_deg": 42.10402277970761,
+          "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+        },
+        "position_tolerance_m": 0.0015,
+        "axis_tolerance_deg": 2.0
+      },
+      "cap_minimum_elevation_deg": 18.484696078156183,
+      "cap_terminal_elevation_deg": 28.87783601279897,
+      "cap_terminal_robot": [
+        -0.5765001144048765,
+        0.8075469445642917,
+        -0.12456143229765283
+      ],
+      "body_inward_projection": 0.40498682900986216,
+      "inward_distance_m": 0.0,
+      "rise_m": 0.0,
+      "axis_fraction": 0.2
+    },
+    {
+      "delta_m": [
+        -0.006215967563432674,
+        0.013315678513281592,
+        0.023892750172741256
+      ],
+      "tool_axis": [
+        0.8784530796761291,
+        -0.3720626711222687,
+        0.2998158694347032
+      ],
+      "jaw_delta_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan": {
+        "valid": true,
+        "reasons": [],
+        "start_q": [
+          -0.22113321721553802,
+          1.7586984634399414,
+          -1.449757695198059,
+          0.7500203251838684,
+          -0.5228657126426697,
+          -1.9633731842041016
+        ],
+        "predicted_q": [
+          -0.2694173544549953,
+          1.724383155774987,
+          -1.591514374082358,
+          1.5979988942829222,
+          -0.22403064229545222,
+          -1.9633731842041016
+        ],
+        "nominal_terminal_q": [
+          -0.2694173544549953,
+          1.724383155774987,
+          -1.591514374082358,
+          1.5900203251838687,
+          -0.22403064229545222,
+          -1.9633731842041016
+        ],
+        "goal": [
+          0.4054432520273441,
+          0.07349855124998464,
+          1.048355950662953
+        ],
+        "start_m": [
+          0.4116592195907768,
+          0.06018287273670305,
+          1.0244632004902117
+        ],
+        "compensated_goal": [
+          0.40528648269982676,
+          0.07379112875436436,
+          1.0498378289659351
+        ],
+        "tool_axis": [
+          0.8784530796761291,
+          -0.3720626711222687,
+          0.2998158694347032
+        ],
+        "residuals": {
+          "solver": {
+            "position_to_compensated_m": 3.2406862369556e-05,
+            "position_to_goal_m": 0.0014918241498313254,
+            "tool_axis_deg": 0.05957221722212814,
+            "site_rotation_deg": 48.802832464876545,
+            "flange_m": [
+              0.40527766431771894,
+              0.0737721367972687,
+              1.0498130954576657
+            ]
+          },
+          "nominal_terminal": {
+            "position_to_compensated_m": 0.00012952733065971027,
+            "position_to_goal_m": 0.0016282714116802215,
+            "tool_axis_deg": 0.16112080992895111,
+            "site_rotation_deg": 48.35733490045007,
+            "flange_m": [
+              0.4052836360754204,
+              0.07388163370552958,
+              1.0499304468903985
+            ]
+          }
+        },
+        "solver_converged": false,
+        "branch_jump_rad": 0.8479785690990538,
+        "branch_allowance_rad": 1.4705167672841966,
+        "duration_s_per_segment": 2.462255260285091,
+        "nominal_segments": 6,
+        "no_op": false,
+        "opening_ratio": 0.5071428571428571,
+        "arm": "arm1",
+        "created_unix_s": 1792308179.3384676,
+        "execution_contract": "public move_to, passes=1, default duration; nominal perfect segment feedback",
+        "tool_profile": {
+          "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+          "jaw_point_link6_m": [
+            0,
+            0,
+            0.121
+          ],
+          "jaw_tip_link6_m": [
+            0,
+            0,
+            0.1358
+          ],
+          "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+          "redo_when": "the gripper is replaced or a different tool is mounted",
+          "mount_rotation_deg": 42.10402277970761,
+          "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+        },
+        "position_tolerance_m": 0.0015,
+        "axis_tolerance_deg": 2.0
+      },
+      "cap_minimum_elevation_deg": 18.484696078156183,
+      "cap_terminal_elevation_deg": 39.06723848319157,
+      "cap_terminal_robot": [
+        -0.7181765493794195,
+        0.6542439267594032,
+        0.23703866397680368
+      ],
+      "body_inward_projection": 0.014301774786419835,
+      "inward_distance_m": 0.0,
+      "rise_m": 0.0,
+      "axis_fraction": 0.4
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "action": "close",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.09691,
+      -1.53163,
+      0.0088,
+      1.07846,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3916,
+      0.0912,
+      0.6914
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.008,
+      -1.843,
+      -0.976,
+      0.027,
+      -0.041,
+      0.019
+    ],
+    "torque_headroom_Nm": 2.157,
+    "inside_workspace": true
+  },
+  "dispatch_attempted": true,
+  "grasp_confirmed": false,
+  "reviewed_pregrasp": "experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp_assessment.json",
+  "image_before": {
+    "frame_unix_s": 1791766301.402119,
+    "local": "experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-before-1791766301441450719.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-close-before-1791766301441450719.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 123.35641541280864,
+      "fraction_pixels_below_8": 0.0009794560185185186,
+      "near_black": false
+    }
+  },
+  "jaw_before": {
+    "jaw_point_m": [
+      0.393,
+      0.0067,
+      0.6049
+    ],
+    "jaw_tip_m": [
+      0.3932,
+      -0.0037,
+      0.5943
+    ],
+    "tool_axis": [
+      0.012,
+      -0.699,
+      -0.715
+    ],
+    "ee_m": [
+      0.3916,
+      0.0912,
+      0.6914
+    ]
+  },
+  "review_validation": {
+    "latest_review_image_unix_s": 1791766231.102591,
+    "image_age_s": 70.36332488059998,
+    "state_matches": true,
+    "note": "Fresh evidence/state only; caller still reviews target and grasp geometry."
+  },
+  "gripper_result": {
+    "commanded": 0.0,
+    "measured": 0.0014,
+    "holding_something": false
+  },
+  "empty_baseline_ratio": 0.0014,
+  "measured_ratio": 0.0014285714285714286,
+  "holding_candidate_threshold_ratio": 0.0514,
+  "encoder_holding_candidate": false,
+  "interpretation": "Encoder opening is not flask identity or grasp proof; inspect before lifting.",
+  "image_after": {
+    "frame_unix_s": 1791766303.6604614,
+    "local": "experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-close-after-1791766303715145909.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 123.40858458719136,
+      "fraction_pixels_below_8": 0.0008492476851851852,
+      "near_black": false
+    }
+  },
+  "visual_verification": "pending_image_review_not_automatically_confirmed",
+  "contact_load": {
+    "phase": "close",
+    "sensor": "arm_joint_torque",
+    "finger_pressure_available": false,
+    "baseline_samples": 30,
+    "baseline_abs_Nm": [
+      0.004724999949394259,
+      1.8510187167674301,
+      0.9745312359184026,
+      0.02491944051414728,
+      0.03833759914308786,
+      0.02396100035704672
+    ],
+    "rise_threshold_Nm": [
+      0.58,
+      1.08,
+      0.92,
+      0.5,
+      0.62,
+      3.5
+    ],
+    "peak_rise_Nm": [
+      0.015356251141929532,
+      0.04134378097951408,
+      0.005906244367361091,
+      0.008625959628671409,
+      0.01437660057127476,
+      0.009584399785771969
+    ],
+    "observations": 35,
+    "fault": null
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.09691,
+      -1.53163,
+      0.01054,
+      1.07846,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3916,
+      0.0913,
+      0.6913
+    ],
+    "gripper_ratio": 0.0014,
+    "torque_Nm": [
+      0.004,
+      -1.873,
+      -0.983,
+      0.018,
+      -0.035,
+      0.025
+    ],
+    "torque_headroom_Nm": 2.127,
+    "inside_workspace": true
+  }
+}

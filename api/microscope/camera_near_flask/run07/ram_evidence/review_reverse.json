@@ -1,0 +1,77 @@
+{
+  "observation": "/dev/shm/labowner-flask-run07/reverse_before",
+  "raw_sha256": "2c89c794bf09fc5b43e14a5dacc35b1dbd45ad71a5245f4ac3696ccf500a2256",
+  "rigid_attachment_visually_reviewed": true,
+  "evidence": "Operator identifies visible bottom face as incorrect tilt; reverse last rotation. Intact cap grasp and whole actual body verified, background vertical transparent object excluded from payload envelope but retained as obstacle.",
+  "frame_s": 1792307929.672185,
+  "includes_occluded_cap": true,
+  "raw_normalized_polygon": [
+    [
+      0.2753824756606398,
+      0.502606882168926
+    ],
+    [
+      0.2726008344923505,
+      0.44629822732012514
+    ],
+    [
+      0.3031988873435327,
+      0.41605839416058393
+    ],
+    [
+      0.33240611961057026,
+      0.4191866527632951
+    ],
+    [
+      0.36022253129346316,
+      0.4619395203336809
+    ],
+    [
+      0.34214186369958277,
+      0.49113660062565173
+    ],
+    [
+      0.3184979137691238,
+      0.502606882168926
+    ]
+  ],
+  "classification": "visually_confirmed_attached_payload_parts",
+  "parts": {
+    "labowner_camera_near_flask_cap": {
+      "box_norm": [
+        0.2795549374130737,
+        0.47340980187695514,
+        0.3143254520166898,
+        0.5015641293013556
+      ],
+      "point_norm": [
+        0.29763560500695413,
+        0.4880083420229406
+      ]
+    },
+    "labowner_camera_near_flask_tag": {
+      "box_norm": [
+        0.29207232267037553,
+        0.470281543274244,
+        0.32684283727399166,
+        0.49739311783107404
+      ],
+      "point_norm": [
+        0.3101529902642559,
+        0.4859228362877998
+      ]
+    },
+    "labowner_camera_near_flask_body": {
+      "box_norm": [
+        0.3004172461752434,
+        0.42231491136600624,
+        0.3560500695410292,
+        0.48175182481751827
+      ],
+      "point_norm": [
+        0.32962447844228093,
+        0.45359749739311783
+      ]
+    }
+  }
+}

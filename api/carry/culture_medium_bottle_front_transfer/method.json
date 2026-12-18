@@ -1,0 +1,166 @@
+{
+ "created_s": 1792384351.0796683,
+ "updates": [
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "note": "what (as this caller put it): Guarded culture-medium bottle retrieval using measured cap location, table-supported translation, per-finger review, and positive-clearance empty withdrawal."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "note": "what (as this caller put it): Partial culture-medium bottle retrieval with measured cap grasp, guarded supported translations, clearances reviewed from exact saved frames, and supported release."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "note": "what (as this caller put it): Partial culture-medium bottle retrieval with measured cap grasp, guarded supported translations, reviewed geometry, supported release and empty retreat."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "note": "what (as this caller put it): Measured cap grasp and normal public payload lifting, with reviewed whole-bottle geometry and public bounds recovery. Entries: experiments/bottle_to_front/move_reviewed.py --motion-phase payload; execute_reviewed_payload.py; recover_payload.py."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "note": "what (as this caller put it): Image-reviewed culture-medium bottle cap grasp, normal guarded payload lift/carry, bounded support-seeking descent and independently verified release; reusable workspace adapters."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "note": "what (as this caller put it): Image-reviewed culture-medium bottle cap grasp, normal guarded payload lift/carry, bounded support-seeking descent and independently verified release; reusable workspace adapters."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "review, from a session",
+   "note": "(culture_medium_bottle_front_transfer) tried: The initial attempt stopped repeatedly on additional contact-load monitoring and ended short of the destination. After the operator clarified lifting-load expectations, the bottle was visibly lifted, moved to the frontward tabletop behind the box, and remained upright after release; the arm withdrew. Use payload-appropriate load monitoring, verified grasp depth, and a carrying posture with joint-limit margin."
+  },
+  {
+   "when": "2026-10-22",
+   "by": "review, from a session",
+   "note": "(culture_medium_bottle_front_transfer) tried: The gripper stopped at 44.1 mm opening; all three views verified bottle following after the lift and approximately 59.4 mm forward translation. A later run verified upright tabletop support and release. The intended directly-above regrasp and cap rotation remained incomplete. The grasp, lift and short carry worked, but a complete relocation-to-top-grasp workflow still needs a verified destination posture."
+  },
+  {
+   "when": "2026-10-31",
+   "by": "review, from a session",
+   "note": "(culture_medium_bottle_front_transfer) tried: Nine supervised runs reported all three upright placements. Reported final return estimates were approximately 2, 9, within 1, 3.8, 5.2, 4, 9.4, 2 and 9 mm in session order; the within-1-mm result was explicitly camera agreement, not absolute accuracy. Some intermediate goal errors remained 12–15 mm, and multiple runs needed regrasping or placement corrections. All nine requested commits were blocked by read-only .git. Use for supervised bottle transfers with measured held-object offsets and independent release checks; retain camera uncertainty and per-stop errors rather than claiming e"
+  },
+  {
+   "when": "2026-11-01",
+   "by": "review, from a session",
+   "note": "(culture_medium_bottle_front_transfer) tried: Final reports across five sessions: 01a19589 approximately 10.5 cm right, 9.8 cm away, 5 mm return error; 01a195aa 10.2 cm, 9.5 cm, 11 mm; 01a195ca 10.2 cm, 9.9 cm, approximately 6 mm; 01a195e3 10.57 cm, 9.84 cm, 8.7 mm; 01a196c4 10.7 cm, 9.2 cm, 3.6 mm. All reported upright released placements. Several required corrections or missed-grasp recovery; one reported approximately 1 cm camera disagreement. Some park receipts remained reached=false despite visual folding. Use for reviewed bottle transfers with fresh measurement after grasping and release; these trials support approximate plac"
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792402412.4964163,
+ "updated_by": "labowner",
+ "name": "culture_medium_bottle_front_transfer",
+ "what": "Measured cap approach and guarded bottle relocation; includes named box-contact authorization, reviewed actual robot masks, public Cartesian pose search, one-second closure, and fresh post-motion images.",
+ "results": "Live delivery completed 2026-10-19. Grasp114 opening0.6471; lift verified by imagery and tag grasp registered69.8mm offset. Carry140/146 moved upright bottle toward arm. Placement155 load onset after5.654mm matched5–25mm predicted arrival; tag height within1.61mm of supported reference, upright footprint and tool clearance independently reviewed. Detector itself did not certify contact. Release156 opening0.9771 and withdrawal158/prepark159/finalpark160 imagery confirm bottle standing independently behind adjacent box. Park160 completed without error but exact-zero flag false, settled worst residual0.0546rad. Lease released after empty parking. Eight motion/cleanup adapters compile successfully; git diff whitespace check passes.",
+ "verdict": "Live reviewed task succeeded, not autonomous or replay-certified. Respect operator correction: expected payload load uses normal guarded motion, not extra approach contact-rise monitor. Core torque/tracking/workspace/lease guards unchanged. Segment-size refusals/wrist settling need fresh replanning/public recovery. Bottom partly occluded by box; support established using measured arrival/tag height and post-withdrawal stability.",
+ "setup": "2026-10-19 firstbench arm1, registered side camera with passing independent physical checks, tag10 bottle, five driven joints. Operator permits adjacent-box motion and confirms expected lifting load and distant cable bundle. Absolute torque/tracking/workspace/lease guards unchanged.",
+ "tags": [
+  "bottle",
+  "carry",
+  "contact",
+  "culture_flask",
+  "culture_medium_bottle_500ml",
+  "grasp",
+  "guarded_motion",
+  "in_progress",
+  "load_monitor",
+  "payload",
+  "place",
+  "review",
+  "supported_translation",
+  "transfer"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-19",
+ "has_code": true,
+ "history": [
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "results",
+   "text": "Calibration checks passed (table 4.06 deg, base face 86.59 deg). Approach and 40 mm final descent completed. Close aperture 0.635714 versus empty 0.0014. Initial lifts stopped on joint-2 load rise: 1.0885 Nm, 1.1228 Nm, and 1.3750 Nm with slower 8 s segments. No verified free lift or completed transfer. Supported translation trial prepared under unchanged load guards."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Ongoing task; grasp/transfer completion not yet established."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "results",
+   "text": "Supported translations supported25 and supported32 completed without fault; supported23/27 stopped on contact-load rises after visibly moving the bottle and authorized neighboring box. Bottle remained upright. Release42 verified stable unsupported-by-gripper stance. Lift35 stopped on joint-4 rise 0.6489 Nm; J4 settled 0.04130 rad outside model range and returned inside when supported bottle was released. Empty withdrawal53 passed increasing-clearance review and executed without fault. Tag10 became visible and cap was remeasured in measure54. Full front delivery remains in progress."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "No free lift or complete delivery claim. Do not push box into base, change thresholds, or classify nearby wall cable as self geometry."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "results",
+   "text": "Bottle moved from power-strip side to tabletop behind the authorized adjacent box. supported25/32 and around67 completed, with other supported legs stopped and reviewed. New cap close61 aperture0.6257. Lateral candidates front70/72 intersected the cable bundle beside microscope; those were not dispatched. Vertical lift75 stopped at J4 contact-load rise0.566438Nm, not an absolute hardware torque trip. Native lift clearance19.48->40.81mm and articulated19.88->48.08mm increased; no guard thresholds changed. Same-episode return77 completed, release80 left bottle upright, empty withdrawal82 completed. Front-of-arm delivery and free lift were NOT verified. Shared contact/clearance tests27 passed; earlier pose/grasp tests14 passed."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Concrete current blockers: contact-phase load-rise stops on lift and cable-bundle interference on tested lateral routes. No claim of payload overcapacity. Future validated workflow must distinguish payload load from external contact or provide a clear route. Full task not submitted as successful."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "results",
+   "text": "Final bottle is upright on tabletop behind adjacent box after supported return77, release80 and empty withdrawal82. Front-of-arm delivery was NOT completed. Actual lift75 stopped on additional contact-phase J4 rise0.566438Nm; absolute torque guard did not trip. Tested lateral routes front70/72 intersected microscope-side cable bundle and were not dispatched. Public park83 completed without error, arm folded back; reached=false, worst zero residual0.0535rad after repeated static settling, so exact-zero attainment is not claimed. Fresh park image confirms bottle still upright and gripper empty. Prior pose/grasp tests14 passed; shared contact/escape tests27 passed. No runtime guard thresholds changed."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Task interrupted with object safely released and arm withdrawn. Need a validated payload-vs-contact load workflow or clear route; do not infer hardware payload incapacity or bypass the tripping monitor. Full task not submitted as successful."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "results",
+   "text": "Operator clarified expected lifting load and distant cable. Side calibration passes 1.15deg table, 87.3deg base. Single cap-edge depth0.797m was background; cap-cell median0.6958m. Empty closes103/107 resolved with measured 25.5mm forward and 9.7/8.3mm downward correction113. Close114 aperture0.6471, retained through actual rising diagonal move127; bottle follows hand and is lifted. Registered tag10 grasp offset69.8mm. Additional contact-search load monitor omitted for payload phase; all standard guards retained. Multiple public moves stopped on strict segment-size0.15rad guard after partial execution. J4 settled0.046rad beyond range; public recovery129 with inward margin0.08rad returned to1.73674rad after hold. Full delivery still active."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Expected payload load must not be interpreted through approach contact-search baseline threshold. Replan from settled feedback after segment refusal. Review actual bottle orientation again because grip pivot and passive wrist drift invalidate perfect rigid attachment. Normal public guards remain unchanged; no payload-capacity claim."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Firstbench arm1 and accepted side camera, runtime geometry. White cap identified from fresh image; tags unavailable. Nearby box movement explicitly authorized by user."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "results",
+   "text": "Live delivery completed: grasp114 opening0.6471, actual lifted-bottle imagery and registered tag grasp (69.8mm tag-to-jaw). Carry140 and146 transported bottle toward arm. Segment-size refusals and settled wrist bounds required fresh replanning/public recover_joint_bounds. Placement155 load onset after5.654mm, independent tag height within1.61mm of same-episode supported reference, predicted arrival5–25mm, upright clear footprint/tool sweep. Detector itself classified load as unclassified, not table contact. Release156 opened0.9771; withdrawal158 and pre-park159 images show bottle standing independently behind adjacent box. Public empty-arm parking in progress."
+  },
+  {
+   "when": "2026-10-19",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Successful live reviewed transfer, not an autonomous or certified replay. Use phase-appropriate payload motion without the extra approach load-rise monitor; retain core guards. Require independent support evidence before opening. Final bottle bottom partly occluded by box; support inferred from measured descent/tag height and upright stability after withdrawal."
+  }
+ ],
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/bring-culture-bottle-front",
+ "code_skipped": [],
+ "code_shared": {},
+ "last_checked": "2026-11-01"
+}

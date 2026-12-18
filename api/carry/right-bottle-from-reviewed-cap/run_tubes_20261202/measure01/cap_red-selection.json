@@ -1,0 +1,18 @@
+{
+  "cameras": {
+    "front": {
+      "point": [
+        0.5771905424200278,
+        0.46506777893639206
+      ],
+      "review": "cap_red selected in both current images"
+    },
+    "side": {
+      "point": [
+        0.5271210013908206,
+        0.5620437956204379
+      ],
+      "review": "cap_red selected in both current images"
+    }
+  }
+}

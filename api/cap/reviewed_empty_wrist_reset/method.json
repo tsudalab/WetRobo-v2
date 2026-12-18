@@ -1,0 +1,23 @@
+{
+ "created_s": 1792654855.7300956,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792654855.7300973,
+ "updated_by": "labowner",
+ "name": "reviewed-empty-wrist-reset",
+ "what": "Existing rewind_empty_wrist.py uses public measured angle API after independent supported release and empty lift; optional current-mask-reviewed self-labels exclude only actual robot parts while retaining cap/body obstacles. Always returns settled all-camera evidence and excludes reset from bottle journey.",
+ "results": "empty_reset11 fresh-sweep refusal after-14.049deg: minimum5.391mm vs5mm+1mm sampling allowance; red obstacle point on actual mounted black finger root. Native label mask inspected. empty_reset11b with explicit finger identity passed sweeps and measured-37.325deg; endpoint underreach. New pose empty_reset12 re-reviewed both returned masks and reached-53.502006deg of-54, profile restored.6 tests passed. Side shows independent self-standing bottle; lastRS frame shows person beside arm, so no next motion dispatched.",
+ "verdict": "Use only after current actual masks are visually verified as robot parts; bottle/cap remain external obstacles. No native torque/tracking/workspace/lease/model-bound changes. Commit eed6fa833, promotion20261022-labowner-30ebf0. Source experiments/cap_rotation/rewind_empty_wrist.py; usage skills/reviewed-cap-turn/SKILL.md.",
+ "tags": [
+  "api",
+  "empty-reset",
+  "native-guards",
+  "self-mask"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-22",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reviewed-cap-turn",
+ "code_skipped": [],
+ "code_shared": {}
+}

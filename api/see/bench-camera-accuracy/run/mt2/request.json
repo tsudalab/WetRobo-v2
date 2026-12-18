@@ -1,0 +1,9 @@
+{
+  "id": "mt2",
+  "touch_mm": 34,
+  "clear_mm": 32,
+  "cams": [
+    "d405",
+    "side"
+  ]
+}

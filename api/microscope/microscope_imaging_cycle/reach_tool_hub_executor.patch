@@ -1,0 +1,102 @@
+diff --git a/shared/skills/reach-tool-angle/references/continuous-rotation.md b/shared/skills/reach-tool-angle/references/continuous-rotation.md
+index 53532081..147d96fa 100644
+--- a/shared/skills/reach-tool-angle/references/continuous-rotation.md
++++ b/shared/skills/reach-tool-angle/references/continuous-rotation.md
+@@ -8,12 +8,13 @@ commands in continuous mode; ordinary joint moves retain their total segment cap
+ Only an isolated sixth hinge, registered command bounds and a pose validator can
+ use continuous mode. There is no automatic retry or endpoint correction.
+ 
+-The kit needs the corresponding `rollout/right_joint_motion.py` update and the
+-hub needs `hub-motion.patch` plus `hub/continuous_roll.py` in this directory.
+-The patch uses zero context (`git apply --unidiff-zero` after reviewing it).
+-An older executor is refused before dispatch. The included verifier loads the
+-workspace's tested executor explicitly; this does not install it into other
+-members' checkouts. Promotion includes the shared executor and its tests.
++Use the installed hub executor through the public Arm API. The verifier imports
++`hub.rt.right_joint_motion`, the same runtime backend used by Arm; no robot-kit
++checkout or legacy rollout import is required. On2026-10-28 the old path search
++failed before Arm construction. After fixing that reference, labowner's body77_roll
++trial reached -59.649degrees for a -60degree empty-hand request. The trial wrapper
++also retains child stdout/stderr when startup fails before producing a receipt.
++This verifies the empty rotation adapter, not a body grasp or loaded rotation.
+ 
+ Returns measured `achieved_angle_deg`, `remaining_angle_deg`, `reached`, native log,
+ timings and trajectory samples. Faults retain partial measurements in
+diff --git a/shared/skills/reach-tool-angle/scripts/reviewed_trial.py b/shared/skills/reach-tool-angle/scripts/reviewed_trial.py
+index 3bbcf6da..cc98a0f6 100644
+--- a/shared/skills/reach-tool-angle/scripts/reviewed_trial.py
++++ b/shared/skills/reach-tool-angle/scripts/reviewed_trial.py
+@@ -39,6 +39,10 @@ def run_trial(config,angle_deg,output,reviewer):
+             command+=['--tolerance-deg',str(config['tolerance_deg']),'--endpoint-review',config.get('endpoint_review','')]
+         report['status']='executing';persist()
+         result=subprocess.run(command,text=True,capture_output=True)
++        (output/'motion.stdout.log').write_text(result.stdout)
++        (output/'motion.stderr.log').write_text(result.stderr)
++        if not (output/'motion/report.json').is_file():
++            raise RuntimeError(f'Rotation adapter exited {result.returncode} before receipt: {result.stderr[-2000:]}')
+         motion=json.loads((output/'motion/report.json').read_text())
+         measured=motion.get('result') or motion.get('refusal',{})
+         report['stages'].append(dict(stage='rotation',status='reached' if measured.get('reached') else 'incomplete',
+diff --git a/shared/skills/reach-tool-angle/scripts/verify_rotation.py b/shared/skills/reach-tool-angle/scripts/verify_rotation.py
+index 6bddc5c9..92b16dd5 100644
+--- a/shared/skills/reach-tool-angle/scripts/verify_rotation.py
++++ b/shared/skills/reach-tool-angle/scripts/verify_rotation.py
+@@ -32,11 +32,11 @@ def main():
+     p.add_argument('--tolerance-deg',type=float,default=.5)
+     p.add_argument('--endpoint-review',default='')
+     a=p.parse_args()
+-    # Load the version under test explicitly; Arm uses the same native executor.
+-    workspace=next(p for p in Path(__file__).resolve().parents if (p/'rollout/right_joint_motion.py').is_file())
+-    sys.path.insert(0,str(workspace))
++    # Runtime hub executor, shared with Arm; no historical robot-kit checkout.
++    # Reuse audit2026-10-28: reach-tool-angle/tool_roll provide this operation;
++    # retain their public APIs and fix this stale pre-hub import in place.
+     sys.path.insert(0,str(a.hub_root))
+-    import rollout.right_joint_motion
++    from hub.rt import right_joint_motion
+     from hub import identity,leases
+     from hub.motion import Arm
+     from hub.multiview import snapshot_all
+@@ -46,7 +46,7 @@ def main():
+     a.output.mkdir(parents=True,exist_ok=False)
+     arm=Arm(a.arm,token=token)
+     report=dict(started_s=time.time(),action=a.action,before=arm.state(),hardware_motion=False,
+-                executor_source=rollout.right_joint_motion.__file__)
++                executor_source=right_joint_motion.__file__)
+     try:
+         if a.action=='enable':
+             if not a.audit:raise ValueError('Audited command bounds required')
+diff --git a/shared/skills/reach-tool-angle/tests/test_trial_receipts.py b/shared/skills/reach-tool-angle/tests/test_trial_receipts.py
+new file mode 100644
+index 00000000..2e0254fa
+--- /dev/null
++++ b/shared/skills/reach-tool-angle/tests/test_trial_receipts.py
+@@ -0,0 +1,28 @@
++"""Offline child-process receipt tests; no arm access (2026-10-28)."""
++import json
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
++import reviewed_trial
++
++
++def test_pre_receipt_failure_retains_child_diagnostic(monkeypatch, tmp_path):
++    from hub import multiview
++    views = {'snapshot': {'source': 'synthetic-observation'},
++             'frames': [{'camera': 'test-camera'}]}
++    monkeypatch.setattr(multiview, 'snapshot_all', lambda **kwargs: views)
++    monkeypatch.setattr(reviewed_trial.subprocess, 'run', lambda *a, **kw:
++                        SimpleNamespace(returncode=1, stdout='', stderr='missing executor'))
++    config = dict(hub_root=str(tmp_path), arm='test-arm', camera='test-camera',
++                  cameras=['test-camera'], duration_s=5)
++    review = dict(observation='synthetic-observation', cameras=['test-camera'],
++                  empty_gripper=True, free_rotation_region=True,
++                  reviewer='offline test', notes='synthetic scene; no hardware')
++    output = tmp_path / 'trial'
++    result = reviewed_trial.run_trial(config, -30, output, lambda *args: review)
++    assert result['status'] == 'failed'
++    assert 'missing executor' in result['error']
++    assert (output / 'motion.stderr.log').read_text() == 'missing executor'
++    assert json.loads((output / 'report.json').read_text())['status'] == 'failed'

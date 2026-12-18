@@ -1,0 +1,10 @@
+[
+  {
+    "case_id": "run01_sam_exact_AB",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 3.321560078067705
+  }
+]

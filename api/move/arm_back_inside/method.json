@@ -1,0 +1,14 @@
+{
+ "created_s": 1792842420.3870509,
+ "updates": [],
+ "status": "tried",
+ "updated_s": 1792842420.387052,
+ "updated_by": "review, from a session",
+ "name": "Arm.back_inside",
+ "what": "Recover a held payload through the public API from a slightly out-of-bounds Cartesian pose.",
+ "results": "Recovery285 moved from 2.3 mm outside the workspace to a 3.5 mm upper-bound margin, preserved aperture 0.5243 and showed whole-flask retention in current head/side images.",
+ "verdict": "Use the public recovery facility for this supported Cartesian-bound recovery case, with fresh payload review; do not replay the failed centering target.",
+ "tried_by": "review, from a session",
+ "tried_on": "2026-10-24",
+ "has_code": false
+}

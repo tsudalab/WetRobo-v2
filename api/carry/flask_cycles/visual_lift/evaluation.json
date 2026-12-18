@@ -1,0 +1,69 @@
+{
+  "policy_changed_using_these_labels": false,
+  "cases": [
+    {
+      "case": "outbound_lift",
+      "reviewed_actual_lift": true,
+      "status": "unknown",
+      "observed_lift": null,
+      "reasons": [
+        "object_identity_or_visibility_insufficient"
+      ],
+      "features": [
+        15,
+        0,
+        0
+      ],
+      "report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/visual_lift/outbound_lift.json"
+    },
+    {
+      "case": "destination_regrasp",
+      "reviewed_actual_lift": true,
+      "status": "unknown",
+      "observed_lift": null,
+      "reasons": [
+        "object_identity_or_visibility_insufficient"
+      ],
+      "features": [
+        14,
+        0,
+        0
+      ],
+      "report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/visual_lift/destination_regrasp.json"
+    },
+    {
+      "case": "empty_return_regrasp",
+      "reviewed_actual_lift": false,
+      "status": "unknown",
+      "observed_lift": null,
+      "reasons": [
+        "object_identity_or_visibility_insufficient"
+      ],
+      "features": [
+        7,
+        0,
+        0
+      ],
+      "report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/visual_lift/empty_return_regrasp.json"
+    },
+    {
+      "case": "recovery_lift",
+      "reviewed_actual_lift": true,
+      "status": "unknown",
+      "observed_lift": null,
+      "reasons": [
+        "object_identity_or_visibility_insufficient"
+      ],
+      "features": [
+        11,
+        0,
+        0
+      ],
+      "report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/visual_lift/recovery_lift.json"
+    }
+  ],
+  "known_decisions": 0,
+  "correct_known_decisions": 0,
+  "unknown": 4,
+  "limitations": "Four same-bench retrospective clips; no prospective live or cross-lab validation."
+}

@@ -1,0 +1,202 @@
+{
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.48651,
+      2.0864,
+      -1.45004,
+      -0.53285,
+      0.92757,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3866,
+      0.1055,
+      0.6693
+    ],
+    "gripper_ratio": 0.7957,
+    "torque_Nm": [
+      0.004,
+      -1.896,
+      -0.995,
+      -0.464,
+      -0.011,
+      0.016
+    ],
+    "torque_headroom_Nm": 2.104,
+    "inside_workspace": true
+  },
+  "execute_requested": true,
+  "image_before": {
+    "frame_unix_s": 1791788091.9160526,
+    "local": "experiments/molmo_er_grasp/run16_contact_seek/contact_trial/er-contact-search-before-1791788092145966812.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-contact-search-before-1791788092145966812.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 140.0112065972222,
+      "fraction_pixels_below_8": 0.005,
+      "near_black": false
+    }
+  },
+  "error": "ContactSeekRefused: Descent geometric path refused",
+  "error_report": {
+    "arm": "arm1",
+    "camera": "side",
+    "start_q": [
+      0.4865105152130127,
+      2.0864014625549316,
+      -1.4500370025634766,
+      -0.5328490138053894,
+      0.9275726675987244,
+      -1.9932008981704712
+    ],
+    "opening_ratio": 0.7957142857142857,
+    "tool_profile": {
+      "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+      "jaw_point_link6_m": [
+        0,
+        0,
+        0.121
+      ],
+      "jaw_tip_link6_m": [
+        0,
+        0,
+        0.1358
+      ],
+      "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+      "redo_when": "the gripper is replaced or a different tool is mounted",
+      "mount_rotation_deg": 42.10402277970761,
+      "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+    },
+    "max_descent_m": 0.018,
+    "duration_s": 5.0,
+    "up": [
+      0.0,
+      0.7071067811865476,
+      0.7071067811865476
+    ],
+    "created_unix_s": 1791788092.238857,
+    "ok": false,
+    "dispatch_attempted": false,
+    "table_contact_confirmed": false,
+    "target_q": [
+      0.48652715381614947,
+      2.1165795544510884,
+      -1.4230979552323422,
+      -0.5561448793132778,
+      0.8787171670588257,
+      -1.9932008981704712
+    ],
+    "goal_m": [
+      0.386558795188528,
+      0.09281055108511388,
+      0.6566133359639185
+    ],
+    "predicted_descent_m": 0.01799985856525447,
+    "predicted_lateral_max_m": 0.00011468064429395267,
+    "endpoint_position_error_m": 1.3048934354447575e-06,
+    "orientation_change_deg": 2.1580217393632384,
+    "tool_axis_change_deg": 0.0017116126056516909,
+    "path": {
+      "ok": false,
+      "margin_m": 0.02,
+      "camera": "side",
+      "segments": [
+        {
+          "segment": 0,
+          "to_m": [
+            0.3866,
+            0.0928,
+            0.6566
+          ],
+          "min_clearance_m": 0.0116,
+          "closest_obstacle_m": [
+            0.4525,
+            -0.0217,
+            0.5985
+          ],
+          "inside_workspace": true,
+          "ok": false
+        }
+      ],
+      "contact_policy": "tabletop_load_guard_required",
+      "table_contact": {
+        "allowed": true,
+        "plane": {
+          "normal": [
+            -0.95465,
+            0.20187,
+            -0.21882
+          ],
+          "offset_m": 0.35702,
+          "other_surfaces": [
+            {
+              "normal": [
+                -0.043660185760001885,
+                -0.7321176516611086,
+                -0.6797775609018184
+              ],
+              "offset_m": 0.8539064038044064
+            }
+          ],
+          "distance_from_camera_m": 0.357,
+          "share_of_points": 0.257,
+          "rms_mm": 2.14,
+          "chosen_as": "the most horizontal plane (tilted 17.2 degrees)",
+          "frame": "camera"
+        },
+        "excluded_depth_pixels": 12780
+      },
+      "gripper_opening_ratio": 0.7957142857142857,
+      "frame_unix_s": 1791788092.1660671,
+      "note": "front surfaces only: what is hidden behind objects is not checked",
+      "refusal_evidence": {
+        "animation_url": "http://100.64.0.1:8090/analysis/labowner/20261012-155456-path-refused-d19bbf26.gif",
+        "video_url": "http://100.64.0.1:8090/analysis/labowner/20261012-155456-path-refused-d19bbf26.mp4",
+        "evidence_url": "http://100.64.0.1:8090/analysis/labowner/20261012-155456-path-refused-d19bbf26.json",
+        "arrays_path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261012-155456-path-refused-d19bbf26.npz",
+        "page_url": "http://100.64.0.1:8090/analysis/labowner"
+      }
+    }
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.48651,
+      2.0864,
+      -1.45004,
+      -0.53285,
+      0.92757,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3866,
+      0.1055,
+      0.6693
+    ],
+    "gripper_ratio": 0.7957,
+    "torque_Nm": [
+      0.033,
+      -1.891,
+      -0.997,
+      -0.465,
+      -0.035,
+      0.027
+    ],
+    "torque_headroom_Nm": 2.109,
+    "inside_workspace": true
+  },
+  "action_finished_unix_s": 1791788105.5891142,
+  "image_after": {
+    "frame_unix_s": 1791788105.7225258,
+    "local": "experiments/molmo_er_grasp/run16_contact_seek/contact_trial/er-contact-search-after-1791788105892565632.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-contact-search-after-1791788105892565632.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 140.03582851080247,
+      "fraction_pixels_below_8": 0.004926215277777778,
+      "near_black": false
+    }
+  },
+  "post_action_frame_confirmed": true
+}

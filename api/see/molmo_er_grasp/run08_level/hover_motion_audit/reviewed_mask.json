@@ -1,0 +1,31 @@
+{
+  "schema": "stationary_cap_mask_review_v1",
+  "arm": "arm1",
+  "camera": "side",
+  "q_rad": [
+    0.33221,
+    2.05588,
+    -1.60567,
+    0.01028,
+    1.18808,
+    -1.04969
+  ],
+  "positive_point_raw_fractions": [
+    0.733,
+    0.515
+  ],
+  "negative_point_raw_fractions": [
+    0.762,
+    0.52
+  ],
+  "reference_npz": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/hover_motion_audit/candidate2.npz",
+  "reference_npz_sha256": "13f6f449778e331a3ff537bdc717dfb53feebdeff18e96e6087e8f45085e4b1a",
+  "mask_key": "mask",
+  "source_rgb_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/hover_views/side-raw.png",
+  "source_rgb_sha256": "f3c3c7c0881a34617c11c0e2a835b6203ec0e47a6b76731c9c3adc613df84f14",
+  "frame_unix_s": 1791765578.8164551,
+  "rationale": "Root inspected original/overlaid candidate2: pink cap covered, transparent neck excluded; score heuristic .8356 preserved as below .85, compare fresh masks at same pose before only",
+  "review_decision_update": "Root additionally inspected step-2-1791766017740207009/mask_comparison/comparison.png: fresh score0.784028 mask covers same cap with IoU0.872690 and centroid shift0.5634px. In explicit reviewed mode, uncalibrated SAM score is advisory; require IoU>=0.85 AND center difference<=2px on both fresh frames. Default unreviewed threshold unchanged. This does not certify cap height or grasp.",
+  "reviewed_source_score": 0.8356255292892456,
+  "original_score_threshold_pass": false
+}

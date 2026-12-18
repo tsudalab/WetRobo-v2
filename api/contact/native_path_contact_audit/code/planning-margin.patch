@@ -1,0 +1,74 @@
+diff --git a/hub/contact_seek.py b/hub/contact_seek.py
+index ccd53b31..6a67ca62 100644
+--- a/hub/contact_seek.py
++++ b/hub/contact_seek.py
+@@ -289,7 +289,7 @@ commands, load inference, or prediction of arm drift occur here.
+ 
+ 
+ def plan_contact_descent(arm, max_descent_m, camera, *, duration_s=5.,
+-                         ignore=None, table_point=None, reviewed_scene=None):
++                         ignore=None, table_point=None, reviewed_scene=None, planning_margin_m=None):
+     """One bounded segment, no learned overshoot and no automatic correction.
+ 
+ Geometry includes current opening, mounted tool rotation, and fresh support.
+@@ -299,6 +299,9 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+     from hub import clearance, vision
+     from hub.tool_roll import _sweep
+     from scipy.spatial.transform import Rotation
++    margin = clearance.DEFAULT_MARGIN_M if planning_margin_m is None else planning_margin_m
++    if not math.isfinite(margin) or margin <= 0:
++        raise ValueError('planning_margin_m must be finite and positive')
+     if not math.isfinite(max_descent_m) or not 0 < max_descent_m <= .04:
+         raise ValueError('max_descent_m must be in (0, .04]')
+     if not math.isfinite(duration_s) or not 2 <= duration_s <= 15:
+@@ -315,7 +318,8 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+               'opening_ratio': ratio, 'tool_profile': arm.profile['tool'],
+               'max_descent_m': max_descent_m, 'duration_s': duration_s,
+               'up': up.tolist(), 'created_unix_s': time.time(), 'ok': False,
+-              'dispatch_attempted': False, 'table_contact_confirmed': False}
++              'dispatch_attempted': False, 'table_contact_confirmed': False,
++              'planning_margin_m': margin}
+     try:
+         pose = arm._fk_pose(start)
+         origin = np.asarray(pose.translation()).copy()
+@@ -361,7 +365,7 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+             report['original_path_refusal'] = scene['original_refusal']
+             report['reviewed_depth'] = scene['evidence']
+             report['sweep'] = audit(scene['cloud'],origins,rotations,
+-                np.unique(np.vstack(clearance.tool_parts(ratio)),axis=0),clearance.DEFAULT_MARGIN_M)
++                np.unique(np.vstack(clearance.tool_parts(ratio)),axis=0),margin)
+             report['sweep'].update(frame_unix_s=scene['frame_unix_s'],
+                                   table_contact={'allowed': True,'plane': scene['plane']})
+             views = json.loads(Path(scene['reviewed_views']).read_text())
+@@ -371,10 +375,10 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+                 'original_refusal_preserved':True}
+         else:
+             report['path'] = clearance.check_path(arm, [goal], camera=camera,
+-                final_ignore=list(ignore or []), allow_table_contact=True, table_point=table_point)
++                final_ignore=list(ignore or []), allow_table_contact=True, table_point=table_point, margin_m=margin)
+             if not report['path']['ok']:
+                 raise ContactSeekRefused('Descent geometric path refused', report)
+-            report['sweep'] = _sweep(arm, qs, ratio, camera, clearance.DEFAULT_MARGIN_M,
++            report['sweep'] = _sweep(arm, qs, ratio, camera, margin,
+                                       list(ignore or []), True, table_point)
+         if not report['sweep']['ok']:
+             if scene is not None:
+@@ -430,7 +434,7 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+ 
+ def descend_until_contact(arm, max_descent_m, camera, *, duration_s=5.,
+                          ignore=None, table_point=None, reviewed_scene=None,
+-                         motion_gain_baseline=False):
++                         motion_gain_baseline=False, planning_margin_m=None):
+     """Fresh-plan then search once; load event is a candidate, never grasp proof."""
+     from hub import leases, motion, clearance, registry
+     from rollout.right_joint_motion import RightJointMotion, JointPathGuard
+@@ -442,7 +446,8 @@ def descend_until_contact(arm, max_descent_m, camera, *, duration_s=5.,
+     with sqlite3.connect(f'file:{leases.DB}?mode=ro',uri=True,timeout=.1) as preflight_db:
+         initial_stop = preflight_db.execute("SELECT COALESCE(MAX(rowid),0) FROM events WHERE arm=? AND kind='stop'",(arm.name,)).fetchone()[0]
+     plan = plan_contact_descent(arm,max_descent_m,camera,duration_s=duration_s,
+-                               ignore=ignore,table_point=table_point,reviewed_scene=reviewed_scene)
++                               ignore=ignore,table_point=table_point,reviewed_scene=reviewed_scene,
++                               planning_margin_m=planning_margin_m)
+     start = vector(plan['start_q'])
+     detector = SignedLoadDetector(arm.profile['torque_headroom']['rise_above_hold_Nm_p99'])
+     up = vector(plan['up'],3)

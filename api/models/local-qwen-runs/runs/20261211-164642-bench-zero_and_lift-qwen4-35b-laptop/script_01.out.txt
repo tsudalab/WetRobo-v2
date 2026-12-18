@@ -1,0 +1,58 @@
+
+[stderr]
+Traceback (most recent call last):
+  File "/home/user/src/google/wetrobo-hub/hub/rt/right_joint_motion.py", line 309, in execute
+    if self.rpc.set_right_joint_target(target, gripper_target=None, preview_time=.1) is False:
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 238, in <lambda>
+    return lambda *args, **kwargs: self._send_get(attr, args, kwargs)
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 180, in _send_get
+    return self._recv_result()
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 212, in _recv_result
+    raise RPCException(
+hub.rt.rpc.RPCException: <class 'PermissionError'>: set_right_joint_target moves arm1, which is not leased by anyone. Acquire a lease and authenticate (hub/cli.py acquire arm1, then connect through hub/armclient.py). Reading and __stop__ need no lease.
+refused by the WetRobo hub arm proxy
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/src/google/wetrobo-hub/hub/rt/right_joint_motion.py", line 341, in execute
+    final = self.hold()
+  File "/home/user/src/google/wetrobo-hub/hub/rt/right_joint_motion.py", line 131, in hold
+    if self.rpc.set_right_joint_target(q, gripper_target=None, preview_time=.1) is False:
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 238, in <lambda>
+    return lambda *args, **kwargs: self._send_get(attr, args, kwargs)
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 180, in _send_get
+    return self._recv_result()
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 212, in _recv_result
+    raise RPCException(
+hub.rt.rpc.RPCException: <class 'PermissionError'>: set_right_joint_target moves arm1, which is not leased by anyone. Acquire a lease and authenticate (hub/cli.py acquire arm1, then connect through hub/armclient.py). Reading and __stop__ need no lease.
+refused by the WetRobo hub arm proxy
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/member_d/wetrobo/local_qwen_runs/runs/20261211-164642-bench-zero_and_lift-qwen4-35b-laptop/script_01.py", line 5, in <module>
+    arm.go_zero()
+  File "/home/user/src/google/wetrobo-hub/hub/motion.py", line 1119, in go_zero
+    at_home = self.go_home(duration_s)
+  File "/home/user/src/google/wetrobo-hub/hub/motion.py", line 1056, in go_home
+    return self._drive_to(home, duration_s, "home")
+  File "/home/user/src/google/wetrobo-hub/hub/motion.py", line 1039, in _drive_to
+    result = self.move_joints_to(target, duration_s)
+  File "/home/user/src/google/wetrobo-hub/hub/motion.py", line 497, in move_joints_to
+    streamed = self._stream(q + step, seconds)
+  File "/home/user/src/google/wetrobo-hub/hub/motion.py", line 440, in _stream
+    executor.execute(start, target_q, duration_s=duration_s, rate_hz=30.0,
+  File "/home/user/src/google/wetrobo-hub/hub/rt/right_joint_motion.py", line 344, in execute
+    self.rpc.set_right_gain(HOLD_KP, HOLD_KD)
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 238, in <lambda>
+    return lambda *args, **kwargs: self._send_get(attr, args, kwargs)
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 180, in _send_get
+    return self._recv_result()
+  File "/home/user/src/google/wetrobo-hub/hub/rt/rpc.py", line 212, in _recv_result
+    raise RPCException(
+hub.rt.rpc.RPCException: <class 'PermissionError'>: set_right_gain moves arm1, which is not leased by anyone. Acquire a lease and authenticate (hub/cli.py acquire arm1, then connect through hub/armclient.py). Reading and __stop__ need no lease.
+refused by the WetRobo hub arm proxy
+

@@ -1,0 +1,87 @@
+{
+ "created_s": 1792789662.904811,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(reviewed-motion-import-orchestration) tried: Commit 22daf1c1f passed 63 tests and a connected plan-only preflight completed in 2.451 s. The historical 14.109 s comparison included actual movement, so no matched physical speedup was established. No promotion was requested. Evaluate with matched physical trials after visibility returns; plan-only timing cannot substantiate transfer latency."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing reviewed_vertical_move extended with imported search/current multicamera capture, current-relative public waypoint motion, and actual prior-event review handoff. No lower camera/controller/event code copied."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing reviewed_vertical_move now exposes capture_and_measure / --observe-only: import capture_and_mark_event for current cameras/search/event review, then measure_scene on the exact retained RGB-D exposure. measure_scene imports the existing face_plane frame loader. Existing motion entrypoints remain independent."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1792862612.3606145,
+ "updated_by": "labowner",
+ "name": "reviewed-motion-import-orchestration",
+ "what": "Entry experiments/cap_rotation/reviewed_vertical_move.py::reviewed_vertical_move now calls existing capture_views, plan_vertical_translation and move_reviewed functions through imports instead of starting three Python processes. No lower algorithm, native guard or capture gate removed.",
+ "results": "2026-10-25 body612_observe_measure executed on actual current flask scene: search, three-camera capture, no-new-event image review, named head point measurement; captured/measured frame_s both1792862460.4833736, measurement0.367s, whole call43.756s including agent review. 91 related arm-free new/regression tests passed. Body12mm is a hypothesis; cap sample gave table-like0.5mm height, not verified cap geometry. Separate body611 empty hover completed in10.798s; body grasp and ten-second transfer still unachieved.",
+ "verdict": "Use --observe-only for subsequent capture→measure preparation; no manual separate chain. Current-pixel selection is agent review, not automatic recognition. No promotion requested before successful physical transfer trial.",
+ "tags": [
+  "255",
+  "259",
+  "applies-255",
+  "applies-259",
+  "capture",
+  "composition",
+  "current-state",
+  "current_state",
+  "event-review",
+  "exact_exposure",
+  "imports",
+  "public-motion",
+  "reviewed_vertical_move",
+  "timing"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "reviewed_move_and_find_api": 4261,
+  "fitted_reviewed_move_and_capture": 9,
+  "reviewed_vertical_move": 6,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239,
+  "multiview_body_direction_review": 2
+ },
+ "last_checked": "2026-10-24",
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit22daf1c1f;63 robot-free tests pass. Actual connected plan-only import_preview228:status planned,motion_commanded false,total2.451397s,capture1.780861s,plan.239864s,move preflight.231413s. Prior actual hover217 movement orchestration14.109s included motion, so totals are not a matched timing comparison."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Physical execution and timing validation pending restored lighting. Do not promote this optimization from offline tests or plan-only result. Next authorized motion must retain fresh visual review and all lower guards."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "88 offline orchestration/lower regression tests passed. Point468 real search/capture/withdraw+down-pointing:1.678mm,12.059s total. Withdraw478 real prior-event review→capture→current-relative empty withdrawal:2.809mm,11.553s total,9.187s lower move/capture. Three images verify empty fingers clear above supported flask. Actual underlying event-only resume never replayed prior motion. Separate grasp trial close476 failed empty0.0014; lift463 also failed. These remain failures."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use the composed entry for next attempts. Successful physical withdrawal evidence supports this orchestration only; no verified grasp, ten-second flask transfer, or cross-bench speed claim. Current continuation478.md records failed depth interpretations and partial roll55.756/69deg near q6-0.935."
+  }
+ ],
+ "setup": "entry: experiments/cap_rotation/reviewed_vertical_move.py; function reviewed_vertical_move(..., waypoint_deltas=..., previous_event_output=..., previous_event_review=...). Docs MOVE_AND_CAPTURE.md; tests test_capture_waypoint_move.py. Runtime arm state is reread by lower planner after capture; no run pose inherited."
+}

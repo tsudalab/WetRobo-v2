@@ -1,0 +1,127 @@
+--- a/hub/clearance.py
++++ b/hub/clearance.py
+@@ -46,14 +46,24 @@
+     return tri["v"].reshape(-1, 3).astype(float)
+ 
+ 
+-def tool_model() -> np.ndarray:
+-    """Surface points of flange + housing + fingers, in the link6 frame (metres)."""
++def tool_parts(opening_ratio: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
++    """Housing and measured-open fingers in link6; shared by checks and overlay."""
+     from scipy.spatial.transform import Rotation
+-    parts = [_stl(ASSETS / "link6.stl"), _stl(ASSETS / "gripper_base.stl")]
+-    for name, rpy in (("link7", (1.5708, 0, 0)), ("link8", (1.5708, 0, -3.1416))):
+-        parts.append(Rotation.from_euler("xyz", rpy).apply(_stl(ASSETS / f"{name}.stl"))
+-                     + [0, 0, 0.1358])
+-    return np.unique(np.vstack(parts).round(3), axis=0)
++    ratio = float(opening_ratio)
++    if not np.isfinite(ratio) or not 0 <= ratio <= 1:
++        raise ValueError('Measured gripper opening must be finite and within [0, 1]')
++    housing = np.vstack([_stl(ASSETS / "link6.stl"), _stl(ASSETS / "gripper_base.stl")])
++    fingers = []
++    for name, rpy, sign in (("link7", (1.5708, 0, 0), -1),
++                            ("link8", (1.5708, 0, -3.1416), 1)):
++        fingers.append(Rotation.from_euler("xyz", rpy).apply(_stl(ASSETS / f"{name}.stl"))
++                       + [0, sign * FINGER_TRAVEL_M * ratio, 0.1358])
++    return housing, np.vstack(fingers)
++
++
++def tool_model(opening_ratio: float = 0.0) -> np.ndarray:
++    """Tool surface vertices at the supplied opening, in link6 (metres)."""
++    return np.unique(np.vstack(tool_parts(opening_ratio)).round(3), axis=0)
+ 
+ 
+ def link6_pose(arm) -> tuple[np.ndarray, np.ndarray]:
+@@ -113,11 +123,14 @@
+     return near
+ 
+ 
+-def obstacles(arm, camera: str = "side", ignore: list[str] | None = None) -> dict:
++def obstacles(arm, camera: str = "side", ignore: list[str] | None = None,
++              *, frame=None, opening_ratio: float | None = None) -> dict:
+     """Everything the camera's depth sees, in robot coordinates, minus the arm itself."""
+     import cv2
+     from hub import objects, vision
+-    frame = vision.snapshot(camera)
++    frame = vision.snapshot(camera) if frame is None else frame
++    if frame.camera != camera:
++        raise ValueError('Obstacle frame belongs to a different camera')
+     valid = vision.valid_depth(frame.depth)
+     removed = np.zeros_like(valid)
+     for label in ["gripper"] + list(ignore or []):
+@@ -139,7 +152,8 @@
+     camera_transform[:3, 3] = transformed[-4]
+     camera_transform[:3, :3] = (transformed[-3:] - transformed[-4]).T
+     r6, origin = link6_pose(arm)
+-    model = origin + tool_model() @ r6.T
++    ratio = arm.gripper() if opening_ratio is None else opening_ratio
++    model = origin + tool_model(ratio) @ r6.T
+     from scipy.spatial import cKDTree
+     own = cKDTree(model).query(cloud)[0] < 0.015
+     own |= _near_segments(cloud, _arm_segments(arm), ARM_EXCLUDE_M)
+@@ -152,9 +166,10 @@
+ def clearance_now(arm, camera: str = "side") -> dict:
+     """How far the gripper is from the nearest thing the depth sees, and where that is."""
+     from scipy.spatial import cKDTree
+-    cloud = obstacles(arm, camera)
+-    r6, origin = link6_pose(arm)
+-    model = origin + tool_model() @ r6.T
++    ratio = arm.gripper()
++    cloud = obstacles(arm, camera, opening_ratio=ratio)
++    r6, origin = link6_pose(arm)
++    model = origin + tool_model(ratio) @ r6.T
+     d, idx = cKDTree(cloud["points"]).query(model)
+     i = int(np.argmin(d))
+     nearest = cloud["points"][idx[i]]
+@@ -173,10 +188,14 @@
+     must reach. Returns ok=False with the first segment that comes closer than margin.
+     """
+     from scipy.spatial import cKDTree
+-    r6, origin = link6_pose(arm)
+-    model = tool_model() @ r6.T
+-    base = obstacles(arm, camera, ignore)
+-    final = obstacles(arm, camera, list(ignore or []) + list(final_ignore or [])) \
++    from hub import vision
++    r6, origin = link6_pose(arm)
++    ratio = arm.gripper()
++    model = tool_model(ratio) @ r6.T
++    frame = vision.snapshot(camera)
++    base = obstacles(arm, camera, ignore, frame=frame, opening_ratio=ratio)
++    final = obstacles(arm, camera, list(ignore or []) + list(final_ignore or []),
++                      frame=frame, opening_ratio=ratio) \
+         if final_ignore else base
+     points = [origin] + [np.asarray(w, float) for w in waypoints]
+     report, ok = [], True
+@@ -211,6 +230,7 @@
+                        f"an obstacle at {bad['closest_obstacle_m']} (margin {margin_m * 1000:.0f} mm, "
+                        f"inside workspace: {bad['inside_workspace']})", arm=arm.name)
+     result = {"ok": ok, "margin_m": margin_m, "camera": camera, "segments": report,
++              "gripper_opening_ratio": ratio, "frame_unix_s": frame.unix_s,
+               "note": "front surfaces only: what is hidden behind objects is not checked"}
+     if not ok:
+         # Observability only: save the exact rejected cloud/model and never alter
+@@ -251,12 +271,7 @@
+     transform = np.asarray(record["T_robot_camera"], float)
+     r6, origin = link6_pose(arm)
+     ratio = arm.gripper()
+-    housing = np.vstack([_stl(ASSETS / "link6.stl"), _stl(ASSETS / "gripper_base.stl")])
+-    fingers = np.vstack([
+-        Rotation.from_euler("xyz", (1.5708, 0, 0)).apply(_stl(ASSETS / "link7.stl"))
+-        + [0, -FINGER_TRAVEL_M * ratio, 0.1358],
+-        Rotation.from_euler("xyz", (1.5708, 0, -3.1416)).apply(_stl(ASSETS / "link8.stl"))
+-        + [0, FINGER_TRAVEL_M * ratio, 0.1358]])
++    housing, fingers = tool_parts(ratio)
+     frame = vision.snapshot(camera)
+ 
+     def project(points):
+--- a/hub/calibrate.py
++++ b/hub/calibrate.py
+@@ -268,7 +268,7 @@
+     from scipy.spatial import cKDTree
+     from hub import clearance
+     r6, origin = clearance.link6_pose(arm)
+-    model = origin + clearance.tool_model() @ r6.T
++    model = origin + clearance.tool_model(arm.gripper()) @ r6.T
+     tree = cKDTree(model)
+     shifts, residuals = [], []
+     for _ in range(frames):

@@ -1,0 +1,467 @@
+{
+  "cases": [
+    {
+      "id": "microscope",
+      "target": "The optical microscope on the table, including its stage and illumination",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope",
+      "elapsed_s": 338.22640253789723,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/overview.jpg",
+      "llm_calls": 2,
+      "issues": [
+        "Stage plate still smeared along the viewing direction: in overview.jpg the solid dark plate spans Y -0.86 to -1.24 while the base_body footprint ends near Y -0.91 and the plate barely overlaps the base it must rest on; projection-realsense.jpg traces the plate plane as a line left past the pillar's front face to x\u22480.11 whereas the raw realsense shows the black plate ending at the pillar (x\u22480.19). The side strip box still starts at x=0.245, inside the shadowed region image-left of the black band (band is \u22480.257-0.30 in side/raw.png), and at this grazing angle those extra pixels land far behind the plate.",
+        "Residual ribbons from realsense parts persist: lamp_housing, binocular_tube and illumination_pillar still show Y extents of ~0.4-0.5 m in the metrics, overview.jpg shows diagonal streaks on the right (tube) and a floating sliver above the plot box (lamp housing), and a small detached fragment at ~0.4 m near X 0.55. Mask edges against the wall still contribute wall depth (projection-realsense.jpg outlines include the housing's left/top edges and the tube's upper-left edge).",
+        "Side projection coverage is low (IoU 0.32): the eyepieces at side/raw.png (0.10-0.18, 0.20-0.30) are not covered while the projected tube sits over 0.15-0.33, i.e. displaced toward the gripper; consistent with the tube mesh's wall-ward streaks rather than a registration fault. Not certified: the plate interior/aperture remains unmodelled and conflict voxels are ~38% of occupied, so free-space must not be relied on for motion.",
+        "No metric accuracy is claimed; the displayed plate footprint and Y extents are not physical sizes."
+      ],
+      "error": null,
+      "specialization": "microscope",
+      "projections": {
+        "side": {
+          "camera": "side",
+          "iou": 0.3182888928479522,
+          "projected_pixels": 29631,
+          "target_pixels": 36965,
+          "projection_precision": 0.5426411528466808,
+          "target_coverage": 0.4349790342215609,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/projection-side.jpg"
+        },
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.5567886900696626,
+          "projected_pixels": 19233,
+          "target_pixels": 26356,
+          "projection_precision": 0.8477616596474808,
+          "target_coverage": 0.6186447108817726,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 68004,
+        "occupied": 6555,
+        "conflict": 2492,
+        "unknown": 46474
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "bottle-final",
+      "target": "The D-PBS bottle with pink liquid on the table",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/bottle-final",
+      "elapsed_s": 155.03544818703085,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/bottle-final/round-00/model/corrected/overview.jpg",
+      "llm_calls": 2,
+      "issues": [
+        "Body mesh is a single-view front sheet from realsense only: overview.jpg shows a thin curved pink surface with no second face, and projection-side.jpg covers only the shoulder and a patch of the liquid (coverage 0.37, IoU 0.36), missing the lower body and label region visible in side/raw.png. The plan sets side.use_depth=true but no part uses the side camera, so its depth never contributed.",
+        "In projection-side.jpg the outline near the cap sits on the neck/shoulder, offset from the white cap seen in side/raw.png; the realsense cap projection is aligned. The two cameras' table planes differ by about 22 mm in robot height in depth_audit (side 0.397 m vs realsense 0.375 m), so cross-camera projections carry a calibration-level offset the plan cannot fix. Do not treat side-view agreement as physical placement.",
+        "Cap cylinder diameter comes from the visible major span with a circular prior (observed minor span 8.5 mm); it is a display hypothesis, not a fitted cylinder. Bottle bottom, back faces and neck length remain unobserved; the body sheet reaches table height but is not a closed volume."
+      ],
+      "error": null,
+      "specialization": "generic",
+      "projections": {
+        "side": {
+          "camera": "side",
+          "iou": 0.35857689793631525,
+          "projected_pixels": 12743,
+          "target_pixels": 30904,
+          "projection_precision": 0.9040257396217531,
+          "target_coverage": 0.3727672793165933,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/bottle-final/round-00/model/corrected/projection-side.jpg"
+        },
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.8077495690330669,
+          "projected_pixels": 20617,
+          "target_pixels": 25524,
+          "projection_precision": 1.0,
+          "target_coverage": 0.8077495690330669,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/bottle-final/round-00/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 23126,
+        "occupied": 1558,
+        "conflict": 600,
+        "unknown": 10500
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "cap",
+      "target": "The white screw cap on the D-PBS bottle, excluding the bottle body",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/cap",
+      "elapsed_s": 164.82517785485834,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/cap/round-00/model/corrected/overview.jpg",
+      "llm_calls": 2,
+      "issues": [
+        "projection-side.jpg: the orange cylinder outline does not sit on the white cap. It is displaced toward the bottle neck/shoulder (image right) and toward the arm (image up) by roughly one cap height, so it overlaps the translucent neck ring instead of the cap (side IoU 0.18, precision 0.38). projection-realsense.jpg fits the cap well (IoU 0.80, precision 1.0, outline fully inside the cap silhouette, stopping at the collar).",
+        "The side mismatch is consistent with a cross-camera registration disagreement, not a prompt error: the depth audit puts the table at 0.397 m (side) versus 0.375 m (realsense) in the robot frame, a 22 mm vertical offset of the same order as the observed image displacement. No plan field (camera, prompts, exclusions, observed_mesh) can reconcile two accepted calibrations, so the side view cannot be made to fit by revising the plan.",
+        "The projected cylinder also appears smaller than the real cap in the side view (2412 vs 3612 target pixels) while fully inside the cap in realsense; whether this is the diameter prior (major span of a front-surface-only mask) or the depth offset above cannot be separated from these images.",
+        "overview.jpg: the cap hypothesis is drawn in #F2F2F2 on a white background and is nearly invisible (a faint disc near the back-left wall); the display gives no readable height or footprint for the part. A darker part colour would fix the display only, not the geometry.",
+        "The raw side and head images show the cap as a short white cylinder with a slightly wider lip at the thread end; a right circular cylinder remains a reasonable visible-surface hypothesis, but the underside, thread and any top recess are unseen and the fitted axis is a median of the realsense front surface, not an independent fit."
+      ],
+      "error": null,
+      "specialization": "generic",
+      "projections": {
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.8040109389243391,
+          "projected_pixels": 1764,
+          "target_pixels": 2194,
+          "projection_precision": 1.0,
+          "target_coverage": 0.8040109389243391,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/cap/round-00/model/corrected/projection-realsense.jpg"
+        },
+        "side": {
+          "camera": "side",
+          "iou": 0.18210361067503925,
+          "projected_pixels": 2412,
+          "target_pixels": 3612,
+          "projection_precision": 0.38474295190713104,
+          "target_coverage": 0.25692137320044295,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/cap/round-00/model/corrected/projection-side.jpg"
+        }
+      },
+      "counts": {
+        "free": 8592,
+        "occupied": 162,
+        "conflict": 87,
+        "unknown": 279
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "clamp",
+      "target": "The red clamp holding the robot base to the edge of the table",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/clamp",
+      "elapsed_s": 247.56837883917615,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/clamp/round-00/model/corrected/overview.jpg",
+      "llm_calls": 2,
+      "issues": [
+        "overview.jpg: the ray-aligned outliers persist. The black clamp_screw_and_pad mesh is a long streak from about Y -0.6 m running below the 0.00 table floor and off the bottom of the plot; a thin red streak beside it does the same. The reported depth_bounds confirm it (C frame z from -0.33 m to +0.03 m and Y spanning 0.67 m; knob Y spanning 0.21 m), so the 3/97 % quantile filter did not remove them and the plan's text request to drop sub-table points is not an implemented field.",
+        "projection-realsense.jpg: besides a blob over the black base housing / red fragments at x ~520-610, y ~260-300 (only partly on the red fragments at x 575-640), a second orange blob sits on open table in front of the base at x ~485-525, y ~375-420 where the raw realsense photo shows nothing but table. That is the streak projecting; IoU 0.21.",
+        "projection-side.jpg: the overlay follows the upper jaw (x ~465-525, y ~40-80) and the arc (x ~535-575, y ~100-190) with 98 % precision but only 53 % coverage; the mesh is fragmentary. Acceptable for an observed surface, but the two red patches in overview.jpg are separated by ~0.1 m along Y, so the frame is modelled as two disconnected islands, not a C.",
+        "Likely bleed source not yet excluded: in the side raw image the C frame's upper end (x ~560-590, y ~35-80) borders the dark far background beyond the table edge at x >590, y 25-80; the existing strip exclusion only covers y <24 px. The black knob itself is a few pixels of dark, shiny surface and its LiDAR depth streaks regardless of exclusions, so a separate knob part cannot be made clean with the available fields.",
+        "Position concern (not fixable by plan fields): the modelled patches lie about 0.5-0.75 m along -Y from the robot-frame origin, while the side and head photographs show the clamp pressed on the arm's own base housing. This should be checked against the side calibration before the model is used for anything; it is noted, not asserted."
+      ],
+      "error": null,
+      "specialization": "generic",
+      "projections": {
+        "side": {
+          "camera": "side",
+          "iou": 0.5272501331439731,
+          "projected_pixels": 6060,
+          "target_pixels": 11146,
+          "projection_precision": 0.9801980198019802,
+          "target_coverage": 0.5329266104432083,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/clamp/round-00/model/corrected/projection-side.jpg"
+        },
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.21478260869565216,
+          "projected_pixels": 2101,
+          "target_pixels": 2090,
+          "projection_precision": 0.35268919562113277,
+          "target_coverage": 0.35454545454545455,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/clamp/round-00/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 3550,
+        "occupied": 521,
+        "conflict": 225,
+        "unknown": 8970
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "tripod",
+      "target": "The black camera tripod behind the microscope, including the visible thin legs",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/tripod",
+      "elapsed_s": 319.89799374435097,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/tripod/round-03/model/corrected/overview.jpg",
+      "llm_calls": 2,
+      "issues": [
+        "projection-realsense: the left-leg outline at the top of the frame spans about x 218-265 px at y 0-60, filling the open wall gap between the left leg (x ~230) and the centre column (x ~262); the column's gap exclusion was not applied to the left-leg part.",
+        "projection-realsense: a blob outline at about x 285-322 px, y 35-150 covers the open partition-wall gap between the centre column and the right leg instead of the thin right-leg tube; its depth bounds (Y -1.39 to -1.26 m, farther than the column) are consistent with wall returns, and two right-leg positive prompts (0.5,0.33) and (0.505,0.42) sit a few pixels right of the tube on the wall.",
+        "projection coverage 11.6% / IoU 0.10: the target silhouette (17446 px) is far larger than the three thin-tube part masks together (~7000 px), so the target-level prompt is oversegmenting (wall and/or condenser arm); more negative points on the wall gaps are needed.",
+        "overview: three disjoint fragments at 0.19-0.63 m above table with 0.13-0.16 m depth spread for tubes a few centimetres thick; metric sizes remain noisy hypotheses and nothing hidden (apex, feet, column lower end) is filled, which is correct."
+      ],
+      "error": null,
+      "specialization": "generic",
+      "projections": {
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.10173734541631202,
+          "projected_pixels": 4559,
+          "target_pixels": 17446,
+          "projection_precision": 0.44571177889888136,
+          "target_coverage": 0.11647369024418205,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/tripod/round-03/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 70095,
+        "occupied": 3623,
+        "conflict": 0,
+        "unknown": 1408042
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "absent_teapot",
+      "target": "A yellow ceramic teapot with a spout and handle",
+      "status": "not_found",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/varied/absent_teapot",
+      "elapsed_s": 19.64379446906969,
+      "overview": null,
+      "llm_calls": 1,
+      "issues": [],
+      "error": null,
+      "specialization": null,
+      "projections": null,
+      "counts": null,
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    }
+  ],
+  "related_apis": {
+    "query": "object reconstruction LLM segmentation structural completion projection review",
+    "calls": [],
+    "results": [
+      {
+        "score": 30.66,
+        "kind": "script",
+        "name": "model_scene",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model_scene.py",
+        "member": "labowner",
+        "summary": "Read-only hub capture/SAM adapter for the existing semantic-scene pipeline.",
+        "args": [
+          "--masks",
+          "--arm",
+          "--source-model",
+          "--review-regions"
+        ],
+        "functions": [
+          "save(path, value)",
+          "dependencies(hub_root, scene_root)",
+          "segment_frames(capture, spec, output, vision, segment, loader)",
+          "segment_parts(capture, spec, output, vision, segment, loader)",
+          "volume_centres(volume)",
+          "triangulate_landmarks(capture, spec, source, output, hub_root)",
+          "project_part_outline(part, mask, plane_height, report, capture, hub_root, scene_root)",
+          "complete_parts(source, spec, masks, output, capture, hub_root, scene_root)"
+        ],
+        "calls": [
+          "PIL",
+          "__future__",
+          "argparse",
+          "art3d",
+          "build_multiview_semantic_scene",
+          "build_semantic_scene",
+          "calibrate",
+          "calibrate_head_robot_from_cad",
+          "colors",
+          "cv2",
+          "dataclasses",
+          "face_plane",
+          "graph_objects",
+          "hashlib",
+          "hub"
+        ],
+        "has_test": true,
+        "run": "python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model_scene.py --masks \u2026 --arm \u2026 --source-model \u2026 --review-regions \u2026"
+      },
+      {
+        "score": 30.66,
+        "kind": "script",
+        "name": "model_scene",
+        "path": "/home/user/src/google/wetrobo-hub/shared/experiments/microscope_free_space/model_scene.py",
+        "member": null,
+        "summary": "Read-only hub capture/SAM adapter for the existing semantic-scene pipeline.",
+        "args": [
+          "--masks",
+          "--arm",
+          "--source-model",
+          "--review-regions"
+        ],
+        "functions": [
+          "save(path, value)",
+          "dependencies(hub_root, scene_root)",
+          "segment_frames(capture, spec, output, vision, segment, loader)",
+          "segment_parts(capture, spec, output, vision, segment, loader)",
+          "volume_centres(volume)",
+          "triangulate_landmarks(capture, spec, source, output, hub_root)",
+          "project_part_outline(part, mask, plane_height, report, capture, hub_root, scene_root)",
+          "complete_parts(source, spec, masks, output, capture, hub_root, scene_root)"
+        ],
+        "calls": [
+          "PIL",
+          "__future__",
+          "argparse",
+          "art3d",
+          "build_multiview_semantic_scene",
+          "build_semantic_scene",
+          "calibrate",
+          "colors",
+          "cv2",
+          "dataclasses",
+          "face_plane",
+          "graph_objects",
+          "hashlib",
+          "hub",
+          "inspect_image_region"
+        ],
+        "has_test": true,
+        "run": "python3 /home/user/src/google/wetrobo-hub/shared/experiments/microscope_free_space/model_scene.py --masks \u2026 --arm \u2026 --source-model \u2026 --review-regions \u2026"
+      },
+      {
+        "score": 27.17,
+        "kind": "skill",
+        "name": "reconstruct-3d-scene",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/SKILL.md",
+        "member": "labowner",
+        "summary": "Build, inspect, or repair a semantic 3D scene and MuJoCo model from RGB-D captures using a SAM-first workflow. Use when Codex is asked to create a 3D space, reconstruct a bench or room, segment major objects before modelling, convert Record3D/depth data into completed objects, generate ESDF or MuJoC",
+        "args": [],
+        "functions": [],
+        "calls": [
+          "build_semantic_scene",
+          "calibrate_head_robot_from_cad",
+          "capture_record3d_multiview",
+          "daily_scene_ui",
+          "optimize_lid_grasp_trajectory",
+          "reconstruct_object",
+          "run_firstbench_offline_replay",
+          "run_semantic_scene_pipeline",
+          "update_current_semantic_objects"
+        ],
+        "has_test": false,
+        "run": "read /home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/SKILL.md; scripts: python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/scripts/install.py, python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/scripts/reconstruct_object.py"
+      },
+      {
+        "score": 26.39,
+        "kind": "script",
+        "name": "object_pipeline",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/object_pipeline.py",
+        "member": "labowner",
+        "summary": "Open-vocabulary RGB-D object modelling with visual review, 2026-10-28.",
+        "args": [
+          "--target",
+          "--cases",
+          "--collect-results",
+          "--output",
+          "--capture",
+          "--arm",
+          "--specialization",
+          "--model",
+          "--max-rounds",
+          "--settings",
+          "--api-query",
+          "--api-search-first",
+          "--resume",
+          "--jobs"
+        ],
+        "functions": [
+          "unsupported_plan_fields(plan)",
+          "read_json(path)",
+          "image_manifest(capture, hub_root)",
+          "selection_valid(selection)",
+          "prepare_specs(plan, manifest, settings, specialization)",
+          "measure_plane_landmarks(capture, completed, manifest, source, output, hub_root, settings)",
+          "segmentation_stage(capture, plan, manifest, settings, specialization, output, hub_root, scene_root)",
+          "review_context(plan, metrics)"
+        ],
+        "calls": [
+          "PIL",
+          "__future__",
+          "apis",
+          "argparse",
+          "capture_views",
+          "copy",
+          "futures",
+          "hashlib",
+          "html",
+          "hub",
+          "json",
+          "model_scene",
+          "multiprocessing",
+          "numpy",
+          "pathlib"
+        ],
+        "has_test": true,
+        "run": "python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/object_pipeline.py --target \u2026 --cases \u2026 --collect-results \u2026 --output \u2026"
+      },
+      {
+        "score": 21.17,
+        "kind": "hub module",
+        "name": "segment",
+        "path": "/home/user/src/google/wetrobo-hub/hub/segment.py",
+        "member": null,
+        "summary": "Masks for the analysis tools, from whichever SAM can serve the request.",
+        "args": [],
+        "functions": [
+          "ask(header)",
+          "segment(rgb, points, labels, box, multimask, timeout_ms, part)",
+          "segment_text(rgb, prompt, threshold)",
+          "available()"
+        ],
+        "calls": [
+          "PIL",
+          "__future__",
+          "hub",
+          "json",
+          "numpy",
+          "pathlib",
+          "sam3_server",
+          "sam_segmentation",
+          "segmentd",
+          "sys",
+          "textseg",
+          "time",
+          "zmq"
+        ],
+        "has_test": false,
+        "run": "python3 hub/segment.py --help   (or: from hub import segment)"
+      }
+    ],
+    "indexed": 2777,
+    "note": "use or extend one of these before writing a new API; 'calls' = what each already uses"
+  },
+  "validation": "display and pipeline evidence; no physical ground-truth accuracy"
+}

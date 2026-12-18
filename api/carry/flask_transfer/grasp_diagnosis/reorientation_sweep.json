@@ -1,0 +1,167 @@
+{
+  "read_only": true,
+  "target_preview_only": {
+    "jaw_height_m": 0.08,
+    "jaw_error_m": 8.98526478567621e-16,
+    "tool_axis_error_deg": 0.0,
+    "endpoint_tool_clearance_m": 0.0783131777164027,
+    "ee_target_m": [
+      0.35605086980000017,
+      0.03062183511849581,
+      0.8178596450184954
+    ],
+    "q_driven_rad_preview_only": [
+      0.005159985085425009,
+      1.848856390701389,
+      -1.3281909016786762,
+      1.1987664416868172e-05,
+      1.1378978345400237
+    ],
+    "tool_rotation_preview_only": [
+      [
+        -0.46920289867656434,
+        -0.8830903916777212,
+        3.4174694460435853e-15
+      ],
+      [
+        -0.6244392043560009,
+        0.33177655140658036,
+        -0.7071067811865495
+      ],
+      [
+        0.6244392043560011,
+        -0.33177655140658596,
+        -0.7071067811865467
+      ]
+    ],
+    "jaw_point_m": [
+      0.35605086980000056,
+      -0.05493808540507668,
+      0.7322997244949232
+    ],
+    "endpoint_in_workspace": true
+  },
+  "joint_streamer_componentwise_segment_sweep": [
+    {
+      "segment": 0,
+      "cloud_clearance_m": 0.06866832463358019,
+      "table_clearance_m": 0.08041775166980923,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "cloud_clearance_m": 0.06484130531919867,
+      "table_clearance_m": 0.062231149363678,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "cloud_clearance_m": 0.06484130531919867,
+      "table_clearance_m": 0.062231149363678,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "cloud_clearance_m": 0.08284774231763581,
+      "table_clearance_m": 0.08229219490626548,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 4,
+      "cloud_clearance_m": 0.10669131012002998,
+      "table_clearance_m": 0.10619494962715549,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 5,
+      "cloud_clearance_m": 0.12256643404765194,
+      "table_clearance_m": 0.13347168424087505,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 6,
+      "cloud_clearance_m": 0.1105291998393426,
+      "table_clearance_m": 0.16358864739782833,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 7,
+      "cloud_clearance_m": 0.1105291998393426,
+      "table_clearance_m": 0.17444196117038294,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 8,
+      "cloud_clearance_m": 0.11828710566992115,
+      "table_clearance_m": 0.15920493005417466,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 9,
+      "cloud_clearance_m": 0.1294011491005056,
+      "table_clearance_m": 0.146543607418609,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 10,
+      "cloud_clearance_m": 0.12473376654190539,
+      "table_clearance_m": 0.1245155497824758,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 11,
+      "cloud_clearance_m": 0.10541719749924779,
+      "table_clearance_m": 0.10511384945161956,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 12,
+      "cloud_clearance_m": 0.09014682892888184,
+      "table_clearance_m": 0.08941573037597286,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 13,
+      "cloud_clearance_m": 0.07883386722022108,
+      "table_clearance_m": 0.07772837346851724,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 14,
+      "cloud_clearance_m": 0.07359397655642029,
+      "table_clearance_m": 0.07028047701774591,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 15,
+      "cloud_clearance_m": 0.07328385635425516,
+      "table_clearance_m": 0.06721778151782351,
+      "inside_workspace": true,
+      "ok": true
+    },
+    {
+      "segment": 16,
+      "cloud_clearance_m": 0.07562595393290932,
+      "table_clearance_m": 0.06713813472769015,
+      "inside_workspace": true,
+      "ok": true
+    }
+  ],
+  "all_ok": true,
+  "note": "Diagnostic changing-orientation sweep; installed model projection mismatch and unmodelled open-jaw geometry remain unresolved."
+}

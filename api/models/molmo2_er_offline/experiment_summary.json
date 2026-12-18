@@ -1,0 +1,191 @@
+{
+  "description": "Aggregate saved GPU diagnostics without interpreting points as correct.\n\nLast checked 2026-10-10. Counts verified result records and finite timings;\nmanual audits remain separate and are not physical grasp-success scores.\nNo robot clients, image manipulation or network calls.\n",
+  "robot_actions_executed": false,
+  "er": {
+    "results": {
+      "questions": 20,
+      "points_returned_questions": 11,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 0.24641152005642653,
+        "median": 0.8065453859744594,
+        "max": 2.6110716839320958
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 9.951924800872803,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results/dark_uncertain_cap/fingertips/result.json": "cb4281feb6eaa1401d6654ac6da3d8475455e33045e0cdffbda84c96b655299a",
+        "results/dark_uncertain_cap/flask/result.json": "91fb492ee7999050c2966b80b4e7e8daf43dea071ce084790a03b05544b0830e",
+        "results/dark_uncertain_cap/gripper/result.json": "a47e1501a58810c7990849e838c4dc06b92f78c5029a34e45ef2d4f9b0101149",
+        "results/dark_uncertain_cap/next_step/result.json": "df81e5ace6291f42fc16c8df55284b0f89788210ec2782938b212516ec47a25d",
+        "results/empty_close/fingertips/result.json": "b6d448df44344499f011e5729d28bff5d8eb02ca7de950de8581d8f3d9286333",
+        "results/empty_close/flask/result.json": "83c89775a2f6d6220292ad108715dda41adf69e3e2a64624f60beff00be7b868",
+        "results/empty_close/gripper/result.json": "9fc041c360b77e9edf7d61d9628fa6e71b01204fcf9df751afdc948cbdd86612",
+        "results/empty_close/next_step/result.json": "0a86d1418bb6521a478f2c568033e6830621334839dd8c69e4551a7baca2f35b",
+        "results/occluded_before_close/fingertips/result.json": "c33bb6102a9133d36a5356faa707ab072a2c2b8f41e204253399874ce54f8c4c",
+        "results/occluded_before_close/flask/result.json": "280d3e0452b682e8a4644145e644b2f3b9ed94d50b5ccd7674748c59c1e84d2c",
+        "results/occluded_before_close/gripper/result.json": "84f7336d72f564d2e90218d03df4139780ee61fb83120685fd861ec60e175461",
+        "results/occluded_before_close/next_step/result.json": "5005baa2ee83800af865d84ce9529ee431ac11beb570cbee9501cd23f098fcf0",
+        "results/pre_approach/fingertips/result.json": "8a0ce8af783cd88b8602b99a91f5702c84c51d9fbef554325541909339961b38",
+        "results/pre_approach/flask/result.json": "fb341bb49f8d40e02daa32cd77573d676312533cd0cedd8c412b57655b89d263",
+        "results/pre_approach/gripper/result.json": "46ea39881245382cc73317853995bee3b3f86bcac0a879fa79abb9f901d6f5fe",
+        "results/pre_approach/next_step/result.json": "f35ec28bae6ee4adeaf22df91fffb9a83924a37b303074dbfd6511eada61419c",
+        "results/target_after_withdrawal/fingertips/result.json": "e0ab430c9c0431cee10d3a830aad2b74b38015880bc6f155922a6be8389c2d2f",
+        "results/target_after_withdrawal/flask/result.json": "315418d77e2b6ab95db3513b9cdf0c907fa863d53815b15db63dd46fc75ff320",
+        "results/target_after_withdrawal/gripper/result.json": "25dfbd5bfaa867a9b224b83a1edeaf43d67f0e82d88aca26a5c9f807c3e63457",
+        "results/target_after_withdrawal/next_step/result.json": "bd8b5de4605f79f90e0e62f1903472b92f3e3ee8e34c82c877c7b0181ad8247c"
+      }
+    },
+    "results-history": {
+      "questions": 2,
+      "points_returned_questions": 0,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 5.458452487830073,
+        "median": 6.410437719896436,
+        "max": 7.362422951962799
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 9.971347332000732,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results-history/dark_with_repeatability/history_reasoning/result.json": "528e1fc274c710cbe2f29792829ab3238108910ceec46ca54c601ea6aef10f5d",
+        "results-history/empty_close_with_opening/history_reasoning/result.json": "74e48147977625b389a4b4f37d507446f27839b15768933bdb3efe562c51a1d1"
+      }
+    },
+    "results-comparison": {
+      "questions": 2,
+      "points_returned_questions": 0,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 6.508611859055236,
+        "median": 7.13969174597878,
+        "max": 7.770771632902324
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 10.118040561676025,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results-comparison/before_after_empty_attempt/image_comparison/result.json": "c669b33c748e50dddc9d25a2e38b2aea9e050afeded376fd8286c7c393f76bef",
+        "results-comparison/stationary_dark_pair/image_comparison/result.json": "3a82d92d0a03d9e812c13a03929054870b1ea1b57221068899dc545081152610"
+      }
+    },
+    "results-cap": {
+      "questions": 5,
+      "points_returned_questions": 5,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 0.9225393359083682,
+        "median": 0.9254958650562912,
+        "max": 1.3443953501991928
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 9.951727390289307,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results-cap/dark_uncertain_cap/cap/result.json": "b2017ef86b57d9ed5ebf152324302636b660a89c9fc876c7bc802e65cb083b2b",
+        "results-cap/empty_close/cap/result.json": "870093be2215c4c9f1a5e2fb6fc5a844d1fe319ef4f102be7408962b23091367",
+        "results-cap/occluded_before_close/cap/result.json": "0b12ce9893e3b40af8fe8db85fff0441e7012c5ca56352c99dc944a4f7a8d220",
+        "results-cap/pre_approach/cap/result.json": "dfbb827cc6866bf09bb2563cdb1ff42bd85e6d352ae3db2e2d988c47b9ed4643",
+        "results-cap/target_after_withdrawal/cap/result.json": "3f8105c5b4953457075f9b193078204302e3d20c1991569634a1a47b4f9cdeab"
+      }
+    },
+    "results-route": {
+      "questions": 5,
+      "points_returned_questions": 0,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 1.8199825051706284,
+        "median": 1.8947753079701215,
+        "max": 3.562514354940504
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 9.969882011413574,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results-route/dark_uncertain_cap/route_json/result.json": "2f94bfa8febd8ffd6fedcba7124f015991075f0ef25702737439c5818b95387d",
+        "results-route/empty_close/route_json/result.json": "2672bb8d911db4c5e7eb234ace9fe03c74ea3b85b56d754fb5ad6c2bdde30570",
+        "results-route/occluded_before_close/route_json/result.json": "45787d1f5404cc88e2eaad83500b3c6975e155b1243d16f0fcc3e63c5adf84b0",
+        "results-route/pre_approach/route_json/result.json": "3a2cc884440614ff8bbbb75ae828634af8a98f206984dc785a244606d3abe43d",
+        "results-route/target_after_withdrawal/route_json/result.json": "4a3ffe6eaa3b8d992891fcc75f61df50e062e9e7b683a06f4ec8ac001068f993"
+      }
+    },
+    "results-grounded": {
+      "questions": 6,
+      "points_returned_questions": 0,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 1.9105818499810994,
+        "median": 2.570353376562707,
+        "max": 2.984366984805092
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 10.008418083190918,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results-grounded/pre_approach__coordinates/route_json/result.json": "ce3817bcca491dd960e948fa1c0e858791a769d9fcdfb39013d97819c5835ce4",
+        "results-grounded/pre_approach__coordinates_marked/route_json/result.json": "0bbea8fdb5e361b9dfd6533619ead881a29e26b1627b7cbd0edad2265c4aa2ac",
+        "results-grounded/pre_approach__image_only/route_json/result.json": "eee2acbac7e3602dfbd335035682d4ac9c1eb09ac226ef1844c125204b540a76",
+        "results-grounded/target_after_withdrawal__coordinates/route_json/result.json": "5c780ac7321e8c53b4a5345d44d91b75ef5db14e20debb5b035fd0a05f6abff2",
+        "results-grounded/target_after_withdrawal__coordinates_marked/route_json/result.json": "5d413fae982a62750226896551a63038665ddf8b79e9fe7abea07b99ca9f736b",
+        "results-grounded/target_after_withdrawal__image_only/route_json/result.json": "f1400505f23e8d3f11f6754dc7ef509b97e8eca957b1dc58ec7feb6599e2a9ef"
+      }
+    },
+    "results-assumed": {
+      "questions": 2,
+      "points_returned_questions": 0,
+      "pointing_accuracy": "See manual audits; a returned point is not a correct detection",
+      "generation_seconds": {
+        "min": 9.903827134985477,
+        "median": 10.961357544409111,
+        "max": 12.018887953832746
+      },
+      "latency_scope": "GPU-synchronized generate call; varies with generated text length; excludes preprocessing/loading",
+      "peak_allocated_gib": 10.025311946868896,
+      "generation_limit_reached_count": 0,
+      "record_sha256": {
+        "results-assumed/pre_approach__coordinates_assumed/route_json/result.json": "654ff7a651ea41b733ff63fac465ac733f03d5e6298cb0a29beba6b94f36691e",
+        "results-assumed/target_after_withdrawal__coordinates_assumed/route_json/result.json": "95dbcdcde70f6e2bb644f9b6a33c26b982e9fd70b2c81c1f3d33541064c020da"
+      }
+    }
+  },
+  "droid": {
+    "repo_id": "allenai/MolmoAct2-DROID",
+    "expected_revision": "d8c1abd8a27d8e859455bbe514df2bcc617db0fb",
+    "latency_seconds": {
+      "median": 0.22731279907748103,
+      "min": 0.2269240680616349,
+      "max": 0.23233406897634268,
+      "mean": 0.22885697870515287
+    },
+    "peak_allocated_gib": 11.132219314575195,
+    "peak_reserved_gib": 11.830078125,
+    "input_source": "allenai/droid_lerobot episode 1 frame 0, official model-card fixture",
+    "piper_performance_evaluated": false,
+    "task_success_evaluated": false
+  },
+  "manual_audits": [
+    "audit_results.json",
+    "audit_conditions.json",
+    "audit_cap.json"
+  ],
+  "grounded_route_controls": "grounded_controls_audit.json",
+  "hypothetical_route_constraint_audit": "assumed_route_audit.json",
+  "ordered_route_followup": "route_findings.json",
+  "conclusions": [
+    "MolmoAct2-DROID generated finite 15-step Franka action chunks from the official archived sample; no Piper task performance was measured.",
+    "ER gave coarse whole-gripper locations but did not reliably identify precise fingertips, transparent flask parts, or observation uncertainty on these frames.",
+    "A 9.19 mm observation disagreement was incorrectly described as improved localization in the history-assisted response.",
+    "An explicit ordered route prompt on the same five frames returned insufficient_visibility and no waypoints in all five cases; previous ER images were point visualizations only.",
+    "Coarse coordinates and visual anchor markers on two frames still returned no route (six conditions). Stipulating endpoints for hypothetical drafting produced two routes; one grasp missed the supplied target region by about 41 pixels, while the other reached it. This does not validate physical route planning.",
+    "Use inert pixel proposals for subsequent independent verification; do not dispatch model text or unverified points as motion.",
+    "The illustrative 6.05 mm lateral half-gap is smaller than the current 10 mm target-update criterion, but missing orientation and systematic errors prevent setting a verified replacement threshold."
+  ],
+  "limitations": [
+    "Five related images on one bench, not independent physical trials",
+    "Three baseline images contain existing cyan SAM annotations",
+    "Different model tasks and image sizes prevent a controlled v1/v2 performance comparison",
+    "No grasp was attempted in this experiment"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+ "created_s": 1792788611.4028275,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(fitted-reviewed-move-and-capture) in_use: Forty-five tests passed. Carry193 executed an 80 mm horizontal jaw translation with a −11.25° yaw candidate; native motion passed at 1.22 mm residual and 0.2° axis error, with the whole flask visibly retained. Native movement took 4.17 s, motion orchestration 20.183 s and additional capture 2.357 s. Commit 9e10d3a94; promotion 20261024-labowner-e397f4 pending. Use for movement followed by fresh review, or capture-only refresh without replay; this trial did not establish stage support or a ten-second transfer."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing fit_move_capture.py extended with reviewed_then_fit_move_capture and sequence CLI: existing reviewed movement or current capture refresh, explicit review of newly captured images, exact report handoff to existing fitter, guarded move and capture. Imports lower APIs; runtime state and named thresholds; durable no-replay continuation."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Current-state fitted displacement composes the existing guarded reviewed movement and capture APIs. Sequence API binds a fresh first capture to fitting with explicit actual-image review. New refresh_fit_capture / refresh CLI resolves a fit or sequence receipt directly and imports existing capture/search APIs without fitting or motion replay."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Current-state fit/move/capture and later refresh reuse existing lower APIs; optional query/limit now append MCP find_api implementation after fit or capture/measurement. Shared append_api_search preserves all verdicts and never executes suggestions. Sequence fit options support the same search."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing fit_move_capture imports current-state pointing fit and reviewed movement/capture/search. New fit_capture_hull.py::fit_capture_and_hull composes that operation or refresh with exact captured-frame current hull measurement and centering proposal, with actual outline review callback/resume and no movement replay."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing fitted motion/capture plus refresh, reviewed exact-frame hull and centering; fit_capture_hull now imports the shared find_api adapter before either preparation or resume. Optional runtime query/limit, preserved stage verdicts and history, no motion replay."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing fit_move_capture composition now forwards target_normal through paired_reach to the existing level_destination optimizer. Existing review_body_vertical exposes review_lines for two-view held-object direction and optional second-line face hypothesis; docstring audits multiview-snapshot, inspect-grasp-alignment/face_plane, align-grasp-direction and hub.calibrate. No new optimizer/controller"
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(fitted-reviewed-move-and-capture) in_use: Sequence234 took 73.511 s and remained goal_unconfirmed with 9.1 mm position residual and 4.7° axis error. Read-only refresh252 took 3.017 s; refresh/search271 took 3.104 s without motion replay. The composed sequence did not establish a complete transfer. Use public fit or sequence receipts for subsequent refresh and optional search; distinguish current observations from historical motion acceptance."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792835983.0499175,
+ "updated_by": "labowner",
+ "name": "fitted-reviewed-move-and-capture",
+ "what": "Entry experiments/cap_rotation/fit_move_capture.py::fit_move_capture: imports existing current-state paired transfer pointing fit and reviewed move/capture composition. Fresh reviewed image/pose/aperture binding; one bounded current jaw displacement, named tilt/error/age/command-adjustment limits; one durable receipt, no retries or joint commands.",
+ "results": "61 robot-free tests passed. Live lift397 native 6.011s/composition14.218s; carry401 native25.301s/4segments; tilt409 native80.619s/11segments, composition89.201s, measured manual body-axis hypothesis51.09->69.27deg from up versus requested90deg, endpoint10.33mm/5.7deg. tilt413 native endpoint1.12mm/0.7deg, composition28.073s. Cap grip0.5257 retained. contact415 stopped after21.356mm descent on unclassified load; support not established. No release or qualifying10second transfer.",
+ "verdict": "Reuse direction forwarding for reviewed adjustments, but model-predicted attached direction requires actual image review. New changed-direction extension not promoted as successful target attainment. Awaiting factual support observation while grip remains closed; do not reuse archived failed_broad_face release mode.",
+ "tags": [
+  "actual_feedback",
+  "api",
+  "body_axis",
+  "capture",
+  "carry",
+  "composition",
+  "current-hull",
+  "current-state",
+  "current_state",
+  "find_api",
+  "flask_transfer",
+  "hull",
+  "multiview",
+  "needs-physical-success",
+  "no-replay",
+  "no_replay",
+  "pointing",
+  "reuse",
+  "reviewed-motion",
+  "search",
+  "support_unconfirmed",
+  "timing",
+  "workspace-recovery",
+  "workspace_stop"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "reviewed_move_and_find_api": 4261,
+  "reviewed_vertical_move": 8,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239
+ },
+ "last_checked": "2026-10-24",
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commits c76b98a47 and ddd748e20;54 robot-free tests including46 lower movement tests. Actual carry200:30mm rise plus80mm horizontal, fitted nominal tilt4.378deg, endpoint1.13mm/0.6deg, unchanged aperture0.5271, actual images whole flask retained. Total24.143s; nativepass4.32s. carry211 rejected before move because original delta reconstruction exceededworkspace2.69mm;213 exposed29micrometre report rounding. Fullprecision fitted position handoff fixed. carry215 executed within original bounds, actual residual3.08mm/1.2deg, same whole-flask retention/aperture, total22.464s/native3.32s; goal_unconfirmed retained."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Useful supervised fit-and-carry composition physically demonstrated. No automatic attachment/identity/support verification and no complete microscope placement or10-second transfer. Nominal normal preservation assumes upright rigid attachment; actual cap pivot can violate it. Bounds/guards/calibration unchanged."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Live sequence234 refreshed carry233 receipt, automatically bound first_capture/report.json, resumed once and executed fitted 75 mm horizontal request. Native residual 9.1 mm, axis error 4.7 degrees, goal_unconfirmed retained. Fit/move/capture 73.511 s; native start-to-hold 63.225 s (reported pass3.78 s is not wall time). Fresh head/side/RGB show whole flask retained, aperture0.5243; no support/release certification. Receipt experiments/microscope_to_table_20261024/sequence234/sequence.json. Interrupted fit leaves durable fit_pending+unknown, cannot resume/replay. Invalid downstream argument rejected before first move."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Composition handoff and physical execution validated, arrival and ten-second full transfer unproven. Do not request promotion for the new sequence until a successful combined actual trial. Prior carry200 success remains evidence only for the older fitted adapter."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Entry experiments/cap_rotation/fit_move_capture.py:reviewed_then_fit_move_capture; documentation FIT_MOVE_CAPTURE.md. 72 robot-free tests passed. Existing pending promotion 20261024-labowner-2139a9 is reused as the base; no new promotion for this extension yet."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "82 robot-free tests pass. Actual refresh252 from sequence247/sequence.json took 3.017s, measured current upright250 pose EE[.3398,.1114,1.0814]m and aperture .5243, all views stationary; motion_commanded=false, historical goal_unconfirmed retained. Whole cap-held flask visible above microscope; no support/release certified. Earlier sequence247 actual move residual1.92mm and native wall12.669s; complete <=10s transfer remains unproven."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use fit/sequence entry points for their composed movement+capture, and refresh --receipt public-result --output fresh-directory for later observations. No internal move path copying. Historical statuses/unknown motion and all image links remain distinct from current observation. No new promotion: read-only actual success does not establish successful combined physical trial."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "setup",
+   "text": "experiments/cap_rotation/fit_move_capture.py; FIT_MOVE_CAPTURE.md; test_fit_move_capture.py. Search found pending promotion 20261024-labowner-2139a9; extended that implementation rather than duplicating it."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit88a0f5ec0;90 robot-free tests pass. Actual base257 capture+triangulation+catalog search completed3.351s,0.708mm ray residual, four catalog hits, historical goal_unconfirmed preserved and no motion replay. Descent254 bounded30mm physical approach took19.374s total, native residual1.76mm/.5deg so goal_unconfirmed remains. Subsequent separate contact25820mm probe stopped at bounded finger-descent guard, detector.event=null, no release."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use --find-api-query and --find-api-limit on fit and refresh instead of separate calls; invalid search arguments rejected before any operation. Read-only combined stage validated. No new promotion until successful combined physical trial; full <=10s transfers still unproven."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "setup",
+   "text": "experiments/cap_rotation/fit_move_capture.py; reviewed_vertical_move.py::append_api_search; test_fit_move_capture.py; FIT_MOVE_CAPTURE.md"
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "112 robot-free tests pass. Actual combined279 refreshed and measured exact same captured frames, producing centering without motion,14.487s including review. Center280 refused before movement; center281 executed partially then native Joint FK target outside workspace stopped it. Combined282 accepts public center281/composition.json and measures current evidence after interruption; no movement replay. Current flank EE z1.1043 vs workspace maximum1.102, grip0.5243; whole flask remains held. No new promotion."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Composition evidence handoff and failure preservation verified; successful combined physical transfer and each-direction10seconds remain unverified. Keep native guards; public Cartesian recovery from current out-of-workspace start is missing. No release or park."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Workspace commits 0770f452b and b733f9697. Named pose/aperture/frame-age, pixel padding, centering margin and displacement bounds. Optional measured source_normal passes to existing pointing fitter. Lower hull API remains directly reusable. Runtime hardware and current images, no saved run defaults."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit 2237db95f. 120 robot-free tests passed. Actual search_hull286: search then fresh capture and search then reviewed hull on resume; searches 0.877/0.870 s, hull 0.438 s, whole interval 40.001 s including review. No new motion. Historical center281 motion_interrupted preserved. Current conditional margins -41.570/-35.532 mm. Separate public back_inside recovery285 reduced workspace excess 2.3 to0 mm, EE [0.3828,0.0327,1.0985], grip0.5243 unchanged and whole-flask retention image-verified."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use integrated query arguments on next preparation/resume. Actual read-only composition validated, physical placement and ten-second transfer remain unverified. No new promotion until successful combined physical execution. Goal currently paused."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "setup",
+   "text": "entry=experiments/cap_rotation/fit_capture_hull.py; Python fit_capture_and_hull(query=..., limit=..., fit_options=... or receipt=..., reviewer=...); CLI --find-api-query/--find-api-limit also accepted on --resume."
+  }
+ ],
+ "setup": "Entry experiments/cap_rotation/fit_move_capture.py::fit_move_capture(target_normal=...), review_body_vertical.py::review_lines; experiment record experiments/microscope_to_table_20261024/continuation415.md"
+}

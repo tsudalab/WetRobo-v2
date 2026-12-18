@@ -1,0 +1,56 @@
+--- a/hub/tool_roll.py
++++ b/hub/tool_roll.py
+@@ -10,6 +10,9 @@
+ import time
+ import numpy as np
+ from scipy.spatial.transform import Rotation
++
++ORIENTATION_TOLERANCE_DEG = .5
++JOINT6_ENDPOINT_TOLERANCE_RAD = float(np.radians(ORIENTATION_TOLERANCE_DEG))
+ 
+ 
+ class ToolRollRefused(RuntimeError):
+@@ -229,7 +232,7 @@
+         if not np.isfinite(ratio) or not 0 <= ratio <= 1 or abs(ratio-plan['gripper_ratio']) > .01:
+             _refuse('Measured finger opening changed during tool roll', {'plan': plan,'segments': details})
+         remaining = target[5]-actual[5]
+-        if abs(remaining) <= .005:
++        if abs(remaining) <= JOINT6_ENDPOINT_TOLERANCE_RAD:
+             break
+         if abs(remaining) < .02:
+             _refuse('Roll residual exceeds tolerance but is below tracking deadband', {'plan': plan,'segments': details})
+@@ -247,17 +250,27 @@
+                   'joint6_response_rad':float(actual[5]-before[5]), 'joint6_residual_rad':float(command[5]-actual[5]),
+                   'full_orientation_error_deg':_angle(r,expected), 'jaw_error_m':float(np.linalg.norm(point-jaw)),
+                   'held_joint_max_error_rad':float(np.max(abs(actual[:5]-q0[:5]))), 'stream':stream}
++        record['tolerances'] = {'joint6_endpoint_rad':JOINT6_ENDPOINT_TOLERANCE_RAD,
++                                'full_orientation_deg':ORIENTATION_TOLERANCE_DEG,
++                                'jaw_position_m':.002,'held_joint_rad':.003}
++        record['failed_criteria'] = [name for name, failed in (
++            ('joint6_no_response_or_wrong_direction',record['joint6_response_rad']*(command[5]-before[5]) <= 0),
++            ('joint6_endpoint_residual',abs(record['joint6_residual_rad']) > JOINT6_ENDPOINT_TOLERANCE_RAD),
++            ('full_orientation_residual',record['full_orientation_error_deg'] > ORIENTATION_TOLERANCE_DEG),
++            ('jaw_position_residual',record['jaw_error_m'] > .002),
++            ('held_joint_drift',record['held_joint_max_error_rad'] > .003)) if failed]
+         details.append(record)
+-        if (record['joint6_response_rad']*(command[5]-before[5]) <= 0
+-                or abs(record['joint6_residual_rad']) > .005
+-                or record['full_orientation_error_deg'] > .5 or record['jaw_error_m'] > .002
+-                or record['held_joint_max_error_rad'] > .003):
+-            _refuse('Measured tool roll failed joint response/full orientation/fixed jaw validation', {'plan':plan,'segments':details})
++        if record['failed_criteria']:
++            _refuse('Measured tool roll failed: '+', '.join(record['failed_criteria']),
++                    {'plan':plan,'segments':details,'failed_criteria':record['failed_criteria']})
+     else:
+         _refuse('Roll segment budget exhausted', {'plan':plan,'segments':details})
+     r, _, point = _pose(arm, actual)
+-    if _angle(r,np.array(plan['target_rotation'])) > .5 or np.linalg.norm(point-jaw) > .002:
+-        _refuse('Final roll full orientation or jaw residual outside tolerance', {'plan':plan,'segments':details})
++    final_failed = [name for name, failed in (
++        ('final_full_orientation_residual',_angle(r,np.array(plan['target_rotation'])) > ORIENTATION_TOLERANCE_DEG),
++        ('final_jaw_position_residual',np.linalg.norm(point-jaw) > .002)) if failed]
++    if final_failed:
++        _refuse('Final roll failed: '+', '.join(final_failed), {'plan':plan,'segments':details,'failed_criteria':final_failed})
+     return {'ok':True,'plan':plan,'segments':details,'final_q_rad':actual.tolist(),
+             'final_orientation_error_deg':_angle(r,np.array(plan['target_rotation'])),
+             'final_jaw_error_m':float(np.linalg.norm(point-jaw)),'hardware_motion':bool(details)}

@@ -1,0 +1,290 @@
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -443,7 +443,8 @@
+         site = np.asarray(pose.rotation().as_matrix())
+         return site @ Rotation.from_euler("xyz", SITE_IN_LINK6).as_matrix().T[:, 2]
+ 
+-    def plan_path(self, waypoints_m, *, tool_axes=None, preserve_rotation=False) -> dict:
++    def plan_path(self, waypoints_m, *, tool_axes=None, preserve_rotation=False,
++                  level_closing=None) -> dict:
+         """Plan current-state Cartesian waypoints with the existing pointing IK.
+ 
+         Reuse audit 2026-10-24: find_api found check_path, reviewed-vertical-move
+@@ -458,12 +459,36 @@
+         promise constant rotation between knots. Reuse audit 2026-10-25 found
+         axis-only carry APIs and plan_jaw_carry's candidate filter, neither a
+         full-rotation path objective. This extends the shared solver in place.
++
++        level_closing supplies tool_axis_site, closing_axis_site, normal_robot,
++        held_joints and spacing_m as runtime/site inputs. The existing IK keeps
++        the closing line in that plane while allowing pointing to vary. spacing_m
++        is Cartesian interpolation resolution, not a bound on allowed motion.
++        Native execution/contacts remain unchanged; sampled and actual levelness
++        still require measurement. No exact physical attitude guarantee is made.
+         """
+-        from hub.pointing import solve_position_axis
++        from hub.pointing import solve_position_axis, level_closing_settings
+         points = np.asarray(waypoints_m, float)
+         if points.ndim != 2 or points.shape[1] != 3 or not len(points) or not np.isfinite(points).all():
+             raise ValueError('Finite Cartesian waypoints required')
+         start = self.q()
++        requested_points = points.copy()
++        if level_closing is not None:
++            if preserve_rotation or tool_axes is not None:
++                raise ValueError('Choose level closing, explicit axes, or full rotation')
++            level_closing = level_closing_settings(self, level_closing)
++            spacing = float(level_closing['spacing_m'])
++            if not np.isfinite(spacing) or spacing <= 0:
++                raise ValueError('Positive finite Cartesian sampling resolution required')
++            previous = np.asarray(self._fk_pose(start).translation())
++            if 'point_offset_site_m' in level_closing:
++                previous += np.asarray(self._fk_pose(start).rotation().as_matrix()) @ np.asarray(level_closing['point_offset_site_m'])
++            sampled = []
++            for point in points:
++                count = max(1, int(np.ceil(np.linalg.norm(point-previous)/spacing)))
++                sampled.extend(previous+(point-previous)*i/count for i in range(1, count+1))
++                previous = point
++            points = np.asarray(sampled)
+         if preserve_rotation and tool_axes is not None:
+             raise ValueError('Choose current full rotation or explicit tool axes')
+         rotation = (np.asarray(self._fk_pose(start).rotation().as_matrix())
+@@ -475,17 +500,22 @@
+         try:
+             for point, axis in zip(points, axes):
+                 options = {} if rotation is None else {'rotation': rotation}
++                if level_closing is not None:
++                    options['level_closing'] = level_closing
+                 plan = solve_position_axis(self, q, point, axis, **options)
+                 stages.append(dict(goal_m=point.tolist(), tool_axis=axis.tolist(), **plan))
+                 q = np.asarray(plan['q'])
+             return dict(start_q_rad=start.tolist(), waypoints_m=points.tolist(),
++                        requested_waypoints_m=requested_points.tolist(),
++                        level_closing=level_closing,
+                         preserve_rotation=preserve_rotation,
+                         target_rotation=None if rotation is None else rotation.tolist(),
+                         stages=stages, valid=all(p['valid'] for p in stages), motion_commanded=False)
+         finally:
+             self.ik.update_configuration(start)
+ 
+-    def move_path(self, waypoints_m, *, duration_s, tool_axes=None, preserve_rotation=False) -> dict:
++    def move_path(self, waypoints_m, *, duration_s, tool_axes=None, preserve_rotation=False,
++                  level_closing=None) -> dict:
+         """One public Cartesian route, one native bring-up and final settle.
+ 
+         Contact exits through the existing native backoff and reports the
+@@ -498,6 +528,8 @@
+             raise ValueError('Positive finite trajectory duration required')
+         started = time.monotonic()
+         options = {'preserve_rotation': True} if preserve_rotation else {}
++        if level_closing is not None:
++            options['level_closing'] = level_closing
+         plan = self.plan_path(waypoints_m, tool_axes=tool_axes, **options)
+         if not plan['valid']:
+             raise MotionRefused(f'Cartesian path IK unreachable: {plan}')
+@@ -508,13 +540,30 @@
+             result['stream'] = self._stream(np.asarray(targets[-1]), duration_s,
+                                            waypoints=targets[:-1])
+             result['after'] = self.state()
++            if level_closing is not None:
++                level_closing = plan['level_closing']
++                actual = np.asarray(self._fk_pose(np.asarray(result['after']['q_rad'])).rotation().as_matrix())
++                closing = np.asarray(level_closing['closing_axis_site'], float)
++                normal = np.asarray(level_closing['normal_robot'], float)
++                cosine = (actual @ closing) @ normal / np.linalg.norm(closing) / np.linalg.norm(normal)
++                result['closing_tilt_deg'] = float(np.degrees(np.arcsin(np.clip(abs(cosine), 0, 1))))
++                if result['stream'].get('log'):
++                    from hub.pointing import level_trace
++                    try:
++                        result['measured_level_trace'] = level_trace(self, result['stream']['log'], level_closing)
++                    except Exception as exc:
++                        result['level_trace_error'] = str(exc)
+             if preserve_rotation:
+                 from scipy.spatial.transform import Rotation
+                 actual = np.asarray(self._fk_pose(np.asarray(result['after']['q_rad'])).rotation().as_matrix())
+                 result['rotation_error_deg'] = float(np.degrees(Rotation.from_matrix(
+                     actual @ np.asarray(plan['target_rotation']).T).magnitude()))
++            actual_point = np.asarray(result['after']['ee_xyz_m'], float)
++            if level_closing is not None and 'point_offset_site_m' in level_closing:
++                actual_point += actual @ np.asarray(level_closing['point_offset_site_m'])
++                result['actual_target_point_m'] = actual_point.tolist()
+             result['residual_mm'] = float(np.linalg.norm(
+-                np.asarray(waypoints_m[-1])-result['after']['ee_xyz_m'])*1000)
++                np.asarray(waypoints_m[-1])-actual_point)*1000)
+             result['status'] = 'contact' if result['stream'].get('contact') else 'needs_image_review'
+             return result
+         except BaseException as exc:
+--- a/hub/pointing.py
++++ b/hub/pointing.py
+@@ -5,11 +5,77 @@
+ profile changes or learned overshoot. Motion guards remain in Arm.
+ """
+ import numpy as np
++import json
++from pathlib import Path
+ from scipy.optimize import least_squares
+ from scipy.spatial.transform import Rotation
+ 
+ 
+-def solve_position_axis(arm, start, goal, axis, *, rotation=None):
++def level_trace(arm, log_path, settings):
++    """Summarize closing tilt from recorded measured joints, not commanded IK.
++
++    Native sample times and current kinematics/mount define this estimate.
++    It is not independent optical metrology. No execution/acceptance gate.
++    """
++    closing = np.asarray(settings['closing_axis_site'], float)
++    closing /= np.linalg.norm(closing)
++    normal = np.asarray(settings['normal_robot'], float)
++    normal /= np.linalg.norm(normal)
++    start = arm.q().copy()
++    rows = []
++    try:
++        for line in Path(log_path).read_text().splitlines():
++            sample = json.loads(line)
++            if 'q' not in sample:
++                continue
++            rotation = np.asarray(arm._fk_pose(np.asarray(sample['q'])).rotation().as_matrix())
++            angle = float(np.degrees(np.arcsin(np.clip(abs((rotation@closing)@normal), 0, 1))))
++            rows.append(dict(unix_s=sample['unix_s'], phase=sample['phase'],
++                             closing_tilt_deg=angle, q_rad=sample['q']))
++    finally:
++        arm.ik.update_configuration(start)
++    if not rows:
++        return dict(sample_count=0, interpretation='No measured joint samples in native log')
++    return dict(sample_count=len(rows),
++                maximum_closing_tilt_deg=max(row['closing_tilt_deg'] for row in rows),
++                final_closing_tilt_deg=rows[-1]['closing_tilt_deg'],
++                maximum_sample_gap_s=max(np.diff([row['unix_s'] for row in rows]), default=0.),
++                log=str(log_path), samples=rows,
++                interpretation='Measured encoder trajectory through runtime tool model; not independent optical levelness')
++
++
++def level_closing_settings(arm, options):
++    """Resolve task settings from runtime geometry, keeping arm data out of code.
++
++    A different arm adapter can provide axes in its profile tool entry or as
++    arguments. The existing hub mounted-tool geometry supplies this bench's
++    fallback. No camera transform or arm configuration is changed.
++    """
++    settings = dict(options)
++    tool = arm.profile.get('tool', {})
++    for name in ('tool_axis_site', 'closing_axis_site'):
++        if name not in settings and name in tool:
++            settings[name] = tool[name]
++    if 'normal_robot' not in settings:
++        settings['normal_robot'] = arm.profile['frame']['vertical_m']
++    if 'tool_axis_site' not in settings or 'closing_axis_site' not in settings:
++        from hub.clearance import link6_pose
++        mounted, _ = link6_pose(arm)
++        site = np.asarray(arm._fk_pose(arm.q()).rotation().as_matrix())
++        settings.setdefault('tool_axis_site', (site.T @ mounted[:, 2]).tolist())
++        settings.setdefault('closing_axis_site', (site.T @ mounted[:, 1]).tolist())
++    if settings.get('target_point') == 'jaw' and 'point_offset_site_m' not in settings:
++        if 'jaw_point_site_m' in tool:
++            settings['point_offset_site_m'] = tool['jaw_point_site_m']
++        else:
++            from hub.clearance import link6_pose
++            mounted, _ = link6_pose(arm)
++            site = np.asarray(arm._fk_pose(arm.q()).rotation().as_matrix())
++            settings['point_offset_site_m'] = (site.T @ mounted @ np.asarray(tool['jaw_point_link6_m'])).tolist()
++    return settings
++
++
++def solve_position_axis(arm, start, goal, axis, *, rotation=None, level_closing=None):
+     """Return a bounded model candidate; valid is not collision/motion approval.
+ 
+     Full-rotation paths retain rotation as an optimization objective, selecting
+@@ -18,15 +84,21 @@
+     axis-only pointing retains its existing position-and-axis validity contract.
+     Reuse audit 2026-10-25: fix this shared selector after trial717 selected a
+     4.27rad branch over a0.088rad local solution with5.49deg angular residual.
++
++    level_closing adds a closing-line/support-normal objective with variable
++    pointing. Tool axes, normal and held joint indices are runtime inputs.
++    It reuses this IK and its bounds; no new motion rejection criterion is added.
++    Reuse audit2026-10-28 found endpoint alignment/roll tools, but no path-level
++    closing-line objective that can retain a measured wrist during transport.
+     """
+     from hub.motion import SITE_IN_LINK6, TOOL_AXIS_TOLERANCE_DEG
+     start, goal, axis = (np.asarray(v, float) for v in (start, goal, axis))
+-    if start.shape != (6,) or goal.shape != (3,) or axis.shape != (3,) or not np.isfinite(np.r_[start,goal,axis]).all():
++    if start.ndim != 1 or (level_closing is None and start.shape != (6,)) or goal.shape != (3,) or axis.shape != (3,) or not np.isfinite(np.r_[start,goal,axis]).all():
+         raise ValueError('Finite joint state, Cartesian position and direction required')
+     if np.linalg.norm(axis) < 1e-8:
+         raise ValueError('Nonzero tool axis required')
+     axis = axis/np.linalg.norm(axis)
+-    if arm.profile.get('driven_joints') not in ([0,1,2,3,4], [0,1,2,3,4,5]):
++    if level_closing is None and arm.profile.get('driven_joints') not in ([0,1,2,3,4], [0,1,2,3,4,5]):
+         raise ValueError('Position-axis solver requires the five positioning joints, with optional driven axial wrist')
+     # Cartesian position/pointing has no roll objective. Preserve measured q6
+     # for both layouts unless a full rotation objective is explicitly requested.
+@@ -34,17 +106,47 @@
+     # driven joints; ordinary pointing keeps the original measured-q6 behavior.
+     target_rotation = None if rotation is None else Rotation.from_matrix(rotation)
+     driven = np.arange(5) if rotation is None else np.asarray(arm.profile['driven_joints'])
++    level = None
++    if level_closing is not None:
++        if rotation is not None:
++            raise ValueError('Choose full rotation or level closing with variable pointing')
++        level = dict(level_closing)
++        for key in ('closing_axis_site', 'normal_robot', 'tool_axis_site'):
++            value = np.asarray(level[key], float)
++            if value.shape != (3,) or not np.isfinite(value).all() or np.linalg.norm(value) == 0:
++                raise ValueError('Level closing requires finite nonzero axes and normal')
++            level[key] = value / np.linalg.norm(value)
++        held = set(level.get('held_joints', []))
++        if any(not isinstance(i, int) or not 0 <= i < len(start) for i in held):
++            raise ValueError('Held joint indices must belong to this arm')
++        driven = np.asarray([i for i in arm.profile['driven_joints'] if i not in held], dtype=int)
++        level_scale = float(level.get('level_objective_scale', 1e-4))
++        pointing_scale = float(level.get('pointing_objective_scale', .2))
++        point_offset = np.asarray(level.get('point_offset_site_m', [0.,0.,0.]), float)
++        if point_offset.shape != (3,) or not np.isfinite(point_offset).all():
++            raise ValueError('Finite tool-point offset required')
++        if not np.isfinite([level_scale, pointing_scale]).all() or min(level_scale, pointing_scale) <= 0:
++            raise ValueError('Positive finite objective scales required')
+     bounds = np.asarray(arm.joint_ranges())[driven]
+     if bounds.shape != (len(driven),2) or not np.isfinite(bounds).all() or np.any(bounds[:,0] >= bounds[:,1]):
+         raise ValueError('Finite runtime joint bounds required')
+     fixed = Rotation.from_euler('xyz',SITE_IN_LINK6).as_matrix().T[:,2]
++    if level is not None:
++        fixed = level['tool_axis_site']
+     def measure(x):
+         q = start.copy(); q[driven] = x
+         pose = arm._fk_pose(q)
+         matrix = np.asarray(pose.rotation().as_matrix())
+-        return q, np.asarray(pose.translation()), matrix@fixed, matrix
++        xyz = np.asarray(pose.translation())
++        if level is not None:
++            xyz = xyz + matrix @ point_offset
++        return q, xyz, matrix@fixed, matrix
+     def residual(x):
+         q,xyz,direction,matrix = measure(x)
++        if level is not None:
++            inclination = (matrix @ level['closing_axis_site']) @ level['normal_robot']
++            return np.r_[(xyz-goal)/.0015, inclination/level_scale,
++                         (direction-axis)/pointing_scale, (q-start)[driven]*.001]
+         angular = (direction-axis if target_rotation is None else
+                    (target_rotation.inv()*Rotation.from_matrix(matrix)).as_rotvec())
+         return np.r_[(xyz-goal)/.0015,angular/np.radians(TOOL_AXIS_TOLERANCE_DEG),(q-start)[driven]*.001]
+@@ -61,13 +163,18 @@
+             position = float(np.linalg.norm(xyz-goal))
+             angle = float(np.degrees(np.arccos(np.clip(direction@axis,-1,1))))
+             rows.append(dict(q=q.tolist(),position_residual_m=position,axis_error_deg=angle,
+-                valid=bool(position<=.0015 and (target_rotation is not None or angle<=TOOL_AXIS_TOLERANCE_DEG)),
++                valid=bool(position<=.0015 and (target_rotation is not None or level is not None or angle<=TOOL_AXIS_TOLERANCE_DEG)),
+                 joint_distance_rad=float(np.linalg.norm(q-start)),evaluations=fit.nfev))
+             if target_rotation is not None:
+                 rows[-1]['rotation_error_deg'] = float(np.degrees(
+                     (target_rotation.inv()*Rotation.from_matrix(matrix)).magnitude()))
++            if level is not None:
++                rows[-1]['flange_m'] = (xyz-matrix@point_offset).tolist()
++                rows[-1]['closing_tilt_deg'] = float(np.degrees(np.arcsin(np.clip(
++                    abs((matrix @ level['closing_axis_site']) @ level['normal_robot']), 0, 1))))
++                rows[-1]['actual_tool_axis'] = direction.tolist()
+         rows.sort(key=lambda r:(not r['valid'],r['joint_distance_rad'] if r['valid'] else r['position_residual_m']/.0015+r['axis_error_deg']/TOOL_AXIS_TOLERANCE_DEG))
+-        return dict(rows[0],solver='position_axis' if rotation is None else 'position_rotation',position_compensation=False,
++        return dict(rows[0],solver='position_level_closing' if level is not None else ('position_axis' if rotation is None else 'position_rotation'),position_compensation=False,
+             non_driven_joints_fixed=True,axial_wrist_fixed=5 not in driven,candidates=rows,motion_commanded=False)
+     finally:
+         arm.ik.update_configuration(start)

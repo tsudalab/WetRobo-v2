@@ -1,0 +1,86 @@
+{
+  "case_id": "empty_close",
+  "task_id": "cap",
+  "question": "Point to the cap of the transparent cell culture flask.",
+  "model": "allenai/Molmo2-ER",
+  "requested_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "resolved_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "input_condition": "image_only_fixed_question",
+  "recorded_observations_supplied": null,
+  "image_order": "current observation(s)",
+  "input_images": [
+    {
+      "path": "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/flask_grasp/verified-close-1791618326333815609-after-side.jpg",
+      "sha256": "2029684efc91c658e837661b7f7c8fcb5fcd651c24aaa0eff426545b02c7f81f",
+      "source_size": [
+        720,
+        960
+      ],
+      "oriented_size": [
+        960,
+        720
+      ],
+      "inference_size": [
+        960,
+        720
+      ],
+      "rotation_clockwise_deg": 90
+    }
+  ],
+  "primary_rotation_clockwise_deg": 90,
+  "rotation_reason": "Explicit display-upright experiment condition; not a camera calibration",
+  "point_coordinate_frame": "each indexed image after recorded rotation; pixel coordinates scaled to oriented_size",
+  "pointing": {
+    "points": [
+      {
+        "image_index": 1,
+        "point_index": 1,
+        "coordinates": [
+          105,
+          746
+        ],
+        "normalization_denominator": 1000,
+        "normalized_xy": [
+          0.105,
+          0.746
+        ],
+        "pixel_xy": [
+          100.8,
+          537.12
+        ],
+        "format": "molmo2_coords_1000"
+      }
+    ],
+    "parse_errors": [],
+    "formats": [
+      "molmo2_coords_1000"
+    ],
+    "status": "parsed_unvalidated_points"
+  },
+  "model_load_seconds": 5.181348614161834,
+  "model_shared_between_conditions": false,
+  "conversation_or_generation_cache_reused": false,
+  "preprocessing_seconds": 0.026852680137380958,
+  "generation_seconds": 0.9254958650562912,
+  "input_token_count": 1002,
+  "generated_token_count": 27,
+  "generation_limit_reached": false,
+  "peak_cuda_allocated_bytes": 10685585920,
+  "peak_cuda_reserved_bytes": 11267997696,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "generation_settings": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "dtype": "bfloat16"
+  },
+  "robot_actions_executed": false,
+  "limitations": [
+    "Pointing is unvalidated image-space perception, not a grasp pose",
+    "The next-step response is a language proposal, not a controller command",
+    "Evaluation labels and future outcomes were not supplied",
+    "Any recorded measurements appear explicitly in question and recorded_observations_supplied",
+    "No control-state tensor or measured depth image was supplied to a robot policy"
+  ]
+}

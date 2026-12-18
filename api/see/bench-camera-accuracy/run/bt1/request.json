@@ -1,0 +1,10 @@
+{
+  "id": "bt1",
+  "touch_mm": 30,
+  "clear_mm": 25,
+  "cams": [
+    "d405",
+    "side",
+    "orbbec"
+  ]
+}

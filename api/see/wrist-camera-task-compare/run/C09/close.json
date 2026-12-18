@@ -1,0 +1,97 @@
+{
+  "commanded": 0.16,
+  "measured": 0.266,
+  "gripper_settled": true,
+  "start_measured": 0.516,
+  "signed_progress_ratio": 0.25,
+  "requested_duration_s": 1.0,
+  "command_ramp_elapsed_s": 1.0099381688050926,
+  "feedback_wait_s": 0.5011136308312416,
+  "command_count": 23,
+  "max_command_gap_s": 0.05589027004316449,
+  "physical_completion_time_s": null,
+  "note": "Timed command ramp plus stable encoder check; actual travel duration and grasp need separate evidence.",
+  "jaw_width_mm": 26.5,
+  "grasp": "stopped at 26 mm: holding something that wide",
+  "released": false,
+  "start": 1797357596.47499,
+  "baseline_time": 1797357596.3307228,
+  "watch": [
+    580,
+    338
+  ],
+  "samples": [
+    {
+      "uv": [
+        580.0,
+        338.0
+      ],
+      "score": 0.983,
+      "patch_px": 17,
+      "search_px": 14,
+      "shift_px": 0.0,
+      "time": 1797357596.5956702,
+      "frame_time": 1797357596.5699995
+    },
+    {
+      "uv": [
+        580.0,
+        338.0
+      ],
+      "score": 0.99,
+      "patch_px": 17,
+      "search_px": 14,
+      "shift_px": 0.0,
+      "time": 1797357596.8484645,
+      "frame_time": 1797357596.8240669
+    },
+    {
+      "uv": [
+        580.0,
+        338.0
+      ],
+      "score": 0.978,
+      "patch_px": 17,
+      "search_px": 14,
+      "shift_px": 0.0,
+      "time": 1797357597.1050036,
+      "frame_time": 1797357597.0800672
+    },
+    {
+      "uv": [
+        579.0,
+        337.0
+      ],
+      "score": 0.887,
+      "patch_px": 17,
+      "search_px": 14,
+      "shift_px": 1.4142135623730951,
+      "time": 1797357597.3373642,
+      "frame_time": 1797357597.3230946
+    },
+    {
+      "uv": [
+        579.0,
+        337.0
+      ],
+      "score": 0.909,
+      "patch_px": 17,
+      "search_px": 14,
+      "shift_px": 1.4142135623730951,
+      "time": 1797357597.6232052,
+      "frame_time": 1797357597.5796735
+    },
+    {
+      "uv": [
+        579.0,
+        337.0
+      ],
+      "score": 0.914,
+      "patch_px": 17,
+      "search_px": 14,
+      "shift_px": 1.4142135623730951,
+      "time": 1797357597.8478038,
+      "frame_time": 1797357597.8310416
+    }
+  ]
+}

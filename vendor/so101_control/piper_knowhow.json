@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "lessons": [
+    {
+      "id": "per_finger",
+      "title": "両指を個別に見る",
+      "tags": [
+        "flask",
+        "tube",
+        "grasp",
+        "contact",
+        "per_finger",
+        "closure"
+      ],
+      "action": "閉じる直前に、左右それぞれの実際の指先・相対する側面・高さの重なり・指間の対象を確認する。片指だけ上面や縁に当たっていれば閉じない。隠れた形状は unknown のまま記録する。",
+      "so101": "prepare_grasp → grasp_reviewed に実画像の判断を渡す。Piperの純粋な判定関数をSO101の画像・実測姿勢に適応した。判断を人に毎回質問する手順ではない。",
+      "evidence": "Piperで片指接触からの空振り後、個別レビューを組み込んだ把持・実画像による浮上を確認。SO101への判定ロジック移植は実機把持成功を意味しない。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/review-grasp-contact/SKILL.md",
+          "sha256": "0c88a91336d2d145f54f3ffc013e1c1ed15054591ddf8b9437be20d30b73a03e"
+        },
+        {
+          "path": "wetrobo-jev/skills/review-grasp-contact/scripts/contact_review.py",
+          "sha256": "b056eed4f35128c0bc0b9452e357376043ec6cac2699eec42c1262663fea0ceb"
+        }
+      ]
+    },
+    {
+      "id": "empty_recovery",
+      "title": "空振りと対象ずれからの回復",
+      "tags": [
+        "empty",
+        "recovery",
+        "displaced",
+        "contact",
+        "flask"
+      ],
+      "action": "空閉じ・片指接触・対象ずれの後は古い目標を捨てる。物体から離れる上方経路を確認して空の指を離し、新しい画像で再定位してから横補正する。同じ高さで押し続けたり、その場で閉動作を繰り返さない。",
+      "so101": "require_contact の閉動作が空振りした phase 結果に、この回復知見を付ける。回復移動は自動送信しない。FKのz値だけでは実際に指が離れた証拠にならない。",
+      "evidence": "Piperで片指接触・空閉じ・フラスコ移動が記録され、その後の別試行で離脱・再定位・個別指レビューが成功につながった。",
+      "sources": [
+        {
+          "path": "wetrobo-hub/methods/one_sided_contact_review_20261017/code/contact_review.md",
+          "sha256": "38aaf1c6b9570af00b2b7566d2c0f68630fd44fe49b16de491ded9f192c186cd"
+        }
+      ]
+    },
+    {
+      "id": "level_flask",
+      "title": "横置きフラスコの閉じる軸と高さ",
+      "tags": [
+        "flask",
+        "level",
+        "orientation",
+        "grasp"
+      ],
+      "action": "空中で指が閉じる軸を確認し、対象を両側から挟める向きにする。工具を下向きにするだけでは不十分。開閉によって指先の高さが変わるため、開いた状態の先端位置だけで閉じる位置を決めない。向きを変えた後は再定位する。",
+      "so101": "片側が回転するSO101指の形と実画像を使う。keep_pitch は工具ピッチ維持であり、閉じる軸の水平化・指先高さ一定を保証しない。Piperの開き率・角度・1秒閉動作をコピーしない。",
+      "evidence": "Piperの横置きフラスコで閉じる軸の水平化後に1回の監督付き把持・浮上を観察。異なる機体での再現性は未証明。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/flask-level-grasp/SKILL.md",
+          "sha256": "21d28f59dccee7d04df3f5d8a6cdca49d835c241e855f050cc9f62cba4cab57d"
+        }
+      ]
+    },
+    {
+      "id": "image_direction",
+      "title": "画像の平行線と把持成立を分ける",
+      "tags": [
+        "alignment",
+        "orientation",
+        "grasp",
+        "camera"
+      ],
+      "action": "同じ撮影画像の対象面と両指の対応する実ランドマークで向きを測る。画面上で平行でも奥行きや両側接触は未確認。画像角度をそのまま手首回転角にしない。",
+      "so101": "画像の左右と物理的な固定指・可動指を区別する。画像ハッシュと選択点を残し、カメラ移動後のピクセルは使い回さない。",
+      "evidence": "Piperで平行線の確認後にも片指接触・空振りが発生した。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/inspect-grasp-alignment/SKILL.md",
+          "sha256": "785a7c7d76da779ae539f70acb10856dfef5c2a44afb2928afd25c39ca8c0ce4"
+        }
+      ]
+    },
+    {
+      "id": "local_map",
+      "title": "局所画像補正の有効範囲",
+      "tags": [
+        "camera",
+        "calibration",
+        "empirical",
+        "displaced"
+      ],
+      "action": "実測応答から局所画像マップを作り、学習に使わない姿勢と独立した画像目標移動で検証する。カメラ・工具姿勢・対象識別・観測範囲が変われば再検証する。色領域の大きさは測定済み深度ではない。",
+      "so101": "RGB画像で作った局所マップは深度カメラ追加だけでは校正済みにならない。visual_cap_align.py は固定ピクセル目標と独立検証不足が残る実験。ハウジング追跡の一致を指先と対象の深度一致に置き換えない。",
+      "evidence": "Piperで自由空間の局所補正は通った一方、近接時の外挿誤差と把持失敗を記録。",
+      "sources": [
+        {
+          "path": "wetrobo-hub/methods/local_image_motion_frozen_fit_provenance_20261017/METHOD.md",
+          "sha256": "1c23a6184474c4b35c3347dc9db54beb69af89cbef4030def135f4ce92f2500f"
+        },
+        {
+          "path": "wetrobo-jev/skills/empirical-image-calibration/SKILL.md",
+          "sha256": "c2c12bb667e6da467f1e38707536c607e39f7bcfe4e7add281cab787fb60490e"
+        }
+      ]
+    },
+    {
+      "id": "lift_evidence",
+      "title": "把持成功は物体の追従で判定",
+      "tags": [
+        "lift",
+        "grasp",
+        "place",
+        "release",
+        "tube"
+      ],
+      "action": "空閉じ基準より開きが残ることは候補にすぎない。短い上昇後に同じ物体が追従した画像を確認する。置く際は支持を確認してから開く。把持した物体全体の経路を確認する。",
+      "so101": "既存の接触候補ゲートと10〜50mm試験上昇を使う。object_lift_verified は自動で true にしない。Piperの幅(mm)・開きratioをSO101 percentに転用しない。",
+      "evidence": "Piperの数値監視だけでは物体同一性・支持された解放は認定できない。SO101のチューブ短距離追従は確認済み、フラスコは未達。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/flask_grasp_and_lift/SKILL.md",
+          "sha256": "ad9002535c702fddaeef2a71b795ca894e275dcea61aac011fccf510eea0e339"
+        }
+      ]
+    },
+    {
+      "id": "roll_evidence",
+      "title": "回転能力は方向別の実測を使う",
+      "tags": [
+        "roll",
+        "alignment",
+        "orientation"
+      ],
+      "action": "APIで除外されていることと物理的に回らないことを区別し、成功・失敗両方の記録を読む。向き調整は物体から離れた位置で行い、回転後の指間と対象を再確認する。",
+      "so101": "SO101は正方向-98度境界の抵抗が未解決、逆方向-155.736度まで実測。Piperの手首解放手順・CAN・ゲイン・能力登録を実行しない。",
+      "evidence": "Piperの過去の固定関節という記述は方向別試験で反証されたが、それはSO101の抵抗解消を意味しない。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/align-grasp-direction/SKILL.md",
+          "sha256": "29fc512fe71791d8efb0bb87847c1f6ec2ac4797a37ffb342c8719bfe408dc5b"
+        }
+      ]
+    },
+    {
+      "id": "fast_phases",
+      "title": "LLMは区切りで判断、低レベルはコードで実行",
+      "tags": [
+        "latency",
+        "api",
+        "approach",
+        "speed"
+      ],
+      "action": "接近・最後の位置合わせ・把持確認を区切りにし、補間や実測残差補正はローカルコードへ置く。駆動時間と判断待ち時間を分けて計測する。各微小移動でLLMを呼ばない。",
+      "so101": "常駐APIの approach/phase/grasp_reviewed を使う。ノウハウは最大数件を検索し、空振り時の関連知見を結果に同梱する。原資料を毎回全部読み直さない。",
+      "evidence": "Piperで動作数秒に対して判断・計測に分単位の時間を消費。SO101常駐APIと一括動作は実装・実測済み。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/AGENTS.md",
+          "sha256": "322c7e109e553baf74ca5ed8b97e4af86f71bae1a580c8c2b55416aebd633626"
+        },
+        {
+          "path": "wetrobo-hub/hub/knowledge.py",
+          "sha256": "13a1523d42ef0ac4f2e15032fd78b33603cf9de39bb170981b90f19e7d448185"
+        }
+      ]
+    },
+    {
+      "id": "transparent_target",
+      "title": "透明フラスコは見える輪郭とキャップを使う",
+      "tags": [
+        "flask",
+        "transparent",
+        "depth",
+        "camera"
+      ],
+      "action": "透明な壁の深度は背後の机を測っている可能性がある。目的の高さで見えるキャップと輪郭を使い、奥行き不明を明記する。対象が動いたら古い輪郭を破棄する。",
+      "so101": "D405の実測深度を取得可能。Record3DはUSB配信時に取得する。手首・正面はRGBのみ。カメラ→ロボット外部校正は未実施で、透明な壁の背景深度・モデルz・色領域幅から接地や接触を断定しない。",
+      "evidence": "Piperの横置き透明フラスコ手順で深度の背景混入を明示。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/flask-level-grasp/SKILL.md",
+          "sha256": "21d28f59dccee7d04df3f5d8a6cdca49d835c241e855f050cc9f62cba4cab57d"
+        }
+      ]
+    },
+    {
+      "id": "settled_observation",
+      "title": "停止後の観測と露光時刻を区別",
+      "tags": [
+        "camera",
+        "calibration",
+        "settling",
+        "api"
+      ],
+      "action": "停止後の実測関節安定と新しいフレームを確認する。画像の受信時刻は露光時刻ではない。局所マップは遅れて届いた動作中の画像で更新しない。",
+      "so101": "observe は要求後のフレームを取得するが、Piperの0.5秒安定確認を移植済みとはしない。SO101用の物理安定時間は別途検証が必要。",
+      "evidence": "Piperで複数実移動の録画から安定確認時間を比較。約0.7秒はその装置の値であり普遍的設定ではない。",
+      "sources": [
+        {
+          "path": "wetrobo-jev/skills/empirical-image-calibration/SKILL.md",
+          "sha256": "c2c12bb667e6da467f1e38707536c607e39f7bcfe4e7add281cab787fb60490e"
+        }
+      ]
+    }
+  ]
+}

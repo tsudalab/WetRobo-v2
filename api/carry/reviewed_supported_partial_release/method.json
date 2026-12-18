@@ -1,0 +1,69 @@
+{
+ "created_s": 1793084234.948367,
+ "updates": [
+  {
+   "when": "2026-10-27",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing release_reviewed_support.main imports the existing runtime opening resolver, then opens a named fraction of remaining jaw travel after support review; TopGrasp forwards the parameters."
+  },
+  {
+   "when": "2026-10-27",
+   "by": "review, from a session",
+   "note": "(reviewed-supported-partial-release) tried: Trial822 grasped at 56.4 mm with a visually verified whole-flask lift. Trial828 opened to 61.2 mm and trial829 confirmed stable tabletop support. Trial833 opened to 61.1 mm but pivoted the body on the stage; trial834 confirmed independent stage support after a 50 mm empty retreat. Promotion20261027-labowner-979416 covered the successful tabletop release. Use the demonstrated tabletop release with fresh support review; the stage trial does not establish stable orientation-preserving release."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1793084871.3883102,
+ "updated_by": "labowner",
+ "name": "reviewed-supported-partial-release",
+ "what": "Extend existing TopGrasp.release_support and release_reviewed_support; import move_reviewed current-aperture resolver for an explicitly reviewed partial opening. Entry experiments/microscope_stack/release_reviewed_support.py::main; existing full-opening default retained.",
+ "results": "828–829: measured body grasp width 56.4 mm opened to 61.2 mm; empty 30 mm retreat left the whole flask independently on wood. 831 returned the held body to the microscope in 9.014618 s close-through-capture, excluding release. 833 partial opening to 61.1 mm pivoted the tilted body on the stage; slipped event recorded. 834 empty 50 mm retreat images verify flask remains on stage. Complete stable ten-second placement legs remain unverified. 99 relevant local tests passed; promotion checks 21 passed; pending promotion 20261027-labowner-979416, commit 499f517b.",
+ "verdict": "Successful tabletop partial release is reusable and submitted under operator authorization despite duration above goal. Partial opening alone does not prevent a tilted body pivoting on the stage. Preserve current-image review and improve transport orientation through existing public APIs.",
+ "tags": [
+  "grasp",
+  "microscope",
+  "partial-release",
+  "placement",
+  "reuse",
+  "runtime-state"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-27",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_stack",
+ "code_skipped": [],
+ "code_shared": {
+  "paired_transfer_pointing_preview": 743,
+  "observed_finger_target_depth_alignment": 6,
+  "operator_qualified_flask_gripper_roll_20261017": 169,
+  "single_view_stage_support_release": 2,
+  "reviewed_payload_pointing_carry": 2,
+  "top_down_body_visual_alignment_20261017": 39,
+  "camera_near_flask_cap_lift": 1,
+  "bounded_horizontal_depth_contact_search": 7,
+  "microscope_stack_roll_capability_check": 2,
+  "operator_confirmed_fixture_release": 3,
+  "closed_grip_support_arrival_timing_verification": 6,
+  "microscope_flask_stack_preflight": 4,
+  "side_only_microscope_flask_stack_20261017": 113,
+  "molmo2_er": 14,
+  "side_only_body_contact_grasp_20261017": 139,
+  "one_sided_contact_review_20261017": 113,
+  "deterministic_object_transfer_workflow": 5
+ },
+ "history": [
+  {
+   "when": "2026-10-27",
+   "by": "labowner",
+   "field": "results",
+   "text": "828 opened56.4→61.2mm using remaining fraction.4 and.4s ramp/.4s settle. Opening through capture3.844s;829 empty30mm retreat left flask on wood in fresh head/side images.99 related tests passed; promotion20261027-labowner-979416 pending, request-time21 tests passed. Current full transfer remains over10s with separate support review."
+  },
+  {
+   "when": "2026-10-27",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "One successful partial release and independent tabletop retention; not yet proof of repeated faster transfers. Preserve unclassified native load and transparent depth limitations; use same API in next attempts."
+  }
+ ],
+ "last_checked": "2026-10-27"
+}

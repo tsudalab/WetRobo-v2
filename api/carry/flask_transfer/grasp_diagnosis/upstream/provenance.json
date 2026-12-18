@@ -1,0 +1,66 @@
+[
+  {
+    "name": "gripper_base",
+    "url": "https://raw.githubusercontent.com/agilexrobotics/piper_ros/noetic/src/piper_description/meshes/gripper_base.STL",
+    "sha256": "2895bfa6f1eef2d0ad2cb9dfdedd5f6c760ec07388bcde2b4d1e412e1189c9cb",
+    "installed_sha256": "2895bfa6f1eef2d0ad2cb9dfdedd5f6c760ec07388bcde2b4d1e412e1189c9cb",
+    "min_m": [
+      -0.03999999910593033,
+      -0.07249999791383743,
+      -1.2727396297073684e-17
+    ],
+    "max_m": [
+      0.030500000342726707,
+      0.07249999791383743,
+      0.06300000101327896
+    ]
+  },
+  {
+    "name": "link6",
+    "url": "https://raw.githubusercontent.com/agilexrobotics/piper_ros/noetic/src/piper_description/meshes/link6.STL",
+    "sha256": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+    "installed_sha256": "88374973bc3bd9e7389b5853cd6e555af9731c30b658b1ee6f85be34a126cb92",
+    "min_m": [
+      -0.017531512305140495,
+      -0.017476746812462807,
+      -0.004000000189989805
+    ],
+    "max_m": [
+      0.017411740496754646,
+      0.017494866624474525,
+      1.3877787807814457e-17
+    ]
+  },
+  {
+    "name": "link7",
+    "url": "https://raw.githubusercontent.com/agilexrobotics/piper_ros/noetic/src/piper_description/meshes/link7.STL",
+    "sha256": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+    "installed_sha256": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+    "min_m": [
+      -0.02800000086426735,
+      -0.07649999856948853,
+      -6.383782507399936e-18
+    ],
+    "max_m": [
+      0.02800000086426735,
+      2.7755575615628914e-17,
+      0.026499999687075615
+    ]
+  },
+  {
+    "name": "link8",
+    "url": "https://raw.githubusercontent.com/agilexrobotics/piper_ros/noetic/src/piper_description/meshes/link8.STL",
+    "sha256": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606",
+    "installed_sha256": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606",
+    "min_m": [
+      -0.02800000086426735,
+      -0.07649999856948853,
+      -5.421010862427522e-18
+    ],
+    "max_m": [
+      0.02800000086426735,
+      2.7755575615628914e-17,
+      0.026499999687075615
+    ]
+  }
+]

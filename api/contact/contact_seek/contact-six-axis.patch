@@ -1,0 +1,53 @@
+diff --git a/hub/contact_seek.py b/hub/contact_seek.py
+index 6a67ca62..e8d0e7ed 100644
+--- a/hub/contact_seek.py
++++ b/hub/contact_seek.py
+@@ -306,8 +306,8 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+         raise ValueError('max_descent_m must be in (0, .04]')
+     if not math.isfinite(duration_s) or not 2 <= duration_s <= 15:
+         raise ValueError('duration_s must be in [2,15]')
+-    if arm.side != 'right' or arm.profile.get('driven_joints') != [0,1,2,3,4]:
+-        raise ContactSeekRefused('Prototype requires registered five-driven-joint right-arm adapter')
++    if arm.side != 'right' or arm.profile.get('driven_joints') not in ([0,1,2,3,4], [0,1,2,3,4,5]):
++        raise ContactSeekRefused('Requires registered five/six-driven-joint right-arm adapter')
+     if not arm.profile.get('tool', {}).get('gripper', '').startswith('stock Piper parallel gripper'):
+         raise ContactSeekRefused('Current geometry adapter requires registered stock Piper tool')
+     start = vector(arm.q()).copy()
+@@ -327,9 +327,15 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+         goal = origin-max_descent_m*up
+         if np.any(goal < arm.wmin) or np.any(goal > arm.wmax):
+             raise ContactSeekRefused('Descent endpoint outside runtime workspace', report)
+-        target = mink.SE3.from_rotation_and_translation(pose.rotation(), goal)
+         arm.ik.update_configuration(start)
+-        solution, _ = arm.ik.solve_ik(target, max_iter=200)
++        if 5 in arm.profile['driven_joints']:
++            from hub.pointing import solve_position_axis
++            pointing = solve_position_axis(arm, start, goal, arm.tool_axis())
++            solution = pointing['q']
++            report['solver'] = 'position_axis_preserve_measured_roll'
++        else:
++            target = mink.SE3.from_rotation_and_translation(pose.rotation(), goal)
++            solution, _ = arm.ik.solve_ik(target, max_iter=200)
+         solution = vector(solution).copy()
+         solution[5] = start[5]
+         report['target_q'] = solution.tolist()
+@@ -359,7 +365,18 @@ Geometry includes current opening, mounted tool rotation, and fresh support.
+             raise ContactSeekRefused('Descent IK cannot preserve endpoint/orientation', report)
+         arm.ik.update_configuration(start)
+         scene = None
+-        if reviewed_scene is not None:
++        if not clearance.path_check_enabled():
++            report['path'] = clearance.skipped_check(camera, arm, [goal])
++            report['sweep'] = clearance.skipped_check(camera, arm, list(origins))
++            # Support measurement classifies a load event; it is not a collision test.
++            frame = vision.snapshot(camera)
++            if not 0 <= frame.age_s < 2:
++                raise ContactSeekRefused('Fresh support frame required', report)
++            pixel = None if table_point is None else tuple(np.asarray(table_point)*[frame.rgb.shape[1]-1, frame.rgb.shape[0]-1])
++            plane = vision.table_plane(frame, table_pixel=pixel)
++            report['sweep']['table_contact'] = {'allowed': True, 'plane': plane}
++            report['sweep']['frame_unix_s'] = frame.unix_s
++        elif reviewed_scene is not None:
+             from hub.contact_seek_review import load_review, audit
+             scene = load_review(arm,camera,reviewed_scene)
+             report['original_path_refusal'] = scene['original_refusal']

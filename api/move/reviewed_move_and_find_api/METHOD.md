@@ -1,0 +1,35 @@
+# reviewed-move-and-find-api
+
+**Status: in_use**
+
+Entry cap/cap_rotation/reviewed_vertical_move.py::reviewed_move_and_find_api(session, query, limit, **changes). Extends the existing reviewed move, then imports hub.apis.search (MCP find_api implementation); persists both stage reports, measurements and image links. Never dispatches search results or retries movement.
+
+## Measured results
+
+Commit2c4ca0d1c; 63 robot-free lower/fitting tests pass. Live hover217/move/composition.json search then current218 capture:4 results,search0.921704s,capture2.427057s,stationary true,gripper.5271. Actual side/head imagery reviewed, whole flask retained. Historical goal_unconfirmed preserved.
+
+## Verdict
+
+Use one command for discovery then fresh observation. Successful read-only composition only; microscope supported placement and ten-second transfer remain unverified. Search first hit was archived failed_broad_face release code; suggestions require review.
+
+## Earlier results and verdicts
+
+- 2026-10-24 (labowner, results): 21 hardware-free tests pass. Physical trial microscope/microscope_to_table_20261024/composed55 exercised movement, three-camera capture and search in20.874s; residual2.95mm, axis error1.7deg, within_tolerance=false, no native motion fault. Images show open fingers and flask still resting on table. Subsequent code explicitly reports goal_unconfirmed on missing/false native attainment; historical receipt preserved.
+- 2026-10-24 (labowner, verdict): Integration exercised but exact move attainment and10-second flask transfer remain unproven. No promotion requested; use this combined entry for subsequent needed move/search trials. Search error retains physical receipt; unknown motion blocks session replay.
+- 2026-10-24 (labowner, results): 21 offline tests. Successful actual clear57 empty80mm retreat reached0.95mm residual/0.8deg axis error within_tolerance=true with no native fault; all3 images verify clear empty fingers and flask still supported. Catalog returned. Total20.701s. Exact image URL http://100.64.0.1:8090/analysis/labowner/snapshot-1792774117047585095.png . Previous composed55 underreach retained. Promotion20261024-labowner-2b1b82 pending person.
+- 2026-10-24 (labowner, verdict): Integrated retreat/search physically exercised successfully. Does not establish grasp, placement or10-second transfer. Current runtime state, actual scene review and native guards remain required.
+- 2026-10-24 (labowner, results): 32 robot-free tests passed. Search-only continuation ran on actual point159/composition.json; 5 results in 0.8726s, old query retained, stages.move exactly equals original report.json. Previous useful physical combined trials clear57 and point159 remain separate evidence. Extension has not yet run on a new physical combined trial.
+- 2026-10-24 (labowner, verdict): Use combined entry for next necessary reviewed move and receipt continuation for later adaptive searches. Preserve motion verdict, unknown outcome and historical image age; no new promotion from tests or search-only replay.
+
+Tried by labowner on 2026-10-24; last updated by labowner 2026-10-24.
+Code in `code/` (from `/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation`; left behind: recovery09/after_forward_views/head/frame.npz, recovery09/after_forward_views/head/raw.png, recovery09/after_forward_views/head-raw.png, recovery09/after_forward_views/realsense/frame.npz, recovery09/after_forward_views/realsense/raw.png, recovery09/after_forward_views/realsense-raw.png, recovery09/after_forward_views/side/frame.npz, recovery09/after_forward_views/side/raw.png, recovery09/after_forward_views/side-raw.png, recovery09/after_forward_views/snapshot-1792631222348973124-head.png, recovery09/after_forward_views/snapshot-1792631222348973124-realsense.png, recovery09/after_forward_views/snapshot-1792631222348973124-side.png, recovery09/after_forward_views/snapshot.png, recovery09/after_negative_views/head/frame.npz, recovery09/after_negative_views/head/raw.png, recovery09/after_negative_views/head-raw.png, recovery09/after_negative_views/realsense/frame.npz, recovery09/after_negative_views/realsense/raw.png, recovery09/after_negative_views/realsense-raw.png, recovery09/after_negative_views/side/frame.npz).
+Files identical to another record's are not copied; `code/SHARED.json` maps each to where it is: 3 in `api/cap/fitted_reviewed_move_and_capture/code/`, 1 in `api/move/reviewed-vertical-move/code/`, 153 in `api/cap/culture_bottle_top_cap_rotation_practice/code/`, 88 in `api/move/measured_tool_angle_goal_api/code/`, 66 in `api/carry/deterministic_object_transfer_workflow/code/`, 239 in `api/cap/cap_rotation/code/`.
+
+## Update notes (from the weekly refresh)
+
+- 2026-10-24 (labowner): what (as this caller put it): Entry cap/cap_rotation/reviewed_vertical_move.py::reviewed_move_and_find_api(session,query,limit,**changes), also --find-api-query. Imports hub.apis.search after existing measured guarded movement. Returns one durable stage receipt; no catalog-result execution or movement retry.
+- 2026-10-24 (labowner): what (as this caller put it): Entry cap/cap_rotation/reviewed_vertical_move.py::reviewed_move_and_find_api imports existing reviewed move and hub.apis.search. New find_api_for_reviewed_move / --resume-find-api appends searches after image review to the same composition receipt without accessing robot or replaying movement.
+- 2026-10-24 (labowner): what (as this caller put it): Existing movement/search composition extended with find_api_then_capture_for_reviewed_move(receipt,query,output,limit,hub_root,arm,selections,named measurement thresholds). CLI --resume-capture --find-api-query or --resume-find-api --capture-output imports existing catalog/capture APIs through existing adapters. Never replays motion or dispatches catalog suggestions.
+- 2026-10-24 (review, from a session): (reviewed-move-and-find-api) in_use: Clear57 recorded within_tolerance=true, 0.95 mm position error, 0.8° axis error and 20.701 s total; later audits rechecked that receipt. Other executions retained goal_unconfirmed, including point166 at 1.57 mm, 0.9° and 14.757 s. The follow-up-search extension passed 32 tests; promotion 20261024-labowner-2b1b82 was already pending. Supply the next search query to the existing combined entry and use its results first; discovery success must not alter movement or visual-review verdicts.
+- 2026-10-24 (review, from a session): (reviewed-move-and-find-api) in_use: Initial live operation took 20.87 s with 2.95 mm residual and arrival=false; a later 80 mm empty retreat reached 0.95 mm residual and images confirmed the flask remained on the table. Twenty-one robot-free tests passed. Use for a needed reviewed move followed by discovery; preserve motion verdicts and never repeat movement because search fails.
+- 2026-10-24 (review, from labowner): (reviewed_move_and_find_api) Run the existing reviewed move and subsequent catalog search, returning movement judgments, measurements and image links together.

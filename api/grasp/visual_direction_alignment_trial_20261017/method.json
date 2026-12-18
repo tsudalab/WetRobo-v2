@@ -1,0 +1,40 @@
+{
+ "created_s": 1792219309.2205968,
+ "updates": [],
+ "status": "tried",
+ "updated_s": 1792219309.2205982,
+ "updated_by": "labowner",
+ "name": "visual_direction_alignment_trial_20261017",
+ "what": "Evidence archive and experimental runners for the operator-approved original-image flask-bottom/finger-line alignment. Read-only local projection/pointing search, one existing guarded public move_to hover adjustment, and fresh overlay assessment.",
+ "results": "See run01/summary.json and approval.json. Image angle 21.86 -> 0.50 degrees; labowner approved. Trial ranking reproduced by portable API. Side camera only; actual tilt 14.33 deg; FK jaw drift 1.74 mm. Motion executor's legacy 3D alignment fields used initial-axis diagnostics; the hash-bound before/after image reports are the actual visual criterion.",
+ "verdict": "Approved visual trial; no grasp or autonomous replay. All original photos, manual landmarks, predictions, path/motion receipts and operator approval retained.",
+ "setup": "Experimental runner depends on this workspace's molmo_er_grasp public pose predictor and existing execute_hover_alignment adapter, plus destination hub. For reuse begin with shared method visual_grasp_direction_alignment / skill align-grasp-direction; do not replay saved scene coordinates.",
+ "tags": [
+  "grasp",
+  "plan",
+  "review",
+  "vision"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-17",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/grasp_alignment",
+ "code_skipped": [
+  "demo/detail.png",
+  "demo/source.jpg",
+  "run01/after/frame.npz",
+  "run01/after/raw.png",
+  "run01/after/upright.png",
+  "run01/after_overlay/detail.png",
+  "run01/after_overlay/source.png",
+  "run01/before/frame.npz",
+  "run01/before/raw.png",
+  "run01/before/upright.png",
+  "run01/before_overlay/source.png",
+  "run01/pointing_move/articulated-sweep-1792219016154704608.npz",
+  "run01/pointing_search/source.png",
+  "run01/pre_move_views/side-raw.png",
+  "run01/pre_move_views/views-side-1792219001889783670.png"
+ ],
+ "code_shared": {}
+}

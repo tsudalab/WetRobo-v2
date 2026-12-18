@@ -1,0 +1,70 @@
+{
+  "observation": {
+    "ok": false,
+    "camera": "side",
+    "object_name": "flask_cap",
+    "unix_s": 1791619222.5371194,
+    "support_m": [
+      0.4695336781707764,
+      -0.00603334451557086,
+      0.5732149764853229
+    ],
+    "spread_m": 0.0045935479915343025,
+    "evidence": [
+      {
+        "local": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791619222641849813.jpg",
+        "url": "http://100.64.0.1:8090/analysis/labowner/target-1791619222641849813.jpg"
+      },
+      {
+        "local": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791619223812251950.jpg",
+        "url": "http://100.64.0.1:8090/analysis/labowner/target-1791619223812251950.jpg"
+      }
+    ],
+    "support_plane_camera": {
+      "normal": [
+        -0.95578,
+        0.19692,
+        -0.2184
+      ],
+      "offset_m": 0.35647,
+      "other_surfaces": [
+        {
+          "normal": [
+            -0.03188184153685137,
+            -0.7336861215838363,
+            -0.6787401735388052
+          ],
+          "offset_m": 0.8555465038063018
+        },
+        {
+          "normal": [
+            -0.023493339419696276,
+            -0.7330942852902927,
+            -0.6797211427325367
+          ],
+          "offset_m": 0.8508061925008769
+        }
+      ],
+      "distance_from_camera_m": 0.3565,
+      "share_of_points": 0.258,
+      "rms_mm": 1.93,
+      "chosen_as": "the most horizontal plane (tilted 16.2 degrees)",
+      "frame": "camera"
+    }
+  },
+  "decision": {
+    "decision": "hold",
+    "threshold_m": 0.01,
+    "estimated_delta_m": [
+      0.051421842599999934,
+      0.0005926730749999662,
+      -0.0005926730749999667
+    ],
+    "estimated_distance_m": 0.05142867312236267,
+    "repeatability_m": 0.005010995210902973,
+    "measurement": "table-ray proxy; systematic error not bounded",
+    "reason": "Unstable measurements; distance is diagnostic only, goal remains invalid"
+  },
+  "stage": "post_contact_relocalization",
+  "recorded_unix_s": 1791619323.9891582
+}

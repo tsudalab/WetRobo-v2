@@ -1,0 +1,55 @@
+{
+  "description": "Bind saved ER points to original image pixels; emit inert JSON only.\n\nLast checked 2026-10-10. No calibrated geometry, SAM verification or robot client.\nCoordinates follow infer_saved.py's continuous edge convention: normalized 1\nmeans width/height, not the last pixel centre. Explicit rotation is inverted;\nthumbnail resizing does not change normalized coordinates. Nonidentity EXIF is\nrefused because current result metadata does not preserve its inverse mapping.\n",
+  "status": "inert_unverified_candidates",
+  "case_id": "pre_approach",
+  "task_id": "flask",
+  "input_condition": "image_only_fixed_question",
+  "model": "allenai/Molmo2-ER",
+  "model_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "image_order": "current observation(s)",
+  "candidates": [
+    {
+      "image_index": 1,
+      "point_index": 1,
+      "feature": "culture_flask_whole_object",
+      "frame": {
+        "sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191",
+        "camera": "side",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791618197833041185.jpg",
+        "raw_size_wh": [
+          720,
+          960
+        ],
+        "oriented_size_wh": [
+          960,
+          720
+        ],
+        "inference_size_wh": [
+          960,
+          720
+        ],
+        "rotation_clockwise_deg": 90,
+        "annotation": "cyan SAM cap mask/box",
+        "capture_unix_s": null
+      },
+      "raw_normalized_xy": [
+        0.741,
+        0.482
+      ],
+      "raw_pixel_xy": [
+        533.52,
+        462.71999999999997
+      ],
+      "pixel_sampling_in_bounds": true,
+      "status": "unverified_candidate",
+      "sam_verified": false,
+      "metric_position": null
+    }
+  ],
+  "coordinate_convention": "continuous image edges; no rounding or clipping; model resize undone by normalized coordinates",
+  "uncertainty": "not calibrated; no metric or probabilistic confidence supplied",
+  "hardware_actions": false,
+  "execution_authorized": false,
+  "result_sha256": "fb341bb49f8d40e02daa32cd77573d676312533cd0cedd8c412b57655b89d263",
+  "manifest_sha256": "746cbf429c10fb7d01c14d6d53ed378603f5041eab4cfd6152568d93540e55ea"
+}

@@ -1,0 +1,21 @@
+{
+ "created_s": 1793101571.0831044,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1793101571.083105,
+ "updated_by": "review, from labowner",
+ "name": "inspect_connection",
+ "what": "Diagnoses public Arm TCP and RPC connectivity using the runtime port and hub.armclient without commanding motion.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "inspect_connection.py",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-27",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/rpc_diagnostics",
+ "code_skipped": [],
+ "code_shared": {
+  "public_arm_client_transport_diagnosis": 3
+ }
+}

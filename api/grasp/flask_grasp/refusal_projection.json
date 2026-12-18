@@ -1,0 +1,17 @@
+{
+  "obstacle_robot_m": [
+    0.3247,
+    -0.0714,
+    0.7441
+  ],
+  "pixel_uv": [
+    443.87358263442366,
+    395.18144894991246
+  ],
+  "camera_point_m": [
+    0.07656914491399996,
+    -0.10759858770199998,
+    0.8413164775559999
+  ],
+  "interpretation": "Inspect the corresponding raw analysis-frame pixel before assigning an object identity."
+}

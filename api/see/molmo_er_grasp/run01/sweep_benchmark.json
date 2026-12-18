@@ -1,0 +1,40 @@
+{
+  "archive": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run01/prepare-hover-1791644626766621103/articulated-sweep-1791644698643216750.npz",
+  "offline_only": true,
+  "full_pose_count": 751,
+  "sampled_pose_count": 64,
+  "tool_vertex_count": 5956,
+  "cloud_point_count": 31310,
+  "sampled_transformed_vertices_bytes": 9148416,
+  "load_seconds": 0.015420665964484215,
+  "tree_build_seconds": 0.006306234048679471,
+  "sampled_transform_seconds": 0.05722145095933229,
+  "sampled_scalar_query_seconds": 4.853285187040456,
+  "scalar_full_query_extrapolated_seconds": 56.95026836667785,
+  "max_replay_min_distance_difference_m": 1.1102230246251565e-16,
+  "batch_queries": [
+    {
+      "workers": 1,
+      "seconds": 4.8542757970280945,
+      "max_distance_difference_m": 0.0,
+      "identical_nearest_indices": true,
+      "speedup_vs_scalar": 0.9997959304273059
+    },
+    {
+      "workers": 4,
+      "seconds": 1.588864836958237,
+      "max_distance_difference_m": 0.0,
+      "identical_nearest_indices": true,
+      "speedup_vs_scalar": 3.054561391346357
+    }
+  ],
+  "full_fk_seconds": 0.018850793014280498,
+  "max_fk_origin_difference_m": 0.0,
+  "archived_processing_seconds": 62.49221316596959,
+  "archived_capture_age_s": 0.11229681968688965,
+  "limits": [
+    "sample extrapolation does not profile live target segmentation or point-cloud construction",
+    "batching uses identical KD-tree and exact eps=0 queries; workers=4 bounded to local CPU",
+    "no runtime optimization applied"
+  ]
+}

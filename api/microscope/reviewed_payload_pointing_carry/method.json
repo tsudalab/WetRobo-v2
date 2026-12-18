@@ -1,0 +1,54 @@
+{
+ "created_s": 1792225280.9094536,
+ "updates": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "note": "what (as this caller put it): Bounded carry of an image-verified grasp with native tool, articulated and attached-volume checks; optional public pointing changes. Entry experiments/microscope_stack/payload_move.py."
+  },
+  {
+   "when": "2026-10-18",
+   "by": "review, from a session",
+   "note": "(reviewed-payload-pointing-carry) interrupted: The flask was lifted approximately 50 mm and carried laterally approximately 70 mm. A requested 100 mm ascent was rejected before motion because maintaining orientation reached a wrist limit; a level pose 40 mm above the destination was outside the workspace. The flask was returned to the table and remained supported after release. Use whole-payload and destination-pose checks before extending a successful grasp into a transfer; this trial did not establish microscope placement."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792228034.151896,
+ "updated_by": "labowner",
+ "name": "reviewed-payload-pointing-carry",
+ "what": "Entry: experiments/microscope_stack/payload_move.py --axis-reference; skills/carry-reviewed-payload/SKILL.md. Supported source rays with explicit height/padding hypotheses, measured rigid attachment, fresh image/pose gate, native and articulated tool plus payload sweep, then public Cartesian/tool-axis move.",
+ "results": "Run09 verified lift, roughly70mm lateral carry and two roughly78mm upward motions with pointing changes, followed by checked near-stage carry. Actual object was retained during those moves. Subsequent release failed; no supported placement demonstrated. Same tool axis did not preserve full payload orientation, and pre-release envelope projection disagreed with observed object by7.24px. Latest bundle accepts reviewed carried part labels through whole-path attached-volume treatment, and jaw_turn_waypoint --down derives downward direction at runtime.",
+ "verdict": "Usable experimental bounded carry adapter, not placement certification. Recheck object attachment and full projection after each move; never turn carried-object ignores into fixture exclusions. Release requires separate supported-placement evidence. No zero-start complete placement replay.",
+ "tags": [
+  "carry",
+  "grasp",
+  "lift",
+  "method",
+  "microscope",
+  "orientation",
+  "payload",
+  "place",
+  "skill"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-17",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/carry-reviewed-payload",
+ "code_skipped": [],
+ "code_shared": {},
+ "history": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "results",
+   "text": "Run09: verified cap lift,69.4mm lateral carry,78.1mm upward flange movement with about30deg tool pointing change; aperture .3786 and actual image showed flask retained. Next diagonal route refused by native path before movement; diagnosis published. No stage placement yet."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Usable bounded carry with explicit attachment uncertainty; each image must verify retention, and placement requires independent support review."
+  }
+ ],
+ "last_checked": "2026-10-18"
+}

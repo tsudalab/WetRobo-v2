@@ -1,0 +1,51 @@
+{
+ "created_s": 1792628679.047373,
+ "updates": [
+  {
+   "when": "2026-10-22",
+   "by": "labowner",
+   "note": "what (as this caller put it): Recorded task tolerance propagated through approach, close and supported cap turn; optional planning candidate within approved tolerance cone, plus independent all-view finger gate."
+  },
+  {
+   "when": "2026-10-22",
+   "by": "review, from a session",
+   "note": "(grasp_from_above_reviewed_pointing_tolerance) tried: Run08 ended at 3.699° downward error and 2.38 mm residual; the bottle tipped during alignment, with no closure, rotation or native contact-load fault. Twenty-eight offline acceptance/contact tests passed. Use angular acceptance only alongside actual opposing-contact and target-stability review; software acceptance is not a grasp result."
+  }
+ ],
+ "status": "interrupted",
+ "updated_s": 1792629124.4762654,
+ "updated_by": "labowner",
+ "name": "grasp_from_above_reviewed_pointing_tolerance",
+ "what": "TopGrasp records pointing_tolerance_deg and reason, applies the same task tolerance after approach/refinement, before close and supported-cap turn. Independent image-bound per-finger/all-camera gates remain.",
+ "results": "28 offline tests passed. Run08 reached1.95deg and3.70deg downward error. Bottle shifted then tipped during alignment; no closure/roll dispatched, stop_arm held empty open pose. Native load monitor fault=null. No successful grasp.",
+ "verdict": "Tolerance propagation works but full physical top-grasp approach is not proven. Resolve trajectory/contact exemption and target stability; do not replay the failed cap-wide contact sweep.",
+ "tags": [
+  "api",
+  "grasp",
+  "rotation",
+  "tolerance"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-22",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/grasp-from-above",
+ "code_skipped": [],
+ "code_shared": {
+  "grasp_from_above": 1
+ },
+ "history": [
+  {
+   "when": "2026-10-22",
+   "by": "labowner",
+   "field": "results",
+   "text": "28 offline tests passed including4.99/5.01degree closure boundary and occluded finger refusal at3.75degrees. Operator approved5degrees. Current physical approach pending; no object rotation certified."
+  },
+  {
+   "when": "2026-10-22",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Task acceptance is configurable independently of native actuator/workspace/lease guards and numerical planner2degree target."
+  }
+ ],
+ "last_checked": "2026-10-22"
+}

@@ -1,0 +1,109 @@
+{
+  "kind": "stationary_multicamera_RGB_review",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00394,
+      0.05168,
+      -0.05428,
+      0.01117,
+      -0.00728,
+      -2.09771
+    ],
+    "ee_xyz_m": [
+      0.0631,
+      0.0452,
+      0.8338
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.019,
+      0.649,
+      -1.254,
+      0.024,
+      -1.163,
+      0.019
+    ],
+    "torque_headroom_Nm": 1.837
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00394,
+      0.05168,
+      -0.05428,
+      0.01117,
+      -0.00728,
+      -2.09771
+    ],
+    "ee_xyz_m": [
+      0.0631,
+      0.0452,
+      0.8338
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.011,
+      0.654,
+      -1.247,
+      0.029,
+      -1.174,
+      0.027
+    ],
+    "torque_headroom_Nm": 1.826
+  },
+  "frames": [
+    {
+      "camera": "side",
+      "frame_unix_s": 1793176252.1349857,
+      "raw": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/side-raw.png",
+      "display_rotated_cw_deg": 90,
+      "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/snapshot-1793176250862908230-side.png",
+      "observation": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/side",
+      "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1793176250862908230-side.png"
+    },
+    {
+      "camera": "head",
+      "frame_unix_s": 1793176252.001828,
+      "raw": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/head-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/snapshot-1793176250862908230-head.png",
+      "observation": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/head",
+      "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1793176250862908230-head.png"
+    },
+    {
+      "camera": "realsense",
+      "frame_unix_s": 1793176252.1421463,
+      "raw": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/realsense-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/snapshot-1793176250862908230-realsense.png",
+      "observation": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/realsense",
+      "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1793176250862908230-realsense.png"
+    }
+  ],
+  "hardware_motion": false,
+  "unavailable_cameras": [
+    {
+      "camera": "overhead",
+      "reason": "not publishing fresh frames"
+    }
+  ],
+  "max_joint_change_rad": 0.0,
+  "stationary": true,
+  "timestamp_span_s": 0.1403183937072754,
+  "note": "Parallel broker reads, not hardware synchronized; endpoint pose check only.",
+  "snapshot": {
+    "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/snapshot.png",
+    "url": "http://100.64.0.1:8090/analysis/labowner/snapshot-1793176250862908230.png",
+    "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/report.json",
+    "originals": [
+      "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/side-raw.png",
+      "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/head-raw.png",
+      "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/capture02/realsense-raw.png"
+    ],
+    "overview_reduced": true,
+    "regions": {},
+    "compose_s": 0.20540025271475315
+  },
+  "elapsed_s": 2.224190059117973
+}

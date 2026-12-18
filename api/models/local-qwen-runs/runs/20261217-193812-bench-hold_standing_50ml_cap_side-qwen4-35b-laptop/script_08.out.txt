@@ -1,0 +1,1 @@
+{'ok': True, 'holding_something': True, 'closed_mm': 26.6} approach residual_mm 2.914299250978649

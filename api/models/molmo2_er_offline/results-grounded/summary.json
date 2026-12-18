@@ -1,0 +1,50 @@
+[
+  {
+    "case_id": "pre_approach__image_only",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 2.45684597408399
+  },
+  {
+    "case_id": "pre_approach__coordinates",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 2.984366984805092
+  },
+  {
+    "case_id": "pre_approach__coordinates_marked",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 1.990185075206682
+  },
+  {
+    "case_id": "target_after_withdrawal__image_only",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 1.9105818499810994
+  },
+  {
+    "case_id": "target_after_withdrawal__coordinates",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 2.6838607790414244
+  },
+  {
+    "case_id": "target_after_withdrawal__coordinates_marked",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 2.699594190111384
+  }
+]

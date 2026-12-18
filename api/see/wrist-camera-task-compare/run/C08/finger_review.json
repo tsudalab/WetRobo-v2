@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/C08/down/module20.png",
+    "image_sha256": "bd0e3786441f9de337a7a4203f1ccf69e0b537ce43d579348a9d7f27e2a64d1c",
+    "frame_s": 1797357437.636719,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Left outside cap by roughly half a diameter, aligned to ribs."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Right pad beyond crop. 51 mm span and visible cap edge imply clearance to right of ribs."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/C08/down/module20.png",
+    "frame_s": 1797357437.636719,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

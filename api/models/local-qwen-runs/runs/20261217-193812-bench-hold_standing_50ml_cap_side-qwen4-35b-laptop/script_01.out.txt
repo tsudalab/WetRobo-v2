@@ -1,0 +1,1 @@
+{'ok': False, 'point_m': None, 'table_m': None, 'grazing_deg': None, 'picture': None, 'why': 'side: no point on the 0-1000 scale in the answer: \'{"x": [842], "y": [516]}\''}

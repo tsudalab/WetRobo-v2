@@ -1,0 +1,274 @@
+{
+  "created_s": 1791600371.2852306,
+  "measured_start": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.00175,
+      1.58516,
+      -0.58786,
+      0.00897,
+      -0.90359,
+      -1.06439
+    ],
+    "ee_xyz_m": [
+      0.3096,
+      0.0371,
+      0.8284
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.009,
+      -1.094,
+      -0.947,
+      0.041,
+      -1.179,
+      0.045
+    ],
+    "torque_headroom_Nm": 1.821,
+    "inside_workspace": true
+  },
+  "goal_jaw_m": [
+    0.36392258399999994,
+    -0.0609490724050762,
+    0.7367990722949238
+  ],
+  "axis": [
+    -0.0,
+    -0.7071067811865476,
+    -0.7071067811865476
+  ],
+  "frozen_joints_preserved": true,
+  "envelope": {
+    "radius_m": 0.07505648287819972,
+    "z_min_m": -0.006000000189989805,
+    "z_max_m": 0.1378
+  },
+  "audit": {
+    "ok": true,
+    "margin_m": 0.02,
+    "segments": [
+      {
+        "clearance_m": 0.04253993353878665,
+        "table_clearance_m": 0.09799047933930713,
+        "closest_obstacle_m": [
+          0.2808872593854801,
+          -0.018132336873914134,
+          0.9251174045765093
+        ],
+        "closest_fraction": 0.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05651342219959152,
+        "table_clearance_m": 0.05486603987648905,
+        "closest_obstacle_m": [
+          0.49194407257775064,
+          -0.11892598589843739,
+          0.6800612275053038
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05651342219959152,
+        "table_clearance_m": 0.05486603987648905,
+        "closest_obstacle_m": [
+          0.49194407257775064,
+          -0.11892598589843739,
+          0.6800612275053038
+        ],
+        "closest_fraction": 0.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.07687325427793375,
+        "table_clearance_m": 0.07471613239057151,
+        "closest_obstacle_m": [
+          0.5143278132988263,
+          -0.11426184726384114,
+          0.675174886287293
+        ],
+        "closest_fraction": 0.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09350225923605238,
+        "table_clearance_m": 0.10322327055069548,
+        "closest_obstacle_m": [
+          0.6905080316689022,
+          0.08299817971204981,
+          0.8603015143516934
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.08696477916739762,
+        "table_clearance_m": 0.13433551391784487,
+        "closest_obstacle_m": [
+          0.6910374070334698,
+          0.07989549478014873,
+          0.8685469853284857
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.08684797823234448,
+        "table_clearance_m": 0.11569347320319096,
+        "closest_obstacle_m": [
+          0.6905080316689022,
+          0.08299817971204981,
+          0.8603015143516934
+        ],
+        "closest_fraction": 0.15000000000000002,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.08974387193782192,
+        "table_clearance_m": 0.09452613361844775,
+        "closest_obstacle_m": [
+          0.6893721062242943,
+          0.07348439829550102,
+          0.8410147759406084
+        ],
+        "closest_fraction": 0.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0786464850315403,
+        "table_clearance_m": 0.07722291650863575,
+        "closest_obstacle_m": [
+          0.4753747396638133,
+          -0.12222430304101817,
+          0.6836176757995597
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.06592403927269568,
+        "table_clearance_m": 0.06412241068538309,
+        "closest_obstacle_m": [
+          0.4463917354101995,
+          -0.12127156181275045,
+          0.6820419661473075
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05700084431258391,
+        "table_clearance_m": 0.05548096554960251,
+        "closest_obstacle_m": [
+          0.4079016082353636,
+          -0.121642143471405,
+          0.6825830064489414
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05181352893450913,
+        "table_clearance_m": 0.051467673502246784,
+        "closest_obstacle_m": [
+          0.37672272473534674,
+          -0.11062060234190418,
+          0.6732016437500761
+        ],
+        "closest_fraction": 1.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05128830127157835,
+        "table_clearance_m": 0.051173718655206785,
+        "closest_obstacle_m": [
+          0.3582047168790645,
+          -0.11495644301509689,
+          0.6776350404571235
+        ],
+        "closest_fraction": 0.55,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05187370010743177,
+        "table_clearance_m": 0.05216105488092139,
+        "closest_obstacle_m": [
+          0.3419488758713888,
+          -0.11058585024426382,
+          0.673785749803028
+        ],
+        "closest_fraction": 0.0,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.057175943683482985,
+        "table_clearance_m": 0.05754745503802448,
+        "closest_obstacle_m": [
+          0.31405369093753066,
+          -0.09531015353737582,
+          0.6590112422562121
+        ],
+        "closest_fraction": 0.0,
+        "inside_workspace": true,
+        "ok": true
+      }
+    ]
+  },
+  "hub_check": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3475,
+          0.019,
+          0.8163
+        ],
+        "min_clearance_m": 0.1072,
+        "closest_obstacle_m": [
+          0.2627,
+          0.0031,
+          0.9543
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "target_q_preview": [
+    -0.015592599289490122,
+    1.8764239141903447,
+    -1.3649750355642531,
+    -8.865775576621171e-07,
+    1.1471143905491177,
+    -1.0643889904022217
+  ],
+  "next_q_preview": [
+    -0.015592599289490122,
+    1.7251603746414186,
+    -0.7278617763519287,
+    -8.86577557661708e-07,
+    -0.7635918712615967,
+    -1.0643889904022217
+  ],
+  "motion_ready": true,
+  "executed": false
+}

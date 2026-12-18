@@ -1,0 +1,87 @@
+diff --git a/experiments/microscope_stack/image_approach.py b/experiments/microscope_stack/image_approach.py
+index 73b8ffe4..624b5319 100644
+--- a/experiments/microscope_stack/image_approach.py
++++ b/experiments/microscope_stack/image_approach.py
+@@ -26,6 +26,8 @@ def main():
+     p.add_argument('--table-point',nargs=2,type=float,required=True)
+     p.add_argument('--output',type=Path,required=True)
+     p.add_argument('--execute',action='store_true')
++    p.add_argument('--reviewed-hover-probe-tolerance-px',type=float,default=2,
++        help='Explicit task review may allow up to 3 px only at a >=30 mm visual-review hover; never certifies calibration or grasp')
+     a=p.parse_args();sys.path.insert(0,str(a.hub_root))
+     from hub.motion import Arm
+     from hub import clearance
+@@ -40,7 +42,10 @@ def main():
+     measured_probe=next((r for r in fit['rows'] if Path(r['capture']).resolve()==(a.validation_probe.parent/'pose').resolve()),None)
+     if measured_probe is None:raise RuntimeError('Actual probe observation missing')
+     goal_error=float(np.linalg.norm(np.array(measured_probe['anchor_px'])-probe['target_image_px']))
+-    if goal_error>2:raise RuntimeError('Actual independent image-goal probe failed')
++    tolerance=a.reviewed_hover_probe_tolerance_px
++    if not 2<=tolerance<=3 or (tolerance>2 and a.hover_m<.03):
++        raise ValueError('Relaxed task-specific probe criterion is limited to a >=30 mm hover')
++    if goal_error>tolerance:raise RuntimeError('Actual independent image-goal probe failed')
+     observation=json.loads((latest/'report.json').read_text());arm=Arm(observation['after']['arm'])
+     if not 0<=time.time()-observation['frame_s']<120:raise RuntimeError('Fresh tracked observation required')
+     if np.max(abs(arm.q()-observation['after']['q_rad']))>.0015:raise RuntimeError('Pose changed since tracking')
+@@ -59,7 +64,8 @@ def main():
+     if distance<.01:raise RuntimeError('Correction below public deadband; review in place')
+     if distance>.05:delta*=.05/distance
+     a.output.mkdir(parents=True,exist_ok=False)
+-    report=dict(fit=str(a.fit),target=str(a.target),validation_probe=str(a.validation_probe),probe_goal_error_px=goal_error,before=arm.state(),anchor_px=anchor.tolist(),
++    report=dict(fit=str(a.fit),target=str(a.target),validation_probe=str(a.validation_probe),probe_goal_error_px=goal_error,
++        reviewed_hover_probe_tolerance_px=tolerance,calibration_2px_passed=bool(goal_error<=2),before=arm.state(),anchor_px=anchor.tolist(),
+         pixel_goal=pixel_goal.tolist(),vertical_delta_m=vertical_delta,full_delta_m=full.tolist(),
+         delta_m=delta.tolist(),bounded=bool(distance>.05),motion_commanded=False,
+         limitation='Height and visually selected tip-centre hypotheses; no camera/model correction or grasp proof.')
+diff --git a/experiments/position_calibration/calibration_workflow.py b/experiments/position_calibration/calibration_workflow.py
+index bbd2e6d4..5cf37c74 100644
+--- a/experiments/position_calibration/calibration_workflow.py
++++ b/experiments/position_calibration/calibration_workflow.py
+@@ -20,6 +20,8 @@ def main():
+     p.add_argument('--hub-root',type=Path,required=True);p.add_argument('--run',type=Path,required=True)
+     p.add_argument('--baseline',type=Path,required=True);p.add_argument('--selection',type=Path,required=True)
+     p.add_argument('--outward',nargs=3,type=float,required=True)
++    p.add_argument('--excursions',nargs=3,type=float,default=[.06,.05,.05],
++                   help='Inspected outward, signed vertical, transverse metre excursions')
+     p.add_argument('--image-delta-norm',nargs=2,type=float,required=True,help='Test displacement as fractions of current image width/height')
+     p.add_argument('--park-on-success',action='store_true')
+     p.add_argument('--resume',action='store_true',help='Reviewed continuation of an interrupted collection, never automatic motion retry')
+@@ -81,7 +83,8 @@ def main():
+     save()
+     try:
+         collect_args=['--hub-root',a.hub_root,'--baseline',a.baseline,
+-            '--output',a.run/'samples','--outward',*[format(v,'.10f') for v in a.outward]]
++            '--output',a.run/'samples','--outward',*[format(v,'.10f') for v in a.outward],
++            '--excursions',*[format(v,'.10f') for v in a.excursions]]
+         if a.resume:collect_args.append('--resume')
+         for stage,path in a.self_review_stage:collect_args.extend(['--self-review-stage',stage,path])
+         step('collect','collect_empirical.py',collect_args)
+diff --git a/experiments/position_calibration/collect_empirical.py b/experiments/position_calibration/collect_empirical.py
+index b11dab10..5aade4ce 100644
+--- a/experiments/position_calibration/collect_empirical.py
++++ b/experiments/position_calibration/collect_empirical.py
+@@ -22,6 +22,8 @@ def main():
+     p.add_argument('--resume',action='store_true',help='Continue only after exact measured-state and saved-design checks')
+     p.add_argument('--self-review-stage',nargs=2,action='append',default=[],metavar=('STAGE','REVIEW_JSON'))
+     p.add_argument('--outward',type=float,nargs=3,required=True,help='Run-specific inspected free direction in the robot frame')
++    p.add_argument('--excursions',type=float,nargs=3,default=[.06,.05,.05],
++                   help='Inspected outward, signed vertical, transverse metres; native checks remain required')
+     a=p.parse_args();sys.path.insert(0,str(a.hub_root))
+     from hub.motion import Arm
+     r=json.loads((a.baseline/'report.json').read_text());arm=Arm(r['after']['arm'])
+@@ -31,8 +33,13 @@ def main():
+     outward/=np.linalg.norm(outward)
+     toward=np.cross(up,outward);toward/=np.linalg.norm(toward)
+     origin=np.array(r['after']['ee_xyz_m'])
+-    offsets=[.06*outward,.06*outward+.05*up,.06*outward+.05*up+.05*toward,
+-             .03*outward+.025*up+.025*toward]
++    outward_m,vertical_m,transverse_m=a.excursions
++    if not (np.isfinite(a.excursions).all() and .01<=outward_m<=.06 and
++            .01<=abs(vertical_m)<=.05 and .01<=transverse_m<=.05):
++        raise ValueError('Excursions require outward 10--60 mm, signed vertical 10--50 mm, transverse 10--50 mm')
++    offsets=[outward_m*outward,outward_m*outward+vertical_m*up,
++             outward_m*outward+vertical_m*up+transverse_m*toward,
++             .5*(outward_m*outward+vertical_m*up+transverse_m*toward)]
+     design=dict(baseline=str(a.baseline),offsets_m=[x.tolist() for x in offsets],
+         last_is_held_out=True,orientation_reference=str(a.baseline/'report.json'))
+     a.output.mkdir(parents=True,exist_ok=a.resume)

@@ -1,0 +1,6 @@
+True False the open holes span 5 rows x 9 columns, not 5 x 16: a row or column at an end was not seen open (tubes stand in all of it, or no camera sees it). Row and column numbers count from the nearest one seen; look at the pictures {'along': 12.7, 'across': 12.9} deck_mm 31.2
+....ooooo
+...oooooo
+..ooooooo
+.ooo..ooo
+ooooo.ooo

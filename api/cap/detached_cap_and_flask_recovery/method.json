@@ -1,0 +1,21 @@
+{
+ "created_s": 1792815843.1913524,
+ "updates": [],
+ "status": "interrupted",
+ "updated_s": 1792815843.1913536,
+ "updated_by": "labowner",
+ "name": "detached-cap-and-flask-recovery",
+ "what": "Compose existing reviewed Cartesian motion, actual multiview evidence and empty recovery after cap-only grasp; reuse capture_and_find_api. Entry/evidence: experiments/microscope_to_table_20261024/recovery322.md.",
+ "results": "Cap310 slipped (aperture0.0014); cap resting on table. Empty314 retreat executed, home316 took100.238s but displaced tabletop flask. Hover321 endpoint plan was feasible yet physical trajectory contacted/shifted microscope; torque joint2 reached-4.46Nm. stop_arm hold was overwritten by active caller, which was terminated before final stop. Remaining flask still on stage; no close or successful transfer.",
+ "verdict": "Not a successful placement or ten-second trial. Resolve stop cancellation and actual fixture contact before further physical work. Endpoint planning alone did not protect the sweep. Existing capture/search composition reused successfully; no promotion for failed physical sequence.",
+ "tags": [
+  "contact",
+  "flask",
+  "microscope",
+  "recovery",
+  "stop"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": false
+}

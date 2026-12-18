@@ -1,0 +1,44 @@
+[
+  {
+    "label": "labowner_camera_near_flask_cap",
+    "frame_s": 1792307990.931213,
+    "pixels": 194,
+    "overlay": "0-labowner_camera_near_flask_cap.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_tag",
+    "frame_s": 1792307990.931213,
+    "pixels": 390,
+    "overlay": "1-labowner_camera_near_flask_tag.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_body",
+    "frame_s": 1792307990.931213,
+    "pixels": 1484,
+    "overlay": "2-labowner_camera_near_flask_body.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_cap",
+    "frame_s": 1792307993.6909955,
+    "pixels": 198,
+    "overlay": "3-labowner_camera_near_flask_cap.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_tag",
+    "frame_s": 1792307993.6909955,
+    "pixels": 319,
+    "overlay": "4-labowner_camera_near_flask_tag.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_body",
+    "frame_s": 1792307993.6909955,
+    "pixels": 1501,
+    "overlay": "5-labowner_camera_near_flask_body.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  }
+]

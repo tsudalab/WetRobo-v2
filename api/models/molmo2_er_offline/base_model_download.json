@@ -1,0 +1,7 @@
+{
+  "repo": "allenai/MolmoAct2",
+  "revision": "e432d85f6e039edca44afb93c262f3084ab72a9c",
+  "snapshot": "/home/user/.cache/huggingface/hub/models--allenai--MolmoAct2/snapshots/e432d85f6e039edca44afb93c262f3084ab72a9c",
+  "download_seconds": 278.5912640094757,
+  "robot_actions_executed": false
+}

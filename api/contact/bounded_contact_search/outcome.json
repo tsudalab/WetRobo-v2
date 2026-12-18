@@ -1,0 +1,105 @@
+{
+  "status": "interrupted_contact_not_confirmed",
+  "camera": "side",
+  "overhead_used": false,
+  "gripper_closed": false,
+  "grasp_confirmed": false,
+  "first_probe": {
+    "requested_descent_m": 0.02,
+    "measured_at_stop": {
+      "descent_m": 0.016227820184772063,
+      "lateral_m": 0.0008638198283901106,
+      "lowest_finger_height_m": 0.0683628259543983
+    },
+    "status": "load_event_unclassified",
+    "event": {
+      "signed_delta_Nm": [
+        0.001181250193621964,
+        0.15828750394284719,
+        0.5020312288776039,
+        0.08338429188251495,
+        -0.12172188388466837,
+        -0.0028753204713016754
+      ],
+      "joint_indices": [
+        2
+      ],
+      "host_monotonic_s": 1446413.87891637,
+      "minimum_dwell_s": 0.1
+    },
+    "post_hold_assessment": {
+      "classification": "load_relaxed_contact_unresolved",
+      "observations": 29,
+      "stationary": true,
+      "max_joint_change_rad": 0.0,
+      "max_opening_ratio_change": 0.0,
+      "held_signed_residual_Nm": [
+        -0.0021343751276144754,
+        -0.024431265771388877,
+        0.04056873422861107,
+        -0.0014475920021533861,
+        0.0034555807426571716,
+        -0.0012531993573158956
+      ],
+      "comparison_reference": "stationary_pre_gain",
+      "same_sign_event_load_persists": false,
+      "sensor_timestamps_available": false,
+      "table_contact_confirmed": false,
+      "limitation": "Holding gains differ from motion gains; neither persistence nor relaxation establishes physical contact."
+    },
+    "visual_review": "Left visible distal tip approaches cap/neck/body rim in projection; opposite finger remains above the far contour. Actual depth contact unresolved. No verified target displacement."
+  },
+  "recovery_before_next_candidate": {
+    "measured_flange_vertical_retreat_m": 0.04928534264870238,
+    "measured_flange_search_displacement_m": 0.018970239850882233,
+    "basis": "Rounded measured flange feedback in motion receipts; not independent external metrology."
+  },
+  "second_candidate": {
+    "translation_plan": "deeper02_plan.json",
+    "motion": "deeper02_move/report.json",
+    "descent_dispatched": false,
+    "error": "ContactSeekRefused('Descent articulated tool sweep refused')",
+    "blocking_pixels": "probe02a/path_blockers.json",
+    "visual_review": "Two blocker pixels are on white microscope support, not robot self or authorized target; not excluded."
+  },
+  "shallower_candidate": {
+    "motion": "shallower03_move/report.json",
+    "dispatched": false,
+    "reason": "Current start below normal 20mm clearance in both geometric checks."
+  },
+  "changes": "Runtime horizontal camera-depth search offset helper; optional bounded tilt for body hover; clear-pointing staging planner. No shared hardware profile, transform, torque/tracking/workspace/lease guard edits.",
+  "review_image_url": "http://100.64.0.1:8090/analysis/labowner/contact-search-run12-review.png",
+  "final_state": {
+    "lease_released": true,
+    "native_zero_reached": false,
+    "worst_joint_error_rad": 0.0541,
+    "feedback": {
+      "arm": "arm1",
+      "q_rad": [
+        -0.00389,
+        0.05264,
+        -0.05405,
+        0.01045,
+        0.0,
+        -2.02116
+      ],
+      "ee_xyz_m": [
+        0.0632,
+        0.0443,
+        0.8335
+      ],
+      "gripper_ratio": 0.9914,
+      "torque_Nm": [
+        -0.011,
+        0.665,
+        -1.263,
+        0.024,
+        -1.162,
+        0.03
+      ],
+      "torque_headroom_Nm": 1.838,
+      "inside_workspace": true
+    },
+    "visual_review": "Empty open gripper folded/stopped; small flask still on source table. No exact-zero claim."
+  }
+}

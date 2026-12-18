@@ -1,0 +1,5 @@
+{
+  "_comment": "this bench's hardware by USB path and camera UDID; python3 admin/site/detect_hardware.py --write",
+  "can_adapters": {},
+  "cameras": {}
+}

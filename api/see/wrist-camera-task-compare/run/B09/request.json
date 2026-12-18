@@ -1,0 +1,85 @@
+{
+  "row": {
+    "id": "B09",
+    "task": "clear",
+    "camera": "M",
+    "target": "Upper face between parallel walls of the same lying pink-capped flask, toward the heel",
+    "index": 8,
+    "start": 1797358818.6497402,
+    "success": null
+  },
+  "target": {
+    "name": "Upper face between parallel walls of the same lying pink-capped flask, toward the heel",
+    "centre": [
+      168,
+      -526,
+      27
+    ],
+    "first": [
+      [
+        -5,
+        -15,
+        60
+      ],
+      [
+        0.035,
+        -0.035,
+        -1
+      ]
+    ],
+    "second": [
+      [
+        32,
+        9,
+        67
+      ],
+      [
+        0.06,
+        -0.04,
+        -1
+      ]
+    ],
+    "pre": 22,
+    "depth": 18,
+    "opening": 0.78,
+    "close_to": 0.4,
+    "retreat": 70,
+    "vary": [
+      10,
+      10,
+      4
+    ],
+    "tilt": [
+      0.035,
+      0.02,
+      0
+    ],
+    "feed": "grasp-feed2.json"
+  },
+  "views": [
+    [
+      [
+        166.43314928819896,
+        -531.6077965330313,
+        88.82447656245041
+      ],
+      [
+        0.04701602250869634,
+        -0.016215593066062586,
+        -1.0
+      ]
+    ],
+    [
+      [
+        209.75820517766977,
+        -514.8142663221473,
+        97.98113202313651
+      ],
+      [
+        0.09415371812184414,
+        -0.03562853264429475,
+        -1.0
+      ]
+    ]
+  ]
+}

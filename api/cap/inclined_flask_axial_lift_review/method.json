@@ -1,0 +1,24 @@
+{
+ "created_s": 1797345909.1193342,
+ "updates": [],
+ "status": "interrupted",
+ "updated_s": 1797345909.1193354,
+ "updated_by": "labowner",
+ "name": "inclined_flask_axial_lift_review",
+ "what": "Supervised low body hold and tilted turn-in-place with axial pull and two-arm jaw measurements. Entry cap/two-arm-threaded-cap/scripts/inclined_stroke.py through reviewed_phase.js.",
+ "results": "Right table 2026-12-15. 25 loaded wrist strokes 1770.935 degrees. Regrips missed on occasion. Light grip 37 mm, 27.7 mm withdrawal and 22.4 mm holder follow over two stages. Cap remained over the neck.",
+ "verdict": "No visible separation. Soft holding and a slipping grip confound the angle and lift. Do not classify thread state from jaw travel.",
+ "tags": [
+  "cap",
+  "grasp",
+  "review"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-12-15",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/cap/two-arm-threaded-cap/scripts",
+ "code_skipped": [],
+ "code_shared": {
+  "two-arm-threaded-cap": 3
+ }
+}

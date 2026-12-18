@@ -1,0 +1,34 @@
+[
+  {
+    "frame_s": 1792308410.2161458,
+    "removed": 0,
+    "retained": 44153,
+    "background": {
+      "matched": 360,
+      "inliers": 360,
+      "inlier_fraction": 1.0,
+      "median_residual_px": 0.06019921932832729,
+      "maximum_camera_shift_px": 0.12145303460272494,
+      "ok": true
+    },
+    "review": "experiments/camera_near_flask/run07/self6.json",
+    "overlay": "mask-0.png",
+    "created_s": 1792308412.935821
+  },
+  {
+    "frame_s": 1792308413.9841733,
+    "removed": 0,
+    "retained": 40789,
+    "background": {
+      "matched": 362,
+      "inliers": 362,
+      "inlier_fraction": 1.0,
+      "median_residual_px": 0.06619934630887203,
+      "maximum_camera_shift_px": 0.20669856007108636,
+      "ok": true
+    },
+    "review": "experiments/camera_near_flask/run07/self6.json",
+    "overlay": "mask-1.png",
+    "created_s": 1792308416.7474263
+  }
+]

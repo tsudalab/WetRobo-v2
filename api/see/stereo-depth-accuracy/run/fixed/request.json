@@ -1,0 +1,8 @@
+{
+  "id": "fixed",
+  "cams": [
+    "side",
+    "orbbec",
+    "d405"
+  ]
+}

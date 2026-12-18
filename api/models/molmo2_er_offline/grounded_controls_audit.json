@@ -1,0 +1,86 @@
+{
+  "description": "Independently check grounded-route input controls, last checked 2026-10-10.\n\nReads original archived RGB, prepared inputs, coarse annotation and actual runner\ninput assembly. Does not read inference outputs or modify inference/report code.\nThe annotations remain approximate assistant-inspected 2D regions, not ground truth.\n",
+  "status": "passed",
+  "failures": [],
+  "sources": {
+    "grounding_cases.json": "e850cdf96d6a71a84aa1616317808aea33d197054f1e1e255003971ce4d8d59c",
+    "grounding_landmarks.json": "9a86492c581b4fc8d57129ce03571b7347bb39228fa387cf45a0eb00c6387f7e",
+    "prepare_grounded_routes.py": "18f068a90830b494083bb426f79efcc3ab954db38db820aa01625017a4a17796",
+    "infer_saved.py": "cb5e872e3288e3f8a090fd6ffa2a1c5e0c7d8974c3bf58ee05f3b288681e611f",
+    "cluster_grounded.sh": "51e8ac8f560e797d1291100e658af0eb0b008744413a7daee6c657c73a72535f"
+  },
+  "cases": [
+    {
+      "case_id": "pre_approach__image_only",
+      "condition": "image_only",
+      "changed_pixels_vs_rotated_original": 0,
+      "changed_pixel_bbox_xyxy": null,
+      "common_base_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "image_sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21"
+    },
+    {
+      "case_id": "pre_approach__coordinates",
+      "condition": "coordinates",
+      "changed_pixels_vs_rotated_original": 0,
+      "changed_pixel_bbox_xyxy": null,
+      "common_base_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "question_sha256": "f4c926048604cfac81591ce2778371706d50aaf9a5428df34ce82039ea627282",
+      "image_sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21"
+    },
+    {
+      "case_id": "pre_approach__coordinates_marked",
+      "condition": "coordinates_marked",
+      "changed_pixels_vs_rotated_original": 881,
+      "changed_pixel_bbox_xyxy": [
+        441,
+        491,
+        481,
+        566
+      ],
+      "common_base_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "question_sha256": "212bab744739cfed3f421c81eb710b28c7b59f0b9c16608567a64eb783ff26bc",
+      "image_sha256": "dea3f192a3181833536ee1bc488529e1b8c104b055f8540860b5b43dc5148a2c"
+    },
+    {
+      "case_id": "target_after_withdrawal__image_only",
+      "condition": "image_only",
+      "changed_pixels_vs_rotated_original": 0,
+      "changed_pixel_bbox_xyxy": null,
+      "common_base_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "image_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9"
+    },
+    {
+      "case_id": "target_after_withdrawal__coordinates",
+      "condition": "coordinates",
+      "changed_pixels_vs_rotated_original": 0,
+      "changed_pixel_bbox_xyxy": null,
+      "common_base_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "question_sha256": "afb4f22183299a5dc6c429ebbe82d3f5c3037973b7027d84aa8cebdc235df4ae",
+      "image_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9"
+    },
+    {
+      "case_id": "target_after_withdrawal__coordinates_marked",
+      "condition": "coordinates_marked",
+      "changed_pixels_vs_rotated_original": 881,
+      "changed_pixel_bbox_xyxy": [
+        416,
+        480,
+        472,
+        554
+      ],
+      "common_base_question_sha256": "bb08b8ab6aab5c689c39212ed3a410f1e4402f114494ebcb822880ff7762604e",
+      "question_sha256": "20b9987cfdc3e233e22251a668a96e43cbea0a9a0834cbfcac9d7bd310503461",
+      "image_sha256": "1524a8e1996cbe8b56562d2f1a1848b0384914e6010d94703b606631174dd390"
+    }
+  ],
+  "hardware_actions": false,
+  "manual_source_review": "prepare_grounded_routes reads only original/upright images, supplied endpoints and regions. Prefix contains endpoint hints only, no intermediate waypoint list or observed future outcome. All six use the same base route question. Inference assembly supplies only selected question and images.",
+  "limits": [
+    "Anchors are coarse assistant-inspected 2D estimates, not verified jaw-center truth",
+    "Existing cyan SAM annotation is present in every condition",
+    "Marked variant changes pixels and adds a marker-explanation sentence; its contrast with coordinate-only estimates that combined treatment",
+    "Only two related archived scenes; this audit checks input controls, not generalization or physical validity"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "what": "grip a capped 50 mL tube standing in a rack by its cap from above (the cap from two cameras with SAM 3, an open approach at the cameras' height: cap/grip-cap-from-above grip_camera_height), lift 30 mm, hold 2 s, put back, let go",
+ "prompt": "Hold a tube. A capped 50 mL tube (blue cap) stands in the blue rack on the {table} table within reach of {arm}; a thinner 15 mL tube with a blue cap stands beside it (the 50 mL tube's cap is the larger one). With {arm} only: grip the 50 mL tube by its cap from above, lift it about 30 mm, hold it 2 s, put it back into the rack, open, back away, fold {arm} and release it. Do not move anything else.\n\nThe way that worked on this bench ({checked}), with the lab's units. No point is picked by eye, and the cap is not touched before the fingers are around it (a touch tilted the tube in its rack):\n1. acquire_arm {arm} and keep the token it returns.\n2. Find the cap with both cameras, in one script (TOKEN = your token):\n       import sys, time, numpy as np\n       sys.path[:0] = [\"{hub}\", \"{hub}/api/see/tip-in-cameras\", \"{hub}/api/cap/grip-cap-from-above\"]\n       import grip_cap, tip_in_cameras as tic\n       from hub.motion import Arm\n       from hub.calibrate_tip import TableFrame\n       arm = Arm(\"{arm}\", token=\"TOKEN\"); tf = TableFrame(arm)\n       cap = tic.point_of(\"{arm}\", \"{text}\", near_m=tf.robot({near_table}), cameras={cameras}, within_m=0.06)\n       print({{k: cap.get(k) for k in (\"ok\", \"point_m\", \"ray_gap_mm\", \"why\")}})\n   ok must be true with ray_gap_mm under 8 (then both cameras found the same cap). If not, run the same script once more (new pictures). If still not: look, say what you see, release the arm and finish with outcome fail.\n3. Go over the cap with the hand pointing down, come down open around it and close, in one script (the same imports and arm as in step 2; CAP = point_m from step 2):\n       arm.go_home(); arm.grip(0.0)\n       up = grip_cap._up(arm); top = np.array(CAP)\n       lean = grip_cap.lean_that_reaches(\"{arm}\", [top + up * 0.06, top + up * (grip_cap.HOVER_M + grip_cap.HEADROOM_M), top - up * grip_cap.DEPTH_M])\n       axis = grip_cap.pointing(arm, top, lean or 0.0)\n       tip = float(arm.profile[\"tool\"][\"jaw_tip_link6_m\"][2])\n       over = grip_cap._to(arm, top + up * 0.06 - axis * tip, pointing=axis)\n       print(\"lean\", lean, \"over residual_mm\", over.get(\"residual_mm\"))\n       got = grip_cap.grip_camera_height(arm, top, {cap_diameter_mm})\n       print({{k: got.get(k) for k in (\"ok\", \"holding_something\", \"closed_mm\")}}, \"approach residual_mm\", got[\"approach\"].get(\"residual_mm\"))\n   ok true with closed_mm about 38-40 (a 50 mL cap as these jaws read it) means the cap is held.\n4. If held, in a script (same imports and arm; up = grip_cap._up(arm)):\n       start = arm.ee()\n       arm.move_path([(start + up * 0.03).tolist()], duration_s=3.0, preserve_rotation=True)\n       print(\"rose_mm\", float((arm.ee() - start) @ up) * 1000, \"gripper\", arm.gripper())\n       time.sleep(2)\n       arm.move_path([start.tolist()], duration_s=3.0, preserve_rotation=True)\n       print(grip_cap.release(arm))\n   If not held: print(grip_cap.release(arm)) (it opens and backs up), then again from step 2: measure the cap again, the tube may have tilted or moved and its old point is no longer true.\n5. In a script: arm.go_home(); arm.park(). Then look(camera=\"{look_camera}\", upright=true): does the 50 mL tube stand in the rack as before? If anything fell or left the table, report_fallen.\n6. release_arm, unit_result(unit=\"cap/grip-cap-from-above\", result=\"worked\" or \"failed\", note=the numbers), and finish with numbers that were printed: closed_mm, rose_mm, and whether the tube stands in the rack again.",
+ "arm": "arm4",
+ "place_file": "hold_rack_tube_cap.json",
+ "tools": [
+  "list_arms",
+  "arm_status",
+  "acquire_arm",
+  "release_arm",
+  "look",
+  "snapshot_all",
+  "unit_result",
+  "report_fallen"
+ ],
+ "success": {
+  "no_torque_fault": true
+ },
+ "held_lift": {
+  "at_least_mm": 20
+ },
+ "script_timeout_s": 900,
+ "max_steps": 40,
+ "needs": "a capped 50 mL tube standing in a rack 14-35 cm from the arm's base, two cameras calibrated for the arm, SAM 3 registered, and state/benchmark/places/hold_rack_tube_cap.json: {\"hub\", \"arm\", \"table\", \"cameras\" (a list, as Python), \"look_camera\", \"text\" (SAM words), \"near_table\" (\"f, l, h\": the cap's rough place in the arm's table frame), \"cap_diameter_mm\", \"checked\"}",
+ "codex_first": "Codex did this on 2026-12-08 11:05 with arm4 (39.4 mm, rose 28.0 mm; its first try, touching the cap first, tilted the tube); the recipe as one script was checked by Claude at 11:35 (39.5 mm, rose 28.0 mm, ray gap 1.3 mm, lean 15 degrees)",
+ "video": {
+  "title": "Lifting a rack tube by its cap and putting it back",
+  "title_ja": "ラックのチューブをキャップでつかんで持ち上げ、戻す",
+  "summary": "One arm found the blue cap of a 50 mL tube standing in a rack with two cameras, came down open around it, closed, lifted the tube about 30 mm, held it two seconds, put it back and folded away."
+ },
+ "max_wall_s": 1200,
+ "lean_note": "2026-12-08 14:15: with the cap in another hole, 15 degrees reached the hover and the depth but not the point 6 cm over the cap that the hand goes to first; the lean now has to reach all three"
+}

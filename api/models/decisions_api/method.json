@@ -1,0 +1,15 @@
+{
+ "created_s": 1791877537.3358917,
+ "updates": [],
+ "status": "tried",
+ "updated_s": 1791877537.3358927,
+ "updated_by": "review, from a session",
+ "name": "Decisions API",
+ "what": "Evaluate visual predicates on original, upright, cropped, and image-free conditions with independently reviewed labels.",
+ "results": "Collected 40 frames and completed 39 real calls at approximately $0.0033 before quota interruption. On one frame, table-presence probability changed from 0.00 sideways to 0.86 upright and 0.92 cropped; cap attachment failed and an absent dish produced a false positive. A later two-condition bright-frame test missed the flask in both conditions.",
+ "verdict": "Use for measured advisory comparisons with negative controls and separately reviewed crops; the observed predicates do not establish grasp state.",
+ "use_instead": "Use measured target localization, empty-closure comparison, and visible object motion during lift for grasp verification.",
+ "tried_by": "review, from a session",
+ "tried_on": "2026-10-13",
+ "has_code": false
+}

@@ -1,0 +1,333 @@
+{
+  "cases": [
+    {
+      "id": "reviewed",
+      "target": "The optical microscope on the table, including its stage and illumination",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/reviewed",
+      "elapsed_s": 245.25616726791486,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/reviewed/round-01/model/corrected/overview.jpg",
+      "model": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/reviewed/round-01/model/corrected/index.html",
+      "completion_style": "structural",
+      "llm_calls": 2,
+      "issues": [
+        "Rigid-frame yaw inconsistency: base box yaw 0.80 rad, column box yaw -0.01 rad, arm box yaw 0.47 rad. The base, illuminator column and arm are one rigid frame in both the RealSense and side photographs (base front face and column face are coplanar-facing in realsense/raw.png; the column and lamp bracket form one L against the base in side/raw.png). In round-01 overview.jpg the base box sits ~45 degrees oblique to the column box and the arm box leaves the column at a third angle. At least two of the three yaws are wrong; all three box optimizers also report 'Maximum number of iterations has been exceeded', so none of the fits converged.",
+        "projection-realsense.jpg: the base outline bulges left of the real base bottom edge over the grey cable loop (orange corner near x~50-75, y~330-350 while the base body edge is at ~x 80) and does not cover the right end of the base body under the eyepiece head (body extends to ~x 295 at y 260-300; outline stops near x 245 with only a small fragment around the focus knob). This is consistent with a diagonally rotated box, not a size error.",
+        "Column box intrudes known free space (known_free_intrusion_fraction 0.27 after optimisation) despite small surface residuals, so its footprint or yaw is doubtful; in overview.jpg the column box passes through the stage plate region, which is physically acceptable for an inverted microscope frame but cannot be verified from these images.",
+        "Side projection IoU 0.42 with precision 0.46: in projection-side.jpg the box and mesh outlines do follow the base (x 190-325, y 330-500), the column bar (x 30-215, y 435-495), the lamp block (x 25-70, y 350-480), the stage (x 185-235, y 340-470) and the binocular head (x 90-250, y 185-330), and the gripper fingers occlude the head there. The low score therefore looks like an under-segmented side SAM silhouette rather than a model error, but the side mask is not among the supplied images so this is unverified.",
+        "Eyepiece assembly is kept as a ragged observed mesh with oblique-depth streaks reaching down to ~0.10 m and out to Y ~-1.2 m in overview.jpg; it is retained as observed, acceptable for display, not regularised. The objective observed mesh is hidden inside the base box in the overview (base top 0.145 m, objective 0.11-0.17 m) so it cannot be reviewed there.",
+        "Stage: the elongated aperture visible in side/raw.png (~x 189-198, y 373-431) and in head/raw.png is preserved as an opening in the stage plate in overview.jpg; plane height comes from two manual RGB correspondences (column_end flagged as not yet accepted), thickness 8 mm is a stated prior only. No filled hole found, so no new reviewed_exclusions needed.",
+        "Repair not expressible with listed plan fields: no field ties the base yaw to the column or forces converged fits; moving the base to the side camera or editing the cable-loop prompt blind to the mask is not image-grounded enough to supply as a revised plan. The regularised display is coherent except for the base/column/arm orientation mismatch, which should be resolved (shared frame yaw or converged fit) before using the base box as a corrected display."
+      ],
+      "error": null,
+      "specialization": "microscope",
+      "projections": {
+        "side": {
+          "camera": "side",
+          "iou": 0.41521576984549813,
+          "projected_pixels": 42527,
+          "target_pixels": 23882,
+          "projection_precision": 0.4581559950149317,
+          "target_coverage": 0.8158445691315636,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/reviewed/round-01/model/corrected/projection-side.jpg"
+        },
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.6108744109929178,
+          "projected_pixels": 32142,
+          "target_pixels": 24949,
+          "projection_precision": 0.6735735175160227,
+          "target_coverage": 0.8677702513126778,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/reviewed/round-01/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 46523,
+        "occupied": 3871,
+        "conflict": 1919,
+        "unknown": 24767
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "cap",
+      "target": "The white screw cap on the D-PBS bottle, excluding the bottle body",
+      "status": "display_complete",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/cap",
+      "elapsed_s": 73.23747035628185,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/cap/round-02/model/corrected/overview.jpg",
+      "model": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/cap/round-02/model/corrected/index.html",
+      "completion_style": "structural",
+      "llm_calls": 2,
+      "issues": [
+        "RealSense projection: the orange cylinder outline covers the white cap closely (IoU 0.84); its lower edge sits at the cap/neck-collar boundary, so a millimetre or two of the clear collar may be included; not a shape conflict.",
+        "Only the RealSense projection was produced; no side-view silhouette cross-check image exists, so the claimed one-radius side offset from the 22 mm table-height disagreement is unverified here and the cross-camera registration remains an open hub-side measurement.",
+        "Observed cross-section span is 34 mm by 10 mm (front surface only); the 34 mm diameter and the axis position come from the circular prior and visible-surface median, so the back half and axis centring are hypotheses, consistent with the plan's own note.",
+        "Head view (small, non-metric, table check failing at 13.6 deg) shows the cap top as a small white disc on the bottle, consistent with a vertical short cylinder but adds no metric evidence.",
+        "Overview display is a plausible short right cylinder (about 23 mm tall, top near 0.168 m above table) with gravity-aligned axis, matching the upright bottle seen in all three photographs; cap knurling and top-face chamfer are not modelled, which is acceptable for structural mode."
+      ],
+      "error": null,
+      "specialization": "generic",
+      "projections": {
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.842468709538196,
+          "projected_pixels": 1969,
+          "target_pixels": 2300,
+          "projection_precision": 0.9913661757237177,
+          "target_coverage": 0.8486956521739131,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/cap/round-02/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 4372,
+        "occupied": 113,
+        "conflict": 0,
+        "unknown": 4635
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "microscope",
+      "target": "The optical microscope on the table, including its stage and illumination",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope",
+      "elapsed_s": 338.22640253789723,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/overview.jpg",
+      "model": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/index.html",
+      "completion_style": "observational",
+      "llm_calls": 2,
+      "issues": [
+        "Stage plate still smeared along the viewing direction: in overview.jpg the solid dark plate spans Y -0.86 to -1.24 while the base_body footprint ends near Y -0.91 and the plate barely overlaps the base it must rest on; projection-realsense.jpg traces the plate plane as a line left past the pillar's front face to x\u22480.11 whereas the raw realsense shows the black plate ending at the pillar (x\u22480.19). The side strip box still starts at x=0.245, inside the shadowed region image-left of the black band (band is \u22480.257-0.30 in side/raw.png), and at this grazing angle those extra pixels land far behind the plate.",
+        "Residual ribbons from realsense parts persist: lamp_housing, binocular_tube and illumination_pillar still show Y extents of ~0.4-0.5 m in the metrics, overview.jpg shows diagonal streaks on the right (tube) and a floating sliver above the plot box (lamp housing), and a small detached fragment at ~0.4 m near X 0.55. Mask edges against the wall still contribute wall depth (projection-realsense.jpg outlines include the housing's left/top edges and the tube's upper-left edge).",
+        "Side projection coverage is low (IoU 0.32): the eyepieces at side/raw.png (0.10-0.18, 0.20-0.30) are not covered while the projected tube sits over 0.15-0.33, i.e. displaced toward the gripper; consistent with the tube mesh's wall-ward streaks rather than a registration fault. Not certified: the plate interior/aperture remains unmodelled and conflict voxels are ~38% of occupied, so free-space must not be relied on for motion.",
+        "No metric accuracy is claimed; the displayed plate footprint and Y extents are not physical sizes."
+      ],
+      "error": null,
+      "specialization": "microscope",
+      "projections": {
+        "side": {
+          "camera": "side",
+          "iou": 0.3182888928479522,
+          "projected_pixels": 29631,
+          "target_pixels": 36965,
+          "projection_precision": 0.5426411528466808,
+          "target_coverage": 0.4349790342215609,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/projection-side.jpg"
+        },
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.5567886900696626,
+          "projected_pixels": 19233,
+          "target_pixels": 26356,
+          "projection_precision": 0.8477616596474808,
+          "target_coverage": 0.6186447108817726,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-tests/microscope/round-03/model/corrected/projection-realsense.jpg"
+        }
+      },
+      "counts": {
+        "free": 68004,
+        "occupied": 6555,
+        "conflict": 2492,
+        "unknown": 46474
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    },
+    {
+      "id": "automatic",
+      "target": "The optical microscope on the table, including its stage and illumination",
+      "status": "partial",
+      "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/automatic",
+      "elapsed_s": 869.2319845641032,
+      "overview": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/automatic/round-01/model/corrected/overview.jpg",
+      "model": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/automatic/round-01/model/corrected/index.html",
+      "completion_style": "structural",
+      "llm_calls": 5,
+      "issues": [],
+      "error": "TimeoutError: Visual model_review timed out after 300s; evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/automatic/reasoning/04-model_review",
+      "specialization": "microscope",
+      "projections": {
+        "realsense": {
+          "camera": "realsense",
+          "iou": 0.4613052180978616,
+          "projected_pixels": 42358,
+          "target_pixels": 31378,
+          "projection_precision": 0.5495301950044855,
+          "target_coverage": 0.7418254828223596,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/automatic/round-01/model/corrected/projection-realsense.jpg"
+        },
+        "side": {
+          "camera": "side",
+          "iou": 0.3775565235428334,
+          "projected_pixels": 38097,
+          "target_pixels": 28315,
+          "projection_precision": 0.47778040265637717,
+          "target_coverage": 0.6428394843722408,
+          "metric": "projected triangle union versus SAM silhouette; occlusion and segmentation errors included",
+          "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/model04/api-structural/automatic/round-01/model/corrected/projection-side.jpg"
+        }
+      },
+      "counts": {
+        "free": 68214,
+        "occupied": 6386,
+        "conflict": 2464,
+        "unknown": 46461
+      },
+      "frame_hashes": {
+        "side": "d3b5e47cea5d87198337a15d7d97ac9b45cafd549c26262d1ac6376c7bb7ae90",
+        "head": "095f6b56996cacc0976ec9997c2c58192daf497e51d808d294752b768b8ae5d4",
+        "realsense": "0d7927df02613280b17ee5cefb62a5bca5e100ffadac3ff39cd59cc7a369fe0b"
+      }
+    }
+  ],
+  "related_apis": {
+    "query": "reviewed structural object reconstruction completed display and visual correction",
+    "calls": [],
+    "results": [
+      {
+        "score": 43.94,
+        "kind": "method",
+        "name": "reviewed_open_vocabulary_object_reconstruction",
+        "path": "methods/reviewed_open_vocabulary_object_reconstruction",
+        "member": "labowner",
+        "summary": "[tried] One read-only API in the existing reconstruct-3d-scene skill: current/saved multi-camera RGB-D, exact-frame depth audit, injectable visual LLM object/part planning, native SAM, mask review/correction, native semantic volume and MuJoCo expor",
+        "args": [],
+        "functions": [],
+        "calls": [],
+        "has_test": false,
+        "run": "methods(name='reviewed_open_vocabulary_object_reconstruction')  \u2014 code in methods/reviewed_open_vocabulary_object_reconstruction/code"
+      },
+      {
+        "score": 27.77,
+        "kind": "script",
+        "name": "object_pipeline",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/object_pipeline.py",
+        "member": "labowner",
+        "summary": "Open-vocabulary RGB-D object modelling with visual review, 2026-10-28.",
+        "args": [
+          "--target",
+          "--cases",
+          "--collect-results",
+          "--output",
+          "--capture",
+          "--arm",
+          "--specialization",
+          "--model",
+          "--max-rounds",
+          "--completion-style",
+          "--reviewed-plan",
+          "--style-images",
+          "--settings",
+          "--api-query",
+          "--api-search-first"
+        ],
+        "functions": [
+          "unsupported_plan_fields(plan)",
+          "read_json(path)",
+          "latest_reviewed_plan(prior, fallback)",
+          "reviewed_structural_plan(bundle, capture, manifest)",
+          "image_manifest(capture, hub_root)",
+          "selection_valid(selection)",
+          "prepare_specs(plan, manifest, settings, specialization)",
+          "measure_plane_landmarks(capture, completed, manifest, source, output, hub_root, settings)"
+        ],
+        "calls": [
+          "PIL",
+          "__future__",
+          "apis",
+          "argparse",
+          "capture_views",
+          "copy",
+          "futures",
+          "hashlib",
+          "html",
+          "hub",
+          "inspect_image_region",
+          "json",
+          "model_scene",
+          "multiprocessing",
+          "numpy"
+        ],
+        "has_test": true,
+        "run": "python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_free_space/object_pipeline.py --target \u2026 --cases \u2026 --collect-results \u2026 --output \u2026"
+      },
+      {
+        "score": 26.51,
+        "kind": "skill",
+        "name": "reconstruct-3d-scene",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/SKILL.md",
+        "member": "labowner",
+        "summary": "Build, inspect, or repair a semantic 3D scene and MuJoCo model from RGB-D captures using a SAM-first workflow. Use when Codex is asked to create a 3D space, reconstruct a bench or room, segment major objects before modelling, convert Record3D/depth data into completed objects, generate ESDF or MuJoC",
+        "args": [],
+        "functions": [],
+        "calls": [
+          "build_semantic_scene",
+          "calibrate_head_robot_from_cad",
+          "capture_record3d_multiview",
+          "daily_scene_ui",
+          "optimize_lid_grasp_trajectory",
+          "reconstruct_object",
+          "run_firstbench_offline_replay",
+          "run_semantic_scene_pipeline",
+          "update_current_semantic_objects"
+        ],
+        "has_test": false,
+        "run": "read /home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/SKILL.md; scripts: python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/scripts/install.py, python3 /home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/reconstruct-3d-scene/scripts/reconstruct_object.py"
+      },
+      {
+        "score": 21.85,
+        "kind": "skill",
+        "name": "carry-reviewed-payload",
+        "path": "/home/user/src/google/wetrobo-hub/shared/skills/carry-reviewed-payload/SKILL.md",
+        "member": null,
+        "summary": "Carry a visually verified grasp through bounded Cartesian and pointing changes, checking the whole object envelope and reviewing each resulting image. Use after a real lift, before separately verified supported placement.",
+        "args": [],
+        "functions": [],
+        "calls": [
+          "axis_waypoint",
+          "payload_move"
+        ],
+        "has_test": false,
+        "run": "read /home/user/src/google/wetrobo-hub/shared/skills/carry-reviewed-payload/SKILL.md; scripts: python3 /home/user/src/google/wetrobo-hub/shared/skills/carry-reviewed-payload/scripts/axis_waypoint.py, python3 /home/user/src/google/wetrobo-hub/shared/skills/carry-reviewed-payload/scripts/jaw_turn_waypoint.py, python3 /home/user/src/google/wetrobo-hub/shared/skills/carry-reviewed-payload/scripts/payload_move.py",
+        "identical_copies": 1
+      },
+      {
+        "score": 20.79,
+        "kind": "hub tool",
+        "name": "object_from_tag",
+        "path": "MCP tool (hub/mcp_server.py)",
+        "member": null,
+        "summary": "A tagged object's pose now from its AprilTag (robot frame), and the jaw point and tool axis that held it last time if a grasp was registered on the tag. Exact and cheap: prefer it to depth or a model when the object carries a tag.",
+        "args": [
+          "name",
+          "camera"
+        ],
+        "functions": [],
+        "calls": [],
+        "has_test": false,
+        "run": "MCP wetrobo.object_from_tag(name, camera)"
+      }
+    ],
+    "indexed": 2778,
+    "note": "use or extend one of these before writing a new API; 'calls' = what each already uses"
+  },
+  "validation": "display and pipeline evidence; no physical ground-truth accuracy"
+}

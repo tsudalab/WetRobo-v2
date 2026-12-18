@@ -1,0 +1,40 @@
+{
+  "kind": "er_2d_route_height_plane_candidate",
+  "hardware_actions": false,
+  "dispatch_eligible": false,
+  "motion_candidate": false,
+  "status": "model_returned_no_route",
+  "observation_sha256": "13b1c3c17a2173d95cc93fdef01504d43e1bee62a893e04e00e8a8a10d6a4474",
+  "manifest_sha256": "30f00fca72e2673cc40e52cf59fb35d8767b4a31ffdb39195a94d585ae761531",
+  "frame_sha256": "f23aea8e8fdf82bc4faa843b654aee72347b0c8371603a29726f8c48390a067a",
+  "source_raw_image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+  "model_image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+  "image_transform": null,
+  "height_assumptions": {
+    "grasp_m": 0.015,
+    "hover_above_grasp_m": 0.05,
+    "current_measured_jaw_height_above_table_m": 0.21146991689509728,
+    "method": "approach heights linearly interpolate current jaw height to grasp+hover; grasp=height hypothesis; lift=grasp+hover"
+  },
+  "supplied_start_projection_residual_px": 0.00020794114898437538,
+  "saved_jaw_projection_residual_px": 0.00017651661679336464,
+  "start_tolerance_px": 5.0,
+  "additional_vertical_retreat_required": false,
+  "additional_vertical_retreat_m": 0.0,
+  "waypoints": [],
+  "blocking_reasons": [],
+  "limitations": [
+    "The model predicts only 2D pixels; metric heights are explicit adapter assumptions.",
+    "Tiny reprojection error checks algebra, not calibration accuracy or a correct grasp.",
+    "Only the first 3D point may use the measured jaw when its model pixel residual is within tolerance.",
+    "No IK, collision, freshness, torque or actual grasp checks have been performed here.",
+    "Original model points are not corrected, added, clamped or reordered."
+  ],
+  "result_sha256": "6bcab85ccb1ba785b8cf767798bc0a290c3c3d1668f1ef4e68923bed7a11da46",
+  "generated_sha256": "4588edae2874547c18b1532945e3f036d367ab2b1372be212e3dd041ce8b03b5",
+  "model_route": {
+    "status": "insufficient_visibility",
+    "reason": "The image does not provide enough information to draft a feasible 2D route for picking up the flask. The positions of the flask cap/neck (T) and the fingertip midpoint (S) are given as assumptions, but there is no visual information about the spatial relationship between these points or the surrounding environment. Without this information, it is impossible to determine a safe and efficient path for the robot to approach, grasp, and lift the flask.",
+    "waypoints": []
+  }
+}

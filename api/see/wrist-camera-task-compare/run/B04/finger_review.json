@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/B04/down/module20.png",
+    "image_sha256": "639f46e6271dec5e5af679fb189ab73db81ca2cc1ca6503fcb044a9a3c0541c6",
+    "frame_s": 1797358253.3514905,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Left straight wall below shoulder, low grip. Open gap inferred from outline and aperture if cropped."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Right wall parallel to left through finger line. No contact with taper evident."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/B04/down/module20.png",
+    "frame_s": 1797358253.3514905,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

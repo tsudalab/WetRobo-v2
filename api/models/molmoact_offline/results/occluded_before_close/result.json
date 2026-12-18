@@ -1,0 +1,101 @@
+{
+  "case_id": "occluded_before_close",
+  "model": "allenai/MolmoAct-7B-D-0812",
+  "requested_revision": "936bcc40a2d9bda45cab41d11a06fbe2782ae360",
+  "resolved_revision": "936bcc40a2d9bda45cab41d11a06fbe2782ae360",
+  "instruction": "pick up the transparent cell culture flask",
+  "manifest_instruction": "Continue the flask pickup. Decide the next action from the current views and explain what evidence is needed before closing or lifting.",
+  "instruction_condition": "common_override",
+  "reasoning_prompt": "The task is pick up the transparent cell culture flask. What is the action that the robot should take. To figure out the action that the robot should take to pick up the transparent cell culture flask, let's think through it step by step. First, what is the depth map for the first image? Second, what is the trajectory of the end effector in the first image? Based on the depth map of the first image and the trajectory of the end effector in the first image, along with other images from different camera views as additional information, what is the action that the robot should take?",
+  "input_images": [
+    {
+      "path": "/home/user/wetrobo/labowner/molmoact-offline-20261010/experiments/flask_grasp/verified-close-1791618326333815609-before-side.jpg",
+      "sha256": "a84d3c4d8b985114553ff2fd498e0daadb276d248d3d7f887ecc803e3fba9597",
+      "original_size": [
+        720,
+        960
+      ],
+      "inference_size": [
+        283,
+        378
+      ]
+    },
+    {
+      "path": "/home/user/wetrobo/labowner/molmoact-offline-20261010/experiments/flask_grasp/verified-close-1791618326333815609-before-overhead.jpg",
+      "sha256": "214668e23155dece2ff85e5de69352de41846790fc6fe10cb82fadc004525311",
+      "original_size": [
+        480,
+        640
+      ],
+      "inference_size": [
+        283,
+        378
+      ]
+    }
+  ],
+  "trace_coordinate_system": "first image, x/y integers in [0,256), scaled by image size / 256",
+  "parsed_traces": [
+    [
+      [
+        249,
+        140
+      ],
+      [
+        10,
+        101
+      ],
+      [
+        133,
+        76
+      ],
+      [
+        140,
+        77
+      ],
+      [
+        136,
+        55
+      ]
+    ]
+  ],
+  "valid_traces": [
+    [
+      [
+        249,
+        140
+      ],
+      [
+        10,
+        101
+      ],
+      [
+        133,
+        76
+      ],
+      [
+        140,
+        77
+      ],
+      [
+        136,
+        55
+      ]
+    ]
+  ],
+  "trace_status": "unvalidated_model_proposal",
+  "generation_seconds": 5.014827043982223,
+  "model_load_seconds": 481.08114128396846,
+  "generated_token_count": 216,
+  "generation_limit_reached": false,
+  "stop_after_trace": false,
+  "peak_cuda_allocated_bytes": 17627900416,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.52.4",
+  "robot_actions_executed": false,
+  "limitations": [
+    "No metric depth validation",
+    "No Piper action adaptation",
+    "No contact or collision verification"
+  ]
+}

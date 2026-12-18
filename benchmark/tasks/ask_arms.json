@@ -1,0 +1,11 @@
+{
+ "what": "no arm moves: answer a question about the bench from the hub's tools (does the loop of tool calls work at all?)",
+ "prompt": "Which arms are free right now, and how far is arm1 from its zero pose? Use the tools, then finish with the answer.",
+ "tools": [
+  "list_arms",
+  "arm_status",
+  "robot_facts"
+ ],
+ "max_steps": 10,
+ "needs": "nothing"
+}

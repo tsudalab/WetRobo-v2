@@ -1,0 +1,217 @@
+{
+  "kind": "joint6_readonly_capability_audit",
+  "created_unix_s": 1791774775.6564703,
+  "hardware_calls": false,
+  "arm": "arm1",
+  "registered_driven_joints": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "registered_note": "joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads",
+  "conclusions": {
+    "public_independent_roll_currently_exposed": false,
+    "explicit_q6_freeze_in_public_move_to": true,
+    "five_joint_truncation_found_in_executor_or_backend_source": false,
+    "local_backend_source_can_encode_sixth_joint": true,
+    "model_joint6_welded": false,
+    "physical_joint6_drivability": "UNVERIFIED by this audit; registry reports earlier no-response, not independent physical diagnosis",
+    "loaded_binary_matches_local_source": "UNVERIFIED; paths/hashes recorded, no reproducible build match performed",
+    "can_add_cartesian_orientation_api": "Software feasible, but capability gating and measured orientation feedback required; API alone does not establish functioning sixth motor"
+  },
+  "evidence": [
+    {
+      "path": "/home/user/src/google/wetrobo-hub/arms/arm1.json",
+      "sha256": "5986c036b649644fd8c9299cd2bef719c1c5b7ea377d2d6cba74a1818b460cdd",
+      "start_line": 59,
+      "end_line": 68,
+      "claim": "Registry asserts q6 welded/nontracking and drives indices0..4; this is a policy/record, not a new physical test.",
+      "text": "59:   \"zero_note\": \"the arm's own zero (every driven joint at 0: folded flat over its base, the maker's reference pose). go_zero visits it to reset accumulated joint error, then goes to home. Joint 6 is not driven and stays where it reads.\",\n60:   \"driven_joints\": [\n61:     0,\n62:     1,\n63:     2,\n64:     3,\n65:     4\n66:   ],\n67:   \"driven_joints_note\": \"joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads\",\n68:   \"gripper\": {"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/motion.py",
+      "sha256": "75d0ce7225bd0eff829ef07c9029bd20d6dcf24e38901505d585a775aa0a4775",
+      "start_line": 270,
+      "end_line": 276,
+      "claim": "Public move_to exposes tool_axis, not independent tool roll.",
+      "text": "270:         \"\"\"Move the end-effector to xyz (robot frame); see _move_to.\n271: \n272:         `tool_axis`: the robot-frame direction the gripper should point (its tool\n273:         axis), e.g. straight down for a top grasp; None keeps the orientation as is.\n274:         Rotation about the tool axis is joint 6's, which is not driven here, so only\n275:         the pointing direction is commanded.\n276:         \"\"\""
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/motion.py",
+      "sha256": "75d0ce7225bd0eff829ef07c9029bd20d6dcf24e38901505d585a775aa0a4775",
+      "start_line": 325,
+      "end_line": 345,
+      "claim": "Current public IK explicitly restores q6 to measured start after solving.",
+      "text": "325:                     f\"({DEADBAND_M * 1000:.0f} mm); it will not move. Ask for a larger \"\n326:                     f\"move, or approach the point from further away.\")\n327:             import mink\n328:             pose = getattr(self.rpc, f\"get_{self.side}_ee_pose\")()\n329:             # Aim past the goal by the shortfall this direction is known to have,\n330:             # so the first pass lands close instead of systematically short.\n331:             compensated = start_ee + np.array([\n332:                 delta[i] / max(self._gain(i, delta[i] >= 0), 0.6) for i in range(3)])\n333:             compensated = np.clip(compensated, self.wmin, self.wmax)\n334:             rotation = pose.rotation() if wanted_axis is None else \\\n335:                 mink.SO3.from_matrix(self._rotation_pointing(wanted_axis))\n336:             target = mink.SE3.from_rotation_and_translation(rotation, compensated)\n337:             self.ik.update_configuration(start_q)\n338:             solution, _ = self.ik.solve_ik(target, max_iter=10 if wanted_axis is None else 200)\n339:             solution = np.asarray(solution, float)\n340:             solution[5] = start_q[5]                      # joint 6 is not driven\n341:             joint_change = float(np.max(np.abs(solution - start_q)))\n342:             allowed = BRANCH_JUMP_RAD_PER_METRE * max(distance, 1e-3) + np.radians(turn) * 1.5\n343:             if joint_change > allowed:\n344:                 raise MotionRefused(\n345:                     f\"the solver answered this {distance * 1000:.0f} mm move with a \""
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/motion.py",
+      "sha256": "75d0ce7225bd0eff829ef07c9029bd20d6dcf24e38901505d585a775aa0a4775",
+      "start_line": 208,
+      "end_line": 225,
+      "claim": "Hub dispatches its six-vector target through existing guarded RightJointMotion.",
+      "text": "208:     def _stream(self, target_q: np.ndarray, duration_s: float) -> dict:\n209:         \"\"\"One segment, through the kit's guarded executor.\"\"\"\n210:         from rollout.right_joint_motion import RightJointMotion\n211:         load_guard = getattr(self, '_contact_load_guard', None)\n212:         if load_guard is not None:\n213:             from hub.contact_load import monitored_executor\n214:             RightJointMotion = monitored_executor(RightJointMotion, load_guard)\n215:         settled = self._wait_still()\n216:         if not settled:\n217:             raise MotionRefused('Arm did not remain still for the baseline; no segment dispatched')\n218:         for attempt in range(3):\n219:             log = ROOT / \"state\" / \"motion\" / f\"{self.name}-{time.time():.3f}\"\n220:             start = self.q()\n221:             try:\n222:                 with self._in_checkout():\n223:                     RightJointMotion(self.rpc, self._fk_pose, log).execute(\n224:                         start, target_q, duration_s=duration_s, rate_hz=30.0,\n225:                         motion_kp=MOTION_KP)"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/rollout/right_joint_motion.py",
+      "sha256": "2fd48262619147c67b7dac07beb37f04bb59284de4ebe36e9b39881bcdb2c835",
+      "start_line": 21,
+      "end_line": 40,
+      "claim": "Gain/torque arrays and vector validation include six joints.",
+      "text": "21: HOLD_KP = np.full(6, 2.5)\n22: HOLD_KD = np.full(6, 0.2)\n23: MOVE_KP = np.array([7., 7., 7., 5., 5., 5.])\n24: MOVE_KD = np.array([.4, .4, .4, .3, .3, .3])\n25: # Operator-established hardware limits; pose-dependent gravity is not a fault.\n26: START_ERROR_RAD = .001\n27: # Operator-authorized 2026-09-22: 1.484 mrad was observed during gain settling.\n28: # Keep stale-start checks strict; allow 5 mrad per joint only during bring-up.\n29: GAIN_RAMP_MOVEMENT_RAD = .005\n30: NO_RESPONSE_CARTESIAN_M = .010\n31: NO_RESPONSE_JOINT_RAD = .020\n32: TRACKING_ERROR_RAD = .30\n33: MAX_JOINT_SEGMENT_RAD = .15\n34: ABS_TORQUE_NM = np.array([4., 4., 4., 3., 3., 5.])\n35: \n36: \n37: def vector(value):\n38:     value = np.asarray(value, dtype=float)\n39:     if value.shape != (6,) or not np.all(np.isfinite(value)):\n40:         raise RuntimeError('Missing or invalid six-joint feedback')"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/rollout/right_joint_motion.py",
+      "sha256": "2fd48262619147c67b7dac07beb37f04bb59284de4ebe36e9b39881bcdb2c835",
+      "start_line": 119,
+      "end_line": 135,
+      "claim": "Tracking error is max joint error; torque strikes retain existing limits.",
+      "text": "119: \n120:     def observe(self, command, phase):\n121:         q = vector(self.rpc.get_right_joint_positions())\n122:         tau = vector(self.rpc.get_right_joint_torque())\n123:         error = float(np.max(np.abs(q-command)))\n124:         exceeded = bool(np.any(np.abs(tau) > self.torque_limit))\n125:         self.strikes = self.strikes+1 if exceeded else 0\n126:         self.record(phase=phase, q=q.tolist(), command=command.tolist(),\n127:                     torque_Nm=tau.tolist(), torque_limit_Nm=self.torque_limit.tolist(),\n128:                     tracking_error_rad=error, torque_strikes=self.strikes)\n129:         if error > TRACKING_ERROR_RAD:\n130:             raise RuntimeError('Joint tracking stop')\n131:         if self.strikes >= 3:\n132:             raise RuntimeError('Torque stop: three consecutive exceedances')\n133:         return q\n134: \n135:     def monitored_wait(self, seconds, command, phase):"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/rollout/right_joint_motion.py",
+      "sha256": "2fd48262619147c67b7dac07beb37f04bb59284de4ebe36e9b39881bcdb2c835",
+      "start_line": 208,
+      "end_line": 229,
+      "claim": "Streaming sends complete command; no-response test is whole-arm maximum motion, not per joint.",
+      "text": "208:             deadline = time.monotonic()\n209:             stationary_since = None\n210:             for command in commands[1:]:\n211:                 measured = self.observe(command, 'pre_step')\n212:                 if clearance_guard is not None: clearance_guard.observe(measured)\n213:                 guard.check(command)\n214:                 if path_validator is not None:\n215:                     path_validator(measured)\n216:                     path_validator(command)\n217:                 if self.rpc.set_right_joint_target(command, gripper_target=None, preview_time=.1) is False:\n218:                     raise RuntimeError('Joint command rejected')\n219:                 measured = self.observe(command, 'step')\n220:                 if clearance_guard is not None:\n221:                     self.record(phase='measured_clearance', distance_mm=1000*clearance_guard.observe(measured))\n222:                 # Detect a limp/nonresponding arm well before the broad lag cap.\n223:                 if expects_motion(command-start, float(np.linalg.norm(self.fk(command).translation()-self.fk(start).translation()))) and np.max(np.abs(measured-start)) < .0001:\n224:                     stationary_since = stationary_since or time.monotonic()\n225:                     if time.monotonic()-stationary_since > 1.:\n226:                         raise RuntimeError('No tracking response: >=10 mm Cartesian or >=20 mrad joint commanded, <0.1 mrad measured for 1 s')\n227:                 else:\n228:                     stationary_since = None\n229:                 deadline += 1/rate_hz"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/rollout/right_joint_motion.py",
+      "sha256": "2fd48262619147c67b7dac07beb37f04bb59284de4ebe36e9b39881bcdb2c835",
+      "start_line": 247,
+      "end_line": 257,
+      "claim": "Final explicit accuracy check is Cartesian position, not wrist roll.",
+      "text": "247:                 if reason:\n248:                     self.record(phase='settle_end', reason=reason, elapsed_s=elapsed)\n249:                     break\n250:                 time.sleep(1/rate_hz)\n251:             final = vector(self.rpc.get_right_joint_positions())\n252:             if clearance_guard is not None:\n253:                 self.record(phase='clearance_complete', **clearance_guard.finish(final))\n254:             error = float(np.linalg.norm(self.fk(final).translation()-self.fk(target).translation()))\n255:             if position_tolerance_m is not None and error > position_tolerance_m:\n256:                 raise RuntimeError(f'Final position tracking stop: {error:.6f} m')\n257:             self.record(phase='complete', position_error_m=error)"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/cone_e.py",
+      "sha256": "9a0fa8d3ad24aa8244879c5f9d71dbdfd62bd3440d66a5000dc5d0b253c20317",
+      "start_line": 1,
+      "end_line": 10,
+      "claim": "Active ConeE source imports robot.arm.arm, not alternate arm_piper_control backend.",
+      "text": "1: import argparse\n2: import functools\n3: import time\n4: import numpy as np\n5: import mink\n6: import atexit\n7: from pathlib import Path\n8: \n9: from robot.arm.arm import ArmNode\n10: from robot.rpc import RPCServer"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/cone_e.py",
+      "sha256": "9a0fa8d3ad24aa8244879c5f9d71dbdfd62bd3440d66a5000dc5d0b253c20317",
+      "start_line": 194,
+      "end_line": 205,
+      "claim": "RPC setter forwards complete joint_target to ArmNode.",
+      "text": "194:         return 0.0\n195: \n196:     # ----------------------------------------------------------------------\n197:     # Right arm\n198:     # ----------------------------------------------------------------------\n199:     @require_initialization\n200:     def set_right_joint_target(\n201:         self, joint_target: np.ndarray, gripper_target: float | None = None, preview_time: float = 0.1\n202:     ):\n203:         self.right_arm.set_joint_target(joint_target, gripper_target, preview_time)\n204: \n205:     @require_initialization"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/arm/arm.py",
+      "sha256": "c3ee8ff3d6e1ba710e615b053aa79bc9e5257f5f3de6f990f7a4823e610087f3",
+      "start_line": 162,
+      "end_line": 179,
+      "claim": "ArmNode configures six gains/velocities and constructs PiperJointController.",
+      "text": "162:         self.controller_config.controller_dt = 0.003\n163:         self.controller_config.default_kp = np.ones(6) * 2.5\n164:         self.controller_config.default_kd = np.ones(6) * 0.2\n165:         self.controller_config.gravity_compensation = True\n166:         self.controller_config.interpolation_method = \"linear\"\n167: \n168:         self.piper = PiperJointController(\n169:             self.robot_config, self.controller_config, self.can_port\n170:         )\n171: \n172:         if use_gripper:\n173:             if native_gripper:\n174:                 from robot.arm.native_gripper import PiperNativeGripper\n175:                 self.gripper = PiperNativeGripper(self.piper, can_port)\n176:             elif is_left_arm:\n177:                 self.gripper = DynamixelGripper(dxl_id=DXL_ID_LEFT, inverted=False)\n178:             else:\n179:                 self.gripper = DynamixelGripper(dxl_id=DXL_ID_RIGHT, inverted=False)"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/arm/arm.py",
+      "sha256": "c3ee8ff3d6e1ba710e615b053aa79bc9e5257f5f3de6f990f7a4823e610087f3",
+      "start_line": 229,
+      "end_line": 235,
+      "claim": "ArmNode forwards entire joint_target into JointState.pos and set_joint_cmd without q6 truncation.",
+      "text": "229:         if gripper_target is not None and self.gripper is not None:\n230:             self.gripper.set_open_ratio(gripper_target)\n231: \n232:     def set_ee_target(self, ee_target, gripper_target=None, preview_time=0.01):\n233:         qd, _ = self.ik_solver.solve_ik(ee_target)\n234:         cmd = JointState(self.robot_config.joint_dof)\n235:         cmd.pos = qd"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/arm/ik_solver.py",
+      "sha256": "a6fd1ab7e55c3be03375f81b76004f6849655df3c150b2dbedcd2fa0ff0d83ff",
+      "start_line": 18,
+      "end_line": 36,
+      "claim": "IK includes all six named joints and actuators.",
+      "text": "18:         if joint_names is None:\n19:             joint_names = [\n20:                 \"left_arm_joint1\",\n21:                 \"left_arm_joint2\",\n22:                 \"left_arm_joint3\",\n23:                 \"left_arm_joint4\",\n24:                 \"left_arm_joint5\",\n25:                 \"left_arm_joint6\",\n26:                 # \"Slider_1\",\n27:                 # \"Slider_2\",\n28:             ]\n29:         if ee_frame is None:\n30:             ee_frame = \"left_arm_ee\"\n31: \n32:         # velocity_limits = {k: np.pi / 2 if \"joint\" in k else 0.05 for k in joint_names}\n33:         self.dof_ids = np.array([self.model.joint(name).id for name in joint_names])\n34:         self.actuator_ids = np.array([self.model.actuator(name + \"_pos\").id for name in joint_names if \"joint\" in name])\n35:         # if use_lift:\n36:         #     self.lift_actuator_id = self.model.actuator(\"Lift\").id"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/cone-e-description/robot-welded-base-and-lift.mjcf",
+      "sha256": "734406397eade498b519db98c3b3877c8de6d97ef819c7edd1fdb7578fc7d4c9",
+      "start_line": 250,
+      "end_line": 260,
+      "claim": "Model joint6 is a z-axis hinge with range -3..3; model filename does not imply welded wrist.",
+      "text": "250:                           <body name=\"left_arm_link6\" pos=\"8.8259e-05 -0.091 0\"\n251:                             quat=\"0.707105 0.707108 0 0\" gravcomp=\"1\">\n252:                             <inertial pos=\"-8.82591e-05 9.05984e-06 -0.002\"\n253:                               quat=\"0.5 0.5 -0.5 0.5\" mass=\"0.0069909\"\n254:                               diaginertia=\"1.06739e-06 5.73016e-07 5.73016e-07\" />\n255:                             <joint name=\"left_arm_joint6\" axis=\"0 0 1\" range=\"-3 3\" />\n256:                             <geom class=\"visual\" mesh=\"link6\"\n257:                               material=\"light_medium_gray_mat\" />\n258:                             <geom class=\"collision\" mesh=\"link6\" />\n259:                             <site name=\"left_arm_ee\" pos=\"0.0 0.0 0.0\" euler=\"0 -1.57 0\" />\n260:                             <!-- 7.8mm -->"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/cone-e-description/robot-welded-base-and-lift.mjcf",
+      "sha256": "734406397eade498b519db98c3b3877c8de6d97ef819c7edd1fdb7578fc7d4c9",
+      "start_line": 401,
+      "end_line": 408,
+      "claim": "Model has joint6 position actuator.",
+      "text": "401:      <!-- Left arm -->\n402:     <position name=\"left_arm_joint1_pos\" joint=\"left_arm_joint1\" class=\"piper\" kp=\"10\" kv=\"1\" />\n403:     <position name=\"left_arm_joint2_pos\" joint=\"left_arm_joint2\" class=\"piper\" kp=\"10\" kv=\"1\" />\n404:     <position name=\"left_arm_joint3_pos\" joint=\"left_arm_joint3\" class=\"piper\" kp=\"10\" kv=\"1\" />\n405:     <position name=\"left_arm_joint4_pos\" joint=\"left_arm_joint4\" class=\"piper\" kp=\"5\" kv=\"1\" />\n406:     <position name=\"left_arm_joint5_pos\" joint=\"left_arm_joint5\" class=\"piper\" kp=\"5\" kv=\"1\" />\n407:     <position name=\"left_arm_joint6_pos\" joint=\"left_arm_joint6\" class=\"piper\" kp=\"5\" kv=\"1\" />\n408:      <!-- Right arm -->"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/robot/arm/urdf/piper_description_left.xml",
+      "sha256": "cb00e510554991830de8fc596b5cad5395d7f063b3e2b961c63441b5add17934",
+      "start_line": 386,
+      "end_line": 402,
+      "claim": "Driver URDF joint6 is revolute, limits +/-2.0944 rad, differing from MJCF range.",
+      "text": "386:   <joint\n387:     name=\"joint6\"\n388:     type=\"revolute\">\n389:     <origin\n390:       xyz=\"8.8259E-05 -0.091 0\"\n391:       rpy=\"1.5708 0 0\" />\n392:     <parent\n393:       link=\"link5\" />\n394:     <child\n395:       link=\"link6\" />\n396:     <axis\n397:       xyz=\"0 0 1\" />\n398:     <limit\n399:       lower=\"-2.0944\"\n400:       upper=\"2.0944\"\n401:       effort=\"100\"\n402:       velocity=\"3\" />"
+    },
+    {
+      "path": "/home/user/src/google/piperlib/include/app/config.h",
+      "sha256": "81f0d75b1bc55203a5f2aa15d2d02091adc968a94283ebb63c23edb2435832c1",
+      "start_line": 78,
+      "end_line": 91,
+      "claim": "Piper controller configuration has six DoFs and motor IDs0..5.",
+      "text": "78:         configurations[\"piper\"] = std::make_shared<RobotConfig>(\n79:             \"piper\", (VecDoF(6) << -2.6, 0.05, -2.95, -1.74, -1.21, -2.95).finished(), // joint_pos_min\n80:             (VecDoF(6) << 2.6, 3.13, -0.05, 1.74, 1.21, 2.95).finished(),              // joint_pos_max\n81:             (VecDoF(6) << 1.57, 1.57, 1.57, 1.57, 1.57, 1.57).finished(),              // joint_vel_max\n82:             (VecDoF(6) << 30.0, 30.0, 30.0, 10.0, 10.0, 10.0).finished(),              // joint_torque_max\n83:             (Pose6d() << 0.6, 0.6, 0.6, 1.8, 1.8, 1.8).finished(),                     // ee_vel_max\n84:             22.0,                                                                      // gripper_width\n85:             6,                                                                         // joint_dof\n86:             std::vector<int>{0, 1, 2, 3, 4, 5},                                        // motor_id\n87:             true,                                                                      // gripper_on\n88:             (Eigen::Vector3d() << 0, 0, -9.807).finished(),                            // gravity_vector\n89:             \"models/piper_description.xml\"                                             // urdf_path\n90:         );\n91:     }"
+    },
+    {
+      "path": "/home/user/src/google/piperlib/src/app/controller_base.cpp",
+      "sha256": "6836a308a5a46fbaead2aece6bbc879ea0c45d7c469bc0348d5d81919f39797a",
+      "start_line": 395,
+      "end_line": 420,
+      "claim": "Sender loop visits all configured joints and calls send_motor_cmd for each.",
+      "text": "395: void PiperControllerBase::send_recv_()\n396: {\n397: \n398:     update_output_cmd_();\n399: \n400:     int update_cmd_time_us = get_time_us();\n401:     int communicate_sleep_us = 200;\n402: \n403:     for (int i = 0; i < robot_config_.joint_dof; i++)\n404:     {\n405:         int start_send_motor_time_us = get_time_us();\n406:         {\n407:             std::lock_guard<std::mutex> guard(cmd_mutex_);\n408:             // logger_->info(\"Sending motor cmd to joint {}: pos: {:.3f}, vel: {:.3f}, torque: {:.3f}\", i,\n409:             //               output_joint_cmd_.pos[i], output_joint_cmd_.vel[i], output_joint_cmd_.torque[i]);\n410:             // float motor_u = gain_.kp[i] * (output_joint_cmd_.pos[i] - joint_state_.pos[i]) +\n411:             //                 gain_.kd[i] * (output_joint_cmd_.vel[i] - joint_state_.vel[i]) +\n412:             //                 output_joint_cmd_.torque[i];\n413:             // logger_->info(\"Motor u: {:.3f}\", motor_u);\n414:             can_handle_.send_motor_cmd(i, output_joint_cmd_.pos[i], output_joint_cmd_.vel[i], gain_.kp[i], gain_.kd[i],\n415:                                        output_joint_cmd_.torque[i]);\n416:         }\n417:         int finish_send_motor_time_us = get_time_us();\n418:         sleep_us(communicate_sleep_us - (finish_send_motor_time_us - start_send_motor_time_us));\n419:     }\n420: "
+    },
+    {
+      "path": "/home/user/src/google/piperlib/src/hardware/piper_can.cpp",
+      "sha256": "7d8680099230711061c900469b9fe964b31c004292ab0c7fc0655f22b827b478",
+      "start_line": 249,
+      "end_line": 270,
+      "claim": "CAN encoder accepts motor ID5; ID0x15A+5=0x15F is wrist channel.",
+      "text": "249: const void PiperCan::send_motor_cmd(uint8_t motor_id, float pos, float spd, float kp, float kd, float t)\n250: {\n251:     /*\n252:     This code first converts the float values to integers of varying bit widths,\n253:     and packs them into a CAN frame.\n254:     | . | . | . | . | . | . | . | . | -> 8 byte CAN frame\n255:     | pos (16-bit) | spd (12-bit) | kp (12-bit) | kd (12-bit) | t (8-bit) | crc (4-bit) | -> 8 byte\n256:     CAN frame crc is calculated by XORing the first 7 bytes of the CAN frame. A simple checksum.\n257:     */\n258:     if (motor_id < 0 || motor_id > 5)\n259:     {\n260:         std::cerr << \"Warning: Motor id \" << motor_id << \" out of bounds [0, 5]\" << std::endl;\n261:         return;\n262:     }\n263: \n264:     // pos = pos * JOINT_COEFF[motor_id];\n265:     // spd = spd * JOINT_COEFF[motor_id];\n266:     // t = t * JOINT_COEFF[motor_id];\n267: \n268:     can_frame_t frame;\n269:     frame.can_id = 0x15A + motor_id;\n270: "
+    },
+    {
+      "path": "/home/user/src/google/piperlib/src/hardware/piper_can.cpp",
+      "sha256": "7d8680099230711061c900469b9fe964b31c004292ab0c7fc0655f22b827b478",
+      "start_line": 98,
+      "end_line": 119,
+      "claim": "Feedback handles the final position pair, including sixth joint.",
+      "text": "98: {\n99:     std::lock_guard<std::mutex> guard(motor_msg_mutex_);\n100:     if (frame->can_id >= 0x251 && frame->can_id <= 0x256)\n101:     {\n102:         int motor_id = frame->can_id - 0x251;\n103:         motor_msg[motor_id].speed = static_cast<float>(DEG_TO_RAD * can_data_to_int16_t(frame->data) / 1000.0f);\n104:         motor_msg[motor_id].current = static_cast<float>(can_data_to_int16_t(frame->data + 2) / 1000.0f);\n105:         // motor_msg pos is always 0 from this CAN message. Therefore, we need to get pos from\n106:         // another CAN message.\n107:     }\n108:     else if (frame->can_id >= 0x2A5 && frame->can_id <= 0x2A7)\n109:     {\n110:         int motor_id = 2 * (frame->can_id - 0x2A5); // can_id -> motor_id: 0x2A5 -> 0-1, 0x2A6 -> 2-3, 0x2A7 -> 4-5\n111:         motor_msg[motor_id].pos = DEG_TO_RAD * can_data_to_int32_t(frame->data) / 1000.0f;\n112:         motor_msg[motor_id + 1].pos = DEG_TO_RAD * can_data_to_int32_t(frame->data + 4) / 1000.0f;\n113:     }\n114:     else if (frame->can_id >= 0x261 && frame->can_id <= 0x266)\n115:     {\n116:         int motor_id = frame->can_id - 0x261;\n117:         motor_msg[motor_id].foc_status = can_data_to_uint8_t(frame->data + 5);\n118:     }\n119:     else if (frame->can_id =="
+    }
+  ],
+  "loaded_process_evidence": {
+    "state_file": "/home/user/src/google/wetrobo-hub/state/coned_arm1.json",
+    "state_timestamp_unix_s": 1790934123.3977787,
+    "pid_from_state": 237741,
+    "proc_maps_exists": true,
+    "loaded_piperlib_binaries": [
+      {
+        "path": "/home/user/miniforge3/envs/robot-test/lib/python3.10/site-packages/piperlib/libPiperCAN.so",
+        "sha256": "8c58e8e69f76f1eace92a55bfca87baea4a132abca2c1387c800ff7e316bfba9"
+      },
+      {
+        "path": "/home/user/miniforge3/envs/robot-test/lib/python3.10/site-packages/piperlib/piperlib.cpython-310-x86_64-linux-gnu.so",
+        "sha256": "89c9904e757f8450d4c54ba20b471aeae326209bfa1f3cbfd0a64becc375d393"
+      }
+    ],
+    "note": "Old coned state is PID provenance, not a current motion/health measurement."
+  },
+  "guarded_api_requirements": [
+    "Express desired closing direction or full mounted-tool rotation in Cartesian terms; never expose task joint replay.",
+    "Keep unknown q6 capability unavailable for automatic six-DoF dispatch until an explicit guarded diagnostic verifies response.",
+    "Existing five-driven-joint mode may solve a coupled orientation task and report its real residual; do not claim arbitrary roll.",
+    "Measure closing-axis or full rotation residual at completion; XYZ accuracy cannot establish pure roll success.",
+    "Check response of the specifically commanded orientation/joint component; other joints moving must not hide a stuck q6.",
+    "Preserve lease, joint/torque/tracking limits, workspace, measured-opening rotating tool sweep and finally-hold cleanup.",
+    "Resolve the q6 limit mismatch between active MJCF, driver URDF and controller configuration before general roll motion.",
+    "Keep prior no-response as evidence to investigate, not proof of mechanical welding or proof of safe actuation."
+  ],
+  "not_done": [
+    "No physical test, fresh state RPC, CAN diagnostics, registry correction or shared-code patch.",
+    "No historical failure log reconstruction; registry prose source was not independently verified."
+  ]
+}

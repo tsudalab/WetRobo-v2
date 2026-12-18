@@ -1,0 +1,14 @@
+# DROID isolated environment; audited 2026-10-10.
+# Install CUDA torch==2.6.0 and torchvision==0.21.0 separately (cu124).
+# The official server uses Transformers 4.57.x. Torch 2.6 compatibility is
+# a local experimental configuration; record actual inference outcome.
+transformers==4.57.1
+accelerate>=1.6,<2
+huggingface-hub>=0.36,<1
+safetensors>=0.4,<1
+einops>=0.8,<0.9
+Pillow>=10,<12
+numpy>=1.26,<3
+sentencepiece>=0.2,<0.3
+protobuf>=4.25,<7
+requests>=2.32,<3

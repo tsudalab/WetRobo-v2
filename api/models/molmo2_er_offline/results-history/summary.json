@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "empty_close_with_opening",
+    "task_id": "history_reasoning",
+    "condition": "history_assisted",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 7.362422951962799
+  },
+  {
+    "case_id": "dark_with_repeatability",
+    "task_id": "history_reasoning",
+    "condition": "history_assisted",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 5.458452487830073
+  }
+]

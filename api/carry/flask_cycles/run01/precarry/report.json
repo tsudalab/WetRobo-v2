@@ -1,0 +1,80 @@
+{
+  "kind": "stationary_multicamera_RGB_review",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12985,
+      2.10464,
+      -1.60713,
+      0.33996,
+      0.94061,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4352,
+      0.0681,
+      0.7437
+    ],
+    "gripper_ratio": 0.3757,
+    "torque_Nm": [
+      0.002,
+      -1.988,
+      -1.057,
+      0.279,
+      -0.225,
+      0.029
+    ],
+    "torque_headroom_Nm": 2.012,
+    "inside_workspace": true
+  },
+  "frames": [
+    {
+      "camera": "side",
+      "frame_unix_s": 1791868169.545604,
+      "raw": "experiments/flask_cycles/run01/precarry/side-raw.png",
+      "display_rotated_cw_deg": 90,
+      "image": "experiments/flask_cycles/run01/precarry/views-side-1791868169696525287.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/views-side-1791868169696525287.png"
+    },
+    {
+      "camera": "overhead",
+      "frame_unix_s": 1791868169.7862923,
+      "raw": "experiments/flask_cycles/run01/precarry/overhead-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "experiments/flask_cycles/run01/precarry/views-overhead-1791868169855554547.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/views-overhead-1791868169855554547.png"
+    }
+  ],
+  "hardware_motion": false,
+  "note": "Sequential fresh RGB only; no unregistered camera metric conversion.",
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12985,
+      2.10464,
+      -1.60713,
+      0.33996,
+      0.94061,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4352,
+      0.0681,
+      0.7437
+    ],
+    "gripper_ratio": 0.3757,
+    "torque_Nm": [
+      0.005,
+      -1.984,
+      -1.044,
+      0.277,
+      -0.226,
+      0.02
+    ],
+    "torque_headroom_Nm": 2.016,
+    "inside_workspace": true
+  },
+  "max_joint_change_rad": 0.0,
+  "timestamp_span_s": 0.24068832397460938,
+  "stationary": true
+}

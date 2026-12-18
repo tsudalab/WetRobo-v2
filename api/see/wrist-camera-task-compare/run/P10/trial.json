@@ -1,0 +1,114 @@
+{
+  "id": "P10",
+  "task": "circle",
+  "camera": "D",
+  "target": "33.6 mm witness circle centred on the triangular black speck on bare bench between dish and blue rack",
+  "index": 9,
+  "start": 1797354577.320117,
+  "success": 0,
+  "gap": 0.26701239385057185,
+  "method": "colour stereo",
+  "point": [
+    329.3564266970437,
+    -700.7396601902084,
+    0.5943842332614137
+  ],
+  "fraction": 0.0,
+  "pictures_start": 1797354586.5833666,
+  "hover": {
+    "goal": [
+      329.3564266970437,
+      -700.7396601902084,
+      26.594384233261415
+    ],
+    "tip": [
+      323.0351081619038,
+      -701.1520199800109,
+      28.957756651193044
+    ],
+    "axis": [
+      -0.014414417464118577,
+      -0.00025790815645134385,
+      -0.999896073625931
+    ],
+    "flange_mm": [
+      -4.363840643512696,
+      -0.3773358621562549,
+      2.349259216332917
+    ],
+    "tip_error": [
+      -6.321318535139881,
+      -0.4123597898025082,
+      2.363372417931629
+    ],
+    "norm_mm": 6.761260075221849,
+    "xy_mm": 6.334754029869587,
+    "drift": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "contact": null
+  },
+  "recovery": "Process terminated during baseline and holding only. No step. Resumed at measured hover.",
+  "setup_log": "arm4-1797354647.237",
+  "pictures_to_action_s": 21.462446928024292,
+  "before": [
+    323.0351081619038,
+    -701.1520199800109,
+    28.957756651193044
+  ],
+  "goal": [
+    329.3564266970437,
+    -700.7396601902084,
+    -2.4056157667385865
+  ],
+  "onset": null,
+  "contact": false,
+  "min_z": 0.6492222346831111,
+  "deck_delta": 0.05483800142169748,
+  "xy_mm": 2.9149217560292353,
+  "endpoint": [
+    328.8365252213571,
+    -703.6078427679658,
+    0.6492222346831111
+  ],
+  "travel": [
+    5.801417059453286,
+    -2.4558227879549577,
+    -28.308534416509932
+  ],
+  "motion_error": [
+    -0.519901475686595,
+    -2.868182577757466,
+    3.0548380014216976
+  ],
+  "total_s": 165.28329968452454,
+  "evidence": "P10/review.jpg",
+  "pictures": [
+    "P10/a/d4050.png",
+    "P10/a/d4051.png",
+    "P10/after/d4050.png",
+    "P10/b/d4050.png",
+    "P10/b/d4051.png",
+    "P10/pre/d4050.png",
+    "P10/pre_resume/d4050.png"
+  ],
+  "reference": [
+    328.2308339335972,
+    -695.7463779550449,
+    0.0
+  ],
+  "post_pixel": [
+    336.3,
+    208.4
+  ],
+  "landing_mm": 7.884763214000977,
+  "cam_error": [
+    1.125592763446491,
+    -4.9932822351635195,
+    0.5943842332614137
+  ],
+  "arrival": true,
+  "note": "Load plateau at 0.65 mm. Recovered circle by neighbouring marks. Controller setup interrupted before movement."
+}

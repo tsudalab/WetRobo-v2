@@ -1,0 +1,12 @@
+state/
+__pycache__/
+*.pyc
+workspaces/
+vision-env/
+/models/
+tuya-env/
+api/**/*.log
+api/**/__pycache__/
+*.bundle
+api/parts/fixtures/*/*.stl
+!api/parts/fixtures/*/*.hull.stl

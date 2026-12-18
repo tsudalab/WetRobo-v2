@@ -1,0 +1,47 @@
+diff --git a/hub/armproxy.py b/hub/armproxy.py
+index 0c156da0..f55ce23b 100644
+--- a/hub/armproxy.py
++++ b/hub/armproxy.py
+@@ -9,6 +9,9 @@ moved to a loopback-only backend port, and the rule is simple:
+   same SQLite table the scheduler uses;
+ * stopping is open to everyone, always, and is executed by the proxy itself so it
+   cannot be turned into a way to move the arm somewhere else;
++* a stop cancels every authenticated connection before holding; those connections
++  remain readable but cannot resume motion or authenticate again. An explicitly
++  resumed task needs a new connection and the ordinary valid lease;
+ * stopping the *server* is refused — the supervisor owns process lifetime.
+ 
+ Clients authenticate by calling the pseudo-attribute `__auth__` once per
+@@ -101,7 +104,8 @@ def serve(profile: dict, timeout_ms: int) -> int:
+     front = context.socket(zmq.ROUTER)
+     front.bind(f"tcp://0.0.0.0:{profile['rpc_port']}")
+     backend = Backend(context, profile["backend_port"], timeout_ms)
+-    tokens: dict[bytes, str] = {}
++    # None marks a connection cancelled by stop, not an expired/released lease.
++    tokens: dict[bytes, str | None] = {}
+     print(f"proxy for {arm}: public {profile['rpc_port']} -> backend "
+           f"{profile['backend_port']}", flush=True)
+ 
+@@ -115,6 +119,11 @@ def serve(profile: dict, timeout_ms: int) -> int:
+ 
+         attr = message.get("attr", "")
+         if attr == "__auth__":
++            if identity in tokens and tokens[identity] is None:
++                front.send_multipart([identity, b"", refusal(
++                    "this connection was cancelled by stop; end the interrupted "
++                    "task before explicitly resuming through a new connection")])
++                continue
+             token = (message.get("kwargs") or {}).get("token") or \
+                     (message.get("args") or [None])[0]
+             if token and leases.check(arm, str(token)):
+@@ -126,6 +135,10 @@ def serve(profile: dict, timeout_ms: int) -> int:
+             continue
+ 
+         if attr == "__stop__":
++            # Cancel writers even if holding or logging fails. Otherwise the next
++            # queued command from an active streaming caller overwrites the hold.
++            for connection in tokens:
++                tokens[connection] = None
+             try:
+                 payload_out = result(hold_now(backend, side))
+                 conn = leases.connect()

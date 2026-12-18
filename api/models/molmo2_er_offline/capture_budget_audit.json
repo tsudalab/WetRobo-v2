@@ -1,0 +1,68 @@
+{
+  "description": "Compute a diagnostic lateral grasp budget from archived measurements only.\n\nLast checked: 2026-10-10. No robot imports, live observations, control edits or\nexecution. Opening is a measured RPC ratio converted through the stock-tool\nmodel, not a direct caliper measurement. Cap diameter is a non-guaranteed product\ndrawing dimension. Missing orientation, pad overlap and systematic uncertainty\nremain unknown; this script never emits a usable control threshold.\n",
+  "status": "offline_diagnostic_only",
+  "hardware_actions": false,
+  "sources": [
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/open-1791619142940285148.json",
+      "sha256": "f233fd4aa8a1d79bd5e8adc5a3b4ab5bc2847bbb90d74dd3261305a9c63b42d7"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/cap-observation-failed-1791619223815957380.json",
+      "sha256": "11d5cdbc9b408809113f2522e94bad03d79afff4a5f4437776eabfb2259e49a0"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/clearance.py",
+      "sha256": "39d4f4c71943769c6369aeeddf311cd71c74e31b05d482603529323bb5139d8f"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target_motion.py",
+      "sha256": "f4f5b6616d74990fa36a59e7ae757b916f689e777de2b917e269bc5f174f010c"
+    }
+  ],
+  "measured": {
+    "opening_ratio_rpc": 0.5029,
+    "ratio_source": "opening record open.measured, agrees with after.gripper_ratio",
+    "stationary_table_ray_spread_mm": 4.593547991534303,
+    "observation_ok": false,
+    "spread_interpretation": "Maximum displacement from the mean of two stationary same-feature table-ray observations. Not true target motion, calibrated uncertainty or a grasp-success measure."
+  },
+  "model_and_product_inputs": {
+    "stock_finger_travel_m": 0.035,
+    "finger_travel_type": "Nominal stock-tool geometry read from source; no hardware import",
+    "nominal_cap_diameter_mm": 23.1,
+    "cap_diameter_type": "Official product drawing, page 1, VTC-F25V; dimensions explicitly not guaranteed",
+    "product_drawing": "https://aimg.as-1.co.jp/c/2/8589/04/02858901draw.pdf?v=dd78dcf079458edc335facbc17eac390d9c094c5",
+    "product_identification": "Operator identified AS ONE VIOLAMO vented 25 cm2 culture flask; no instance dimension measured"
+  },
+  "derived_illustration": {
+    "opening_gap_from_ratio_and_model_mm": 35.203,
+    "formula": "(RPC ratio * 2 * nominal per-finger travel - nominal cap diameter) / 2",
+    "nominal_symmetric_lateral_half_gap_mm": 6.051500000000001,
+    "assumptions": "Cap presents its drawing diameter along jaw closing axis and is centered in the modeled gap. Actual cap orientation, contact section and shoulder clearance are not verified.",
+    "existing_provisional_threshold_mm": 10.0,
+    "threshold_exceeds_nominal_half_gap_by_mm": 3.9484999999999992,
+    "stationary_spread_fraction_of_nominal_half_gap": 0.7590759301882677,
+    "meaning": "The existing 10 mm displacement criterion exceeds this illustrative lateral half-gap even before subtracting other errors. Two-frame scatter consumes much of the illustrative half-gap, but is not a calibrated probability or complete error bound."
+  },
+  "unknown": {
+    "actual_width_along_closing_axis_mm": null,
+    "finger_pad_overlap_margin_mm": null,
+    "approach_axis_inclusion_margin_mm": null,
+    "grasp_centering_error_at_narrow_opening_mm": null,
+    "cap_orientation": null,
+    "instance_cap_diameter_tolerance_mm": null,
+    "opening_geometry_error_mm": null,
+    "calibration_error_bound_mm": null,
+    "segmentation_systematic_error_bound_mm": null,
+    "height_parallax_error_bound_mm": null,
+    "execution_error_bound_mm": null
+  },
+  "control_conclusion": {
+    "new_threshold_m": null,
+    "complete_capture_region": null,
+    "close_ready": "not_established",
+    "reason": "Missing physical dimensions and systematic error bounds prevent a certified positive capture margin. No narrow-opening approach was executed in these archived records. Do not replace 10 mm with the nominal half-gap as a hard-coded threshold.",
+    "next_use": "Use this calculation to choose which uncertainties and geometric dimensions to measure. Keep runtime grasp decisions unchanged until the complete region and error budget are justified."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/C04/down/module20.png",
+    "image_sha256": "15ac626bd5c631a8d0151658bb227f696c3c826051b88ac9422251c483299a19",
+    "frame_s": 1797356173.7855775,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Visible pad to left of ribbed cylinder, shoulder below."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Right edge of cylinder inside opposing pad by aperture and wrist projection. Right finger cropped."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/C04/down/module20.png",
+    "frame_s": 1797356173.7855775,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

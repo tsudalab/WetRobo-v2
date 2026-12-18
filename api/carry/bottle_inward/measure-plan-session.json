@@ -1,0 +1,7 @@
+{
+  "hub_root": "/home/user/src/google/wetrobo-hub",
+  "workspace_root": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work",
+  "camera": "side", "arm": "arm1", "solver": "position_axis",
+  "jaw_shift": [0, -0.0106, -0.0106],
+  "jaw_shift_basis": "Hypothesis: jaw center 15mm below observed cap top; verify both pads in actual images"
+}

@@ -1,0 +1,89 @@
+{
+  "row": {
+    "id": "P05",
+    "task": "circle",
+    "camera": "M",
+    "target": "33.6 mm witness circle centred on the triangular black speck on bare bench between dish and blue rack",
+    "index": 4,
+    "start": 1797354098.2273452,
+    "success": null
+  },
+  "target": {
+    "name": "33.6 mm witness circle centred on the triangular black speck on bare bench between dish and blue rack",
+    "centre": [
+      327,
+      -696,
+      1
+    ],
+    "first": [
+      [
+        -25,
+        25,
+        122
+      ],
+      [
+        0.39,
+        -0.13,
+        -1
+      ]
+    ],
+    "second": [
+      [
+        -40,
+        -30,
+        132
+      ],
+      [
+        0.43,
+        -0.26,
+        -1
+      ]
+    ],
+    "vary": [
+      10,
+      8,
+      9
+    ],
+    "tilt": [
+      0.045,
+      0.035,
+      0
+    ],
+    "pre": 26,
+    "depth": 3,
+    "retreat": 68,
+    "opening": 0,
+    "axis": [
+      0,
+      0,
+      -1
+    ],
+    "radius": 16.8
+  },
+  "views": [
+    [
+      [
+        300.2567321877702,
+        -678.877502846353,
+        125.11146674353272
+      ],
+      [
+        0.3821552948449659,
+        -0.16446407495279444,
+        -1.0
+      ]
+    ],
+    [
+      [
+        277.77224578387194,
+        -729.0827055261747,
+        141.5027016449634
+      ],
+      [
+        0.3884751060274237,
+        -0.27348683667701407,
+        -1.0
+      ]
+    ]
+  ]
+}

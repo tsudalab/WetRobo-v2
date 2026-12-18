@@ -1,0 +1,7 @@
+{
+  "animation_url": "http://100.64.0.1:8090/analysis/labowner/20261010-recorded-lift-refusal-reconstruction.gif",
+  "video_url": "http://100.64.0.1:8090/analysis/labowner/20261010-recorded-lift-refusal-reconstruction.mp4",
+  "evidence_url": "http://100.64.0.1:8090/analysis/labowner/20261010-recorded-lift-refusal-reconstruction.json",
+  "arrays_path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-recorded-lift-refusal-reconstruction.npz",
+  "page_url": "http://100.64.0.1:8090/analysis/labowner"
+}

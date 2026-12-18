@@ -1,0 +1,114 @@
+{
+  "read_only": true,
+  "envelope": {
+    "radius_m": 0.07505648287819973,
+    "z_min_m": -0.006,
+    "z_max_m": 0.136,
+    "covers": "all installed vertices, official full opening range, all roll angles, plus 2 mm mesh enclosure"
+  },
+  "segments": [
+    {
+      "segment": 0,
+      "solid_envelope_clearance_m": 0.03828888467908363,
+      "table_clearance_m": 0.06438424979498343,
+      "ok": true
+    },
+    {
+      "segment": 1,
+      "solid_envelope_clearance_m": 0.039624032255066874,
+      "table_clearance_m": 0.03920738168613776,
+      "ok": true
+    },
+    {
+      "segment": 2,
+      "solid_envelope_clearance_m": 0.039624032255066874,
+      "table_clearance_m": 0.03920738168613776,
+      "ok": true
+    },
+    {
+      "segment": 3,
+      "solid_envelope_clearance_m": 0.059257900737716813,
+      "table_clearance_m": 0.05926839059322059,
+      "ok": true
+    },
+    {
+      "segment": 4,
+      "solid_envelope_clearance_m": 0.08312467349984709,
+      "table_clearance_m": 0.08317111195548559,
+      "ok": true
+    },
+    {
+      "segment": 5,
+      "solid_envelope_clearance_m": 0.10896298499327928,
+      "table_clearance_m": 0.11044781714026244,
+      "ok": true
+    },
+    {
+      "segment": 6,
+      "solid_envelope_clearance_m": 0.09626063469173723,
+      "table_clearance_m": 0.1405647553738511,
+      "ok": true
+    },
+    {
+      "segment": 7,
+      "solid_envelope_clearance_m": 0.09567090271331899,
+      "table_clearance_m": 0.1410811534395055,
+      "ok": true
+    },
+    {
+      "segment": 8,
+      "solid_envelope_clearance_m": 0.09621871596131489,
+      "table_clearance_m": 0.11701512320988307,
+      "ok": true
+    },
+    {
+      "segment": 9,
+      "solid_envelope_clearance_m": 0.09630292864225226,
+      "table_clearance_m": 0.09642616704497722,
+      "ok": true
+    },
+    {
+      "segment": 10,
+      "solid_envelope_clearance_m": 0.07988069336405486,
+      "table_clearance_m": 0.07971716979498328,
+      "ok": true
+    },
+    {
+      "segment": 11,
+      "solid_envelope_clearance_m": 0.06773096460965727,
+      "table_clearance_m": 0.0672150932446591,
+      "ok": true
+    },
+    {
+      "segment": 12,
+      "solid_envelope_clearance_m": 0.058798870334410426,
+      "table_clearance_m": 0.05916457812264471,
+      "ok": true
+    },
+    {
+      "segment": 13,
+      "solid_envelope_clearance_m": 0.05486971613439865,
+      "table_clearance_m": 0.05572315696983178,
+      "ok": true
+    },
+    {
+      "segment": 14,
+      "solid_envelope_clearance_m": 0.05466815214886103,
+      "table_clearance_m": 0.055592872225090434,
+      "ok": true
+    },
+    {
+      "segment": 15,
+      "solid_envelope_clearance_m": 0.05576197311330771,
+      "table_clearance_m": 0.05695817154140899,
+      "ok": true
+    },
+    {
+      "segment": 16,
+      "solid_envelope_clearance_m": 0.06115427495975328,
+      "table_clearance_m": 0.06284545506288791,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

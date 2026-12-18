@@ -1,0 +1,37 @@
+#!/bin/bash
+# Start Codex in the member's workspace, wherever it was typed.
+#
+# The lab's instructions, proven tasks and arm rules load only when Codex starts in
+# the workspace, and Codex's sandbox makes its starting folder writable. A member who
+# types `codex` in their home folder would get neither the rules nor a sandbox that
+# stops at the workspace. So for members this always starts it there, except in one of their
+# papers, ~/papers/<name>/ (hub/paper.py, 2026-12-02), which is where a paper is written; for
+# the operator (no WETROBO_MEMBER) it changes nothing.
+real=""
+for candidate in /usr/local/bin/codex "$HOME/.local/bin/codex"; do
+    if [ -x "$candidate" ] && [ "$(readlink -f "$candidate")" != "$(readlink -f "$0")" ]; then
+        real="$candidate"; break
+    fi
+done
+[ -n "$real" ] || { echo "codex is not installed for this account" >&2; exit 127; }
+if [ -n "$WETROBO_MEMBER" ]; then
+    if [ -d "/home/$WETROBO_MEMBER/wetrobo/.git" ] && [ "$(id -un)" = "$WETROBO_MEMBER" ]; then
+        workspace="/home/$WETROBO_MEMBER/wetrobo"
+    else
+        workspace="/home/user/src/google/wetrobo-hub/workspaces/$WETROBO_MEMBER/work"
+    fi
+    case "$1" in
+        login|logout|mcp|remote-control|features|--version|-V|help|--help|-h)
+            exec "$real" "$@" ;;                      # account commands: no folder involved
+    esac
+    if [ -d "$workspace" ]; then
+        case "$PWD/" in
+            "$HOME/papers/"?*) exec "$real" "$@" ;;   # a paper of their own (hub/paper.py): it stays where it is
+            "$workspace"/*) ;;
+            *) echo "WetRobo: starting Codex in your workspace, $workspace" >&2 ;;
+        esac
+        cd "$workspace" || exit 1
+        exec "$real" --cd "$workspace" "$@"
+    fi
+fi
+exec "$real" "$@"

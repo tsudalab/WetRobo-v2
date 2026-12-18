@@ -1,0 +1,9 @@
+{
+ "Table mark": ["markTouch2",[0,0],["rackFar",[424.5,69]],["markNear",[361,281.5]]],
+ "Rack hole": ["rackTouch",[6.45,-32.25],["rackFar",[481.5,193]],["rackNear",[372.5,234.5]]],
+ "Rack web": ["rackTouch",[0,-12.9],["rackFar",[466.5,224]],["rackNear",[370,280]]],
+ "Pink cap": ["capTouch",[0,0],["flaskFar",[281,201]],["flaskNear",[299,168]]],
+ "Clear face": ["midTouch",[0,0],["flaskFar",[330,258]],["flaskNear",[384,261]]],
+ "Clear edge": ["edgeTouch",[-4,0],["flaskFar",[326,293]],["flaskNear",[377,310]]],
+ "Clear tube": ["tubeTouch",[0,0],["tubeFar",[395,159]],["tubeNear",[363,271]]]
+}

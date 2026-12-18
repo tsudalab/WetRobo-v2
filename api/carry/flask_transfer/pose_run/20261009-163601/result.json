@@ -1,0 +1,100 @@
+{
+  "created_s": 1791531365.0923452,
+  "measured_start": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00688,
+      1.74769,
+      -0.49667,
+      0.0108,
+      -1.04756,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.3023,
+      -0.002,
+      0.786
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.021,
+      -1.136,
+      -0.738,
+      0.031,
+      -1.168,
+      0.028
+    ],
+    "torque_headroom_Nm": 1.832,
+    "inside_workspace": true
+  },
+  "goal_jaw_m": [
+    0.3578333928,
+    -0.05538937620507613,
+    0.7327344059949238
+  ],
+  "axis": [
+    -0.0,
+    -0.7071067811865476,
+    -0.7071067811865476
+  ],
+  "frozen_joints_preserved": true,
+  "envelope": {
+    "radius_m": 0.07505648287819972,
+    "z_min_m": -0.006000000189989805,
+    "z_max_m": 0.1378
+  },
+  "audit": {
+    "ok": false,
+    "margin_m": 0.02,
+    "segments": [
+      {
+        "clearance_m": 0.0005250598230904756,
+        "table_clearance_m": 0.03466161085909472,
+        "inside_workspace": true,
+        "ok": false
+      }
+    ]
+  },
+  "hub_check": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3364,
+          -0.0137,
+          0.7744
+        ],
+        "min_clearance_m": 0.0408,
+        "closest_obstacle_m": [
+          0.2973,
+          -0.0192,
+          0.8524
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "target_q_preview": [
+    0.0033708266463287413,
+    1.8547687267875639,
+    -1.3369298170776824,
+    1.0863241808068019e-05,
+    1.1407244176028855,
+    -1.079416275024414
+  ],
+  "next_q_preview": [
+    0.0033708266463287413,
+    1.8547687267875639,
+    -0.6366683387756348,
+    1.0863241808068205e-05,
+    -0.9075640296936035,
+    -1.079416275024414
+  ],
+  "motion_ready": false,
+  "executed": false
+}

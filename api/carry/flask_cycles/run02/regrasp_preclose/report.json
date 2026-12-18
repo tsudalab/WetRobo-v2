@@ -1,0 +1,80 @@
+{
+  "kind": "stationary_multicamera_RGB_review",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12821,
+      2.16599,
+      -1.5712,
+      0.40078,
+      0.82657,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4419,
+      0.0461,
+      0.7192
+    ],
+    "gripper_ratio": 0.7914,
+    "torque_Nm": [
+      0.059,
+      -2.012,
+      -0.997,
+      0.277,
+      -0.22,
+      0.026
+    ],
+    "torque_headroom_Nm": 1.988,
+    "inside_workspace": true
+  },
+  "frames": [
+    {
+      "camera": "side",
+      "frame_unix_s": 1791869427.8638408,
+      "raw": "experiments/flask_cycles/run02/regrasp_preclose/side-raw.png",
+      "display_rotated_cw_deg": 90,
+      "image": "experiments/flask_cycles/run02/regrasp_preclose/views-side-1791869428124834529.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/views-side-1791869428124834529.png"
+    },
+    {
+      "camera": "overhead",
+      "frame_unix_s": 1791869428.197265,
+      "raw": "experiments/flask_cycles/run02/regrasp_preclose/overhead-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "experiments/flask_cycles/run02/regrasp_preclose/views-overhead-1791869428227751991.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/views-overhead-1791869428227751991.png"
+    }
+  ],
+  "hardware_motion": false,
+  "note": "Sequential fresh RGB only; no unregistered camera metric conversion.",
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12821,
+      2.16599,
+      -1.5712,
+      0.40078,
+      0.82657,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4419,
+      0.0461,
+      0.7192
+    ],
+    "gripper_ratio": 0.7914,
+    "torque_Nm": [
+      0.032,
+      -2.019,
+      -0.995,
+      0.278,
+      -0.224,
+      0.023
+    ],
+    "torque_headroom_Nm": 1.981,
+    "inside_workspace": true
+  },
+  "max_joint_change_rad": 0.0,
+  "timestamp_span_s": 0.33342409133911133,
+  "stationary": true
+}

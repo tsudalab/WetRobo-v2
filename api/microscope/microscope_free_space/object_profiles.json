@@ -1,0 +1,43 @@
+{
+  "analysis": {
+    "voxel_m": 0.012,
+    "surface_band_m": 0.024,
+    "roi_margin_m": 0.06,
+    "mesh_edge_m": 0.045,
+    "collision_voxel_m": 0.035,
+    "support_tile_px": 24
+  },
+  "landmarks": {
+    "max_frame_span_s": 1.0,
+    "ray_tolerance_m": 0.01
+  },
+  "completion": {
+    "quantiles": [0.03, 0.97],
+    "minimum_part_score": 0.72,
+    "fit": {
+      "minimum_observed_points": 20,
+      "maximum_surface_points": 1500,
+      "maximum_semantic_voxels": 2000,
+      "maximum_free_voxels": 5000,
+      "center_search_radius_m": 0.04,
+      "free_space_roi_radius_m": 0.30,
+      "known_free_intrusion_weight_m": 0.8,
+      "known_free_clearance_m": 0.005,
+      "minimum_improvement_fraction": 0.05,
+      "maximum_iterations": 28,
+      "population_size": 7
+    }
+  },
+  "completion_styles": {
+    "observational": "Preserve visible measured surfaces; use geometric completion only when clearly supported.",
+    "structural": "Produce a readable corrected object model using common-sense structure. Identify rigid functional parts and prefer measured box hypotheses for solid bases, rectangular pillars and horizontal brackets, cylinders for visibly round parts, and horizontal surfaces with real apertures for stages or shelves. Connect parts supported by the images. Reserve observed_mesh for genuinely complex optical/organic detail, not every part with noisy depth. Unobserved back faces of a visibly rigid regular part may be inferred and labelled. Do not fill the gaps between parts. Infer shape family and relationships from RGB; measure placement and dimensions from the selected depth/landmarks. Crop inside silhouettes and exclude wall depth. Missing confidence should be reported separately from whether the structural display is useful. Never replace a whole concave assembly with one solid. For a dark thin plate, identify the top face separately from front vertical edges, review the aperture with a detail image, and prefer paired visible edge landmarks for height over grazing depth. A recognizable structure, smooth regular faces, believable attachments and preserved openings are the visual objective."
+  },
+  "specializations": {
+    "generic": {
+      "description": "Open vocabulary object reconstruction. Infer a part hierarchy from these images. Use observed_mesh for irregular, hollow, articulated, transparent or unknown parts. Use box/cylinder only when the actual part supports that hypothesis. Do not invent canonical dimensions or fill apertures. Symmetry, support and planar faces are hypotheses with explicit image evidence. Unknown object classes are allowed."
+    },
+    "microscope": {
+      "description": "Microscope-specific reasoning layered on the same generic pipeline. Identify base, supports, stage, optical assemblies and illumination only if visible. Do not assume an inverted or upright microscope. A base may contact the table; pillars may be vertical; the stage may be a horizontal plate. Confirm each from images. Preserve the stage aperture, space between stage and illumination, and concavity. Never replace the entire microscope with one box. Prefer observed complex surfaces for optics. A side-camera RGB outline can recover a black stage if its depth is inconsistent, using the measured height of a horizontal_surface part or RGB triangulated landmarks. Thickness is a labelled hypothesis, never a product specification. Missing parts stay unknown."
+    }
+  }
+}

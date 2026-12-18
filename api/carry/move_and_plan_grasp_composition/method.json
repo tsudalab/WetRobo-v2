@@ -1,0 +1,61 @@
+{
+ "created_s": 1792691181.4574876,
+ "updates": [
+  {
+   "when": "2026-10-23",
+   "by": "review, from a session",
+   "note": "(move_and_plan_grasp_composition) in_use: Used physically in align55/56 with 14 related tests passing. Align55 completed all three stages in 10.1772 s, measured displacement [-45.2,18.4,14.7] mm and returned five image links while preserving the 1.60 mm residual and goal_reached=false. Interrupted motion or capture failure retained the receipt and prevented automatic retry. Cap grasp and loaded rotation remained unfinished; promotion requested. Use to obtain one measured motion-and-grasp-planning result; inspect its physical verdicts rather than equating software-stage completion with grasp success."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing entry extended with plan_landmark_and_move: import fresh landmark planner then guarded mover; automatic candidate handoff and one durable result with stage decisions, numbers and image references."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(move_and_plan_grasp_composition) in_use: Nineteen robot-free tests passed. Live stages took 30.0599 s and 34.0231 s, with endpoint residuals of 3.14 mm and 9.00 mm retained as goal_unconfirmed. Subsequent approximately 27 mm cap closure and whole-flask lift were visually verified. Commit 76a91344c; promotion 20261024-labowner-d4b373 requested. Reuse for landmark-based approach planning and execution; useful grasp continuation does not turn an unconfirmed endpoint into a precise arrival or certify placement."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792771280.8164635,
+ "updated_by": "labowner",
+ "name": "move_and_plan_grasp_composition",
+ "what": "Entry skills/bring-culture-bottle-front/scripts/move_and_plan_grasp.py imports translation planner, reviewed mover and measured grasp planner once each, automatically hands over candidate, returns durable per-stage receipts and image links.",
+ "results": "19 robot-free tests passed. Live composed24/composed27 ran in30.0599/34.0231s, no motion errors; native residuals3.14/9.00mm preserved as goal_unconfirmed. Post-composed27 per-finger review, close29 at27mm and lift30 images verified full flask rose; carry31/32 retained attachment. Exact approach goal attainment and table placement are not claimed by API.",
+ "verdict": "Useful physical integrated approach continuation verified; never retries uncertain dispatch or certifies grasp from pose alone.",
+ "tags": [
+  "255",
+  "259",
+  "api",
+  "bottle",
+  "composition",
+  "landmark",
+  "motion",
+  "reviewed"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-23",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/bring-culture-bottle-front/scripts",
+ "code_skipped": [],
+ "code_shared": {
+  "measured_grasp_plan_composition": 2
+ },
+ "last_checked": "2026-10-24",
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Real align55 all three stages10.1772s; actual displacement[-45.2,18.4,14.7]mm; residual1.60mm and goal_reached=false retained.14 related tests pass. Prior invalid plans did not move; tested capture error after motion retains actual receipt without retry."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use on subsequent reviewed corrections and remeasurements. Candidate is not a contact verdict. Current bottle safe standing inward, cap grasp and loaded360rotation still pending."
+  }
+ ],
+ "setup": "Runtime session arm/camera/roots/solver; fresh reviewed landmark measurement, named age threshold and per-call lifts/tilts/yaws/index/motion phase. Commit76a91344c."
+}

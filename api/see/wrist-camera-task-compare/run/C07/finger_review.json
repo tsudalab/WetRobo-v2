@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/C07/down/d4050.png",
+    "image_sha256": "c1fe134ca9290ffe6f22ae55997be65d850671cfce40e76f8fc99186b1823a89",
+    "frame_s": 1797357246.683638,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Open left pad outside ribbed band, shallow."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Right clears cylinder opposite left, shallow."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/C07/down/d4050.png",
+    "frame_s": 1797357246.683638,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

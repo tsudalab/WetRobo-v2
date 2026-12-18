@@ -1,0 +1,53 @@
+diff --git a/hub/calibrate.py b/hub/calibrate.py
+index 6eeaf6f..fee6ae3 100644
+--- a/hub/calibrate.py
++++ b/hub/calibrate.py
+@@ -198,6 +198,19 @@ def calibrate(arm_name: str, cameras: list[str]) -> dict:
+     return report
+ 
+ 
++def centroid_check_error(predicted, ee, record) -> float:
++    """Retain the visible-centre reference after a metric translation refinement.
++
++The legacy fit made that centre coincide with the flange. A CAD-based metric
++translation changes its expected position; it does not mean the camera drifted.
++The caller still enforces the original wrist-orientation comparison gate.
++"""
++    offset = np.asarray(record.get('centre_check_offset_robot_m', [0., 0., 0.]), float)
++    if offset.shape != (3,) or not np.isfinite(offset).all():
++        raise ValueError('Invalid visible-centre check reference')
++    return float(np.linalg.norm(np.asarray(predicted)-np.asarray(ee)-offset))
++
++
+ def check(arm_name: str, cameras: list[str]) -> dict:
+     """Is each registration still right? The gripper is where the transform says."""
+     from hub.motion import Arm
+@@ -227,7 +240,7 @@ def check(arm_name: str, cameras: list[str]) -> dict:
+         except PermissionError as exc:
+             out[camera] = {"checked": False, "reason": str(exc)[:120]}
+             continue
+-        error = float(np.linalg.norm(predicted - ee))
++        error = centroid_check_error(predicted, ee, record)
+         out[camera] = {"checked": True, "error_m": round(error, 4),
+                        "still_valid": error <= CHECK_TOLERANCE_M}
+     return out
+@@ -374,6 +387,9 @@ def mount_rotation(arm_name: str, camera: str = "side", wrist_turns_rad=(0.0,),
+     from hub.motion import Arm
+     token, ours = _take_arm(arm_name, "gripper open/close to measure its mounting angle", 900)
+     arm = Arm(arm_name, token=token)
++    if any(wrist_turns_rad) and 5 not in arm.profile['driven_joints']:
++        _give_back(arm_name, token, ours)
++        raise ValueError('Joint 6 is undriven; mount calibration requires wrist_turns_rad=(0.0,)')
+     transform = np.asarray(json.loads((CALIBRATION / f"{camera}.json").read_text())["T_robot_camera"])
+     q0 = arm.q().copy()
+     results = []
+@@ -445,7 +461,8 @@ def mount_rotation(arm_name: str, camera: str = "side", wrist_turns_rad=(0.0,),
+                             "note": "0 and 180 are the same gripper; the fingers are symmetric"})
+     finally:
+         arm.grip(1.0, settle_s=1.0)
+-        arm.move_joints_to(q0, duration_s=3.0)
++        if any(wrist_turns_rad):
++            arm.move_joints_to(q0, duration_s=3.0)
+         arm.hold()
+         _give_back(arm_name, token, ours)
+     measured = [r for r in results if r["measured"]]

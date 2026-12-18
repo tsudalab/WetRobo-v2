@@ -1,0 +1,18 @@
+{
+  "command": "offline",
+  "started_s": 1791551402.9814389,
+  "status": "completed",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "offline",
+      "status": "passed",
+      "result": {
+        "commands_passed": 2,
+        "hardware_commands": 0
+      },
+      "elapsed_s": 0.707
+    }
+  ],
+  "elapsed_s": 0.708
+}

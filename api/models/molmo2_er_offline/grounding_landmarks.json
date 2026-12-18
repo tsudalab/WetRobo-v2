@@ -1,0 +1,65 @@
+{
+  "description": "Independent coarse 2D landmarks visually inspected by the assistant on original archived images, 2026-10-10. No ER predicted coordinates or robot calibration were used. Existing cyan SAM annotations are visible and explicitly assist target selection.",
+  "status": "coarse_visual_annotation_not_ground_truth",
+  "annotation_provenance": "Assistant visual inspection of full-resolution upright original views; not a human measurement or calibrated jaw-center label.",
+  "view_preparation_script": "experiments/molmo2_er_offline/prepare_grounding_views.py",
+  "coordinate_frame": "Upright image 960 by 720 pixels after clockwise 90-degree rotation of original 720 by 960 image. Origin upper left, x right, y down.",
+  "region_interpretation": "Axis-aligned rough visual uncertainty regions in [xmin,ymin,xmax,ymax] form. These are subjective localization regions, not statistical confidence intervals, exact segmentations, physical object footprints or metric bounds.",
+  "hardware_actions": false,
+  "model_outputs_used_for_annotation": false,
+  "cases": [
+    {
+      "case_id": "pre_approach",
+      "camera": "side",
+      "source": "experiments/flask_grasp/target-1791618197833041185.jpg",
+      "source_sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191",
+      "upright_path": "experiments/molmo2_er_offline/grounding-views/pre_approach.png",
+      "upright_sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21",
+      "rotation_clockwise_deg": 90,
+      "upright_size_wh": [960,720],
+      "distal_fingertip_region": {
+        "center_pixel_xy": [450,501],
+        "region_xyxy": [425,476,470,522],
+        "rationale": "The gripper extends downwards from the black wrist at image left of the arm. The prominent front finger ends near y=517, while the partly overlapping rear/right finger ends higher around y=486. The selected point lies between these visible distal ends, far below the wrist housing.",
+        "uncertainty": "Individual opposing pads overlap in projection and their contact centers are not resolved. This approximate distal-finger anchor is not a measured jaw midpoint."
+      },
+      "cap_neck_target_region": {
+        "center_pixel_xy": [450,556],
+        "region_xyxy": [438,541,464,572],
+        "rationale": "The cyan SAM rectangle on the table lies directly below the distal gripper. A faint transparent flask body extends up/right from this marked end. The marker center supplies the intended cap/neck anchor rather than the broader body center.",
+        "annotation_assistance": "Existing cyan SAM cap mask/box; no independent raw cap-edge segmentation verified.",
+        "uncertainty": "The transparent cap edges and actual grasp contact section remain uncertain. The marked region is not a validated 3D grasp pose."
+      }
+    },
+    {
+      "case_id": "target_after_withdrawal",
+      "camera": "side",
+      "source": "experiments/flask_grasp/target-1791618717015303111.jpg",
+      "source_sha256": "6fead7c93a88f90e0c7ff7953427d27632564bee114fef038f70000e02929d5d",
+      "upright_path": "experiments/molmo2_er_offline/grounding-views/target_after_withdrawal.png",
+      "upright_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+      "rotation_clockwise_deg": 90,
+      "upright_size_wh": [960,720],
+      "distal_fingertip_region": {
+        "center_pixel_xy": [425,490],
+        "region_xyxy": [396,465,451,509],
+        "rationale": "The distal black finger silhouette is left of the cyan target. Its prominent lower edge is near x=417,y=501 and the overlapping second finger extends toward x=439,y=474. The coarse anchor lies between these distal features, not on the upper joint or gripper housing.",
+        "uncertainty": "The second finger is poorly separated from the first and background. Perspective/depth prevents identifying the exact jaw center from this view."
+      },
+      "cap_neck_target_region": {
+        "center_pixel_xy": [442,544],
+        "region_xyxy": [429,529,455,561],
+        "rationale": "The cyan rectangle marks the faint cap/neck at the near-left end of the transparent body, which extends to the right. The chosen center is inside that visible rectangle.",
+        "annotation_assistance": "Existing cyan SAM cap mask/box; not independent target recognition.",
+        "uncertainty": "Actual cap edges, neck geometry, grasp height and target inclusion between pads are not established."
+      }
+    }
+  ],
+  "permitted_evaluation_use": "Provide explicit coarse anchors in a separately labelled grounded-input route experiment. Compare route adherence to supplied 2D regions only. Success does not establish independent perception, metric clearance, executable motion or grasp success.",
+  "prohibited_interpretations": [
+    "Do not score these supplied anchors as independent ER localization success.",
+    "Do not infer physical upward/leftward distances from pixel displacement.",
+    "Do not interpret subjective regions as calibrated covariance or safe robot-target bounds.",
+    "Do not compare landmarks across these views as target motion without measured camera and object geometry."
+  ]
+}

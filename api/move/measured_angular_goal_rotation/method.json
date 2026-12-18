@@ -1,0 +1,16 @@
+{
+ "created_s": 1792495605.4251466,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792495605.4251473,
+ "updated_by": "review, from labowner",
+ "name": "Measured angular-goal rotation",
+ "what": "Rotate toward a fixed angular goal using measured remaining motion, returning achieved angle, remaining angle and stop information.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "Arm.roll_tool_by",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-20",
+ "has_code": false
+}

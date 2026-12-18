@@ -1,0 +1,101 @@
+{
+  "feasible_indices": [],
+  "rejection_counts_among_unique_valid_poses": {
+    "closing_axis_tilt": 35,
+    "height_envelope_axial_center_margin": 10,
+    "housing_below_table": 1,
+    "open_finger_height": 34
+  },
+  "shortlist_or_nearest_failures": [
+    {
+      "index": 30,
+      "offset_mm": 12.0,
+      "level_deg": 41.339270640044134,
+      "lowest_mm": -14.567506800497599,
+      "worst_occluded_fraction": 0.0,
+      "lowest_housing_mm": 17.08028439115768,
+      "lateral_envelope_margin_mm": 14.202345999340812,
+      "axial_center_envelope_margin_mm": 2.0390611159482877,
+      "view_angle_deg": 82.0786500088721,
+      "reasons": [
+        "closing_axis_tilt",
+        "open_finger_height"
+      ]
+    },
+    {
+      "index": 29,
+      "offset_mm": 6.0,
+      "level_deg": 40.35962305225106,
+      "lowest_mm": -20.867947637900595,
+      "worst_occluded_fraction": 0.0,
+      "lowest_housing_mm": 11.580667881445859,
+      "lateral_envelope_margin_mm": 19.05994859635142,
+      "axial_center_envelope_margin_mm": 6.2429954630991125,
+      "view_angle_deg": 81.06898902781005,
+      "reasons": [
+        "closing_axis_tilt",
+        "open_finger_height"
+      ]
+    },
+    {
+      "index": 28,
+      "offset_mm": 0.0,
+      "level_deg": 39.44629121066044,
+      "lowest_mm": -27.19223668636726,
+      "worst_occluded_fraction": 0.0,
+      "lowest_housing_mm": 6.168816725694188,
+      "lateral_envelope_margin_mm": 16.66271208521751,
+      "axial_center_envelope_margin_mm": 9.943224778677605,
+      "view_angle_deg": 80.6999535889351,
+      "reasons": [
+        "closing_axis_tilt",
+        "open_finger_height"
+      ]
+    },
+    {
+      "index": 31,
+      "offset_mm": 0.0,
+      "level_deg": 42.254891175482776,
+      "lowest_mm": -27.098542366663878,
+      "worst_occluded_fraction": 0.0,
+      "lowest_housing_mm": 4.155539202896039,
+      "lateral_envelope_margin_mm": 15.833019832229663,
+      "axial_center_envelope_margin_mm": 12.708054860945786,
+      "view_angle_deg": 64.58280657307533,
+      "reasons": [
+        "closing_axis_tilt",
+        "open_finger_height"
+      ]
+    },
+    {
+      "index": 32,
+      "offset_mm": 6.0,
+      "level_deg": 42.53033318462452,
+      "lowest_mm": -21.036033659464053,
+      "worst_occluded_fraction": 0.0,
+      "lowest_housing_mm": 10.11475949326896,
+      "lateral_envelope_margin_mm": 15.381939987443294,
+      "axial_center_envelope_margin_mm": 8.920180518727538,
+      "view_angle_deg": 63.868146178946866,
+      "reasons": [
+        "closing_axis_tilt",
+        "open_finger_height"
+      ]
+    },
+    {
+      "index": 33,
+      "offset_mm": 12.0,
+      "level_deg": 42.79247322998532,
+      "lowest_mm": -14.965188784265006,
+      "worst_occluded_fraction": 0.0,
+      "lowest_housing_mm": 16.08792743581846,
+      "lateral_envelope_margin_mm": 11.004308788900913,
+      "axial_center_envelope_margin_mm": 4.616987011034185,
+      "view_angle_deg": 63.15675480195549,
+      "reasons": [
+        "closing_axis_tilt",
+        "open_finger_height"
+      ]
+    }
+  ]
+}

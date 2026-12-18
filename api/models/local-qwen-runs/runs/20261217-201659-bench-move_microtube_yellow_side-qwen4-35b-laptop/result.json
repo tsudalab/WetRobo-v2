@@ -1,0 +1,50 @@
+{
+ "run": "/home/member_d/wetrobo/local_qwen_runs/runs/20261217-201659-bench-move_microtube_yellow_side-qwen4-35b-laptop",
+ "model": "qwen4:35b-a3b",
+ "steps": 23,
+ "tool_calls": 24,
+ "scripts": 14,
+ "finished": null,
+ "tokens_in": 362807,
+ "tokens_out": 10813,
+ "model_s": 210.1,
+ "errors": [
+  "no finish within 1500 s"
+ ],
+ "measured": {
+  "samples": 1674,
+  "min_torque_headroom_nm": 1.628,
+  "start_ee_m": [
+   0.3051,
+   0.0372,
+   0.8252
+  ],
+  "end_ee_m": [
+   0.1962,
+   -0.0672,
+   0.9037
+  ],
+  "rose_mm": 2.8,
+  "rose_while_closed_mm": 2.8,
+  "returned_mm": 170.1,
+  "gripper_min": 0.0014,
+  "gripper_max": 0.76,
+  "torque_faults": 0
+ },
+ "judged": {
+  "ok": true,
+  "why": "0 torque fault sample(s)",
+  "rule": {
+   "no_torque_fault": true
+  }
+ },
+ "released_by_harness": [
+  "arm3"
+ ],
+ "parked": {
+  "which": "end",
+  "ok": true,
+  "why": ""
+ },
+ "wall_s": 1754.9
+}

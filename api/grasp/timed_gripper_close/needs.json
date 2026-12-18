@@ -1,0 +1,15 @@
+{
+  "what": "Timed public gripper closure with its existing arm-load monitor",
+  "arm_profile": [
+    {
+      "path": "torque_headroom.rise_above_hold_Nm_p99",
+      "why": "The timed close's LoadRiseGuard requires six measured positive normal-load variations; arm4 lacked these and raised before dispatch on 2026-12-08. Ordinary Arm.grip(ratio) does not require this timed-close monitor.",
+      "get": "Commission and record this arm's measured normal-motion load variation in site/arms/{arm}.json; until available, use ordinary Arm.grip(ratio) for tasks that do not require timed closure. Do not copy another arm's measurements."
+    },
+    {
+      "path": "limits.torque_Nm",
+      "why": "The existing timed-close load monitor also reads this arm's six torque limits.",
+      "get": "Read the registered hardware limits in site/arms/{arm}.json; restore missing hardware configuration through the hub's site commissioning procedure."
+    }
+  ]
+}

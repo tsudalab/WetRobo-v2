@@ -1,0 +1,35 @@
+{
+ "created_s": 1794022556.6704009,
+ "updates": [
+  {
+   "when": "2026-11-07",
+   "by": "review, from a session",
+   "note": "(level-closing-signed-contact-descent) tried: Nineteen offline tests plus fifteen subtests passed. Physical trials147 and150 stopped after 2.497 mm and 2.886 mm, with relaxed post-hold load and pose changes; neither established support. A trailing-warning record that hid a torque sample was fixed. Use measured progress, signed load and post-hold evidence together; short stopped descents and tabletop-plane classification do not certify microscope-stage support. Use instead: Resolve the actual finger, payload and stage relationship before release or further recovery motion.."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1794022556.670402,
+ "updated_by": "labowner",
+ "name": "level-closing-signed-contact-descent",
+ "what": "Extend existing hub.contact_seek with optional level_closing by calling native Arm.plan_path, native waypoint_commands and the existing signed-load executor. Existing CLI accepts --level-config; no new force threshold, motion limits or duplicated controller.",
+ "results": "19 offline tests and15 subtests pass after migrating old kit tests to current hub executor. Fixed trailing-warning/torque-sample selection bug exposed by tests. Real147 stopped after2.497mm signed joint3 rise0.513Nm; max encoder/model closing tilt0.353deg. Real150 with existing motion-gain baseline stopped after2.886mm on joint4 delta-0.275Nm; max tilt1.329deg. Both post-hold loads relaxed and pose shifted; no stage support established.146 failed before motion because selected pixel was not on a large depth plane. Evidence experiments/microscope_imaging_20261107/stage145-level-contact-preview through stage150-outside-contact.",
+ "verdict": "Level-path/load-stop composition executes and preserves receipts, but near-stage contact identity remains unresolved. Do not treat detector event or fitted tabletop plane as stage support. Current task continues via outward reposition; no autonomous microscopy cycle proven.",
+ "setup": "Native hub/contact_seek.py plus workspace experiments/contact_seek/run.py. Runtime patch retained in experiments/contact_seek/level-closing-contact.patch; all arm-specific axes/config read at run time.",
+ "tags": [
+  "contact",
+  "experimental",
+  "level-closing",
+  "microscope"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-11-07",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/contact_seek",
+ "code_skipped": [],
+ "code_shared": {
+  "bounded_signed_contact_seek": 40,
+  "native_path_contact_audit": 5,
+  "deterministic_object_transfer_workflow": 4
+ },
+ "last_checked": "2026-11-07"
+}

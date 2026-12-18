@@ -1,0 +1,41 @@
+{
+ "what": "pick up a lying 50 mL tube by its body from above and carry it to a table point (Codex did it on 2026-12-08 with transfer_held_tube.carry_held_lying_to_table: 1.0 cm from the target)",
+ "prompt": "Move a tube. {what} lies on its side on the {table} table within reach of {arm}. With {arm} only: pick it up by its body from above, carry it to the table point TARGET = {target_f} m forward, {target_l} m left of {arm}'s base ({arm}'s table frame), put it down there lying on the table, open, back away, fold {arm} and release it. Do not move anything else. Done means: after {arm} is folded, the tube's middle lies within 3 cm of TARGET (the bench measures it).\n\nThe way that worked on this bench ({checked}), with the lab's units. No point is picked by eye:\n1. acquire_arm {arm} and keep the token it returns.\n2. marks(camera=\"{camera}\", text=\"{text}\", arm=\"{arm}\", height_m={height_m}): the upright picture with a red number on every thing found, and for each number point_m (its middle), ends_m (the two ends of its long axis), length_m, elongation and radius_m (how far from {arm}'s base). Say which number is {which}. A lying tube is long for its width (elongation over 2.5) and 10-15 cm long.\n3. In one script (MARK = the chosen mark, copied from the result; TOKEN = your token):\n       import sys, os, numpy as np\n       sys.path[:0] = [\"{hub}\", \"{unit}\"]\n       import right_capped_tube as rct\n       MARK = {{\"point_m\": [...], \"ends_m\": [[...], [...]]}}\n       config = {{\"hub_root\": \"{hub}\", \"arm\": \"{arm}\", \"token\": \"TOKEN\", \"cameras\": [\"{camera}\"], \"cap_m\": MARK[\"point_m\"],\n                 \"body_direction\": (np.array(MARK[\"ends_m\"][1]) - np.array(MARK[\"ends_m\"][0])).tolist(), \"cap_inset_m\": 0,\n                 \"hover_m\": 0.08, \"open_ratio\": 0.65, \"retreat_m\": 0.08, \"duration_s\": 7}}\n       got = rct.run(config, \"approach\", os.path.abspath(\"approach\"))\n       moved = next(s for s in got[\"steps\"] if \"residual_mm\" in s)\n       print(\"residual_mm\", moved[\"residual_mm\"], \"rotation_error_deg\", moved[\"rotation_error_deg\"], got[\"geometry\"])\n   residual_mm and rotation_error_deg say whether the open hand arrived over the tube's middle, jaws across the tube (a few mm, a few degrees). Ignore axis_error_deg inside the plan: it is not about this grasp. residual_mm over 6: the hand did not get there (the place is out of reach): do not close; run \"home\", park, release and finish with outcome fail.\n   Later scripts build the same config again (a script does not remember the last one).\n4. Look: snapshot_all(arm=\"{arm}\"). The open fingers should stand either side of the tube's body.\n5. Close, in a script: grip = rct.run(config, \"close\", os.path.abspath(\"close\"))[\"steps\"][0][\"grip\"]; print(grip). holding_something must be true, about 28-34 mm for a 50 mL tube's body.\n   If it closed on nothing: rct.run(config, \"release\", os.path.abspath(\"release\")) to open and back away, rct.run(config, \"home\", os.path.abspath(\"home\")), and start again from step 2 with marks: the tube may have been pushed, and its old place is no longer true.\n6. If held, carry it in a script (the same config as before, built again; MARK as chosen in step 2: the grasp was at its middle):\n       import transfer_held_tube as tht\n       carry = dict(config, held_middle_m=MARK[\"point_m\"], target_table_xy=[{target_f}, {target_l}], resting_height_m={height_m},\n                    clearance_m=0.06, retreat_m=0.08, open_ratio=0.65, duration_s=7)\n       rep = tht.carry_held_lying_to_table(carry, os.path.abspath(\"carry\"), lambda label, report: {{\"action\": \"release\" if label == \"placed\" else \"continue\"}})\n       print(\"status\", rep[\"status\"], \"phases\", {{k: v.get(\"error\") for k, v in rep[\"phases\"].items()}})\n   status \"released\" means it was carried, set down at TARGET and let go. Any error: rct.run(config, \"release\", os.path.abspath(\"release2\")) to open, then go on with step 7.\n7. rct.run(config, \"home\", os.path.abspath(\"home\")); then from hub.motion import Arm; Arm(\"{arm}\", token=\"TOKEN\").park(). Look (look(camera=\"{camera}\", upright=true)) and measure again: marks(camera=\"{camera}\", text=\"{text}\", arm=\"{arm}\", height_m={height_m}); say how far the tube's middle (table_m) now lies from TARGET. If anything fell or left the table, report_fallen.\n8. release_arm, unit_result(unit=\"carry/right-bottle-from-reviewed-cap\", result=\"worked\" or \"failed\", note=the numbers), and finish with numbers that were printed: the jaw width while held, the carry's status, and the distance from TARGET.",
+ "arm": "arm1",
+ "place_file": "move_lying_tube_to_target.json",
+ "tools": [
+  "list_arms",
+  "arm_status",
+  "acquire_arm",
+  "release_arm",
+  "marks",
+  "look",
+  "snapshot_all",
+  "unit_result",
+  "report_fallen"
+ ],
+ "success": {
+  "no_torque_fault": true
+ },
+ "placed_at": {
+  "camera": "phone5",
+  "texts": [
+   "clear plastic tube",
+   "clear tube",
+   "transparent tube"
+  ],
+  "within_m": 0.03,
+  "min_elongation": 2.0,
+  "height_m": 0.014
+ },
+ "script_timeout_s": 900,
+ "max_steps": 40,
+ "needs": "a lying 50 mL tube within about 34 cm of the arm's base and a free target 15-25 cm from it, also within 34 cm; a camera calibrated for the arm, SAM 3 registered, and state/benchmark/places/move_lying_tube_to_target.json: {\"hub\", \"unit\" (folder of right_capped_tube.py and transfer_held_tube.py), \"arm\", \"table\", \"camera\", \"text\" (SAM words), \"height_m\" (the body's middle above the table), \"what\", \"which\", \"checked\", \"target_f\", \"target_l\" (metres forward and left of the arm's base, its table frame), and \"placed_at\": {\"target_table\": [F, L]} (the same point, for the bench's own measure after the run)}",
+ "codex_first": "Codex carried the uncapped 50 mL tube to a table point with this unit on 2026-12-08 (move_tube_20261208_codex: held 32.8 mm, final middle 1.0 cm from the target after folding)",
+ "video": {
+  "title": "Carrying a lying tube to a point on the table",
+  "title_ja": "横倒しのチューブをテーブル上の目標位置へ運ぶ",
+  "summary": "One arm found a 50 mL tube lying on the table, gripped its body from above, carried it to a marked point on the table, set it down and folded away."
+ },
+ "max_wall_s": 1500
+}

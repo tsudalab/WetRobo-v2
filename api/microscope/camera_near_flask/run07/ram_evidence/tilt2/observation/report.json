@@ -1,0 +1,99 @@
+{
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.22113,
+      1.7587,
+      -1.44976,
+      0.74379,
+      -0.52287,
+      -1.96337
+    ],
+    "ee_xyz_m": [
+      0.4117,
+      0.0605,
+      1.0245
+    ],
+    "gripper_ratio": 0.5071,
+    "torque_Nm": [
+      0.195,
+      -1.511,
+      -1.06,
+      -0.46,
+      -1.03,
+      0.008
+    ],
+    "torque_headroom_Nm": 1.97,
+    "inside_workspace": true
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      -0.22113,
+      1.7587,
+      -1.44976,
+      0.7485,
+      -0.52287,
+      -1.96337
+    ],
+    "ee_xyz_m": [
+      0.4117,
+      0.0602,
+      1.0245
+    ],
+    "gripper_ratio": 0.5071,
+    "torque_Nm": [
+      0.032,
+      -1.661,
+      -1.243,
+      -0.372,
+      -0.852,
+      0.02
+    ],
+    "torque_headroom_Nm": 2.148,
+    "inside_workspace": true
+  },
+  "camera": "side",
+  "frame_s": 1792307666.3108518,
+  "rotation_cw_deg": 90,
+  "tool_axis": [
+    0.8273148671383457,
+    -0.2612943661912875,
+    0.4972679004405535
+  ],
+  "vertical": [
+    0.0,
+    0.707,
+    0.707
+  ],
+  "motion_commanded": false,
+  "settling": {
+    "after_s": 1792307664.8969817,
+    "stable_since_s": 1792307665.5680864,
+    "stable_confirmed_s": 1792307666.113487,
+    "stable_window_s": 0.5,
+    "joint_tolerance_rad": 0.0008,
+    "frame_s": 1792307666.3108518,
+    "post_boundary_frames": 6,
+    "elapsed_s": 1.4641575019340962,
+    "frame_after_boundary_s": 1.413870096206665,
+    "timestamp_basis": "host publication, not sensor exposure",
+    "q_before": [
+      -0.22113321721553802,
+      1.7586984634399414,
+      -1.449757695198059,
+      0.7485018968582153,
+      -0.5228657126426697,
+      -1.9633731842041016
+    ],
+    "q_after": [
+      -0.22113321721553802,
+      1.7586984634399414,
+      -1.449757695198059,
+      0.7485018968582153,
+      -0.5228657126426697,
+      -1.9633731842041016
+    ]
+  },
+  "analysis_image": "empirical-observation-observation-1792307666448870702.jpg"
+}

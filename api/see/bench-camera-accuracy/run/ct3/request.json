@@ -1,0 +1,9 @@
+{
+  "id": "ct3",
+  "touch_mm": 33,
+  "clear_mm": 31,
+  "cams": [
+    "d405",
+    "side"
+  ]
+}

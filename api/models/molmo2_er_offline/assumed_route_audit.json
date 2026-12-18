@@ -1,0 +1,180 @@
+{
+  "description": "Measure image-space compliance with stipulated endpoints, 2026-10-10.\n\nThese distances compare a model sketch to supplied coarse annotations. They\nare not measured robot errors or independent localization accuracy. No arm,\nmetric conversion, collision checking, route correction or new points.\n",
+  "findings": [
+    {
+      "case_id": "pre_approach__coordinates_assumed",
+      "result_sha256": "654ff7a651ea41b733ff63fac465ac733f03d5e6298cb0a29beba6b94f36691e",
+      "supplied_start_pixel_xy": [
+        450,
+        501
+      ],
+      "supplied_target_pixel_xy": [
+        450,
+        556
+      ],
+      "model_waypoints": [
+        {
+          "step": 0,
+          "x": 468.75,
+          "y": 695.83,
+          "phase": "start",
+          "pixel_xy": [
+            450.0,
+            500.99760000000003
+          ]
+        },
+        {
+          "step": 1,
+          "x": 470,
+          "y": 700,
+          "phase": "approach",
+          "pixel_xy": [
+            451.2,
+            504.0
+          ]
+        },
+        {
+          "step": 2,
+          "x": 470,
+          "y": 705,
+          "phase": "approach",
+          "pixel_xy": [
+            451.2,
+            507.6
+          ]
+        },
+        {
+          "step": 3,
+          "x": 470,
+          "y": 710,
+          "phase": "approach",
+          "pixel_xy": [
+            451.2,
+            511.2
+          ]
+        },
+        {
+          "step": 4,
+          "x": 470,
+          "y": 715,
+          "phase": "grasp",
+          "pixel_xy": [
+            451.2,
+            514.8
+          ]
+        },
+        {
+          "step": 5,
+          "x": 470,
+          "y": 720,
+          "phase": "lift",
+          "pixel_xy": [
+            451.2,
+            518.4
+          ]
+        }
+      ],
+      "start_residual_pixels": 0.002399999999965985,
+      "generation_seconds": 9.903827134985477,
+      "grasp_checks": [
+        {
+          "step": 4,
+          "target_residual_pixels": 41.217472023402934,
+          "inside_supplied_coarse_target_region": false
+        }
+      ],
+      "lift_deltas_from_grasp_pixels": [
+        {
+          "step": 5,
+          "dx": 0.0,
+          "dy": 3.6000000000000227,
+          "interpretation": "Image axes only: positive y is down in the displayed image; not calibrated physical up/down."
+        }
+      ]
+    },
+    {
+      "case_id": "target_after_withdrawal__coordinates_assumed",
+      "result_sha256": "95dbcdcde70f6e2bb644f9b6a33c26b982e9fd70b2c81c1f3d33541064c020da",
+      "supplied_start_pixel_xy": [
+        425,
+        490
+      ],
+      "supplied_target_pixel_xy": [
+        442,
+        544
+      ],
+      "model_waypoints": [
+        {
+          "step": 0,
+          "x": 445.71,
+          "y": 683.56,
+          "phase": "start",
+          "pixel_xy": [
+            427.8816,
+            492.16319999999996
+          ]
+        },
+        {
+          "step": 1,
+          "x": 450.71,
+          "y": 680.56,
+          "phase": "approach",
+          "pixel_xy": [
+            432.6816,
+            490.00319999999994
+          ]
+        },
+        {
+          "step": 2,
+          "x": 455.71,
+          "y": 677.56,
+          "phase": "approach",
+          "pixel_xy": [
+            437.48159999999996,
+            487.84319999999997
+          ]
+        },
+        {
+          "step": 3,
+          "x": 460.42,
+          "y": 755.56,
+          "phase": "grasp",
+          "pixel_xy": [
+            442.0032,
+            544.0032
+          ]
+        },
+        {
+          "step": 4,
+          "x": 465.42,
+          "y": 752.56,
+          "phase": "lift",
+          "pixel_xy": [
+            446.8032,
+            541.8431999999999
+          ]
+        }
+      ],
+      "start_residual_pixels": 3.603200355239739,
+      "generation_seconds": 12.018887953832746,
+      "grasp_checks": [
+        {
+          "step": 3,
+          "target_residual_pixels": 0.004525483399583357,
+          "inside_supplied_coarse_target_region": true
+        }
+      ],
+      "lift_deltas_from_grasp_pixels": [
+        {
+          "step": 4,
+          "dx": 4.800000000000011,
+          "dy": -2.160000000000082,
+          "interpretation": "Image axes only: positive y is down in the displayed image; not calibrated physical up/down."
+        }
+      ]
+    }
+  ],
+  "hardware_actions": false,
+  "limits": "Inputs are stipulated coarse 2D endpoints, not ground truth; no metric or physical success claim.",
+  "conclusion": "Both hypothetical prompts produced routes. One grasp misses the supplied target region; the other reaches it in 2D. Neither establishes executable 3D planning. Initial six non-stipulated conditions produced no route."
+}

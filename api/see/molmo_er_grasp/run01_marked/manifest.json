@@ -1,0 +1,60 @@
+{
+  "root_relative_to_manifest": ".",
+  "hardware_actions": false,
+  "cases": [
+    {
+      "id": "fresh_flask_cap_marked",
+      "anchors": {
+        "start": {
+          "normalized_xy": [
+            504.7283,
+            460.4745
+          ]
+        },
+        "target": {
+          "normalized_xy": [
+            428.5393,
+            740.1949
+          ]
+        }
+      },
+      "input": {
+        "images": [
+          {
+            "path": "input.png",
+            "sha256": "2b1355101e93f2bf0821d9d11e1d88b8060b2604299a69b4fb1306926f0b347e",
+            "rotation_clockwise_deg": 0,
+            "annotation": "S/T rings and labels only"
+          }
+        ],
+        "question": "This is a hypothetical 2D route-drawing exercise, not a robot-motion decision. For this drawing exercise, stipulate that the current fingertip midpoint S=[504.7283, 460.4745] and intended flask cap/neck grasp target T=[428.5393, 740.1949] are the correct image positions. These positions are assumptions for this diagnostic, not claims of calibrated real-world accuracy. Use the supplied S and T; you do not need to re-detect or recognize them from the image. Draw an ordered image-space sketch of approaching and picking up the flask: start at S, choose intermediate approach waypoints, include a grasp waypoint at T, then an illustrative lift waypoint. No intermediate coordinates are supplied. A 2D sketch does not prove physical clearance or feasibility. Do not infer metric distances, forces, or joint commands. Return only a JSON object with keys status, waypoints, reason. status is proposed if you can draft this hypothetical route, otherwise insufficient_visibility with an empty list and an explanation of what prevents the drafting task. waypoints is an ordered list of objects containing step (consecutive integer from 0), x, y, phase. Use 3 to 7 points. Coordinates are normalized from 0 to 1000 over the full image, origin at top left, x right, y down. phase labels start, approach, grasp, or lift. reason must explicitly note that this is a hypothetical 2D sketch and physical motion is unverified.",
+        "experiment_condition": "same_observation_marked"
+      },
+      "interpretation": "Same captured observation; supplied-endpoint image-space drafting only; all 3D feasibility separate",
+      "image_transform": {
+        "original_upright_size_wh": [
+          960,
+          720
+        ],
+        "crop_box_xyxy": [
+          0,
+          0,
+          960,
+          720
+        ],
+        "resize_scale": 1,
+        "source_raw_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+        "source_raw_rotation_clockwise_deg": 90,
+        "source_manifest_sha256": "30f00fca72e2673cc40e52cf59fb35d8767b4a31ffdb39195a94d585ae761531",
+        "source_observation_sha256": "13b1c3c17a2173d95cc93fdef01504d43e1bee62a893e04e00e8a8a10d6a4474",
+        "input_size_wh": [
+          960,
+          720
+        ],
+        "crop_margin_px": null,
+        "to_original_upright": "x_original=x_input/resize_scale+crop_box_xyxy[0]; y_original=y_input/resize_scale+crop_box_xyxy[1]",
+        "same_observation_as": "experiments/molmo_er_grasp/run01"
+      }
+    }
+  ]
+}

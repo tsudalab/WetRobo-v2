@@ -1,0 +1,17 @@
+{
+  "description": "2026-10-10 follow-up to operator report that the ER pictures showed no route.",
+  "previous_report_scope": "Previous ER pictures visualized individual object/fingertip points. The earlier next_step question requested prose, not an ordered trajectory.",
+  "experiment": "Explicit ordered 2D route prompt, not MolmoAct2 native policy or action decoding",
+  "model": "allenai/Molmo2-ER",
+  "revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "job": "41737",
+  "cases": ["pre_approach", "occluded_before_close", "empty_close", "target_after_withdrawal", "dark_uncertain_cap"],
+  "question_count": 5,
+  "returned_routes": 0,
+  "returned_statuses": {"insufficient_visibility": 5},
+  "waypoint_count": 0,
+  "rendering_rule": "No route line is created for an empty list. Missing routes must be explicitly labeled, never substituted with prior isolated detections or another model's output.",
+  "interpretation": "The explicit prompt did not obtain a route from these five archived frames. This does not establish that ER cannot ever generate a route. Prompt wording and visibility are confounded.",
+  "robot_actions_executed": false,
+  "physics_simulation": false
+}

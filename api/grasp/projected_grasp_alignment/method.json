@@ -1,0 +1,31 @@
+{
+ "created_s": 1792218651.977968,
+ "updates": [
+  {
+   "when": "2026-10-18",
+   "by": "review, from a session",
+   "note": "(projected_grasp_alignment) in_use: The reusable Python API and inspect-grasp-alignment skill were published with 17 passing tests; original images and selected points were retained for correction and recalculation. Use for reviewable image-space direction comparisons; manually selected points and apparent parallelism do not establish contact or depth alignment."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792218651.977969,
+ "updated_by": "labowner",
+ "name": "projected_grasp_alignment",
+ "what": "Portable Python API and inspect-grasp-alignment skill: hash-bound manual bottom-face quadrilateral and homologous fingertip endpoints on one original image; unchanged-image SVG overlays and projected angle difference. No hardware motion.",
+ "results": "17 offline tests passed on 2026-10-17; skill metadata validator passed. Historical user photograph rendered and visually inspected: accepted bottom corners plus manually estimated fingertip-edge midpoints give projected difference 20.9144 degrees. Original bytes preserved. Finger landmarks not user-confirmed; no physical grasp validation.",
+ "verdict": "Ready for reusable image annotation and review. Does not infer 3D alignment, contact or grasp success; screen angle is not a wrist-roll command.",
+ "setup": "Python 3 + Pillow. Use skills/inspect-grasp-alignment/scripts/grasp_alignment.py or analyze_alignment/write_overlay. Select six points on exact oriented JPEG/PNG. No camera transform, hub or robot dependency.",
+ "tags": [
+  "grasp",
+  "overlay",
+  "review",
+  "vision"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-17",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/inspect-grasp-alignment",
+ "code_skipped": [],
+ "code_shared": {},
+ "last_checked": "2026-10-18"
+}

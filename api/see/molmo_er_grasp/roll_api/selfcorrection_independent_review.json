@@ -1,0 +1,32 @@
+{
+  "review_date": "2026-10-12",
+  "scope": "Independent software review and mocked regression tests of measured-angle wrist-roll correction; no hardware, camera, lease, profile or shared-hub operations",
+  "source": "experiments/molmo_er_grasp/roll_api/tool_roll.py",
+  "source_sha256": "cb21c6fd7fb4a677ec252ca59b96308f48af31c5dc71d2e153d2f592bcd70b11",
+  "test_command": "/home/user/miniforge3/envs/robot-test/bin/python -m pytest -q experiments/molmo_er_grasp/roll_api/test_tool_roll.py experiments/molmo_er_grasp/roll_api/test_roll_review.py experiments/molmo_er_grasp/roll_api/test_roll_selfcorrection_review.py",
+  "result": {"passed": 43, "failed": 0, "elapsed_s": 0.70},
+  "full_roll_api_suite": {"command": "/home/user/miniforge3/envs/robot-test/bin/python -m pytest -q experiments/molmo_er_grasp/roll_api", "passed": 64, "failed": 0, "elapsed_s": 2.29},
+  "independent_cases": [
+    "Positive and negative underreach corrected through fresh checked backoff and reapproach, with commands and measured poses inside original interval",
+    "Substantial overshoot refuses after one stream without an unchecked reverse",
+    "Small 5 mrad overshoot at each verified command bound refuses despite being inside endpoint orientation tolerance",
+    "Backoff consumes the total segment budget",
+    "Repeated underreach terminates within finite segment/correction budgets",
+    "A scene aged by 20 seconds refreshes before the next stream",
+    "Small movement of another joint cannot hide a stuck sixth joint",
+    "Measured full orientation inconsistent with measured sixth joint refuses"
+  ],
+  "issue_found_and_fixed": {
+    "issue": "Measured endpoint tolerance initially also permitted actual q6 outside the original swept interval, including beyond a verified bound",
+    "resolution": "Implementation owner now checks original interval with only a 1e-6 rad numerical tolerance both before and after streams; endpoint tolerance no longer expands reviewed geometry"
+  },
+  "review_conclusion": "No additional correction-loop blocker found in this source revision. This is not hardware validation or permission to enable an unverified joint.",
+  "limits": [
+    "Actual q6 response, orientation consistency and jaw error are checked after each guarded segment, not continuously at 30 Hz by this wrapper",
+    "Existing native torque/tracking guards remain responsible for in-segment fault handling",
+    "Overshoot refusal detects measured violation after it occurred; it does not prove a physical actuator cannot overshoot",
+    "Orientation and jaw measurements are encoder plus model forward kinematics, not independently observed optical tool pose",
+    "Repeated correction may still refuse when deadband, available angular interval, progress or finite budgets prevent convergence",
+    "The source hash identifies the reviewed workspace implementation; installation and actual validation belong to the parent task"
+  ]
+}

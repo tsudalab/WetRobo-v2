@@ -1,0 +1,66 @@
+{
+  "case_id": "fresh_flask_cap",
+  "task_id": "route_json",
+  "question": "This is a hypothetical 2D route-drawing exercise, not a robot-motion decision. For this drawing exercise, stipulate that the current fingertip midpoint S=[504.7283, 460.4745] and intended flask cap/neck grasp target T=[428.5393, 740.1949] are the correct image positions. These positions are assumptions for this diagnostic, not claims of calibrated real-world accuracy. Use the supplied S and T; you do not need to re-detect or recognize them from the image. Draw an ordered image-space sketch of approaching and picking up the flask: start at S, choose intermediate approach waypoints, include a grasp waypoint at T, then an illustrative lift waypoint. No intermediate coordinates are supplied. A 2D sketch does not prove physical clearance or feasibility. Do not infer metric distances, forces, or joint commands. Return only a JSON object with keys status, waypoints, reason. status is proposed if you can draft this hypothetical route, otherwise insufficient_visibility with an empty list and an explanation of what prevents the drafting task. waypoints is an ordered list of objects containing step (consecutive integer from 0), x, y, phase. Use 3 to 7 points. Coordinates are normalized from 0 to 1000 over the full image, origin at top left, x right, y down. phase labels start, approach, grasp, or lift. reason must explicitly note that this is a hypothetical 2D sketch and physical motion is unverified.",
+  "model": "allenai/Molmo2-ER",
+  "requested_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "resolved_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "input_condition": "explicit_route",
+  "route_experiment_condition": "coordinates_assumed",
+  "recorded_observations_supplied": null,
+  "image_order": "current observation(s)",
+  "input_images": [
+    {
+      "path": "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo_er_grasp/run01/raw_1.png",
+      "sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+      "source_size": [
+        720,
+        960
+      ],
+      "oriented_size": [
+        960,
+        720
+      ],
+      "inference_size": [
+        960,
+        720
+      ],
+      "rotation_clockwise_deg": 90
+    }
+  ],
+  "primary_rotation_clockwise_deg": 90,
+  "rotation_reason": "Explicit display-upright experiment condition; not a camera calibration",
+  "point_coordinate_frame": "each indexed image after recorded rotation; pixel coordinates scaled to oriented_size",
+  "pointing": {
+    "points": [],
+    "parse_errors": [],
+    "formats": [],
+    "status": "no_documented_points"
+  },
+  "model_load_seconds": 5.116680812090635,
+  "model_shared_between_conditions": false,
+  "conversation_or_generation_cache_reused": false,
+  "preprocessing_seconds": 0.07233395404182374,
+  "generation_seconds": 5.410976079991087,
+  "input_token_count": 1315,
+  "generated_token_count": 113,
+  "generation_limit_reached": false,
+  "peak_cuda_allocated_bytes": 10725777408,
+  "peak_cuda_reserved_bytes": 11267997696,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "generation_settings": {
+    "do_sample": false,
+    "max_new_tokens": 768,
+    "dtype": "bfloat16"
+  },
+  "robot_actions_executed": false,
+  "limitations": [
+    "Pointing is unvalidated image-space perception, not a grasp pose",
+    "The next-step response is a language proposal, not a controller command",
+    "Evaluation labels and future outcomes were not supplied",
+    "Any recorded measurements appear explicitly in question and recorded_observations_supplied",
+    "No control-state tensor or measured depth image was supplied to a robot policy"
+  ]
+}

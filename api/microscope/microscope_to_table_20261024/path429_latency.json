@@ -1,0 +1,63 @@
+{
+  "receipt": "experiments/microscope_to_table_20261024/path429/report.json",
+  "hardware_motion": false,
+  "call_wall_s": 8.516250610351562,
+  "logged_s": 7.359735012054443,
+  "outside_logs_s": 1.1565155982971191,
+  "segment_count": 1,
+  "phases_s": {
+    "baseline": 1.0790431499481201,
+    "plan": 0.007449626922607422,
+    "holding": 0.2977316379547119,
+    "mit_refresh_sent": 0.005561113357543945,
+    "mit_refresh": 0.3051762580871582,
+    "gain_ramp": 0.5157744884490967,
+    "gain_ramp_displacement": 0.003423929214477539,
+    "pre_step": 0.46504712104797363,
+    "step": 3.0371291637420654,
+    "final_settle": 0.009680986404418945,
+    "settling_curve": 1.6294734477996826,
+    "settle_end": 0.0009310245513916016,
+    "complete": 0.002199411392211914,
+    "hold_measured": 0.0011136531829833984
+  },
+  "segments": [
+    {
+      "log": "/home/user/src/google/wetrobo-hub/state/motion/arm1-1792839819.811",
+      "span_s": 7.359735012054443,
+      "phases_s": {
+        "baseline": 1.0790431499481201,
+        "plan": 0.007449626922607422,
+        "holding": 0.2977316379547119,
+        "mit_refresh_sent": 0.005561113357543945,
+        "mit_refresh": 0.3051762580871582,
+        "gain_ramp": 0.5157744884490967,
+        "gain_ramp_displacement": 0.003423929214477539,
+        "pre_step": 0.46504712104797363,
+        "step": 3.0371291637420654,
+        "final_settle": 0.009680986404418945,
+        "settling_curve": 1.6294734477996826,
+        "settle_end": 0.0009310245513916016,
+        "complete": 0.002199411392211914,
+        "hold_measured": 0.0011136531829833984
+      },
+      "completion": [
+        {
+          "phase": "settle_end",
+          "reason": "plateau",
+          "elapsed_s": 1.6439635390415788,
+          "unix_s": 1792839827.1763914
+        },
+        {
+          "phase": "complete",
+          "position_error_m": 0.0026196511455389418,
+          "unix_s": 1792839827.1773224
+        }
+      ]
+    }
+  ],
+  "nominal_pass_durations_s": [],
+  "residual_mm": null,
+  "within_tolerance": null,
+  "limitation": "Per-move timing, not complete grasp-to-supported-release cycle timing"
+}

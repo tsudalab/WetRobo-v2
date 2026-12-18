@@ -1,0 +1,61 @@
+{
+ "created_s": 1793982128.698647,
+ "updates": [
+  {
+   "when": "2026-11-07",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing empirical-image-calibration workflow extended with native level-closing collection and probe, plus no-motion observation refresh after settling. Reuses lower motion, capture and tracker APIs unchanged."
+  },
+  {
+   "when": "2026-11-07",
+   "by": "review, from a session",
+   "note": "(level_jaw_empirical_calibration_20261107) in_use: An initial probe failed at 5.07 Nm with 21.9° rotation error. Four later sampling moves stayed below 0.69° modeled jaw tilt; the larger map failed at 6.1 px held-out error. A smaller map had 1.46 px held-out but 2.04 px physical error. The near-target map passed at 0.77 px held-out and 1.97 px physical error; the tested extension was promoted. Use a physically validated local map for bounded image corrections while checking contact geometry separately; it does not replace metric camera registration. Use instead: For failed maps, recollect and validate a suitable local region through th"
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1793982490.3790185,
+ "updated_by": "labowner",
+ "name": "level_jaw_empirical_calibration_20261107",
+ "what": "Extend the existing empirical-image-calibration entrypoint with native level-closing collection/probe paths, and refresh post-sample settling through the existing no-motion capture API. Reuse all existing tracking, IK, public motion and frozen-fit provenance code.",
+ "results": "Near-map11 completed on real arm after reviewed resume, without replaying move1. Rank3; held-out0.765508px; image-goal1.967928px; measured-feedback prediction1.283939px;95 inliers; background max0.351349px. Original2px image-goal criterion passed. Probe model/encoder closing tilt max0.495783deg. Workflow wall250.860s including interruption/diagnosis; baseline-to-probe296.293s. Related tests21 passed. Commit72db5370; promotion20261107-labowner-8f8748 taken in, hub commit15226a2a. Failed full-rotation CLI branch removed before promotion. Flask transfer and automatic cycle remain unproven.",
+ "verdict": "Validated local image workflow with level-closing task configuration; not a global camera transform or grasp/placement certification.",
+ "setup": "Entry: experiments/position_calibration/calibration_workflow.py --level-config CURRENT_JSON. Runtime vertical and measured baseline define excursions; no camera transform change. Experiments/microscope_imaging_20261107 contains all run evidence.",
+ "tags": [
+  "calibration",
+  "level-jaws",
+  "microscope",
+  "labowner",
+  "reuse"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-11-07",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/position_calibration",
+ "code_skipped": [],
+ "code_shared": {
+  "empirical_image_motion": 43,
+  "position_calibration_sam_cad": 36,
+  "review_empty_upward_retreat": 2,
+  "native_calibration_reference_and_mark_review": 9,
+  "empirical_calibration_workflow": 57,
+  "post_motion_settling": 30,
+  "reviewed_carried_part_identity": 2,
+  "local_image_motion_frozen_fit_provenance_20261017": 1,
+  "height_preserving_local_image_hover": 1
+ },
+ "history": [
+  {
+   "when": "2026-11-07",
+   "by": "labowner",
+   "field": "results",
+   "text": "Full-rotation local-map01 stopped at wrist5.066Nm, orientation error21.878deg. Level local-map02 maximum encoder/model tilt0.685deg, reviewed held-out error6.100px. Local-map03 held-out1.457px; actual image goal2.038px failed original2px criterion. Later frozen refresh1.909px goal/3.279px prediction. Near-map11 first15mm motion completed, then0.00381rad joint settling triggered legacy collector refusal; existing collector now remeasures instead of repeating travel. Near-map11 resumed; result pending. No verified flask lift or imaging cycle."
+  },
+  {
+   "when": "2026-11-07",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Experimental local correction only. Preserve failed criteria and uncertain contact; no promotion or global calibration claim."
+  }
+ ],
+ "last_checked": "2026-11-07"
+}

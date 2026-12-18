@@ -1,0 +1,16 @@
+{
+ "created_s": 1793188056.4484367,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1793188056.4484375,
+ "updated_by": "review, from labowner",
+ "name": "reviewed close with external evidence",
+ "what": "Extend an existing reviewed close with external observations and capture output while preserving interrupted or negative outcomes without redispatch.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "TopGrasp.close_with_evidence",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-28",
+ "has_code": false
+}

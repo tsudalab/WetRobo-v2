@@ -1,0 +1,1754 @@
+{
+  "description": "Inventory bounded current-bench RGB-D archives without capturing or moving.\n\nLast inspected 2026-10-10. Reads array headers and small metadata only; current\nbroker files are rotating live state, not an atomic capture made by this audit.\nDoes not edit hub services, robot state, camera position, or calibration.\n",
+  "created_unix_s": 1791632977.5644224,
+  "hardware_actions": false,
+  "archives": [
+    {
+      "path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-164607-path-refused-fcf34640.npz",
+      "size_bytes": 1246219,
+      "mtime_unix_s": 1791618367.7590911,
+      "arrays": {
+        "model": {
+          "shape": [
+            5966,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "cloud": {
+          "shape": [
+            32454,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "start": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "waypoints": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "rgb": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "transform": {
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "up": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "transform": [
+          [
+            -0.013951999999999992,
+            0.693038,
+            0.720766,
+            -0.20443698292922355
+          ],
+          [
+            -0.464707,
+            0.633763,
+            -0.618378,
+            0.5751307809844292
+          ],
+          [
+            -0.885355,
+            -0.343573,
+            0.313217,
+            0.49181551683532293
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "up": [
+          0.0,
+          0.707,
+          0.707
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/mount-measure-1791616718904373212.npz",
+      "size_bytes": 7952135,
+      "mtime_unix_s": 1791616729.9903777,
+      "arrays": {
+        "rgb_0": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_0": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_1": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_1": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_2": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_2": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_3": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_3": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_4": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_4": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_5": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_5": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_6": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_6": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_7": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_7": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_8": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_8": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_9": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_9": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_10": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_10": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_11": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_11": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_12": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_12": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "intrinsics": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "depth_scale": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "frame_times": {
+          "shape": [
+            13
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "intrinsics": [
+          732.0845336914062,
+          732.0845336914062,
+          377.3207092285156,
+          488.7881774902344
+        ],
+        "depth_scale": [
+          3.75,
+          3.75
+        ],
+        "frame_times": [
+          1791616720.9027898,
+          1791616721.1543765,
+          1791616721.4051626,
+          1791616721.6562455,
+          1791616723.9141786,
+          1791616724.1688423,
+          1791616724.6669354,
+          1791616724.9183764,
+          1791616727.1769888,
+          1791616727.427878,
+          1791616727.6791086,
+          1791616727.930615,
+          1791616728.1815305
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/mount-measure-1791616423888851071.npz",
+      "size_bytes": 7796820,
+      "mtime_unix_s": 1791616435.0429928,
+      "arrays": {
+        "rgb_0": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_0": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_1": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_1": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_2": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_2": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_3": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_3": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_4": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_4": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_5": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_5": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_6": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_6": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_7": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_7": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_8": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_8": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_9": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_9": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_10": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_10": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_11": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_11": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "rgb_12": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth_12": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "intrinsics": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "depth_scale": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "frame_times": {
+          "shape": [
+            13
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "intrinsics": [
+          732.0845336914062,
+          732.0845336914062,
+          377.3207092285156,
+          488.7881774902344
+        ],
+        "depth_scale": [
+          3.75,
+          3.75
+        ],
+        "frame_times": [
+          1791616425.9202943,
+          1791616426.1719747,
+          1791616426.423942,
+          1791616426.6744359,
+          1791616429.1831863,
+          1791616429.4347627,
+          1791616429.6856036,
+          1791616429.9368544,
+          1791616432.196857,
+          1791616432.4475758,
+          1791616432.698156,
+          1791616432.9491825,
+          1791616433.2006202
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/gripper_geometry/audit-1791610801034760343.npz",
+      "size_bytes": 1587940,
+      "mtime_unix_s": 1791610801.1713295,
+      "arrays": {
+        "rgb": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "cloud": {
+          "shape": [
+            42701,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "transform": {
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "r6": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "origin": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "intrinsics": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "depth_scale": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "up": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "gripper_0_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "gripper_1_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "gripper_2_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "culture_flask_0_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "culture_flask_1_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "culture_flask_2_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "intrinsics": [
+          732.0975341796875,
+          732.0975341796875,
+          377.3264465332031,
+          488.78924560546875
+        ],
+        "depth_scale": [
+          3.75,
+          3.75
+        ],
+        "transform": [
+          [
+            -0.013951999999999992,
+            0.693038,
+            0.720766,
+            -0.206054
+          ],
+          [
+            -0.464707,
+            0.633763,
+            -0.618378,
+            0.552626
+          ],
+          [
+            -0.885355,
+            -0.343573,
+            0.31321699999999997,
+            0.511408
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "up": [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-143950-path-refused-a2592326.npz",
+      "size_bytes": 1661987,
+      "mtime_unix_s": 1791610790.7952437,
+      "arrays": {
+        "model": {
+          "shape": [
+            6000,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "cloud": {
+          "shape": [
+            42701,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "start": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "waypoints": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "rgb": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "transform": {
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "up": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "transform": [
+          [
+            -0.013951999999999992,
+            0.693038,
+            0.720766,
+            -0.206054
+          ],
+          [
+            -0.464707,
+            0.633763,
+            -0.618378,
+            0.552626
+          ],
+          [
+            -0.885355,
+            -0.343573,
+            0.31321699999999997,
+            0.511408
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "up": [
+          0.0,
+          0.707,
+          0.707
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/gripper_geometry/audit-1791610632523446334.npz",
+      "size_bytes": 1556318,
+      "mtime_unix_s": 1791610632.6319368,
+      "arrays": {
+        "rgb": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "depth": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        },
+        "cloud": {
+          "shape": [
+            41228,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "transform": {
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "r6": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "origin": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "intrinsics": {
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "depth_scale": {
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "up": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "gripper_0_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "gripper_1_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "culture_flask_0_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "culture_flask_1_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        },
+        "culture_flask_2_mask": {
+          "shape": [
+            960,
+            720
+          ],
+          "dtype": "bool",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "intrinsics": [
+          732.09228515625,
+          732.09228515625,
+          377.255126953125,
+          488.7987060546875
+        ],
+        "depth_scale": [
+          3.75,
+          3.75
+        ],
+        "transform": [
+          [
+            -0.013951999999999992,
+            0.693038,
+            0.720766,
+            -0.206054
+          ],
+          [
+            -0.464707,
+            0.633763,
+            -0.618378,
+            0.552626
+          ],
+          [
+            -0.885355,
+            -0.343573,
+            0.31321699999999997,
+            0.511408
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "up": [
+          0.0,
+          0.7071067811865476,
+          0.7071067811865476
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-143703-path-refused-d34fd31a.npz",
+      "size_bytes": 1629198,
+      "mtime_unix_s": 1791610623.229859,
+      "arrays": {
+        "model": {
+          "shape": [
+            5960,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "cloud": {
+          "shape": [
+            41228,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "start": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "waypoints": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "rgb": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "transform": {
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "up": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "transform": [
+          [
+            -0.013951999999999992,
+            0.693038,
+            0.720766,
+            -0.206054
+          ],
+          [
+            -0.464707,
+            0.633763,
+            -0.618378,
+            0.552626
+          ],
+          [
+            -0.885355,
+            -0.343573,
+            0.31321699999999997,
+            0.511408
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "up": [
+          0.0,
+          0.707,
+          0.707
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-133029-path-refused-fa59c137.npz",
+      "size_bytes": 1611916,
+      "mtime_unix_s": 1791606677.11112,
+      "arrays": {
+        "model": {
+          "shape": [
+            5960,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "cloud": {
+          "shape": [
+            40289,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "start": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "waypoints": {
+          "shape": [
+            1,
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "rgb": {
+          "shape": [
+            960,
+            720,
+            3
+          ],
+          "dtype": "uint8",
+          "object_dtype": false
+        },
+        "transform": {
+          "shape": [
+            4,
+            4
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        },
+        "up": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {
+        "transform": [
+          [
+            -0.013951999999999992,
+            0.693038,
+            0.720766,
+            -0.206054
+          ],
+          [
+            -0.464707,
+            0.633763,
+            -0.618378,
+            0.552626
+          ],
+          [
+            -0.885355,
+            -0.343573,
+            0.31321699999999997,
+            0.511408
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "up": [
+          0.0,
+          0.707,
+          0.707
+        ]
+      }
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_transfer/after_calibration/depth.npz",
+      "size_bytes": 54459,
+      "mtime_unix_s": 1791524695.0796525,
+      "arrays": {
+        "depth": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {}
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_transfer/depth.npz",
+      "size_bytes": 54189,
+      "mtime_unix_s": 1791521118.2806416,
+      "arrays": {
+        "depth": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {}
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/overhead_019/depth.npz",
+      "size_bytes": 227443,
+      "mtime_unix_s": 1791520674.545044,
+      "arrays": {
+        "depth": {
+          "shape": [
+            640,
+            480
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {}
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_019/depth.npz",
+      "size_bytes": 54286,
+      "mtime_unix_s": 1791520671.2560172,
+      "arrays": {
+        "depth": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {}
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/overhead_018/depth.npz",
+      "size_bytes": 227178,
+      "mtime_unix_s": 1791520668.1359918,
+      "arrays": {
+        "depth": {
+          "shape": [
+            640,
+            480
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {}
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_018/depth.npz",
+      "size_bytes": 54392,
+      "mtime_unix_s": 1791520664.9369657,
+      "arrays": {
+        "depth": {
+          "shape": [
+            256,
+            192
+          ],
+          "dtype": "float32",
+          "object_dtype": false
+        }
+      },
+      "small_metadata": {}
+    }
+  ],
+  "current_camera_metadata": {
+    "side": {
+      "path": "/home/user/src/google/wetrobo-hub/state/frames/side.json",
+      "metadata_read_unix_s": 1791632977.5629885,
+      "metadata": {
+        "camera": "side",
+        "udid": "00008101-0000000000000002",
+        "unix_s": 1791632977.415318,
+        "error": null,
+        "rgb_shape": [
+          960,
+          720,
+          3
+        ],
+        "depth_shape": [
+          256,
+          192
+        ],
+        "depth_valid_fraction": 1.0,
+        "depth_median_m": 0.8677,
+        "frames_published": 54321,
+        "intrinsics": {
+          "fx": 732.5490112304688,
+          "fy": 732.5490112304688,
+          "cx": 377.3075256347656,
+          "cy": 488.76141357421875,
+          "rgb_size": [
+            720,
+            960
+          ],
+          "depth_size": [
+            192,
+            256
+          ],
+          "depth_to_rgb_scale": [
+            3.75,
+            3.75
+          ],
+          "frame": "camera (x right, y down, z forward, metres)"
+        },
+        "up_in_camera": [
+          -0.9727,
+          0.22352,
+          0.06239
+        ],
+        "analysis_frame": "side.analysis.jpg",
+        "display_rotated_cw_deg": 90
+      },
+      "full_6dof_pose_saved": false,
+      "atomic_rgb_depth_capture_by_this_audit": false
+    },
+    "overhead": {
+      "path": "/home/user/src/google/wetrobo-hub/state/frames/overhead.json",
+      "metadata_read_unix_s": 1791632977.5630574,
+      "metadata": {
+        "camera": "overhead",
+        "udid": "00008101-0000000000000001",
+        "unix_s": 1791632977.3933847,
+        "error": null,
+        "rgb_shape": [
+          640,
+          480,
+          3
+        ],
+        "depth_shape": [
+          640,
+          480
+        ],
+        "depth_valid_fraction": 0.9391,
+        "depth_median_m": 0.9025,
+        "frames_published": 54318,
+        "intrinsics": {
+          "fx": 436.2756042480469,
+          "fy": 436.2756042480469,
+          "cx": 240.16798400878906,
+          "cy": 320.8394775390625,
+          "rgb_size": [
+            480,
+            640
+          ],
+          "depth_size": [
+            480,
+            640
+          ],
+          "depth_to_rgb_scale": [
+            1.0,
+            1.0
+          ],
+          "frame": "camera (x right, y down, z forward, metres)"
+        },
+        "up_in_camera": null,
+        "analysis_frame": "overhead.analysis.jpg",
+        "display_rotated_cw_deg": 0
+      },
+      "full_6dof_pose_saved": false,
+      "atomic_rgb_depth_capture_by_this_audit": false
+    },
+    "head": {
+      "path": "/home/user/src/google/wetrobo-hub/state/frames/head.json",
+      "metadata_read_unix_s": 1791632977.563105,
+      "metadata": {
+        "camera": "head",
+        "udid": "00008101-0000000000000003",
+        "unix_s": 1791632977.1871097,
+        "error": "camera not connected \u2014 is the phone plugged in with Record3D open in USB streaming mode?"
+      },
+      "full_6dof_pose_saved": false,
+      "atomic_rgb_depth_capture_by_this_audit": false
+    }
+  },
+  "calibration_records": {
+    "side": {
+      "path": "/home/user/src/google/wetrobo-hub/registry/calibration/side.json",
+      "sha256": "96530cd0b37b912c46e3a201f5c56854d717a4491bcd3da447fd398bc30a6233",
+      "keys": [
+        "T_robot_camera",
+        "accepted",
+        "arm",
+        "cad_image_refinement",
+        "calibration_rotation",
+        "calibration_rotation_note",
+        "camera",
+        "centre_check_offset_robot_m",
+        "created",
+        "created_s",
+        "frame",
+        "inliers",
+        "method",
+        "pairs",
+        "reason",
+        "refined",
+        "reinstated",
+        "rms_m",
+        "samples",
+        "start_ee_m",
+        "valid_while",
+        "validation"
+      ],
+      "created": "2026-10-09 14:00",
+      "valid_while": "this camera and the arm's base have not moved",
+      "status": null,
+      "accepted": true,
+      "refinement": {
+        "when_unix_s": 1791617049.2055795,
+        "operator": "labowner",
+        "evidence": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json",
+        "method": "Paired open/closed CAD silhouette fit; registered rotation retained; independent translated pose validation",
+        "translation_correction_m": [
+          0.0016170170707764386,
+          0.022504780984429207,
+          -0.019592483164677044
+        ],
+        "held_out_mean_iou": 0.6397996219661781,
+        "held_out_region_residuals": [
+          {
+            "p95_pixel": 2.0,
+            "mean_pixel": 0.28896263241767883
+          },
+          {
+            "p95_pixel": 2.0,
+            "mean_pixel": 1.0195980072021484
+          }
+        ],
+        "pose_separation_m": 0.04014609679387608,
+        "scope": "Validated at downward tool orientation; image residual is not a depth-accuracy guarantee"
+      }
+    },
+    "overhead": {
+      "path": "/home/user/src/google/wetrobo-hub/registry/calibration/overhead.json",
+      "sha256": "bae01daab4cacb35d9adf0e2434bd59602c16986c0c446bf38b9564c6ca7c65b",
+      "keys": [
+        "T_robot_camera",
+        "accepted",
+        "arm",
+        "camera",
+        "created",
+        "created_s",
+        "frame",
+        "inliers",
+        "method",
+        "pairs",
+        "reason",
+        "rms_m",
+        "samples",
+        "start_ee_m",
+        "valid_while",
+        "validation"
+      ],
+      "created": "2026-10-09 14:00",
+      "valid_while": "this camera and the arm's base have not moved",
+      "status": null,
+      "accepted": false,
+      "refinement": null
+    }
+  },
+  "saved_metadata_examples": [
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_018/camera_metadata.json",
+      "metadata": {
+        "camera": "side",
+        "udid": "00008101-0000000000000002",
+        "unix_s": 1791520664.7070491,
+        "error": null,
+        "rgb_shape": [
+          960,
+          720,
+          3
+        ],
+        "depth_shape": [
+          256,
+          192
+        ],
+        "depth_valid_fraction": 1.0,
+        "depth_median_m": 0.8613,
+        "frames_published": 547,
+        "intrinsics": {
+          "fx": 731.6408081054688,
+          "fy": 731.6408081054688,
+          "cx": 377.3199768066406,
+          "cy": 488.7996826171875,
+          "rgb_size": [
+            720,
+            960
+          ],
+          "depth_size": [
+            192,
+            256
+          ],
+          "depth_to_rgb_scale": [
+            3.75,
+            3.75
+          ],
+          "frame": "camera (x right, y down, z forward, metres)"
+        },
+        "up_in_camera": [
+          -0.97633,
+          0.21239,
+          0.0408
+        ],
+        "analysis_frame": "side.analysis.jpg",
+        "display_rotated_cw_deg": 90
+      },
+      "rgb_exists": true,
+      "depth_exists": true
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_019/camera_metadata.json",
+      "metadata": {
+        "camera": "side",
+        "udid": "00008101-0000000000000002",
+        "unix_s": 1791520670.9771063,
+        "error": null,
+        "rgb_shape": [
+          960,
+          720,
+          3
+        ],
+        "depth_shape": [
+          256,
+          192
+        ],
+        "depth_valid_fraction": 1.0,
+        "depth_median_m": 0.8589,
+        "frames_published": 572,
+        "intrinsics": {
+          "fx": 731.6408081054688,
+          "fy": 731.6408081054688,
+          "cx": 377.3199768066406,
+          "cy": 488.7996826171875,
+          "rgb_size": [
+            720,
+            960
+          ],
+          "depth_size": [
+            192,
+            256
+          ],
+          "depth_to_rgb_scale": [
+            3.75,
+            3.75
+          ],
+          "frame": "camera (x right, y down, z forward, metres)"
+        },
+        "up_in_camera": [
+          -0.97632,
+          0.21244,
+          0.04089
+        ],
+        "analysis_frame": "side.analysis.jpg",
+        "display_rotated_cw_deg": 90
+      },
+      "rgb_exists": true,
+      "depth_exists": true
+    }
+  ],
+  "older_kit_examples": [
+    {
+      "path": "/home/user/src/google/wetrobo-jev/artifacts/jev_door/resume_20260920_final/head/capture.json",
+      "keys": [
+        "camera_index",
+        "capture_elapsed_s",
+        "depth_shape",
+        "display_rotation",
+        "intrinsics_raw",
+        "rgb_shape",
+        "robot_access",
+        "unix_s"
+      ],
+      "reason_not_selected": "September incumbent incubator task, not established as the present October stock-gripper flask scene"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/artifacts/jev_door/resume_20260920_initial/head/capture.json",
+      "keys": [
+        "camera_index",
+        "capture_elapsed_s",
+        "depth_shape",
+        "display_rotation",
+        "intrinsics_raw",
+        "rgb_shape",
+        "robot_access",
+        "unix_s"
+      ],
+      "reason_not_selected": "September incumbent incubator task, not established as the present October stock-gripper flask scene"
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/artifacts/jev_door/resume_20260920_visibility/head/capture.json",
+      "keys": [
+        "camera_index",
+        "capture_elapsed_s",
+        "depth_shape",
+        "display_rotation",
+        "intrinsics_raw",
+        "rgb_shape",
+        "robot_access",
+        "unix_s"
+      ],
+      "reason_not_selected": "September incumbent incubator task, not established as the present October stock-gripper flask scene"
+    }
+  ],
+  "source_findings": [
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/vision.py",
+      "finding": "snapshot checks frames_published before and after reading RGB/depth. Archives preserve the resulting hub Frame, not independent hardware sensor timestamps. This audit does not prove atomicity during the writer's multi-file replacement window. backproject uses depth pixel centers: RGB u=(column+0.5)*scale_x-0.5 and v=(row+0.5)*scale_y-0.5, then pinhole projection in metres."
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/camd.py",
+      "finding": "read_up uses Record3D get_camera_pose quaternion only to compute up_in_camera. Publication does not retain pose translation or full camera-to-world rotation. Intrinsics are read once per session and cached; image/depth/metadata files are individually replaced."
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibrate_mount_run.py",
+      "finding": "Saved calibration bundles retain each hub Frame RGB/depth pair, frame timestamps, intrinsics and depth scale. Camera stayed fixed while gripper opened/closed; these are repeated single-view observations, not a moved-camera trajectory."
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/collect.py",
+      "finding": "RGB and depth come from the same vision.snapshot Frame. camera_metadata.json is read separately afterwards, so its unix_s may differ; intrinsics/pose association must be checked rather than presumed exact."
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-hub/hub/refusal_video.py",
+      "finding": "Refusal archives save checked cloud, RGB, camera transform, up and tool/path arrays, with frame timestamp/intrinsics in matching JSON. The cloud is a path-check input, not necessarily the complete unfiltered scene; examine exclusions before scene reconstruction."
+    }
+  ],
+  "recommended_existing_inputs": [
+    {
+      "priority": 1,
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/mount-measure-1791616718904373212.npz",
+      "use": "Recent October fixed-side-camera full RGB-D bundle, intrinsic/depth-grid scale and timestamps. Reconstruct one selected frame for display; do not merge moving gripper silhouettes naively.",
+      "missing": "No full camera world-pose stream, no synchronized global scene scan, no per-frame gravity in this archive."
+    },
+    {
+      "priority": 2,
+      "path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-164607-path-refused-fcf34640.npz",
+      "use": "Newer frame RGB, transformed collision cloud and calibration evidence for cross-checking visible scene sections.",
+      "missing": "Full organized depth not preserved; cloud may omit authorized contacts, robot self-depth or range-filtered points."
+    },
+    {
+      "priority": 3,
+      "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_019",
+      "use": "Older October RGB/depth with saved intrinsics/gravity metadata; useful alternate stationary frame after provenance check.",
+      "missing": "Not synchronized against other camera and no moved-camera extrinsics; current object/arm positions can differ."
+    }
+  ],
+  "multiview_assessment": {
+    "ready": false,
+    "reason": "No verified current-bench moved-camera sequence with saved 6DoF poses found in the bounded reviewed sources. Two fixed cameras do not automatically constitute aligned views; overhead robot calibration is refused and side-only calibration becomes invalid after camera movement.",
+    "what_to_record_next": "For a deliberate camera scan save exact RGB/depth pairs, source timestamps, camera intrinsics, full Record3D pose with session/world identity and tracking validity, gravity, and frame convention. Keep the scene still or identify/mask dynamic robot/object regions; retain capture calibration provenance.",
+    "scope": "Moving a camera may improve coverage but does not itself provide accepted robot extrinsics or collision-ready geometry. This audit neither captures nor moves it."
+  },
+  "limitations": [
+    "Bounded current workspace/hub archive audit, not exhaustive inventory of all lab history",
+    "Image/depth dimensions do not prove depth accuracy on transparent plastic",
+    "Old dual-arm/NYU scene artifacts are not the current stock-gripper robot model",
+    "No SpatialLM inference or 3D reconstruction performed by this audit"
+  ]
+}

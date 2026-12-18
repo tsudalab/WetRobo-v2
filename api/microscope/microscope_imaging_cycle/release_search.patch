@@ -1,0 +1,43 @@
+diff --git a/hub/mcp_server.py b/hub/mcp_server.py
+index 80015cb4..4a4ad0ce 100644
+--- a/hub/mcp_server.py
++++ b/hub/mcp_server.py
+@@ -221,6 +221,11 @@ def tool_release_arm(args: dict) -> dict:
+     Work that only exists as uncommitted edits is work that is one mistake from
+     gone. Releasing commits it to that member's own branch, where nobody else sees
+     it until they submit, so nothing has to be remembered or sent anywhere.
++
++    Reuse audit 2026-10-28: find_api(calls=['release_arm', 'find_api'])
++    returned no composition. Optional find_api_query calls the existing search
++    after release and returns both receipts; no lease logic is copied. Search
++    failure cannot hide a completed release or cause a release retry.
+     """
+     from hub import workspace
+     kept = None
+@@ -243,6 +248,14 @@ def tool_release_arm(args: dict) -> dict:
+     result = _release_arm(args)
+     if kept:
+         result["kept_your_work"] = kept
++    if args.get("find_api_query") is not None:
++        try:
++            result["api_search"] = tool_find_api({
++                "query": args["find_api_query"],
++                "limit": args.get("find_api_limit", 12),
++            })
++        except Exception as exc:
++            result["api_search_error"] = f"{type(exc).__name__}: {exc}"
+     return result
+ 
+ 
+@@ -1236,8 +1249,9 @@ TOOLS = [
+     ("renew_arm", "Keep a lease alive.",
+      {"type": "object", "properties": {"arm": ARM, "token": {"type": "string"}},
+       "required": ["arm", "token"]}, tool_renew_arm),
+-    ("release_arm", "Give an arm back.",
+-     {"type": "object", "properties": {"arm": ARM, "token": {"type": "string"}},
++    ("release_arm", "Give an arm back, optionally returning a following API search in the same receipt.",
++     {"type": "object", "properties": {"arm": ARM, "token": {"type": "string"},
++      "find_api_query": {"type": "string"}, "find_api_limit": {"type": "integer"}},
+       "required": ["arm"]}, tool_release_arm),
+     ("stop_arm", "Hold an arm where it is. Anyone may call this, lease or no lease.",
+      {"type": "object", "properties": {"arm": ARM, "agent": AGENT,

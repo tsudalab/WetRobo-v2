@@ -1,0 +1,64 @@
+{
+  "before": {
+    "ok": true,
+    "camera": "side",
+    "unix_s": 1791614734.4374676,
+    "support_m": [
+      0.36851545639999994,
+      -0.08938893785000002,
+      0.65144467715
+    ],
+    "spread_m": 0.0007303047328842127,
+    "evidence": [
+      {
+        "local": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791614734444290402.jpg",
+        "url": "http://100.64.0.1:8090/analysis/labowner/target-1791614734444290402.jpg"
+      },
+      {
+        "local": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791614736116789566.jpg",
+        "url": "http://100.64.0.1:8090/analysis/labowner/target-1791614736116789566.jpg"
+      }
+    ]
+  },
+  "after": {
+    "ok": true,
+    "camera": "side",
+    "unix_s": 1791614807.9976838,
+    "support_m": [
+      0.37910290379999995,
+      -0.06834937810000002,
+      0.63142449395
+    ],
+    "spread_m": 0.002273210624663826,
+    "evidence": [
+      {
+        "local": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791614808005793742.jpg",
+        "url": "http://100.64.0.1:8090/analysis/labowner/target-1791614808005793742.jpg"
+      },
+      {
+        "local": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791614810164171354.jpg",
+        "url": "http://100.64.0.1:8090/analysis/labowner/target-1791614810164171354.jpg"
+      }
+    ]
+  },
+  "target_motion": {
+    "decision": "retarget",
+    "threshold_m": 0.01,
+    "estimated_delta_m": [
+      0.010587447400000005,
+      0.02052987147499999,
+      -0.02052987147499999
+    ],
+    "estimated_distance_m": 0.03090380701479679,
+    "repeatability_m": 0.003003515357548039,
+    "measurement": "table-ray proxy; systematic error not bounded",
+    "reason": "Old grasp target invalidated",
+    "candidate_support_m": [
+      0.37910290379999995,
+      -0.06834937810000002,
+      0.63142449395
+    ],
+    "next_action": "checked_vertical_retreat_then_fresh_plan"
+  },
+  "motion_commanded": false
+}

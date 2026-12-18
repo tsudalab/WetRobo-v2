@@ -1,0 +1,316 @@
+{
+  "status": "blocked_before_motion",
+  "task": "Pick up culture_flask and place it about 0.10 m away on nearby clear tabletop",
+  "requested_displacement_m": 0.1,
+  "physical_arm": "arm1",
+  "robot_profile": {
+    "name": "arm1",
+    "label": "Right arm (Piper, Dynamixel gripper)",
+    "can_usb_port": "1-6:1.0",
+    "rpc_port": 8081,
+    "backend_port": 18081,
+    "checkout": "/home/user/src/google/wetrobo-jev",
+    "conda_env": "robot-test",
+    "server_args": [
+      "--right-only",
+      "--native-right-gripper",
+      "--hold-current"
+    ],
+    "side": "right",
+    "cameras": [
+      "00008101-0000000000000001",
+      "00008101-0000000000000002"
+    ],
+    "limits": {
+      "torque_Nm": [
+        4.0,
+        4.0,
+        4.0,
+        3.0,
+        3.0,
+        5.0
+      ],
+      "torque_strikes": 3,
+      "max_segment_rad": 0.15,
+      "max_step_m": 0.04,
+      "workspace_min_m": [
+        -0.054,
+        -0.176,
+        0.549
+      ],
+      "workspace_max_m": [
+        0.589,
+        0.437,
+        1.102
+      ]
+    },
+    "gripper": {
+      "empty_closed_ratio": 0.0014,
+      "open_ratio": 0.99
+    },
+    "zero_q_rad": [
+      0.0,
+      1.58,
+      -0.58,
+      0.0,
+      -0.91,
+      2.35
+    ],
+    "zero_note": "the kit's home pose for this arm; every reproducibility run starts here so runs are comparable. Re-measure and update if the mount moves.",
+    "achieved_fraction": {
+      "+x": 0.987,
+      "-x": 0.9803,
+      "+y": 0.9769,
+      "-y": 0.9564,
+      "+z": 0.9931,
+      "-z": 0.9725
+    },
+    "achieved_fraction_note": "measured by hub/selftest.py on 2026-10-02; move_to aims past the goal by these fractions so the first pass lands close. Updated online after every move.",
+    "driven_joints": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "driven_joints_note": "joint 6 is welded on this arm; commanding it trips the no-tracking guard, so go_zero leaves it where it reads"
+  },
+  "measured_start": {
+    "q_rad": [
+      0.002007128670811653,
+      1.5848113298416138,
+      -0.5880537629127502,
+      0.01886700838804245,
+      -0.9210277199745178,
+      -1.1011282205581665
+    ],
+    "ee_xyz_m": [
+      0.30963126253943213,
+      0.03861311415959738,
+      0.829340144105803
+    ],
+    "unix_s": 1791521118.4989157
+  },
+  "frame": {
+    "camera": "side",
+    "unix_s": 1791521116.4520376,
+    "image_sha256": "54836bf57df4dbf6ffe8bda58aba1a1c89e86edaa72f619ceefac7ba20a2bfb4",
+    "size": [
+      960,
+      720,
+      3
+    ],
+    "camera_metadata": {
+      "camera": "side",
+      "udid": "00008101-0000000000000002",
+      "unix_s": 1791521118.4697807,
+      "error": null,
+      "rgb_shape": [
+        960,
+        720,
+        3
+      ],
+      "depth_shape": [
+        256,
+        192
+      ],
+      "depth_valid_fraction": 1.0,
+      "depth_median_m": 0.8608,
+      "frames_published": 914,
+      "intrinsics": {
+        "fx": 731.8535766601562,
+        "fy": 731.8535766601562,
+        "cx": 377.3822326660156,
+        "cy": 488.79608154296875,
+        "rgb_size": [
+          720,
+          960
+        ],
+        "depth_size": [
+          192,
+          256
+        ],
+        "depth_to_rgb_scale": [
+          3.75,
+          3.75
+        ],
+        "frame": "camera (x right, y down, z forward, metres)"
+      },
+      "up_in_camera": [
+        -0.97632,
+        0.21236,
+        0.04129
+      ],
+      "analysis_frame": "side.analysis.jpg",
+      "display_rotated_cw_deg": 90
+    }
+  },
+  "target_detection": {
+    "name": "culture_flask",
+    "camera": "side",
+    "found": [
+      {
+        "match": 0.96,
+        "sam_score": 0.963,
+        "box_rgb_xyxy": [
+          481,
+          379,
+          540,
+          450
+        ],
+        "measurement": {
+          "mask_depth_pixels": 214,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            0.1576,
+            -0.0842,
+            0.8665
+          ],
+          "extent_m": [
+            0.0345,
+            0.0672,
+            0.1237
+          ],
+          "height_above_table_m": -0.0007,
+          "table_under_mask_centre_m": [
+            0.1558,
+            -0.0871,
+            0.869
+          ],
+          "see_through": true,
+          "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+        },
+        "checks": {},
+        "accepted": true
+      },
+      {
+        "match": 0.803,
+        "sam_score": 0.938,
+        "box_rgb_xyxy": [
+          160,
+          190,
+          194,
+          212
+        ],
+        "measurement": {
+          "mask_depth_pixels": 48,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            -0.3561,
+            -0.5032,
+            1.2925
+          ],
+          "extent_m": [
+            0.0552,
+            0.0549,
+            0.0796
+          ],
+          "height_above_table_m": 0.3327,
+          "table_under_mask_centre_m": [
+            -2.8104,
+            -4.0303,
+            10.2668
+          ]
+        },
+        "checks": {},
+        "accepted": false
+      },
+      {
+        "match": 0.785,
+        "sam_score": 0.952,
+        "box_rgb_xyxy": [
+          130,
+          28,
+          170,
+          59
+        ],
+        "measurement": {
+          "mask_depth_pixels": 78,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            -0.2827,
+            -0.5553,
+            0.9146
+          ],
+          "extent_m": [
+            0.0502,
+            0.0328,
+            0.023
+          ],
+          "height_above_table_m": 0.3344,
+          "table_under_mask_centre_m": [
+            -2.6091,
+            -5.0925,
+            8.3727
+          ]
+        },
+        "checks": {},
+        "accepted": false
+      }
+    ],
+    "learned_on_this_camera": true,
+    "encode_ms": 1080.2,
+    "note": null
+  },
+  "table": {
+    "normal": [
+      -0.9549,
+      0.20394,
+      -0.21582
+    ],
+    "offset_m": 0.35408,
+    "other_surfaces": [
+      {
+        "normal": [
+          -0.04227332709045627,
+          -0.7379066282821823,
+          -0.6735775929719787
+        ],
+        "offset_m": 0.8514276880851175
+      },
+      {
+        "normal": [
+          -0.027432107768393894,
+          -0.7224991419411811,
+          -0.6908273802894904
+        ],
+        "offset_m": 0.8737950769476989
+      }
+    ],
+    "distance_from_camera_m": 0.3541,
+    "share_of_points": 0.267,
+    "rms_mm": 2.07,
+    "chosen_as": "the most horizontal plane (tilted 14.8 degrees)",
+    "frame": "camera"
+  },
+  "motion_ready": false,
+  "lease_acquired": false,
+  "motion_commands_sent": 0,
+  "blocked_gates": [
+    "no registered camera-to-robot transform for side (/home/user/src/google/wetrobo-hub/registry/calibration/side.json is missing). Camera-frame measurements cannot place anything for the arm until one is registered with its provenance; nothing here will assume identity or reuse an old one.",
+    "No accepted current semantic scene / robot-environment collision audit",
+    "No calibrated current gripper tool axes/span for contact-placement profile",
+    "Contact-placement pipeline is available in /home/user/src/google/robot but not deployed/configured in this worktree"
+  ],
+  "past_calibration_audit": [
+    {
+      "path": "/home/user/src/google/wetrobo-jev/artifacts/jev/correct_urdf/cad_depth_fit.json",
+      "accepted": false,
+      "semantic_scene_authority": false,
+      "tool_offset_validated": false
+    },
+    {
+      "path": "/home/user/src/google/wetrobo-jev/artifacts/jev/residual_task/calibration/head_fit.json",
+      "accepted": null,
+      "reason": "Historical head-camera fit; no accepted flag or current side-camera identity"
+    },
+    {
+      "path": "/home/user/src/google/robot/src/configs/firstbench_head_robot_calibration.json",
+      "accepted": false,
+      "reason": "Fail-closed template for a different camera UDID"
+    }
+  ]
+}

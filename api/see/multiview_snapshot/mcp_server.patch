@@ -1,0 +1,35 @@
+diff --git a/hub/mcp_server.py b/hub/mcp_server.py
+index 63ffb382..04e85d98 100644
+--- a/hub/mcp_server.py
++++ b/hub/mcp_server.py
+@@ -512,6 +512,17 @@ def tool_capture(args: dict) -> dict:
+     return meta
+ 
+ 
++def tool_snapshot_all(args: dict) -> dict:
++    """One call returns all task views as one image, retaining raw evidence."""
++    from hub.multiview import snapshot_all
++    result = snapshot_all(arm=args.get('arm'), cameras=args.get('cameras'),
++                          regions=args.get('regions'), member=_holder(args))
++    if args.get('include_image', True):
++        result['image_base64'] = base64.b64encode(Path(result['snapshot']['image']).read_bytes()).decode()
++        result['image_mime'] = 'image/png'
++    return result
++
++
+ def tool_measure(args: dict) -> dict:
+     """Depth from the newest frame, at a pixel or over a box, in metres.
+ 
+@@ -1129,6 +1140,12 @@ TOOLS = [
+     ("capture", "Newest frame from a camera, via the broker (never takes the device).",
+      {"type": "object", "properties": {"camera": {"type": "string"},
+       "include_image": {"type": "boolean"}}, "required": ["camera"]}, tool_capture),
++    ("snapshot_all", "Default bench review: capture all live cameras and return one labeled image. "
++     "Inspect every panel; originals and optional normalized raw-image detail regions are retained. No motion.",
++     {"type": "object", "properties": {"arm": ARM, "agent": AGENT,
++      "cameras": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": True},
++      "regions": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}},
++      "include_image": {"type": "boolean"}}}, tool_snapshot_all),
+     ("measure", "Depth in metres from the newest frame, at a pixel or over a box. The "
+      "array stays on the robot machine; you get the measurement.",
+      {"type": "object", "properties": {"camera": {"type": "string"},

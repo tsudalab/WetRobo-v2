@@ -1,0 +1,16 @@
+diff --git a/hub/continuous_roll.py b/hub/continuous_roll.py
+--- a/hub/continuous_roll.py
++++ b/hub/continuous_roll.py
+@@ -44,10 +44,8 @@
+         r0=np.asarray(plan['start_rotation']);jaw=np.asarray(plan['jaw_target_m'])
+         _,bounds=roll._capability(arm)
+         roll._fresh_start(arm,q0,plan['gripper_ratio'])
+-        frame_s=plan['sweep']['frame_unix_s']
+-
+-        def validate(q,require_fresh=True):
+-            if require_fresh and not 0<=time.time()-frame_s<=15:
++        def validate(q,require_fresh=True):
++            if require_fresh and not 0<=roll.scene_age_s(plan['sweep'])<=15:
+                 raise RuntimeError('Continuous roll scene exceeded 15-second dispatch/execution window')
+             if np.any(q<bounds[:,0]) or np.any(q>bounds[:,1]):
+                 raise RuntimeError('Continuous roll measured/commanded joint outside registered bounds')

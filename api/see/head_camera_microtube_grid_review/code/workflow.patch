@@ -1,0 +1,302 @@
+diff --git a/carry/right-bottle-from-reviewed-cap/microtube_grid_transfer.py b/carry/right-bottle-from-reviewed-cap/microtube_grid_transfer.py
+index 2dc791b2..5f551c3e 100644
+--- a/carry/right-bottle-from-reviewed-cap/microtube_grid_transfer.py
++++ b/carry/right-bottle-from-reviewed-cap/microtube_grid_transfer.py
+@@ -203,7 +203,11 @@ def measure(cfg, output, *, locate_source=False):
+     views = hand_views(cfg['arm'], output)
+     print('Inspect wrist direction and the gap between the fingers', views, flush=True)
+     save(output/'hand_views.json', views)
+-    g = rack_holes.grid(cfg['rows'], cfg['cols'], cfg['arm'], cfg['rack'], cameras=cfg['cameras'])
++    options = {}
++    if cfg.get('image_regions'):
++        options['rack_facts'] = dict(rack_holes.facts(cfg['rack']), image_regions=cfg['image_regions'],
++                                     stretch_deck_contrast=cfg.get('stretch_deck_contrast', False))
++    g = rack_holes.grid(cfg['rows'], cfg['cols'], cfg['arm'], cfg['rack'], cameras=cfg['cameras'], **options)
+     save(output/'grid.json', g)
+     selected = [cfg.get('source_site'), cfg.get('destination_row_col')]
+     out = dict(grid=g, hand_views=views, reach_by_site={
+diff --git a/carry/right-bottle-from-reviewed-cap/plane_grid_demo.py b/carry/right-bottle-from-reviewed-cap/plane_grid_demo.py
+index 42fd1f14..4971f7aa 100644
+--- a/carry/right-bottle-from-reviewed-cap/plane_grid_demo.py
++++ b/carry/right-bottle-from-reviewed-cap/plane_grid_demo.py
+@@ -7,32 +7,64 @@ defaults. Review wrist images between hole, aim and grip. Bench status in run.
+ """
+ import sys, time, numpy as np
+ sys.path[:0] = ["/home/user/src/google/wetrobo-hub", "/home/user/src/google/wetrobo-hub/api/see/tip-in-cameras", "/home/user/src/google/wetrobo-hub/api/see/rack-holes", "/home/user/src/google/wetrobo-hub/api/cap/grip-cap-from-above", "/home/user/src/google/wetrobo-hub/api/move/top-down-reach"]
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"see/rack-holes"))
+ import grip_cap, rack_holes, tip_in_cameras as tic, top_down_reach as reach
+ from hub.motion import Arm
+ import argparse, json, os
+-from pathlib import Path
+ import microtube_grid_transfer as transfer
+ 
+-cfg = dict(arm="arm1", rows=5, cols=16, rack="purple_microtube_rack", cameras=["phone5","head"])
++class ReviewedArm:
++    """Pause before every public motion, including calls inside grip_landed and land_over.
++
++    The operator's agent inspects a fresh head image for each prompt, leaving
++    the command pending while a person is in reach. No change to hub guards.
++    """
++    def __init__(self, robot):
++        self.robot = robot
++
++    def __getattr__(self, name):
++        method = getattr(self.robot, name)
++        if name not in {"go_home", "grip", "move_to", "move_path", "park", "grip_effort"}:
++            return method
++        def reviewed(*a, **kw):
++            if name != "grip_effort" or a or kw:
++                print("HEAD REVIEW", self.robot.name, name, a, kw, flush=True)
++                if input().strip() != "clear":
++                    raise SystemExit("Command not sent")
++            return method(*a, **kw)
++        return reviewed
++
+ def show(obj,*keys):
+     print({k:obj.get(k) for k in keys})
+ 
+ def grid():
+     g=transfer.measure(cfg,out)["grid"]
+-    show(g,"ok","complete","why","pitch_mm","extent","deck_height_mm","pictures")
++    show(g,"ok","complete","why","pitch_mm","extent","deck_height_mm","pictures","problems","fit_rms_mm","hole_dia_mm")
+     print("\n".join(g.get("map",[])))
+     if not g.get("ok"): raise SystemExit("no grid")
+     return g
+ 
+ def observe(final=False):
+-    home=arm.go_home()
+-    save("home",home)
++    if args.phase != "survey" and not args.at_home:
++        home=arm.go_home()
++        save("home",home)
+     g=grid()
+     desc=("the top rim of the microtube standing in the hole the arm has just let go over"
+           if final else "the top rim of "+args.tube)
+     looks=[]
+     for i in range(3):
+-        t=tic.point_on_plane_by_eye(arm.name,desc,"phone5",g["deck_height_mm"]/1000+.015,save_to=out/f"look{i}")
++        camera=cfg["aim_camera"]
++        frame=None
++        if cfg.get("rim_region"):
++            from dataclasses import replace
++            f=tic.scene([camera])[camera]
++            x,y,u,v=cfg["rim_region"]
++            # Pixels in the raw image. Translate the principal point by the
++            # crop origin so the original camera rays remain unchanged.
++            frame=replace(f,rgb=f.rgb[y:v,x:u].copy(),cx=f.cx-x,cy=f.cy-y,
++                          depth=np.empty((0,0)),confidence=None)
++        t=tic.point_on_plane_by_eye(arm.name,desc,camera,g["deck_height_mm"]/1000+.015,frame=frame,save_to=out/f"look{i}")
+         looks.append(t)
+         save("looks",looks)
+         show(t,"ok","point_m","picture","why")
+@@ -59,7 +91,8 @@ def observe(final=False):
+                 choices[key]=s["centre_m"]
+                 print("hole",key,"o" if s["open"] else ".",s["centre_m"])
+         result["choices"]=choices
+-        update(**result)
++        if args.phase != "survey":
++            update(**result)
+     save("result",result)
+ 
+ def hover(point):
+@@ -112,7 +145,7 @@ def park():
+ 
+ def main():
+     phase=args.phase
+-    if phase in ("source","check"): observe(phase=="check")
++    if phase in ("source","check","survey"): observe(phase=="check")
+     elif phase=="hole":
+         hole=state["choices"][args.dest]
+         update(dest=args.dest,hole=hole)
+@@ -120,7 +153,7 @@ def main():
+         hover(np.array(hole))
+     elif phase=="aim":
+         hover(vec("top"))
+-        step=tic.toward_on_plane_by_eye(arm,vec("p"),"phone5",save_to=out/"tips")
++        step=tic.toward_on_plane_by_eye(arm,vec("p"),cfg["aim_camera"],save_to=out/"tips")
+         save("aim",step)
+         show(step,"ok","offset_mm","spread_mm","sideways_mm","aim_m","picture","why","looks")
+         update(aim=step.get("aim_m"))
+@@ -167,7 +200,13 @@ if __name__=="__main__":
+     parser.add_argument("--dest")
+     parser.add_argument("--opening",type=float)
+     parser.add_argument("--dry-run",action="store_true")
++    parser.add_argument("--config", type=Path)
++    parser.add_argument("--review-head", action="store_true")
++    parser.add_argument("--at-home", action="store_true", help="Repeat visual measurement while still at home")
+     args=parser.parse_args()
++    cfg=json.loads(args.config.read_text()) if args.config else dict(
++        arm="arm1", rows=5, cols=16, rack="purple_microtube_rack", cameras=["phone5","head"])
++    cfg.setdefault("aim_camera",cfg["cameras"][0])
+     out=args.run/(time.strftime("%H%M%S")+"_"+args.phase)
+     print(out)
+     statefile=args.run/"state.json"
+@@ -179,12 +218,19 @@ if __name__=="__main__":
+     if args.phase=="grid":
+         grid()
+         raise SystemExit
++    if args.phase=="overlay":
++        from right_capped_tube import run
++        print(run(dict(cfg,hub_root=str(transfer.ROOT),token=os.environ["DEMO_TOKEN"],
++                       rotations_deg=[0]),"tool_overlay",out/"views",dry_run=True))
++        raise SystemExit
+     def update(**kw):
+         state.update(kw)
+         transfer.save(statefile,state)
+     def save(name,obj): transfer.save(out/(name+".json"),obj)
+     def vec(key): return np.array(state[key])
+-    arm=Arm("arm1",token=os.environ["DEMO_TOKEN"])
++    arm=Arm(cfg["arm"],token=None if args.phase=="survey" else os.environ["DEMO_TOKEN"])
++    if args.review_head:
++        arm=ReviewedArm(arm)
+     up=grip_cap._up(arm)
+     across=lambda d:d-(d@up)*up
+     mm=lambda d:float(np.linalg.norm(across(d)))*1000
+diff --git a/carry/right-bottle-from-reviewed-cap/test_microtube_grid_transfer.py b/carry/right-bottle-from-reviewed-cap/test_microtube_grid_transfer.py
+index 84ca9a81..21054418 100644
+--- a/carry/right-bottle-from-reviewed-cap/test_microtube_grid_transfer.py
++++ b/carry/right-bottle-from-reviewed-cap/test_microtube_grid_transfer.py
+@@ -10,6 +10,22 @@ sys.path.insert(0, str(Path(__file__).parent))
+ import microtube_grid_transfer as transfer
+ 
+ 
++def test_reviewed_arm_prompts_separately_for_grip_and_travel(monkeypatch):
++    import plane_grid_demo as demo
++    robot = Mock()
++    arm = demo.ReviewedArm(robot)
++    approval = Mock(side_effect=['clear', 'wait'])
++    monkeypatch.setattr('builtins.input', approval)
++    arm.ee()
++    approval.assert_not_called()
++    arm.grip(0.)
++    robot.grip.assert_called_once_with(0.)
++    with pytest.raises(SystemExit):
++        arm.move_to([0., 0., 0.])
++    robot.move_to.assert_not_called()
++    assert approval.call_count == 2
++
++
+ def test_grid_shows_own_wrist_and_fixed_views_before_fitting(tmp_path, monkeypatch):
+     events = []
+     monkeypatch.setattr(transfer, 'Arm', lambda *a: pytest.fail('Unexpected arm connection'))
+diff --git a/see/rack-holes/rack_holes.py b/see/rack-holes/rack_holes.py
+index bb203a0a..65a0a3db 100644
+--- a/see/rack-holes/rack_holes.py
++++ b/see/rack-holes/rack_holes.py
+@@ -337,7 +337,15 @@ def holes(camera: str, arm: str, rack: str = "blue_rack", frame=None, T: np.ndar
+     if top is None:
+         result["note"] = f"the rack's colour is hardly in {camera}'s picture"
+         return result
+-    gray = cv2.GaussianBlur(cv2.cvtColor(top, cv2.COLOR_RGB2GRAY), (5, 5), 1.5)
++    gray = cv2.cvtColor(top, cv2.COLOR_RGB2GRAY)
++    if rf.get("stretch_deck_contrast"):
++        # Use the selected deck's own intensity range for dim plastic. Leave
++        # original RGB, mask, geometry, rim criteria and review picture intact.
++        lo_gray, hi_gray = np.percentile(gray[top_mask], [5, 95])
++        result["intensity_range"] = [float(lo_gray), float(hi_gray)]
++        if hi_gray > lo_gray:
++            gray = np.clip((gray.astype(float)-lo_gray)*255/(hi_gray-lo_gray),0,255).astype(np.uint8)
++    gray = cv2.GaussianBlur(gray, (5, 5), 1.5)
+     found = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1, minDist=int(radius_mm[0] * 2 * PX_PER_MM),
+                              param1=80, param2=HOUGH_VOTES, minRadius=int(radius_mm[0] * PX_PER_MM),
+                              maxRadius=int(radius_mm[1] * PX_PER_MM))
+diff --git a/see/rack-holes/test_rack_holes.py b/see/rack-holes/test_rack_holes.py
+index e4a81db2..df47fe5b 100644
+--- a/see/rack-holes/test_rack_holes.py
++++ b/see/rack-holes/test_rack_holes.py
+@@ -24,6 +24,17 @@ FACTS = {"colour": "blue", "deck_height_mm": DECK_MM, "up": UP.tolist(), "table_
+ BLUE, WHITE = (30, 60, 200), (235, 235, 235)
+ 
+ 
++def test_vertical_deck_edge_recovers_known_height():
++    from deck_edge import vertical_edge
++    origin = np.array([0.3, 0.1, 0.7])
++    foot = np.array([0.6, -0.05, 0.2])
++    up = np.array([0., 0., 1.])
++    top = foot + up * .028
++    point, miss = vertical_edge(origin, foot-origin, top-origin, up, foot@up)
++    np.testing.assert_allclose(point, top)
++    assert miss == pytest.approx(0, abs=1e-8)
++
++
+ def _basis():
+     a = np.cross(UP, [1.0, 0, 0])
+     a /= np.linalg.norm(a)
+diff --git a/see/rack-holes/deck_edge.py b/see/rack-holes/deck_edge.py
+new file mode 100644
+index 00000000..ea8fb8d2
+--- /dev/null
++++ b/see/rack-holes/deck_edge.py
+@@ -0,0 +1,71 @@
++"""Estimate deck height from a visible vertical end face. Bench evidence in run JSON.
++
++find_api returned touch-height and rack-holes. This read-only measurement uses
++the latter's accepted geometry and tip-in-cameras rays when stereo is unavailable.
++Mark matching table and deck points on each vertical edge, in upright pixels.
++Assumes the feet are directly under the deck edge. Report each fit separately.
++"""
++import sys, time, numpy as np
++from pathlib import Path
++import argparse, json
++import cv2
++root = next(p for p in Path(__file__).resolve().parents if (p/'hub/vision.py').exists())
++sys.path[:0] = [str(root)] + [str(root/'api'/u) for u in
++    ('see/tip-in-cameras','see/rack-holes','cap/grip-cap-from-above','move/top-down-reach')]
++import grip_cap, rack_holes, tip_in_cameras as tic, top_down_reach as reach
++from hub.motion import Arm
++from hub import vision
++
++
++def vertical_edge(origin, base_ray, top_ray, up, table):
++    foot = origin + base_ray * ((table - up @ origin) / (up @ base_ray))
++    h, distance = np.linalg.lstsq(np.column_stack([up, -top_ray]), origin-foot, rcond=None)[0]
++    point = foot + up*h
++    return point, float(np.linalg.norm(point-origin-top_ray*distance)*1000)
++
++
++def measure(arm, camera, edges, region):
++    frame = vision.snapshot(camera)
++    T = rack_holes.transform(camera, arm)
++    up, table = rack_holes.arm_table(arm)
++    plane = vision.table_plane(frame)
++    normal = np.asarray(plane["normal"],float)
++    normal /= np.linalg.norm(normal)
++    if plane["offset_m"] < 0:
++        normal *= -1
++    rgb = np.rot90(frame.rgb, -tic._rotation(camera)//90)
++    H,W = rgb.shape[:2]
++    def ray(x,y):
++        return tic.ray(T,frame,tic.to_sensor(camera,frame,x/W,y/H,scale=1,on='upright'))
++    readings = []
++    for x,y,u,v in edges:
++        origin, base = ray(x,y)
++        point, error = vertical_edge(origin,base,ray(u,v)[1],up,table)
++        local,local_error = vertical_edge(np.zeros(3),T[:3,:3].T@base,
++            T[:3,:3].T@ray(u,v)[1],normal,-abs(plane["offset_m"]))
++        readings.append(dict(foot_top_px=[x,y,u,v],deck_mm=rack_holes.deck_height_from_point(arm,point),
++                             camera_plane_mm=round(float(local@normal+abs(plane["offset_m"]))*1000,2),
++                             camera_ray_miss_mm=round(local_error,2),
++                             ray_miss_mm=round(error,2)))
++    x,y,u,v = region
++    hsv = cv2.cvtColor(rgb[y:v,x:u],cv2.COLOR_RGB2HSV)
++    hue = hsv[...,0][hsv[...,1]>=rack_holes.COLOURS['blue']['min_saturation']]
++    return dict(arm=arm,camera=camera,frame_s=frame.unix_s,edges=readings,
++                camera_plane=plane,registered_camera_height_mm=round(float(T[:3,3]@up-table)*1000,2),
++                camera_deck_mm=round(float(np.median([r['camera_plane_mm'] for r in readings])),2),
++                deck_height_mm=round(float(np.median([r['deck_mm'] for r in readings])),2),
++                region_px=region,hue_p05_p50_p95=np.percentile(hue,[5,50,95]).tolist())
++
++
++if __name__ == '__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('arm')
++    p.add_argument('camera')
++    p.add_argument('--edge',nargs=4,type=float,action='append',required=True)
++    p.add_argument('--region',nargs=4,type=int,required=True)
++    p.add_argument('--output',type=Path,required=True)
++    args=p.parse_args()
++    result=measure(args.arm,args.camera,args.edge,args.region)
++    args.output.parent.mkdir(parents=True,exist_ok=True)
++    args.output.write_text(json.dumps(result,indent=2))
++    print(result)

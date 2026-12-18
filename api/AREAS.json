@@ -1,0 +1,15 @@
+{
+ "grasp": "grasping, and the checks before closing: finger contact, direction, alignment, closing",
+ "carry": "carrying, placing and releasing: transfers, re-placing, righting a fallen bottle",
+ "cap": "turning and removing caps: supported turns, turn cycles",
+ "microscope": "the microscope: loading and unloading the stage, stage support, the imaging cycle",
+ "move": "moving the arm: pointing down, wrist angle, paths, vertical moves, entering and leaving fixtures, retreats",
+ "contact": "finding contact and stopping on it",
+ "see": "seeing and measuring: capture, triangulation, depth, 3D reconstruction, telling parts apart",
+ "calibrate": "calibration: camera to arm, image motion, mount angle",
+ "models": "outside AI models and their evaluation",
+ "system": "running and diagnosing the hub: connections, stop, recording",
+ "parts": "designs of printed parts",
+ "pipette": "pipetting: taking a pipette from its stand, bringing its working end over or into an open vessel, aspirating and dispensing motions, hanging it back",
+ "other": "what fits none of the above yet"
+}

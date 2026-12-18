@@ -1,0 +1,18 @@
+{
+ "what": "open and close the gripper at the working pose and say what the arm's own wrist camera shows each time (pictures in the loop)",
+ "prompt": "With arm1 at its working pose: take a picture (snapshot_all), open the gripper fully, take a picture again, close the gripper, take a picture again, then release the arm. In finish, say for each of the three pictures from arm1's own wrist camera (the first picture snapshot_all returns) whether the two black fingers are together or apart and what else is in view, and the gripper opening the arm measured each time.",
+ "arm": "arm1",
+ "tools": [
+  "list_arms",
+  "arm_status",
+  "acquire_arm",
+  "release_arm",
+  "snapshot_all"
+ ],
+ "success": {
+  "gripper_held_above": 0.8,
+  "gripper_closed_below": 0.05,
+  "no_torque_fault": true
+ },
+ "needs": "the arm's table free; nothing between or in front of the open fingers at the working pose. The verdict covers the gripper only: read the report against the saved pictures (state/analysis/localagent/<run>/step*_snapshot_all_0.jpg) for what the model said it saw."
+}

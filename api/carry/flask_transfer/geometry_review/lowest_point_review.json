@@ -1,0 +1,32 @@
+{
+  "part": "gripper_base.stl",
+  "lowest_model_point_camera_m": [
+    0.023446910008273147,
+    -0.041786230612901085,
+    0.8178521514482707
+  ],
+  "lowest_model_point_robot_m": [
+    0.35413937993154754,
+    0.009505582452111971,
+    0.761171238285601
+  ],
+  "raw_rgb_uv": [
+    398.3083881585855,
+    451.4039383805223
+  ],
+  "observed_depth_at_projection": {
+    "pixel": [
+      398.3083881585855,
+      451.4039383805223
+    ],
+    "point_m": [
+      0.0378,
+      -0.0674,
+      1.3184
+    ],
+    "valid_fraction": 1.0,
+    "frame": "camera"
+  },
+  "model_lowest_height_relative_jaw_m": -0.06874015100248747,
+  "frame_unix_s": 1791530014.5387046
+}

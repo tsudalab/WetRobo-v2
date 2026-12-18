@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "hardware_motion": false,
+  "rpc_constructed": false,
+  "module": "/home/user/src/google/wetrobo-hub/hub/motion.py",
+  "runtime_down_axis": [
+    -0.0,
+    -0.7071067811865475,
+    -0.7071067811865475
+  ],
+  "discoverable_methods": [
+    "down_axis",
+    "point_down",
+    "move_to_down"
+  ]
+}

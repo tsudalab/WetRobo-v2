@@ -1,0 +1,23 @@
+{
+ "created_s": 1791877114.183574,
+ "updates": [
+  {
+   "when": "2026-10-13",
+   "by": "review, from a session",
+   "note": "tried: A September 20 record showed +0.04578 rad measured motion for a +0.05 rad command, with the other five joints unchanged and no torque exceedance. October 9 records also showed partial motion, but response was inconsistent; the later software exclusion traced to a large homing failure. Use isolated command-response evidence to assess whether a bounded capability trial is justified; historical partial motion alone does not establish reliable operation or authorize permanent enablement."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1791877114.1835747,
+ "updated_by": "review, from labowner",
+ "name": "Motion-response diagnostic",
+ "what": "Diagnose a stalled motion by comparing commanded joints, measured encoder changes and torque updates before deciding whether another motion is justified.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "diagnose_motion_response.py",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-13",
+ "has_code": false,
+ "last_checked": "2026-10-13"
+}

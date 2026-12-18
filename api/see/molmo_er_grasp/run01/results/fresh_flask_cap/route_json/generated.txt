@@ -1,0 +1,5 @@
+{
+  "status": "insufficient_visibility",
+  "reason": "The image does not provide enough information to draft a feasible 2D route for picking up the flask. The positions of the flask cap/neck (T) and the fingertip midpoint (S) are given as assumptions, but there is no visual information about the spatial relationship between these points or the surrounding environment. Without this information, it is impossible to determine a safe and efficient path for the robot to approach, grasp, and lift the flask.",
+  "waypoints": []
+}

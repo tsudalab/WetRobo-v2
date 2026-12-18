@@ -1,0 +1,31 @@
+{
+ "created_s": 1792813756.0482488,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(adopt-existing-arm-backend) in_use: The investigation found repeated second-backend spawning followed by port-bind failure and damping on exit. Commit 27d9cf61 adopted the existing backend; six regression tests passed locally and in promotion, and three successive six-joint feedback samples were unchanged. Use the shared backend-adoption path to avoid competing initialization; unchanged samples after repair do not retrospectively prove payload support."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792813756.04825,
+ "updated_by": "labowner",
+ "name": "adopt-existing-arm-backend",
+ "what": "Extend shared hub.coned to adopt an existing listening arm RPC backend using read-only feedback before CAN setup or spawning. Search identified coned as existing owner. Avoids duplicate backend constructor/damping side effects.",
+ "results": "Six robot-free tests pass. Existing PID237741 owned backend while repeated hub.rt.cone_e children failed bind and logged damping on exit. After startup-manager reload, PID4179580 reports adopted=true; public six-joint feedback identical at1792813670.782 and1792813704.552. No task motion performed. Calibration lease remains pending operator-authorized release.",
+ "verdict": "Live adoption works; addresses demonstrated repeated CAN-client startup issue. Does not certify payload support, all previous controller failures, or requested ten-second transfers.",
+ "setup": "Shared hub commit27d9cf61; workspace regression tests and review patch under experiments/hub_controller_recovery. Runtime port comes from arm registry.",
+ "tags": [
+  "control",
+  "hub_fix",
+  "lease",
+  "startup"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/hub_controller_recovery",
+ "code_skipped": [],
+ "code_shared": {},
+ "last_checked": "2026-10-24"
+}

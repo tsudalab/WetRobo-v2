@@ -1,0 +1,70 @@
+{
+  "kind": "published_saved_diagnostic",
+  "hardware_actions": false,
+  "image_unchanged": true,
+  "source_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-2-1791766017740207009/mask_comparison/comparison.png",
+  "source_image_sha256": "3fce52bd75a9cf14e383c800aeb6e88a0e7acc62c2de7d2bd525d1b276a76891",
+  "source_report_sha256": "6a0e82a104c1507170df18963bbc2e1156510160a19e3d27ac5e7eaffa876883",
+  "source_visual_review_sha256": "866127e954dda2536e543de57ae4022e70ded9d61a646f6f3087e5501c12fd52",
+  "numeric_evidence": {
+    "hardware_actions": false,
+    "capture_actions": false,
+    "segmentation_calls": false,
+    "inputs": {
+      "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/hover_views/side-raw.png": "f3c3c7c0881a34617c11c0e2a835b6203ec0e47a6b76731c9c3adc613df84f14",
+      "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/hover_motion_audit/candidate2.npz": "13f6f449778e331a3ff537bdc717dfb53feebdeff18e96e6087e8f45085e4b1a",
+      "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/step-2-1791766017740207009/target-segmentation-0.npz": "1c24b85aa815e9747e5efc44e9b4ad14080bb1122c6cb236734d360bbc51087f"
+    },
+    "new_array_keys": [
+      "rgb",
+      "masks",
+      "scores"
+    ],
+    "new_selected_index": 0,
+    "new_original_scores": [
+      0.7840279340744019,
+      0.9403482675552368,
+      0.8527413606643677
+    ],
+    "rotation_cw": 90,
+    "metrics": {
+      "old_area_pixels": 476,
+      "new_area_pixels": 436,
+      "intersection_pixels": 425,
+      "union_pixels": 487,
+      "iou": 0.8726899383983573,
+      "old_mask_retained_fraction": 0.8928571428571429,
+      "new_mask_inside_old_fraction": 0.9747706422018348,
+      "old_centroid_raw": [
+        528.2836134453781,
+        498.7079831932773
+      ],
+      "new_centroid_raw": [
+        528.2339449541284,
+        498.1467889908257
+      ],
+      "centroid_delta_raw_px": [
+        -0.049668491249690305,
+        -0.5611942024515884
+      ],
+      "centroid_distance_px": 0.5633878698448298,
+      "symmetric_boundary_distance_mean_px": 0.7902780273571975,
+      "symmetric_boundary_distance_p95_px": 2.23606797749979,
+      "symmetric_boundary_distance_max_px": 2.8284271247461903
+    },
+    "interpretation": "Image-grid agreement only. Similar masks do not establish physical correctness; no acceptance override is performed."
+  },
+  "visual_review": {
+    "reviewed_at": "2026-10-12",
+    "image": "comparison.png",
+    "finding": "Both overlays select the same visible pink cap and exclude transparent neck/body. The new mask is slightly contracted at the lower/left edge rather than selecting another object.",
+    "numeric": "IoU 0.872690; centroid shift 0.5634 pixels; new area 436 versus reviewed 476; 97.477% of new pixels lie inside reviewed mask; symmetric boundary p95 2.236 pixels.",
+    "original_score_preserved": 0.7840279340744019,
+    "acceptance_changed": false,
+    "limitation": "Supports same-cap semantic identity on these saved images, not exact whole-cap boundaries, absolute 3D accuracy or physical stationarity. No additional capture, segmentation, threshold change or dispatch is performed."
+  },
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261012-004901-saved-diagnostic-143db852.png",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261012-004901-saved-diagnostic-143db852.json"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "command": "quickcheck",
+  "started_s": 1791551403.0246077,
+  "status": "blocked",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "observe",
+      "status": "blocked",
+      "error": "Blocked: 画像を利用できません: almost_black, very_low_contrast。照明・遮蔽・配信を直して同じコマンドを再実行",
+      "elapsed_s": 0.09
+    }
+  ],
+  "source_hashes": {
+    "/home/user/src/google/wetrobo-hub/hub/motion.py": "89e85724f3a45d2cef25897d0e0f94dd2279931e03a7fb1a2e50bdb1400fc28d",
+    "/home/user/src/google/wetrobo-hub/hub/clearance.py": "24ea017965de4a9e6c6d5407c78c0970cdf0c94ea192632b37405b3cd2e89e21",
+    "/home/user/src/google/wetrobo-hub/hub/vision.py": "88228372857d21d7b367d60b6964bca97f77116eff2fd5e426d3f582c8ec1e8c",
+    "/home/user/src/google/wetrobo-hub/arms/arm1.json": "7a7f72a991564ce4aeef72dafca03f779b7889f8d79f4308fc78984770d4afc6",
+    "/home/user/src/google/wetrobo-hub/registry/calibration/side.json": "e431a9cbf0e492e34d02ced79b7818242ba9a62dee7b26205b79ef5c79919276"
+  },
+  "runner_hash": "25416b7532b8cce84dc1c9e4540a22edecb3a071579bd185875a83e07f7d34aa",
+  "camera": "side",
+  "arm": "arm1",
+  "error": "Blocked: 画像を利用できません: almost_black, very_low_contrast。照明・遮蔽・配信を直して同じコマンドを再実行",
+  "elapsed_s": 0.101
+}

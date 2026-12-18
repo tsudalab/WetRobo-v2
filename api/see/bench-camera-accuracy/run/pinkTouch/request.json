@@ -1,0 +1,9 @@
+{
+  "id": "pinkTouch",
+  "touch_mm": 26,
+  "clear_mm": 23,
+  "cams": [
+    "side",
+    "d405"
+  ]
+}

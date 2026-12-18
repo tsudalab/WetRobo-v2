@@ -1,0 +1,180 @@
+{
+  "kind": "actual_camera_primitive_recording",
+  "camera": "side",
+  "command": [
+    "/home/user/miniforge3/envs/robot-test/bin/python",
+    "experiments/contact_seek/run.py",
+    "--hub-root",
+    "/home/user/src/google/wetrobo-hub",
+    "--max-descent-m",
+    ".04",
+    "--duration-s",
+    "5",
+    "--ignore",
+    "culture_flask",
+    "flask_cap",
+    "gripper_finger",
+    "--reviewed-scene",
+    "experiments/flask_cycles/run02/recovery_scene.json",
+    "--execute",
+    "--output",
+    "experiments/flask_cycles/run02/recovery_descent3"
+  ],
+  "exit_code": 1,
+  "started_unix_s": 1791870050.2673538,
+  "ended_unix_s": 1791870056.4869585,
+  "elapsed_s": 6.219604730606079,
+  "frames": [
+    {
+      "frame_unix_s": 1791870050.2041538,
+      "file": "frame-00000.jpg",
+      "sha256": "1fbbdf74dfcacacf8fa1cf4945aba88e745076b2b844b9a06268be4e4e49a1b4"
+    },
+    {
+      "frame_unix_s": 1791870050.452363,
+      "file": "frame-00001.jpg",
+      "sha256": "d716fa5ff6db7d81ed2ae4536ac3ad5174bd8090b8c4e3f6f5db1f07e157b228"
+    },
+    {
+      "frame_unix_s": 1791870050.6994486,
+      "file": "frame-00002.jpg",
+      "sha256": "c2ab9214dbe52853c293193b9a77ab716cfdc99faaaafc82abc674ac0bc00be2"
+    },
+    {
+      "frame_unix_s": 1791870050.9504712,
+      "file": "frame-00003.jpg",
+      "sha256": "b479aceeb72f7ec3b051bd1bc02f1800f7d3cd0319ee7aef1ff9ceb147d02cdc"
+    },
+    {
+      "frame_unix_s": 1791870051.2015252,
+      "file": "frame-00004.jpg",
+      "sha256": "ea05326032fce00f8b894069ac5e99483624124ffdf3de05c274bcc6733f8737"
+    },
+    {
+      "frame_unix_s": 1791870051.452979,
+      "file": "frame-00005.jpg",
+      "sha256": "81cc62a1c7d22f882349bee38cb64d6cbae5ec6d6d3b63a2f6c2b12293336542"
+    },
+    {
+      "frame_unix_s": 1791870051.7038817,
+      "file": "frame-00006.jpg",
+      "sha256": "4be3a3cbb6631ded5e00104a0e7b7151c08cf22daeab4a01db946bc217e020ab"
+    },
+    {
+      "frame_unix_s": 1791870051.9615734,
+      "file": "frame-00007.jpg",
+      "sha256": "a1d81157c80bb41c050ce3238e2c6885e601a2af0566d8ef772f82d712210449"
+    },
+    {
+      "frame_unix_s": 1791870052.2051246,
+      "file": "frame-00008.jpg",
+      "sha256": "0e5f40c96beeae05c1b3e7489102f3e5a5949971627cdb4733de380bf061ae68"
+    },
+    {
+      "frame_unix_s": 1791870052.4568145,
+      "file": "frame-00009.jpg",
+      "sha256": "d0a33416bac2e253ba983dff184950813b82b13e58c92a7039a5801409ef35ed"
+    },
+    {
+      "frame_unix_s": 1791870052.7073128,
+      "file": "frame-00010.jpg",
+      "sha256": "b5a29dbe98fc2ccb3c6e044c0fbc87180cf0a5f60a876e898631494fd22779c2"
+    },
+    {
+      "frame_unix_s": 1791870052.9585402,
+      "file": "frame-00011.jpg",
+      "sha256": "ce79964f2b9576112d9ed6488687173067c3bd6ace80132862eb9168070ece8a"
+    },
+    {
+      "frame_unix_s": 1791870053.2091968,
+      "file": "frame-00012.jpg",
+      "sha256": "d5609ebfd3ff854b64ef9c8f7fdca1b2db65c61473daddbf5d59ef30735fd06b"
+    },
+    {
+      "frame_unix_s": 1791870053.4605734,
+      "file": "frame-00013.jpg",
+      "sha256": "fcbf29f4a3898995ed351b197822fff74db5f8f17985e789c62ee1712d10ba56"
+    },
+    {
+      "frame_unix_s": 1791870053.711213,
+      "file": "frame-00014.jpg",
+      "sha256": "e5fe455badb0753e8a05af99ea8576b876325d3832d5fb7b0b9ca296981e830f"
+    },
+    {
+      "frame_unix_s": 1791870053.9625118,
+      "file": "frame-00015.jpg",
+      "sha256": "eb736144a16ca7c6205520134ead8684e2e3fde26b8f030198bb2988825a3639"
+    },
+    {
+      "frame_unix_s": 1791870054.213737,
+      "file": "frame-00016.jpg",
+      "sha256": "fd500a243495f5de3c1e4147da5d3c72a15d4572bdaed339e607c5740961f046"
+    },
+    {
+      "frame_unix_s": 1791870054.4652731,
+      "file": "frame-00017.jpg",
+      "sha256": "9ddaa2224e1f4975b25131e190256c675a56067f050106f1900ec0c122799599"
+    },
+    {
+      "frame_unix_s": 1791870054.716028,
+      "file": "frame-00018.jpg",
+      "sha256": "28f3d12903c5b3fd7e496c7c421d57e79ccd0a06e62cb3bc237a4e24e8690d5e"
+    },
+    {
+      "frame_unix_s": 1791870054.967417,
+      "file": "frame-00019.jpg",
+      "sha256": "a371ce70a842f1ac98d94fa60d39367a98f33e9b895cf68c951f684a933f65a0"
+    },
+    {
+      "frame_unix_s": 1791870055.2181327,
+      "file": "frame-00020.jpg",
+      "sha256": "2164d8085b135b1742fc2464c70028386e4c2b207e33babcc662df753800b0d1"
+    },
+    {
+      "frame_unix_s": 1791870055.4694686,
+      "file": "frame-00021.jpg",
+      "sha256": "d825eb31c5a839404187d50b5902445b79a063e85abeee332ad91d5c9daabbce"
+    },
+    {
+      "frame_unix_s": 1791870055.7211537,
+      "file": "frame-00022.jpg",
+      "sha256": "6f2efe6ba875369aaa0a0c19b951200630c736e834bbe2e494e34950841a313e"
+    },
+    {
+      "frame_unix_s": 1791870055.971023,
+      "file": "frame-00023.jpg",
+      "sha256": "169e63a6efb911f5d51d205699f4c1f4a85bd08a9d9616f024cc209a5359bed2"
+    },
+    {
+      "frame_unix_s": 1791870056.222481,
+      "file": "frame-00024.jpg",
+      "sha256": "61130084215a007fefc67d695c0da734a3494bccb48847ae9d633a79b513c544"
+    },
+    {
+      "frame_unix_s": 1791870056.4738717,
+      "file": "frame-00025.jpg",
+      "sha256": "7c4c516ba3233e9e1ffacac6fa6561b79297d4ff3746d91c909f918a45fe2d3b"
+    },
+    {
+      "frame_unix_s": 1791870056.724242,
+      "file": "frame-00026.jpg",
+      "sha256": "ee88d5798b9048b0dfa2970a31de612fbb9540e36982cb4b2d8af88401afc6e0"
+    },
+    {
+      "frame_unix_s": 1791870056.9753401,
+      "file": "frame-00027.jpg",
+      "sha256": "d9b72e7db7a27deadeea824281a706b69d32ad65f68e2258ab4dacdeddf177b3"
+    },
+    {
+      "frame_unix_s": 1791870057.2263668,
+      "file": "frame-00028.jpg",
+      "sha256": "a0d3b94aa6319c77b5c623c0ec8b13fd2f42dee791cb35f1e7f9945eb7ac6511"
+    }
+  ],
+  "frame_count": 29,
+  "maximum_frame_gap_s": 0.2576916217803955,
+  "post_cleanup_frame": true,
+  "capture_errors": [],
+  "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870060259171584.gif",
+  "limitations": "Host/broker timestamps; not hardware-synchronized; no outcome inferred."
+}

@@ -1,0 +1,108 @@
+{
+  "source": "experiments/flask_cycles/run01/destination_instance/frame_1.npz",
+  "candidates": [
+    {
+      "match": 0.868183434009552,
+      "sam_score": 0.926487147808075,
+      "box_rgb_xyxy": [
+        516,
+        530,
+        539,
+        549
+      ],
+      "accepted": false,
+      "area_ratio_to_exemplar": 0.8704225352112677,
+      "measurement": {
+        "mask_depth_pixels": 20,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          0.1801,
+          0.063,
+          0.884
+        ],
+        "extent_m": [
+          0.011,
+          0.0197,
+          0.0372
+        ],
+        "height_above_table_m": 0.0041,
+        "table_under_mask_centre_m": [
+          0.18,
+          0.0609,
+          0.8883
+        ],
+        "see_through": true,
+        "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+      }
+    },
+    {
+      "match": 0.7130831480026245,
+      "sam_score": 0.8001058101654053,
+      "box_rgb_xyxy": [
+        522,
+        542,
+        541,
+        582
+      ],
+      "accepted": false,
+      "area_ratio_to_exemplar": 1.667605633802817,
+      "measurement": {
+        "mask_depth_pixels": 41,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          0.1889,
+          0.0939,
+          0.8794
+        ],
+        "extent_m": [
+          0.011,
+          0.0371,
+          0.0435
+        ],
+        "height_above_table_m": 0.0013,
+        "table_under_mask_centre_m": [
+          0.1869,
+          0.0921,
+          0.8863
+        ],
+        "see_through": true,
+        "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+      }
+    },
+    {
+      "match": 0.6344693303108215,
+      "sam_score": 0.9722711443901062,
+      "box_rgb_xyxy": [
+        358,
+        35,
+        420,
+        89
+      ],
+      "accepted": false,
+      "area_ratio_to_exemplar": 5.295774647887324,
+      "measurement": {
+        "mask_depth_pixels": 134,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          0.0078,
+          -0.3257,
+          0.5586
+        ],
+        "extent_m": [
+          0.0352,
+          0.0347,
+          0.0223
+        ],
+        "height_above_table_m": 0.1735,
+        "table_under_mask_centre_m": [
+          0.0136,
+          -0.5975,
+          1.0224
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Values for this site only. Every other site has its own copy; the agent's working agreement (hub/agent/WORKING.md) never names any of them. What may be set here: docs/DEPLOY.md, 'What belongs to a lab'.",
+  "name": "yourbench",
+  "location": "Robot bench (yourbench)",
+  "monitor_url": "http://localhost:8090",
+  "role": "member",
+  "kit": "<this clone>/vendor/kit",
+  "path_check": false,
+  "path_check_note": "false: a touch stops the arm (torque and tracking guards) and nothing is checked beforehand; set true when something fragile stands on the bench",
+  "home_name": "yourbench"
+}

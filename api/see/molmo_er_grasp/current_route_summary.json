@@ -1,0 +1,130 @@
+{
+  "updated_on": "2026-10-11",
+  "selected_method": "Measured supplied endpoints -> Molmo2-ER ordered 2D candidate -> independently checked metric adapter",
+  "current_source_observation": "run01",
+  "current_prompt_conditions": 7,
+  "current_abstentions": 7,
+  "current_proposed_routes": 0,
+  "old_positive_control_reproduced_byte_identically": true,
+  "results": [
+    {
+      "case_id": "fresh_flask_cap",
+      "condition": "coordinates_assumed",
+      "result_path": "run01/results/fresh_flask_cap/route_json/result.json",
+      "result_sha256": "6bcab85ccb1ba785b8cf767798bc0a290c3c3d1668f1ef4e68923bed7a11da46",
+      "generated_sha256": "4588edae2874547c18b1532945e3f036d367ab2b1372be212e3dd041ce8b03b5",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "The image does not provide enough information to draft a feasible 2D route for picking up the flask. The positions of the flask cap/neck (T) and the fingertip midpoint (S) are given as assumptions, but there is no visual information about the spatial relationship between these points or the surrounding environment. Without this information, it is impossible to determine a safe and efficient path for the robot to approach, grasp, and lift the flask.",
+      "generation_seconds": 5.410976079991087,
+      "input_image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+      "old_observation_control": false
+    },
+    {
+      "case_id": "current_raw_exact_AB",
+      "condition": "current_raw_exact_AB",
+      "result_path": "run01_exact_ab_controls/results/current_raw_exact_AB/route_json/result.json",
+      "result_sha256": "67237ee5d9b40b387a020da82ae293ef337e559042fbcb1baee8ae4a80fcdf9e",
+      "generated_sha256": "cf2408b6f9f8e328b66f1ad959930bd8ccc71d2bb23729b2b1831e5703650c43",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "The image does not provide enough information to accurately determine the spatial relationship between the flask cap/neck (B) and the fingertip midpoint (A). Without clear visibility of the flask and its position relative to the robot's arm, it is impossible to draft a feasible route for approaching and picking up the flask.",
+      "generation_seconds": 3.2313008529599756,
+      "input_image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+      "old_observation_control": false
+    },
+    {
+      "case_id": "old_success_exact_AB_positive_control",
+      "condition": "old_success_exact_AB_positive_control",
+      "result_path": "run01_exact_ab_controls/results/old_success_exact_AB_positive_control/route_json/result.json",
+      "result_sha256": "9a8eb0703548c0a35c00327d4715cbf78035de3d8d731a122327ad379f82e557",
+      "generated_sha256": "5e63e939f22ab8827da58db9bfba531010d3afc115396505348cffa21dd5571e",
+      "status": "proposed",
+      "waypoint_count": 5,
+      "reason": "This is a hypothetical 2D sketch of a proposed route. The actual feasibility of this motion in the real world cannot be verified from the provided information. The coordinates and waypoints are normalized from 0 to 1000 over the full image, with the origin at the top left. The x-axis represents the horizontal direction from left to right, and the y-axis represents the vertical direction from top to bottom. The phase labels indicate the different stages of the motion: start, approach, grasp, and lift. The intermediate approach waypoints are chosen to show a smooth transition from the starting point to the grasp point. The lift waypoint is an illustrative point to show the final position after picking up the flask cap/neck. Note that this sketch does not account for any potential obstacles, physical constraints, or the actual dimensions of the flask cap/neck in the real world.",
+      "generation_seconds": 11.830840985057876,
+      "input_image_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+      "old_observation_control": true
+    },
+    {
+      "case_id": "run01_sam_exact_AB",
+      "condition": "same_observation_sam_exact_AB",
+      "result_path": "run01_sam_ab/results/run01_sam_exact_AB/route_json/result.json",
+      "result_sha256": "b95f10f5e82b18db440d962dee21814202faba0bcc1a2dbf07f226042d579767",
+      "generated_sha256": "cf2408b6f9f8e328b66f1ad959930bd8ccc71d2bb23729b2b1831e5703650c43",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "The image does not provide enough information to accurately determine the spatial relationship between the flask cap/neck (B) and the fingertip midpoint (A). Without clear visibility of the flask and its position relative to the robot's arm, it is impossible to draft a feasible route for approaching and picking up the flask.",
+      "generation_seconds": 3.321560078067705,
+      "input_image_sha256": "dc0ab709a61ce2065467ad8eb2edee9b51070e66e13dc47204af862eb49d4c05",
+      "old_observation_control": false
+    },
+    {
+      "case_id": "image_annotation_external_metric_validation",
+      "condition": "image_annotation_external_metric_validation",
+      "result_path": "run01_sketch_adaptation/results/image_annotation_external_metric_validation/route_json/result.json",
+      "result_sha256": "f9175754aa4cbc34c928d8d653a8346c1a65b9b353610f58151d1f9f42009a57",
+      "generated_sha256": "92d89e4ecf7a4dc3a4d9469f25ab93b454a3cef3210cc1d6b6407e6745e5443c",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "This is an image-space candidate and physical motion remains unverified.",
+      "generation_seconds": 1.5850409199483693,
+      "input_image_sha256": "2b1355101e93f2bf0821d9d11e1d88b8060b2604299a69b4fb1306926f0b347e",
+      "old_observation_control": false
+    },
+    {
+      "case_id": "image_sketch_external_metric_validation",
+      "condition": "image_sketch_external_metric_validation",
+      "result_path": "run01_sketch_adaptation/results/image_sketch_external_metric_validation/route_json/result.json",
+      "result_sha256": "531a5dce2171b9a78f78d1de596e6ea71464ffc68cf08d9798fd72b041735c81",
+      "generated_sha256": "92d89e4ecf7a4dc3a4d9469f25ab93b454a3cef3210cc1d6b6407e6745e5443c",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "This is an image-space candidate and physical motion remains unverified.",
+      "generation_seconds": 2.29634374496527,
+      "input_image_sha256": "2b1355101e93f2bf0821d9d11e1d88b8060b2604299a69b4fb1306926f0b347e",
+      "old_observation_control": false
+    },
+    {
+      "case_id": "fresh_flask_cap_crop",
+      "condition": "same_observation_crop",
+      "result_path": "run01_variants/results/fresh_flask_cap_crop/route_json/result.json",
+      "result_sha256": "c683fbb7333ce7a015f0776fd5c3bac12fd6f36342f370e3b83dbabbc516cc5e",
+      "generated_sha256": "be02f8cdcbee3afacedb000578719437d8ffdad4b5b8b1e64511dafc7d98b063",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "The image does not provide enough information to draft a 2D route for picking up the flask. The description lacks specific details about the flask's location, size, and orientation, as well as the surrounding environment. Without this information, it is impossible to create a hypothetical route that would be physically feasible or safe.",
+      "generation_seconds": 2.7776284450665116,
+      "input_image_sha256": "15b6709b1f00953150f872a1339a4013e592b2043df0f3e5977ca80cbefbd21a",
+      "old_observation_control": false
+    },
+    {
+      "case_id": "fresh_flask_cap_marked",
+      "condition": "same_observation_marked",
+      "result_path": "run01_variants/results/fresh_flask_cap_marked/route_json/result.json",
+      "result_sha256": "d0fc95718a37d00d1426df348d0aea1e5b55ce0325ad9f42de6d85bb9f8b4e88",
+      "generated_sha256": "4d4ba385157929377d5aad768a101f8f3351e643f2b20114931926b2d31ae831",
+      "status": "insufficient_visibility",
+      "waypoint_count": 0,
+      "reason": "The image does not provide enough information to draft a feasible 2D route for the robot's movement. The positions of the flask cap/neck (T) and the fingertip midpoint (S) are given, but there are no details about the surrounding environment, obstacles, or the robot's current position. Without this information, it is impossible to determine a safe and efficient path for the robot to approach, grasp, and lift the flask cap/neck.",
+      "generation_seconds": 4.084521225886419,
+      "input_image_sha256": "2b1355101e93f2bf0821d9d11e1d88b8060b2604299a69b4fb1306926f0b347e",
+      "old_observation_control": false
+    }
+  ],
+  "infrastructure_failure": "Job 41760 failed before generation because a parser helper was absent; fixed and retried as 41761. It is not counted as a model abstention.",
+  "input_transport_check": "41762 result records contain nonempty pixel_values [7,729,588], image_token_pooling [955,4] and image start/end tokens supplied to model.generate.",
+  "conclusions": [
+    "All 7 current-observation conditions abstained; no current model route exists to execute.",
+    "The original A/B wording also abstained on the current image, while the archived positive control reproduced exactly.",
+    "This rules out S/T renaming alone and supports that the inference pipeline remains functional; image and endpoint geometry differences remain confounded.",
+    "The preserved method remains selected; a new reachable viewpoint or measurement may be evaluated as a separate observation."
+  ],
+  "limits": [
+    "7 input/prompt conditions on one observation, not independent scenes or physical trials",
+    "The older proposed route is an image-space positive control, not a current or verified physical trajectory",
+    "Inference jobs execute no robot commands; hub initialization or separate motion must be reported separately"
+  ],
+  "model_route_executed": false,
+  "old_route_copied_to_current_scene": false
+}

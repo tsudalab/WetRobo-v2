@@ -1,0 +1,158 @@
+{
+ "created_s": 1792783603.5459385,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Entry skills/bring-culture-bottle-front/scripts/reviewed_grasp_sequence.py imports move_and_plan_grasp source modes and reviewed_vertical_move with evidence-bound resume and one combined result."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(reviewed-grasp-sequence) tried: Seventy tests plus six subtests passed. Sequence153 recorded stages of 23.523 s and 14.093 s with residuals 2.47 mm and 2.15 mm, both goal_unconfirmed; the target displaced during descent. No promotion was requested. Commits b8ba6285c, c982b4263 and bbf98888e. Reuse for the next applicable reviewed sequence, but refresh landmarks after contact and do not claim useful integrated grasp success from this trial."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(reviewed-grasp-sequence) tried: Cap381 closed and lift382 showed the same whole flask lifted in three views; carry383 and carry386 retained it. The workflow had 106 robot-free tests, but microscope placement and complete ten-second transfers remained unverified. Use the reviewed sequence for this grasp configuration, preserving separate acceptance of grasp, carry and supported release."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing TopGrasp act_and_continue composes a current grasp action, optional imported catalog search, and reviewed existing vertical-motion continuation. CLI --continue-args accepts grasp arguments or reviewed_vertical_move options; no duplicated controller."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing TopGrasp act_and_continue composes current action, optional catalog and imported reviewed_vertical_move; CLI accepts next reviewed options rather than separate shell chain."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extend existing TopGrasp to import reviewed_vertical_move for grip/path/capture and read-only refresh; compose current measured geometry and explicit trial grip options without copying controllers."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extend existing TopGrasp act_and_continue with event_before / --event-before, importing move_reviewed._event_api and native clips.request before the chosen existing current-state grasp action. Continue to import reviewed_vertical_move for grip/path/capture; no copied lower implementation."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extend existing TopGrasp.act_and_continue with query_before and route CLI --find-api-query through its ordered durable stages. Nested continuation composes search/action/search/action using imported hub.apis.search and existing current-state grasp actions; no duplicated controller."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "review, from a session",
+   "note": "(reviewed-grasp-sequence) tried: Two consecutive full round trips751–754 achieved down/up outer action times9.989938/9.750934s and9.709547/9.695720s. Manual inter-leg review and point selection were excluded. Trial755 closed empty;756 images confirmed the flask remained independently supported on the microscope. A demonstrated basis for short reviewed transfer legs; reliable autonomous repetition remains unverified."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1792942144.1707783,
+ "updated_by": "labowner",
+ "name": "reviewed-grasp-sequence",
+ "what": "Entry skills/bring-culture-bottle-front/scripts/reviewed_grasp_sequence.py::reviewed_grasp_sequence composes imported move_and_plan_grasp source modes and reviewed_vertical_move. One durable result across start/image review/resume, measured state checks, no automatic retry.",
+ "results": "121 arm-free grasp skill tests pass, including nested CLI order, current per-action results, interrupted second action without replay, advisory search failure, raw pixel evidence and existing contact-option forwarding. Prior802-808 nested trial retained face corrections, direct approach, native empty-close recovery (807 aperture0.00142857; no lift), and808 load_event_unclassified after measured0.007029307m descent. New ordered pre-search implementation has not had a successful real transfer; goal is paused. See experiments/microscope_to_table_20261024/continuation802_808.md.",
+ "verdict": "Composition implemented and tested; use the existing CLI with --find-api-query and --continue-args on resumption. No promotion until successful physical task through updated API.",
+ "tags": [
+  "255",
+  "259",
+  "api",
+  "body",
+  "composition",
+  "event",
+  "failed_grasp",
+  "grasp",
+  "live-partial",
+  "not-live-qualified",
+  "recovery",
+  "reviewed-motion",
+  "timing",
+  "vertical"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/grasp-from-above",
+ "code_skipped": [],
+ "code_shared": {
+  "grasp_from_above_reviewed_pointing_tolerance": 1,
+  "grasp_from_above": 1,
+  "triangulate_and_top_grasp": 2
+ },
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "70 robot-free tests and 6 subtests passed across the new sequence and existing approach/vertical APIs. First-stage rejection, interruption, missing post-motion images, unknown outcome, stale review, changed arm/pose/aperture, concurrent resume and replay all prevent continuation. No combined live trial yet; holding an already lifted flask is not a reason to repeat an approach."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use this entry on the next applicable approach followed by reviewed vertical descent/retreat. Combined live success required before request_promotion (#255/#259). Tests and separate historical lower-stage motions are not live composition evidence."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit b8ba6285c; 70 robot-free tests +6 subtests passed. Live sequence153 ran first stage23.523s and resumed vertical14.093s after real image review. Residuals2.47mm and2.15mm retained as goal_unconfirmed; neither dispatch unknown. Actual final head/side show target displacement during descent, so contact/grasp success is not established. No promotion requested. Combined receipt experiments/microscope_to_table_20261024/sequence153/result.json."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Continue to use this entry for applicable next approaches and reviewed vertical continuation. API orchestration ran live, but useful successful integrated task remains unverified; current images invalidate pre-descent target and require retreat/relocalization. No automatic retry or closure."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit fbd95146. 174 arm-free tests passed, then83 focused tests after no-search continuation. Actual683 native full-orientation approach;684 integrated close-event/search/lift verified whole flask attachment.687 carried to stage,690 opened,691 empty withdrawal independently verified flask remained on stage. Native carry8.205s/full12.462s; not a ten-second complete leg.692 currently using new no-search handoff for stage regrasp."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use integrated entry next; retain body-first approximate face alignment. Direct no-search physical closure/lift remains in progress. No promotion of unfinished direct branch."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "Commit fbd95146 and49fed17f. Direct no-search694 current-pose review->body close/capture/event->695 lift succeeded physically: aperture0.7943, close2.706s, actual whole flask lifted in all3views. Native lift6.067s/full8.336s, not ten-second full transfer. Receipt body694_stage_close/grasp-search-1792873600390198624.json and image snapshot-1792873713234037461.png. Promotion20261025-labowner-5bf703 requested only after this success;124 selected tests passed on promotion."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use this integrated entry. Preserve lower verdicts; visual attachment proof is separate from aperture.692 stale-image close was undispatched and preserved; no re-dating. Full ten-second down/up goal remains active."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "703/704 supervised lower grip/path/open legs verified support in images, lower complete9.178/8.821s, upper10.464/11.622s (not whole autonomous10s). New TopGrasp CLI705 missed. Public-empty-verdict recovery physically worked708,713,715: reopened to measured start aperture, no payload path, fresh cameras.713/715 apertures0.0043/0.0171.710 refresh_transfer captured after light restoration with no motion.120 arm-free tests pass.715 body remains table-supported and open fingers; successful new-entry body grasp/transfer unresolved."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Continue using one TopGrasp entry instead of separate grasp/move calls. Do not promote the new full-transfer entry yet. Head projected overlap and edge depth were not pad insertion proof; preserve sufficient orientation and measure actual solid pads/body. Evidence continuation701_715.md."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "labowner",
+   "field": "results",
+   "text": "145 arm-free tests passed. Physical trial724 close/lift failed: initial0.35s close reported8.3mm, final aperture0.0014 and images showed flask remaining on table with changed orientation. New combined event-before + refresh-transfer then recorded that failure and captured current images without repeating motion (event0.00144s, observation3.360s). Evidence experiments/microscope_to_table_20261024/continuation716_724.md and body724_grasp_lift/grasp-search-1792877744936148433.json. Earlier717 distant wrist branch stalled6.704Nm;719 face roll stalled5.487Nm. Existing fullrotation selection relaxed angular rejection to preserve nearer position-valid branches; orientation residual still reported."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Event/current-observation handoff physically exercised; no successful grasp-transfer through the new entry and no ten-second repeatable whole cycle. No promotion. Re-identify actual moving pads and avoid treating a short transient aperture observation as retained grasp."
+  }
+ ],
+ "last_checked": "2026-10-26"
+}

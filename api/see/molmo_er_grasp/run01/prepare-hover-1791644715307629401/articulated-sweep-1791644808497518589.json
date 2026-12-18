@@ -1,0 +1,174 @@
+{
+  "result": {
+    "ok": true,
+    "reasons": [],
+    "kind": "nominal_articulated_geometric_prediction",
+    "robot_motion_executed": false,
+    "minimum_sample": 726,
+    "min_clearance_m": 0.1624031788229461,
+    "margin_m": 0.02,
+    "sampling_allowance_m": 0.0010942536035812413,
+    "sample_count": 751,
+    "nominal_segments": 5,
+    "camera": "side",
+    "frame_unix_s": 1791644723.9052832,
+    "capture_age_s": 0.23599529266357422,
+    "cloud_and_sweep_processing_s": 84.35618649295066,
+    "contact_policy": {
+      "allow_table_contact": true,
+      "ignore_labels": [
+        "culture_flask",
+        "flask_cap"
+      ]
+    },
+    "table_contact": {
+      "allowed": true,
+      "plane": {
+        "normal": [
+          -0.95368,
+          0.20231,
+          -0.22262
+        ],
+        "offset_m": 0.36001,
+        "other_surfaces": [
+          {
+            "normal": [
+              -0.04757137330645986,
+              -0.7293771043081619,
+              -0.6824558624209904
+            ],
+            "offset_m": 0.8547521045342803
+          }
+        ],
+        "distance_from_camera_m": 0.36,
+        "share_of_points": 0.258,
+        "rms_mm": 2.42,
+        "chosen_as": "the most horizontal plane (tilted 16.6 degrees)",
+        "frame": "camera"
+      },
+      "excluded_depth_pixels": 12886
+    },
+    "closest_tool_m": [
+      0.4473891603581268,
+      0.0848000019315745,
+      0.6118255281445766
+    ],
+    "closest_obstacle_m": [
+      0.5521591763743688,
+      0.08733240945826698,
+      0.48776254757473475
+    ],
+    "opening_ratio": 0.5014285714285714,
+    "limitations": [
+      "perfect joint feedback assumed; actual receding segments can differ",
+      "only first Cartesian pass covered; not a replacement for hub path/load guards",
+      "visible-cloud tool vertices only; no full-arm/self-collision or unseen surfaces",
+      "between-sample allowance is a rigid-pose endpoint estimate, not certified joint-curve bound"
+    ],
+    "evidence": {
+      "arrays_path": "experiments/molmo_er_grasp/run01/prepare-hover-1791644715307629401/articulated-sweep-1791644808497518589.npz",
+      "metadata_path": "experiments/molmo_er_grasp/run01/prepare-hover-1791644715307629401/articulated-sweep-1791644808497518589.json"
+    }
+  },
+  "plan": {
+    "valid": true,
+    "reasons": [],
+    "start_q": [
+      0.005148721393197775,
+      1.5762592554092407,
+      -0.5776516199111938,
+      0.00898844562470913,
+      -0.9048485159873962,
+      -1.0496933460235596
+    ],
+    "predicted_q": [
+      0.3575277840594243,
+      1.7882283712847238,
+      -0.9102859754051429,
+      0.03355474836223703,
+      -0.26316106618445656,
+      -1.0496933460235596
+    ],
+    "nominal_terminal_q": [
+      0.3575277840594243,
+      1.7882283712847238,
+      -0.9102859754051429,
+      0.03355474836223703,
+      -0.26316106618445656,
+      -1.0496933460235596
+    ],
+    "goal": [
+      0.35115227832282114,
+      0.10088112768094376,
+      0.7130488936910394
+    ],
+    "start_m": [
+      0.30689005254209883,
+      0.03866540459835774,
+      0.8270265790988167
+    ],
+    "compensated_goal": [
+      0.3511611325388205,
+      0.10189919165251571,
+      0.7100183813698594
+    ],
+    "tool_axis": [
+      0.8132378565946726,
+      -0.14910047171784932,
+      -0.5625062114633201
+    ],
+    "residuals": {
+      "solver": {
+        "position_to_compensated_m": 4.080150962907783e-06,
+        "position_to_goal_m": 0.003197610099623966,
+        "tool_axis_deg": 0.007226974396794571,
+        "site_rotation_deg": 4.273022462675076,
+        "flange_m": [
+          0.35115741375294707,
+          0.101897938827887,
+          0.7100172639201032
+        ]
+      },
+      "nominal_terminal": {
+        "position_to_compensated_m": 4.080150962907783e-06,
+        "position_to_goal_m": 0.003197610099623966,
+        "tool_axis_deg": 0.007226974396794571,
+        "site_rotation_deg": 4.273022462675076,
+        "flange_m": [
+          0.35115741375294707,
+          0.101897938827887,
+          0.7100172639201032
+        ]
+      }
+    },
+    "solver_converged": true,
+    "branch_jump_rad": 0.6416874498029397,
+    "branch_allowance_rad": 6.414544364296954,
+    "duration_s_per_segment": 5.0,
+    "nominal_segments": 5,
+    "no_op": false,
+    "opening_ratio": 0.5014285714285714,
+    "arm": "arm1",
+    "created_unix_s": 1791644718.118376,
+    "execution_contract": "public move_to, passes=1, default duration; nominal perfect segment feedback",
+    "tool_profile": {
+      "gripper": "stock Piper parallel gripper (confirmed by the operator 2026-10-09)",
+      "jaw_point_link6_m": [
+        0,
+        0,
+        0.121
+      ],
+      "jaw_tip_link6_m": [
+        0,
+        0,
+        0.1358
+      ],
+      "source": "piper_description URDF (joint7/8 origin z 0.1358) and finger meshes: the middle of the last 3 cm of the fingers; hub/assets/piper_stock_gripper",
+      "redo_when": "the gripper is replaced or a different tool is mounted",
+      "mount_rotation_deg": 42.10402277970761,
+      "mount_rotation_note": "CAD open/closed silhouette fit authorized by labowner, held-out translated-pose validation. Evidence: /home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/calibration-registration-1791617049204673794.json"
+    },
+    "position_tolerance_m": 0.0015,
+    "axis_tolerance_deg": 2.0
+  }
+}

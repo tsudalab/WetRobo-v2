@@ -1,0 +1,43 @@
+{
+  "motion_commanded": false,
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.1213,
+      1.60719,
+      -0.58509,
+      0.31755,
+      -1.02463,
+      -0.93553
+    ],
+    "ee_xyz_m": [
+      0.3085,
+      0.0477,
+      0.8196
+    ],
+    "gripper_ratio": 0.9786,
+    "torque_Nm": [
+      0.005,
+      -1.146,
+      -0.924,
+      -0.22,
+      -1.159,
+      0.032
+    ],
+    "torque_headroom_Nm": 1.841
+  },
+  "closing_axis_site": [
+    -0.0005339201073335659,
+    0.741928767990459,
+    0.6704784993998563
+  ],
+  "vertical_m": [
+    0.0,
+    0.707,
+    0.707
+  ],
+  "start_model_jaw_tilt_deg": 0.7824562340562393,
+  "interpretation": "Measured encoder start, model-derived closing direction; native interpolated route predictions, not physical levelness or clearance certification",
+  "arm": "arm1",
+  "tool_geometry_source": "runtime hub.clearance.link6_pose and arm profile"
+}

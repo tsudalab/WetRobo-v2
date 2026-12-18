@@ -1,0 +1,42 @@
+{
+  "command": "quickcheck",
+  "started_s": 1791599138.0892324,
+  "status": "blocked",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "observe",
+      "status": "passed",
+      "result": {
+        "observation_usable": true,
+        "reasons": [],
+        "age_s": 0.023333311080932617,
+        "luminance_p01": 13.447600000000001,
+        "luminance_p50": 122.8516,
+        "luminance_p99": 248.57999999999998,
+        "note": "Passing does not establish target visibility, calibration, or motion readiness",
+        "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112538-290f3be1/observation.jpg",
+        "source_frame_s": 1791599138.0849257
+      },
+      "elapsed_s": 0.032
+    },
+    {
+      "stage": "context",
+      "status": "blocked",
+      "error": "Blocked: カメラ校正を利用できません: the transform for side is recorded but not accepted (withdrawn 2026-10-10 10:24: the gripper was 75 mm from where the transform puts it, 2 checks in a row — the camera or the arm has moved)。管理者による再校正が必要です",
+      "elapsed_s": 0.001
+    }
+  ],
+  "source_hashes": {
+    "/home/user/src/google/wetrobo-hub/hub/motion.py": "89e85724f3a45d2cef25897d0e0f94dd2279931e03a7fb1a2e50bdb1400fc28d",
+    "/home/user/src/google/wetrobo-hub/hub/clearance.py": "24ea017965de4a9e6c6d5407c78c0970cdf0c94ea192632b37405b3cd2e89e21",
+    "/home/user/src/google/wetrobo-hub/hub/vision.py": "88228372857d21d7b367d60b6964bca97f77116eff2fd5e426d3f582c8ec1e8c",
+    "/home/user/src/google/wetrobo-hub/arms/arm1.json": "7a7f72a991564ce4aeef72dafca03f779b7889f8d79f4308fc78984770d4afc6",
+    "/home/user/src/google/wetrobo-hub/registry/calibration/side.json": "28198348312c9af3df531775d2ad945eac6558f82e3a6041cb56d58785728036"
+  },
+  "runner_hash": "6492cbe6d6f2e2e2387e6c476d85ba646d13e1e0ed54e41f83aa204511b3d695",
+  "camera": "side",
+  "arm": "arm1",
+  "error": "Blocked: カメラ校正を利用できません: the transform for side is recorded but not accepted (withdrawn 2026-10-10 10:24: the gripper was 75 mm from where the transform puts it, 2 checks in a row — the camera or the arm has moved)。管理者による再校正が必要です",
+  "elapsed_s": 0.039
+}

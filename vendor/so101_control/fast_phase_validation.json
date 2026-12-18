@@ -1,0 +1,142 @@
+{
+  "implementation": [
+    "api_client.Arm.phase",
+    "api_client.Arm.approach",
+    "api_client.Arm.grasp_lift"
+  ],
+  "local_tests": {
+    "command": "python -m unittest test_api_phases -v",
+    "passed": 5
+  },
+  "llm_policy": "One coarse approach phase, final alignment review, one contact-gated grasp/lift phase. No intermediate LLM calls within a phase. No claim of measured end-to-end LLM speedup.",
+  "initial_retry": {
+    "fast_approach_phase": {
+      "job_id": "0e9fa9f86e104ca389d9f5a44d7e06a6",
+      "status": "completed",
+      "elapsed_s": 7.661434493002162,
+      "overview": "/home/user/.local/state/so101-control/observations/1792478083011434610-921c5198/overview.jpg",
+      "object_lift_verified": false,
+      "steps": [
+        {
+          "op": "grip",
+          "elapsed_s": 3.4986768560011114,
+          "result": "target reached; no contact detected",
+          "contact_candidate": false,
+          "report": "/home/user/.local/state/so101-control/gripper-1792478078855866688.json"
+        },
+        {
+          "op": "move_joints",
+          "elapsed_s": 3.9438742009988346,
+          "result": "completed; final target held",
+          "report": "/home/user/.local/state/so101-control/compliant-1792478082797990040.json"
+        },
+        {
+          "op": "observe",
+          "elapsed_s": 0.20796638100000564
+        }
+      ]
+    },
+    "fast_grasp_phase": {
+      "job_id": "574d7b03f6784fa0bb5234f28b34ef04",
+      "status": "review_required",
+      "elapsed_s": 32.636774677001085,
+      "overview": "/home/user/.local/state/so101-control/observations/1792478207614904193-d98c076b/overview.jpg",
+      "object_lift_verified": false,
+      "steps": [
+        {
+          "op": "move_by",
+          "elapsed_s": 5.717846558000019,
+          "result": "target reached",
+          "within_tolerance": true,
+          "residual_m": 0.007508921916871684,
+          "achieved_model_m": [
+            0.019385091204118965,
+            -0.0045457032481474036,
+            -0.014744946115126334
+          ]
+        },
+        {
+          "op": "grip",
+          "elapsed_s": 26.907887117002247,
+          "result": "target reached; no contact detected",
+          "contact_candidate": false,
+          "report": "/home/user/.local/state/so101-control/gripper-1792478207346260545.json"
+        }
+      ]
+    },
+    "fast_grasp_phase2": {
+      "job_id": "2bbd19249b094c68a19a98e96e92f5ae",
+      "status": "review_required",
+      "elapsed_s": 22.939267698999174,
+      "overview": "/home/user/.local/state/so101-control/observations/1792478287885684662-738194ab/overview.jpg",
+      "object_lift_verified": false,
+      "steps": [
+        {
+          "op": "grip",
+          "elapsed_s": 7.240540844999487,
+          "result": "target reached; no contact detected",
+          "contact_candidate": false,
+          "report": "/home/user/.local/state/so101-control/gripper-1792478271863779448.json"
+        },
+        {
+          "op": "move_by",
+          "elapsed_s": 1.8956516159996681,
+          "result": "target reached",
+          "within_tolerance": true,
+          "residual_m": 0.0027532634074984266,
+          "achieved_model_m": [
+            0.006671081581899552,
+            0.015802309056121705,
+            -0.004992264956701867
+          ]
+        },
+        {
+          "op": "grip",
+          "elapsed_s": 13.791488001003017,
+          "result": "target reached; no contact detected",
+          "contact_candidate": false,
+          "report": "/home/user/.local/state/so101-control/gripper-1792478287550428381.json"
+        }
+      ]
+    },
+    "fast_retreat_phase": {
+      "job_id": "d183b947b7704bd78bbecbc9cc796869",
+      "status": "completed",
+      "elapsed_s": 12.312317410996911,
+      "overview": "/home/user/.local/state/so101-control/observations/1792478325850148215-691c4530/overview.jpg",
+      "object_lift_verified": false,
+      "steps": [
+        {
+          "op": "move_by",
+          "elapsed_s": 4.878929108999728,
+          "result": "target reached",
+          "within_tolerance": true,
+          "residual_m": 0.007840849206089205,
+          "achieved_model_m": [
+            -0.00024217652446723026,
+            -0.00039695489281230123,
+            0.04217295115533963
+          ]
+        },
+        {
+          "op": "grip",
+          "elapsed_s": 7.240438655000617,
+          "result": "target reached; no contact detected",
+          "contact_candidate": false,
+          "report": "/home/user/.local/state/so101-control/gripper-1792478325664480125.json"
+        },
+        {
+          "op": "observe",
+          "elapsed_s": 0.1822360039986961
+        }
+      ]
+    }
+  },
+  "object_lift_verified": false,
+  "scene_change": "User moved tube and external cameras; latest grasp uses new views.",
+  "latest_review": "new_cameras_grasp_review.json",
+  "object_grasp_verified": true,
+  "object_followed_short_lift": true,
+  "object_fully_clear_of_rack": false,
+  "api_related_tests_passed": 26
+}

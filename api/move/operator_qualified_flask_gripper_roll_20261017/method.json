@@ -1,0 +1,116 @@
+{
+ "created_s": 1792209283.2956429,
+ "updates": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "note": "what (as this caller put it): Operator-authorized joint6 requalification through existing temporary-profile public roll adapter, followed by side-only image-corrected flask grasp."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "note": "what (as this caller put it): Operator-authorized joint6 requalification through existing temporary-profile public roll adapter, followed by side-only image-corrected flask grasp and return."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "note": "what (as this caller put it): Operator-authorized joint6 requalification using temporary native public roll capability, then side-only image-corrected grasp, lift and table return."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "review, from a session",
+   "note": "(operator_qualified_flask_gripper_roll_20261017) tried: Approximately 44.5° total roll was achieved, with replanning after a stop at approximately 37.6°. The first closure missed; subsequent fingertip alignment led to a cap grasp verified by the flask lifting from the table. The tested roll enabled a successful grasp after further alignment; roll alone did not guarantee contact, and stacking remained unverified."
+  }
+ ],
+ "status": "interrupted",
+ "updated_s": 1792211714.0011797,
+ "updated_by": "labowner",
+ "name": "operator_qualified_flask_gripper_roll_20261017",
+ "what": "Operator-authorized requalification of joint6 and public axial roll following photo suggestion to move the pictured right finger toward the base. Existing commissioning procedure temporarily registers joint6 under own lease, then restores original profile; native torque/tracking/workspace/collision guards unchanged.",
+ "results": "Both bounded +/-0.05rad tests responded; retained +44.548deg tool roll, original native drive profile restored. First close empty; corrected second close0.372857 vs empty0.0014. Rank3 local map held-out0.514px and independent actual image goal1.783px. Real side images confirm49.07mm initial lift and additional100mm upward carry. No lateral carry: near-stage source-ray payload enclosure and fresh depth failed normal/monotonic escape checks, gaps about10--21mm; no exception dispatched. Reversed prior vertical path with native guarded moves and fresh visual review. Released on original table at4.11mm from actual pre-lift flange; flask remained after empty-hand retreat. Public park completed, exact zero not reached: worst driven-joint error0.0546rad, stable empty opening0.9786. Review/video preserved in run04, video22seconds of labelled actual checkpoints, not continuous motion. Eight existing geometry/profile-restoration tests passed; compileall and diff check passed.",
+ "verdict": "Grasp/lift/return continuation succeeded; original stacking task remains incomplete. No overhead, accepted transform/mount changes, direct joint commands or native actuator-guard overrides. Requires reliable payload/stage clearance before stacking; no success submission.",
+ "setup": "experiments/microscope_stack/run04_roll_trial/{trial,positive_trial,alignment_roll,alignment_finish}/report.json; side camera only; own lease b02970...; wrapper qualified_roll.py preserves existing public safety checks.",
+ "tags": [
+  "actual_feedback",
+  "calibration",
+  "commissioning",
+  "flask_grasp",
+  "flask_transfer",
+  "grasp",
+  "gripper",
+  "roll",
+  "side_camera",
+  "tool_roll"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-17",
+ "has_code": true,
+ "history": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "results",
+   "text": "At empty raised home pose, -0.05rad requested produced -0.0430398rad; +0.05rad requested produced +0.0447851rad. Other five joints unchanged. Subsequent +45deg sweep passed with >=140mm observed clearance. Roll stopped after ~37.638deg on fresh-start state mismatch (no torque/tracking fault reported); after fresh stationary image review, replan of remaining7.361997deg succeeded, final original-target error0.451997deg, total retained44.548deg. Profile restored after every call. Photo-direction hypotheses across mount42.104/55/60deg yield needed positive60.084/47.188/42.188deg. These are model hypotheses, not measured grasp success. Direct source hover was numerically invalid; higher12cm hover planning passed; approach ongoing."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Current bidirectional small response and larger positive roll demonstrated. Do not describe joint6 as physically welded. Permanent enablement not established. Grasp/stack remains pending; actual fingertips and cap need review after approach."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "results",
+   "text": "Measured bidirectional +/-0.05 rad qualification; retained total +44.548 degree tool roll. Native profile restored after each roll. Initial photo-correspondence close was empty. New rank3 local image map held-out error0.514 px; independent image-goal error1.783 px. Corrected second close measured aperture0.372857 vs empty0.0014, and fresh side images show small flask lifting with gripper by approximately49mm. Further100mm guarded upward carry completed; aperture unchanged. Original stacking task still active, no supported placement. Current source-ray payload envelope required 15mm conservative expansion after image mismatch; visual-hull refinement and carry checks ongoing."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Actual grasp and lift achieved in continuation. Not zero-pose replay or completed stack. No overhead used; accepted calibration/mount unchanged; native guards remain active."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "results",
+   "text": "Both +/-0.05rad qualification directions responded. Retained total +44.548degree roll with native drive profile restored after each operation. First photo-pose close empty. New rank3 local map held-out0.514px; actual independent image-goal1.783px. Second close aperture0.372857 vs empty0.0014; real images show49.07mm initial lift plus further100mm upward carry. No lateral transfer dispatched: source-ray payload envelope required15mm expansion and silhouette refinement; held-object native appearance label updated; fresh near-stage gaps varied10--21mm and escape checks failed. Returned along prior vertical route through native guarded Cartesian descents; released after visual support review at4.11mm from same-episode supported flange. Flask remained on table after empty-tool retreat. Parking in progress. Eight existing geometry/profile-restoration tests passed; Python compileall and diff check passed."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Grasp/lift/return achieved in continuation; original microscope stacking incomplete. No overhead, no calibration/mount change, no direct joint command, no actuator-guard bypass. Preserved receipts in microscope_stack/run04_roll_trial; no success submission."
+  }
+ ],
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_stack",
+ "code_skipped": [
+  "run01/base/frame.npz",
+  "run01/base/raw.png",
+  "run01/base/upright.png",
+  "run01/support_depth/detail.png",
+  "run01/support_depth/regions.png",
+  "run01/targets_crop.png",
+  "run02/aperture/observation/frame.npz",
+  "run02/aperture/observation/raw.png",
+  "run02/aperture/observation/upright.png",
+  "run02/base/frame.npz",
+  "run02/base/raw.png",
+  "run02/base/upright.png",
+  "run02/close-1792205949720384847/er-close-after-1792205953600151641.jpg",
+  "run02/close-1792205949720384847/er-close-after-1792205954039198840.jpg",
+  "run02/close-1792205949720384847/er-close-before-1792205949744258940.jpg",
+  "run02/contact_detail.png",
+  "run02/contact_retreat/before.png",
+  "run02/contact_retreat/sweep/articulated-sweep-1792206741827356973-first.jpg",
+  "run02/contact_retreat/sweep/articulated-sweep-1792206741827356973-worst.jpg",
+  "run02/contact_retreat/sweep/articulated-sweep-1792206741827356973.gif"
+ ],
+ "code_shared": {
+  "side_only_microscope_flask_stack_20261017": 117,
+  "microscope_stack_roll_capability_check": 2,
+  "microscope_flask_stack_preflight": 4,
+  "molmo2_er": 4
+ },
+ "last_checked": "2026-10-17"
+}

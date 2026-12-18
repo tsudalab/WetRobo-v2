@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "pre_approach",
+    "source": "experiments/flask_grasp/target-1791618197833041185.jpg",
+    "source_sha256": "5a40bfec94e1185860f5e4d9ed6989e6806808dd5b53d1c6d6eb083bfd675191",
+    "upright_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo2_er_offline/grounding-views/pre_approach.png",
+    "upright_size_wh": [
+      960,
+      720
+    ],
+    "upright_sha256": "0bd98a7c4e98ea0174fc3be6877cead6e82089325399336dbf0006e68bf7ab21",
+    "rotation_clockwise_deg": 90,
+    "annotation": "cyan SAM cap mask/box"
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "source": "experiments/flask_grasp/target-1791618717015303111.jpg",
+    "source_sha256": "6fead7c93a88f90e0c7ff7953427d27632564bee114fef038f70000e02929d5d",
+    "upright_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo2_er_offline/grounding-views/target_after_withdrawal.png",
+    "upright_size_wh": [
+      960,
+      720
+    ],
+    "upright_sha256": "6aa99805c4c8fa3e939c1e28bde22740b729b199e88151a89f2a71864dd253f9",
+    "rotation_clockwise_deg": 90,
+    "annotation": "cyan SAM cap mask/box"
+  }
+]

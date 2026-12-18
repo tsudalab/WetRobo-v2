@@ -1,0 +1,6 @@
+# WetRobo bench: bring every candleLight (gs_usb) USB-CAN adapter up at 1 Mbit/s as soon as it appears,
+# so a reboot or a replug needs no sudo. Names stay the kernel's (can0, can1, ...); the hub maps them to arms
+# by USB port (site/registry/devices.json can_adapters). Install once:
+#   sudo cp admin/site/80-wetrobo-can.rules /etc/udev/rules.d/ && sudo udevadm control --reload
+#   sudo udevadm trigger --subsystem-match=net --action=add
+ACTION=="add", SUBSYSTEM=="net", KERNEL=="can*", DRIVERS=="gs_usb", RUN+="/usr/sbin/ip link set $name up type can bitrate 1000000"

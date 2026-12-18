@@ -1,0 +1,199 @@
+[safety] loaded 0 keep-out zone(s) from /home/user/src/google/wetrobo-jev/src/configs/safety.json; max_step=40mm
+{
+  "report": "carry/flask_cycles/run01/destination_instance/close-1791868720120302302/report.json",
+  "action": "close",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.04775,
+      2.03624,
+      -1.33608,
+      0.42993,
+      0.7777,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4017,
+      0.0187,
+      0.7441
+    ],
+    "gripper_ratio": 0.7929,
+    "torque_Nm": [
+      0.02,
+      -1.897,
+      -0.953,
+      0.271,
+      -0.16,
+      0.017
+    ],
+    "torque_headroom_Nm": 2.103,
+    "inside_workspace": true
+  },
+  "dispatch_attempted": true,
+  "grasp_confirmed": false,
+  "reviewed_pregrasp": "carry/flask_cycles/run01/regrasp_preclose/report.json",
+  "image_before": {
+    "frame_unix_s": 1791868720.1290882,
+    "local": "carry/flask_cycles/run01/destination_instance/close-1791868720120302302/er-close-before-1791868720144322885.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-close-before-1791868720144322885.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 154.93045283564814,
+      "fraction_pixels_below_8": 0.004311342592592592,
+      "near_black": false
+    }
+  },
+  "jaw_before": {
+    "jaw_point_m": [
+      0.4263,
+      -0.0352,
+      0.6386
+    ],
+    "jaw_tip_m": [
+      0.4293,
+      -0.0418,
+      0.6257
+    ],
+    "tool_axis": [
+      0.203,
+      -0.445,
+      -0.872
+    ],
+    "ee_m": [
+      0.4017,
+      0.0187,
+      0.7441
+    ]
+  },
+  "requested_close_duration_s": 1.0,
+  "review_validation": {
+    "latest_review_image_unix_s": 1791868711.3403738,
+    "image_age_s": 8.829059362411499,
+    "state_matches": true,
+    "note": "Fresh evidence/state only; caller still reviews target and grasp geometry."
+  },
+  "gripper_result": {
+    "commanded": 0.0,
+    "measured": 0.3557142857142857,
+    "gripper_settled": true,
+    "start_measured": 0.7928571428571428,
+    "signed_progress_ratio": 0.4371428571428571,
+    "requested_duration_s": 1.0,
+    "command_ramp_elapsed_s": 1.0045267370296642,
+    "feedback_wait_s": 1.203119195997715,
+    "command_count": 27,
+    "max_command_gap_s": 0.04106240894179791,
+    "physical_completion_time_s": null,
+    "note": "Timed command ramp plus stable encoder check; actual travel duration and grasp need separate evidence.",
+    "holding_something": true,
+    "log": "/home/user/src/google/wetrobo-hub/state/motion/arm1-grip-1791868720238090948.jsonl",
+    "contact_load": {
+      "phase": "close",
+      "sensor": "arm_joint_torque",
+      "finger_pressure_available": false,
+      "baseline_samples": 30,
+      "baseline_abs_Nm": [
+        0.025396874762373043,
+        1.8923624977469442,
+        0.9520874932408332,
+        0.27603070811748504,
+        0.16005947588682173,
+        0.023002560199946166
+      ],
+      "rise_threshold_Nm": [
+        0.58,
+        1.08,
+        0.92,
+        0.5,
+        0.62,
+        3.5
+      ],
+      "peak_rise_Nm": [
+        0.026578124955995003,
+        0.028350057452917188,
+        0.009450019150972433,
+        0.010542847083806983,
+        0.041212917829155926,
+        0.024919440514147278
+      ],
+      "observations": 61,
+      "fault": null
+    }
+  },
+  "empty_baseline_ratio": 0.0014,
+  "measured_ratio": 0.3557142857142857,
+  "holding_candidate_threshold_ratio": 0.0514,
+  "encoder_holding_candidate": true,
+  "interpretation": "Encoder opening is not flask identity or grasp proof; inspect before lifting.",
+  "image_after": {
+    "frame_unix_s": 1791868723.3900802,
+    "local": "carry/flask_cycles/run01/destination_instance/close-1791868720120302302/er-close-after-1791868723569551486.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-close-after-1791868723569551486.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 155.0399927662037,
+      "fraction_pixels_below_8": 0.004078414351851852,
+      "near_black": false
+    }
+  },
+  "visual_verification": "pending_image_review_not_automatically_confirmed",
+  "contact_load": {
+    "phase": "close",
+    "sensor": "arm_joint_torque",
+    "finger_pressure_available": false,
+    "baseline_samples": 30,
+    "baseline_abs_Nm": [
+      0.025396874762373043,
+      1.8923624977469442,
+      0.9520874932408332,
+      0.27603070811748504,
+      0.16005947588682173,
+      0.023002560199946166
+    ],
+    "rise_threshold_Nm": [
+      0.58,
+      1.08,
+      0.92,
+      0.5,
+      0.62,
+      3.5
+    ],
+    "peak_rise_Nm": [
+      0.026578124955995003,
+      0.028350057452917188,
+      0.009450019150972433,
+      0.010542847083806983,
+      0.041212917829155926,
+      0.024919440514147278
+    ],
+    "observations": 61,
+    "fault": null
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.04775,
+      2.03624,
+      -1.33608,
+      0.42993,
+      0.7777,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4017,
+      0.0187,
+      0.7441
+    ],
+    "gripper_ratio": 0.3557,
+    "torque_Nm": [
+      0.022,
+      -1.897,
+      -0.957,
+      0.275,
+      -0.157,
+      0.024
+    ],
+    "torque_headroom_Nm": 2.103,
+    "inside_workspace": true
+  }
+}

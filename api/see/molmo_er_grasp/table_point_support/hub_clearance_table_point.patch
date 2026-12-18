@@ -1,0 +1,95 @@
+--- a/hub/clearance.py
++++ b/hub/clearance.py
+@@ -125,23 +125,51 @@
+ 
+ def obstacles(arm, camera: str = "side", ignore: list[str] | None = None,
+               *, frame=None, opening_ratio: float | None = None,
+-              allow_table_contact: bool = False) -> dict:
+-    """Everything the camera's depth sees, in robot coordinates, minus the arm itself."""
++              allow_table_contact: bool = False, table_point: tuple[float, float] | None = None) -> dict:
++    """Depth obstacles; optional table_point is fresh raw-image fractions [0,1]."""
++    return _obstacles(arm, camera, ignore, frame=frame, opening_ratio=opening_ratio,
++                      allow_table_contact=allow_table_contact, table_point=table_point)
++
++
++def _obstacles(arm, camera: str = "side", ignore: list[str] | None = None,
++              *, frame=None, opening_ratio: float | None = None,
++              allow_table_contact: bool = False, table_point: tuple[float, float] | None = None, _frame_validated: bool = False) -> dict:
++    """Depth obstacles minus the arm and explicitly permitted support contact.
++
++    Optional table_point is a fresh, visible point on the support surface, as
++    (u, v) fractions in [0,1] of the full unrotated raw analysis image. It selects
++    the measured plane, not a remembered plane or an exclusion region. None
++    retains automatic plane choice. Explicit points require a frame under 2 s.
++    """
+     import cv2
+     from hub import objects, vision
+     frame = vision.snapshot(camera) if frame is None else frame
+     if frame.camera != camera:
+         raise ValueError('Obstacle frame belongs to a different camera')
++    table_pixel = None
++    if table_point is not None:
++        point = np.asarray(table_point, dtype=float)
++        if point.shape != (2,) or not np.isfinite(point).all() or np.any(point < 0) or np.any(point > 1):
++            raise ValueError('table_point must be two finite raw-analysis fractions in [0, 1]')
++        if not allow_table_contact:
++            raise ValueError('table_point requires explicit allow_table_contact=True')
++        if not _frame_validated and not 0 <= frame.age_s < 2:
++            raise RuntimeError('Fresh obstacle frame required for explicit table_point')
++        h, w = frame.rgb.shape[:2]
++        table_pixel = tuple((point * [w - 1, h - 1]).tolist())
+     valid = vision.valid_depth(frame.depth)
+     support = None
+     support_pixels = np.zeros_like(valid)
+     if allow_table_contact:
+-        support = vision.table_plane(frame)
++        support = vision.table_plane(frame) if table_pixel is None else vision.table_plane(frame, table_pixel=table_pixel)
+         rows, cols = np.nonzero(valid)
+         distances = np.abs(vision.height_above(support, vision.backproject(frame, rows, cols)))
+         # The table fitter already defines plane inliers with a 6 mm tolerance.
+         # Only that measured surface is contact-permitted; walls and objects stay.
+         support_pixels[rows, cols] = distances <= .006
++    if support is not None and table_point is not None:
++        support = {**support, 'selected_by_raw_table_point': point.tolist(),
++                   'selected_table_pixel': list(table_pixel)}
+     removed = np.zeros_like(valid)
+     for label in ["gripper"] + list(ignore or []):
+         try:
+@@ -193,12 +221,14 @@
+ 
+ def check_path(arm, waypoints, margin_m: float = DEFAULT_MARGIN_M, camera: str = "side",
+                ignore: list[str] | None = None, final_ignore: list[str] | None = None,
+-               *, allow_table_contact: bool = False) -> dict:
++               *, allow_table_contact: bool = False, table_point: tuple[float, float] | None = None) -> dict:
+     """Sweep the gripper along straight segments from where it is through `waypoints`.
+ 
+     `ignore`: labelled objects left out of the cloud for the whole path. `final_ignore`:
+     left out only for the last segment — the object being grasped, which the fingers
+     must reach. Returns ok=False with the first segment that comes closer than margin.
++    Optional table_point uses raw-analysis normalized fractions and selects the
++    support plane for both clouds from this call's single captured frame.
+     """
+     from scipy.spatial import cKDTree
+     from hub import vision
+@@ -206,10 +236,17 @@
+     ratio = arm.gripper()
+     model = tool_model(ratio) @ r6.T
+     frame = vision.snapshot(camera)
+-    base = obstacles(arm, camera, ignore, frame=frame, opening_ratio=ratio,
+-                     allow_table_contact=allow_table_contact)
+-    final = obstacles(arm, camera, list(ignore or []) + list(final_ignore or []),
+-                      frame=frame, opening_ratio=ratio, allow_table_contact=allow_table_contact) \
++    table_options = {} if table_point is None else {"table_point": table_point}
++    obstacle_builder = obstacles
++    if table_point is not None:
++        if not 0 <= frame.age_s < 2:
++            raise RuntimeError('Fresh obstacle frame required for explicit table_point')
++        from functools import partial
++        obstacle_builder = partial(_obstacles, _frame_validated=True)
++    base = obstacle_builder(arm, camera, ignore, frame=frame, opening_ratio=ratio,
++                     allow_table_contact=allow_table_contact, **table_options)
++    final = obstacle_builder(arm, camera, list(ignore or []) + list(final_ignore or []),
++                      frame=frame, opening_ratio=ratio, allow_table_contact=allow_table_contact, **table_options) \
+         if final_ignore else base
+     points = [origin] + [np.asarray(w, float) for w in waypoints]
+     report, ok = [], True

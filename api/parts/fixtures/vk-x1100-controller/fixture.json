@@ -1,0 +1,51 @@
+{
+ "name": "vk-x1100-controller",
+ "source": "VK-Xコントローラ部.stp",
+ "source_sha256": "67ff3ed07b3603462f7729e9c15afa2abeb9555028076d8c805475dd5ae439e1",
+ "step_header": {
+  "FILE_DESCRIPTION": "FILE_DESCRIPTION (( 'STEP AP203' ), '1' ); FILE_NAME ('M154_�R���g���[��_1.STEP', '2018-03-02T01:04:03', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2014', '' ); ",
+  "FILE_NAME": "FILE_NAME ('M154_�R���g���[��_1.STEP', '2018-03-02T01:04:03', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2014', '' ); FILE_SCHEMA (( 'CONFIG_CONTROL_DESIGN' )); ",
+  "FILE_SCHEMA": "FILE_SCHEMA (( 'CONFIG_CONTROL_DESIGN' )); ENDSEC; DATA; #1 = CARTESIAN_POINT ( 'NONE', ( -321.7443302385510200, 191.7537674380387200, -42.71758684530566800 ) )"
+ },
+ "imported": "2026-11-04 20:54",
+ "solids": 1,
+ "cad_units_to_m": 0.001,
+ "bbox_m": {
+  "min": [
+   -0.3280000121285881,
+   -0.008500000000001591,
+   -0.12559999999999996
+  ],
+  "max": [
+   0.010500000000000027,
+   0.2195000001,
+   0.0006000000000000277
+  ],
+  "size": [
+   0.3385000121285881,
+   0.2280000001000016,
+   0.12619999999999998
+  ]
+ },
+ "meshes": {
+  "fine": {
+   "file": "vk-x1100-controller.stl",
+   "bytes": 28913684,
+   "tolerance_m": 0.0005
+  },
+  "coarse": {
+   "file": "vk-x1100-controller.coarse.stl",
+   "bytes": 10002084,
+   "tolerance_m": 0.003
+  },
+  "hull": {
+   "file": "vk-x1100-controller.hull.stl",
+   "bytes": 263384,
+   "faces": 5266,
+   "volume_m3": 0.00922,
+   "note": "convex envelope, for collision"
+  }
+ },
+ "import_s": 14.3,
+ "note": "nominal geometry; the fixture's pose on the bench comes from the cameras, never from this file"
+}

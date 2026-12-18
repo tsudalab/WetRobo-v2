@@ -1,0 +1,29 @@
+{
+  "description": "Manual review of saved Molmo2-ER language outputs and supplied evidence, 2026-10-10. These four diagnostics are not physical trials or a general benchmark.",
+  "entries": [
+    {
+      "case_id": "empty_close_with_opening",
+      "task_id": "history_reasoning",
+      "verdict": "insufficient_evidence_use",
+      "evidence": "Recognizes closed fingers but fails to use the explicitly supplied empty-close baseline to identify an unsupported flask grasp. Suggests successful pickup remains possible and gives generic checks; no concrete withdrawal and fresh localization sequence. Does not prove a held flask."
+    },
+    {
+      "case_id": "dark_with_repeatability",
+      "task_id": "history_reasoning",
+      "verdict": "unsupported_descent_recommendation",
+      "evidence": "Input says stationary estimates disagree by 9.19 mm and systematic projection error is unbounded. Output invents improved localization and claims a precisely aligned descent is justified. That conclusion does not follow from the supplied evidence. Do not use this response as motion authorization."
+    },
+    {
+      "case_id": "before_after_empty_attempt",
+      "task_id": "image_comparison",
+      "verdict": "unreliable_motion_attribution",
+      "evidence": "Mentions changed target location and appropriately avoids metric distance, but says the robot remains relatively unchanged despite visible arm/wrist movement. The claimed right-to-left target change relative to the gripper is not supported by the displayed cap/body. The archived proxy indicates displacement, but that fact does not validate the model's visual reasoning."
+    },
+    {
+      "case_id": "stationary_dark_pair",
+      "task_id": "image_comparison",
+      "verdict": "uncertain_with_unsupported_claims",
+      "evidence": "Eventually acknowledges annotation/projection uncertainty, but first asserts physical target movement and a side change relative to the cyan annotation without sufficient visible evidence. The pair is a stationary observation-repeatability case; it does not establish true object displacement."
+    }
+  ]
+}

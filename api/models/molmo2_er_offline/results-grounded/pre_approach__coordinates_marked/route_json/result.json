@@ -1,0 +1,66 @@
+{
+  "case_id": "pre_approach__coordinates_marked",
+  "task_id": "route_json",
+  "question": "Additional coarse 2D landmarks visually inspected in this exact image are supplied below. They are approximate image anchors, not calibrated 3D positions or verified grasp poses. A is the current distal fingertip-region center, used as an approximate start; B is the intended flask cap/neck region, used as the grasp target. Coordinates and region bounds use the same 0-to-1000 full-image scale as your output. A center=[468.75, 695.83], rough region [xmin,ymin,xmax,ymax]=[442.71, 661.11, 489.58, 725.0]. B center=[468.75, 772.22], rough region [xmin,ymin,xmax,ymax]=[456.25, 751.39, 483.33, 794.44]. Use these as positional hints for the 2D route sketch. No intermediate route points, metric depths, physical clearances or demonstrated successful path have been supplied.\n\nThe visible A/B markers indicate exactly these same supplied anchors.\n\nThe task is to pick up the transparent cell culture flask on the table using the robot gripper. Propose an ordered 2D image-space route for the midpoint between the gripper fingertips, starting at its current visible position and ending after the pickup. Include intermediate waypoints needed to show the approach, intended grasp, and lift. Infer the route from this image. These are image coordinates only, not robot commands or validated 3D motion. If the relevant fingertips or target cannot be located well enough, return insufficient_visibility with an empty waypoint list instead of guessing. Return only a JSON object with keys status, waypoints, reason. status must be proposed or insufficient_visibility. waypoints must be an ordered list of objects with step (consecutive integer starting at 0), x, y, and phase. Coordinates x and y are numbers from 0 to 1000 normalized to the full input image, origin at the top left, x increasing right and y increasing down. phase is a short description such as start, approach, grasp, or lift. Use 3 to 7 waypoints if proposing a route. reason briefly explains visibility and remaining uncertainty. Do not output unrelated object points.",
+  "model": "allenai/Molmo2-ER",
+  "requested_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "resolved_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "input_condition": "explicit_route",
+  "route_experiment_condition": "coordinates_marked",
+  "recorded_observations_supplied": null,
+  "image_order": "current observation(s)",
+  "input_images": [
+    {
+      "path": "/home/user/wetrobo/labowner/molmo2-er-offline-20261010/experiments/molmo2_er_offline/grounded_inputs/pre_approach-marked.png",
+      "sha256": "dea3f192a3181833536ee1bc488529e1b8c104b055f8540860b5b43dc5148a2c",
+      "source_size": [
+        960,
+        720
+      ],
+      "oriented_size": [
+        960,
+        720
+      ],
+      "inference_size": [
+        960,
+        720
+      ],
+      "rotation_clockwise_deg": 0
+    }
+  ],
+  "primary_rotation_clockwise_deg": 0,
+  "rotation_reason": "Explicit display-upright experiment condition; not a camera calibration",
+  "point_coordinate_frame": "each indexed image after recorded rotation; pixel coordinates scaled to oriented_size",
+  "pointing": {
+    "points": [],
+    "parse_errors": [],
+    "formats": [],
+    "status": "no_documented_points"
+  },
+  "model_load_seconds": 5.341704340884462,
+  "model_shared_between_conditions": false,
+  "conversation_or_generation_cache_reused": false,
+  "preprocessing_seconds": 0.028056683018803596,
+  "generation_seconds": 1.990185075206682,
+  "input_token_count": 1481,
+  "generated_token_count": 61,
+  "generation_limit_reached": false,
+  "peak_cuda_allocated_bytes": 10743016448,
+  "peak_cuda_reserved_bytes": 11267997696,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.57.1",
+  "generation_settings": {
+    "do_sample": false,
+    "max_new_tokens": 768,
+    "dtype": "bfloat16"
+  },
+  "robot_actions_executed": false,
+  "limitations": [
+    "Pointing is unvalidated image-space perception, not a grasp pose",
+    "The next-step response is a language proposal, not a controller command",
+    "Evaluation labels and future outcomes were not supplied",
+    "Any recorded measurements appear explicitly in question and recorded_observations_supplied",
+    "No control-state tensor or measured depth image was supplied to a robot policy"
+  ]
+}

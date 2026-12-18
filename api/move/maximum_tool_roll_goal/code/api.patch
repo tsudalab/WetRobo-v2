@@ -1,0 +1,270 @@
+--- a/hub/tool_roll.py
++++ b/hub/tool_roll.py
+@@ -110,10 +110,8 @@
+     return actual
+ 
+ 
+-def _geometry(arm, angle_deg):
++def _roll_reference(arm):
+     offset, limits = _capability(arm)
+-    if not np.isfinite(angle_deg) or not .02 <= abs(np.radians(angle_deg)) <= 2*math.pi:
+-        raise ValueError('Roll must be finite, at least .02 rad and at most 360 degrees')
+     q = np.asarray(arm.q(), float).copy()
+     if q.shape != (6,) or not np.isfinite(q).all():
+         _refuse('Invalid measured joint state')
+@@ -130,12 +128,47 @@
+     rotvec = Rotation.from_matrix(r0.T @ rp).as_rotvec()/step
+     if np.linalg.norm(rotvec[:2]) > 1e-4 or abs(abs(rotvec[2])-1) > 1e-4 or np.linalg.norm(jp-jaw) > 1e-6:
+         _refuse('Runtime FK does not prove pure roll about mounted tool z with fixed jaw')
+-    sign = float(np.sign(rotvec[2])); target = q.copy()
++    return q, r0, jaw, float(np.sign(rotvec[2])), limits
++
++
++def _geometry(arm, angle_deg):
++    if not np.isfinite(angle_deg) or not .02 <= abs(np.radians(angle_deg)) <= 2*math.pi:
++        raise ValueError('Roll must be finite, at least .02 rad and at most 360 degrees')
++    q, r0, jaw, sign, limits = _roll_reference(arm)
++    target = q.copy()
+     target[5] += np.radians(angle_deg)/sign
+     if not limits[5, 0] <= target[5] <= limits[5, 1]:
+         _refuse('Requested roll exceeds the runtime sixth-hinge limits')
+     desired = r0 @ Rotation.from_euler('z', angle_deg, degrees=True).as_matrix()
+     return q, target, r0, desired, jaw, sign
++
++
++def maximum_tool_roll(arm, direction, *, angle_limit_deg=360.):
++    """Select maximum current command travel; not a measured physical limit.
++
++    The caller's reviewed object-sweep limit intersects runtime verified joint
++    limits. Full ordinary geometry and feedback checks still precede movement.
++    """
++    if type(direction) is not int or direction not in (-1, 1):
++        raise ValueError('Explicit signed tool direction -1 or +1 required')
++    if not np.isfinite(angle_limit_deg) or not 0 < angle_limit_deg <= 360:
++        raise ValueError('Reviewed angular ceiling must be in (0, 360]')
++    _capability(arm)  # Refuse excluded actuators before state/FK work.
++    try:
++        q, _, _, sign, limits = _roll_reference(arm)
++        bound = limits[5, 1 if direction*sign > 0 else 0]
++        # One ULP inward avoids a rounded goal outside an unchanged hard bound.
++        bound = np.nextafter(bound, q[5])
++        available = abs(float(np.degrees(bound-q[5])))
++        angle = direction*min(angle_limit_deg, available)
++        if abs(np.radians(angle)) < .02:
++            _refuse('No trackable angular travel remains in requested direction')
++        return dict(angle_deg=float(angle), available_command_deg=available,
++                    reviewed_angle_limit_deg=float(angle_limit_deg), direction=direction,
++                    start_q6_rad=float(q[5]), command_interval_rad=limits[5].tolist(),
++                    limitation='Runtime command range, not certified physical response or cap travel')
++    finally:
++        arm._fk_pose(arm.q())
+ 
+ 
+ def _nearest_surface_pair(world, cloud, tree):
+@@ -153,11 +186,13 @@
+     indices=np.flatnonzero(keep)
+     if not len(indices):
+         _refuse('Exact rotational broad phase produced no candidate obstacle')
+-    distance, nearest=cKDTree(cloud[indices]).query(world,distance_upper_bound=bound)
+-    vertex=int(np.argmin(distance))
+-    if not np.isfinite(distance[vertex]):
++    # The minimum pair is symmetric. Query the mesh tree with obstacle points;
++    # sparse/planar depth clouds otherwise make far-away mesh queries expensive.
++    distance, nearest=cKDTree(world).query(cloud[indices],distance_upper_bound=bound)
++    obstacle=int(np.argmin(distance))
++    if not np.isfinite(distance[obstacle]):
+         _refuse('Exact rotational distance query produced no finite pair')
+-    return float(distance[vertex]),vertex,int(indices[nearest[vertex]])
++    return float(distance[obstacle]),int(nearest[obstacle]),int(indices[obstacle])
+ 
+ 
+ def _sweep(arm, qs, ratio, camera, margin_m, ignore, allow_table_contact, table_point):
+@@ -286,7 +321,8 @@
+ def _run_tool_roll(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+               allow_table_contact=False, table_point=None, duration_s=2.0,
+               max_segments=64, max_corrections=3, tolerance_deg=.5,
+-              timeout_s=None, execution_state=None, precision_policy=None, margin_review=''):
++              timeout_s=None, execution_state=None, precision_policy=None, margin_review='',
++              endpoint_review=''):
+     """Correct measured underreach internally, within the original swept interval.
+ 
+     Wrong direction, insufficient progress, pose inconsistency and guard stops
+@@ -300,8 +336,9 @@
+         raise ValueError('max_segments must be an integer in [1, 128]')
+     if type(max_corrections) is not int or not 0 <= max_corrections <= 8:
+         raise ValueError('max_corrections must be an integer in [0, 8]')
+-    if not np.isfinite(tolerance_deg) or not 0 < tolerance_deg <= ORIENTATION_TOLERANCE_DEG:
+-        raise ValueError('Endpoint tolerance must be in (0, 0.5] degrees')
++    if (not np.isfinite(tolerance_deg) or not 0 < tolerance_deg <= 1. or
++            (tolerance_deg > ORIENTATION_TOLERANCE_DEG and not str(endpoint_review).strip())):
++        raise ValueError('Endpoint tolerance above 0.5 up to 1 degree requires explicit task review')
+     if timeout_s is not None and (not np.isfinite(timeout_s) or timeout_s <= 0):
+         raise ValueError('Timeout must be finite and positive')
+     started = time.monotonic()
+@@ -310,6 +347,7 @@
+     plan = plan_tool_roll(arm, angle_deg, camera, margin_m=margin_m, ignore=ignore,
+                           allow_table_contact=allow_table_contact, table_point=table_point,
+                           margin_review=margin_review)
++    timings = dict(planning_s=time.monotonic()-started, refresh_s=0., stream_s=0., settling_s=0.)
+     if execution_state is not None:
+         execution_state.update(plan=plan, hardware_motion=False)
+     if not plan['ok']:
+@@ -324,6 +362,7 @@
+     actual = _fresh_start(arm, q0, plan['gripper_ratio']); details=[];refreshes=[];corrections=[]
+     attempted_segments = 0
+     active_sweep = plan['sweep']
++    checked_start, checked_first = q0.copy(), None
+     interval = sorted([q0[5],target[5]])
+     direction = float(np.sign(target[5]-q0[5]))
+     runtime_step = float(arm.profile.get('limits', {}).get('max_segment_rad', .14))
+@@ -337,6 +376,7 @@
+                            'timeout_s':timeout_s},
+                 'tolerance_deg':float(tolerance_deg),
+                 'precision_policy':precision,
++                'endpoint_review':endpoint_review, 'timings_s':dict(timings),
+                 'elapsed_s':time.monotonic()-started,
+                 'attempted_segments':attempted_segments,
+                 'hardware_motion':bool(attempted_segments),
+@@ -352,7 +392,8 @@
+ 
+     def refresh(reason, future):
+         """Fresh obstacle check of the future polyline, all inside original range."""
+-        nonlocal actual, active_sweep
++        nonlocal actual, active_sweep, checked_start, checked_first
++        tick = time.monotonic()
+         from hub import clearance
+         start=actual.copy();local=np.vstack(clearance.tool_parts(plan['gripper_ratio']))
+         radius=float(np.linalg.norm(local[:,:2],axis=1).max())
+@@ -366,6 +407,7 @@
+             sweep=_sweep(arm,np.asarray(qs),plan['gripper_ratio'],camera,margin_m,ignore,allow_table_contact,table_point)
+         finally:
+             arm._fk_pose(arm.q())
++            timings['refresh_s'] += time.monotonic()-tick
+         refreshes.append({'reason':reason,'sweep':sweep,'start_q_rad':start.tolist(),
+                           'future_q_rad':[q.tolist() for q in future]})
+         if not sweep['ok']:
+@@ -374,6 +416,7 @@
+         if not np.isfinite(age) or not 0 <= age <= 15:
+             fail('fresh_scene_expired','Fresh roll geometry aged beyond 15 seconds; no next segment')
+         actual=_fresh_start(arm,start,plan['gripper_ratio']);active_sweep=sweep
++        checked_start, checked_first = start.copy(), future[0].copy()
+ 
+     def send(command, phase):
+         nonlocal actual, attempted_segments
+@@ -391,7 +434,10 @@
+             fail('invalid_scene_timestamp','Invalid roll scene timestamp')
+         # Refresh before aging over the bound, including ordinary underreach
+         # corrections across a long roll, not only deadband backoffs.
+-        if held_error > .003:
++        same_checked_start = (checked_first is not None and
++                              np.array_equal(actual, checked_start) and
++                              np.array_equal(command, checked_first))
++        if held_error > .003 and not same_checked_start:
+             refresh('reviewed_small_pose_drift',[command,target])
+         elif age > 10:
+             refresh('periodic_remaining_path',[command,target])
+@@ -406,14 +452,21 @@
+         if execution_state is not None:
+             execution_state.update(report())
+         try:
++            tick = time.monotonic()
+             stream = arm._stream(command, duration_s)  # Existing lease, torque and 30 Hz tracking guards.
+         except Exception as exc:
+             # Preserve the legacy exception identity; the goal API adds its receipt.
++            timings['stream_s'] += time.monotonic()-tick
+             exc.tool_roll_report = report(['guarded_stream_failed'])
+             raise
++        else:
++            timings['stream_s'] += time.monotonic()-tick
+         # The guarded stream finishes before all loaded mechanical settling.
+         # Measure its endpoint after settling, before planning the next sweep.
+-        if hasattr(arm, '_wait_still') and not arm._wait_still(tolerance_rad=.0008, timeout_s=5.):
++        tick = time.monotonic()
++        settled = not hasattr(arm, '_wait_still') or arm._wait_still(tolerance_rad=.0008, timeout_s=5.)
++        timings['settling_s'] += time.monotonic()-tick
++        if not settled:
+             fail('segment_pose_not_settled','Roll feedback did not settle; hold and review')
+         actual = np.asarray(arm.q(),float)
+         if actual.shape != (6,) or not np.isfinite(actual).all():
+@@ -511,7 +564,7 @@
+ def roll_tool_by(arm, angle_deg, camera, *, tolerance_deg=.5, timeout_s=120.,
+                  segment_duration_s=2., max_segments=64, max_corrections=3,
+                  margin_m=.02, ignore=None, allow_table_contact=False, table_point=None,
+-                 precision_policy=None, margin_review=''):
++                 precision_policy=None, margin_review='', endpoint_review=''):
+     """Reach a signed, unwrapped relative angle using measured remaining travel.
+ 
+     Example: arm.roll_tool_by(30, camera='side', timeout_s=120).
+@@ -539,7 +592,7 @@
+             max_segments=max_segments, max_corrections=max_corrections,
+             margin_m=margin_m, ignore=ignore, allow_table_contact=allow_table_contact,
+             table_point=table_point, execution_state=execution_state, precision_policy=precision_policy,
+-            margin_review=margin_review)
++            margin_review=margin_review, endpoint_review=endpoint_review)
+     except Exception as exc:
+         if isinstance(exc, ValueError) and not execution_state.get('hardware_motion'):
+             raise
+@@ -609,3 +662,15 @@
+     if not receipt['reached']:
+         raise ToolRollRefused('Tool angle goal not reached: '+', '.join(failed), receipt) from failure
+     return receipt
++
++
++def roll_tool_max(arm, direction, camera, *, angle_limit_deg=360., **options):
++    """Reach the largest currently permitted signed goal in one public call."""
++    selection = maximum_tool_roll(arm, direction, angle_limit_deg=angle_limit_deg)
++    try:
++        result = roll_tool_by(arm, selection['angle_deg'], camera, **options)
++    except ToolRollRefused as exc:
++        exc.report['maximum_selection'] = selection
++        raise
++    result['maximum_selection'] = selection
++    return result
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -388,6 +388,16 @@
+         """
+         from hub.tool_roll import roll_tool_by
+         return roll_tool_by(self, angle_deg, camera, **options)
++
++    def maximum_tool_roll(self, direction, **options):
++        """Read-only largest signed command goal within runtime and task bounds."""
++        from hub.tool_roll import maximum_tool_roll
++        return maximum_tool_roll(self, direction, **options)
++
++    def roll_tool_max(self, direction, camera, **options):
++        """Reach maximum permitted signed travel; native guards remain active."""
++        from hub.tool_roll import roll_tool_max
++        return roll_tool_max(self, direction, camera, **options)
+ 
+     def move_to(self, xyz, tolerance_m: float = 0.0015, passes: int = 5,
+                 duration_s: float | None = None, tool_axis=None, solver: str = 'legacy') -> dict:
+--- a/hub/clearance.py
++++ b/hub/clearance.py
+@@ -238,6 +238,7 @@
+     """
+     from scipy.spatial import cKDTree
+     from hub import vision
++    from hub.tool_roll import _nearest_surface_pair
+     r6, origin = link6_pose(arm)
+     ratio = arm.gripper()
+     model = tool_model(ratio) @ r6.T
+@@ -264,13 +265,12 @@
+         worst, where = np.inf, None
+         for s in np.linspace(0, 1, steps):
+             here = a + s * (b - a)
+-            d, idx = tree.query(here + model)
+-            j = int(np.argmin(d))
++            distance, j, obstacle = _nearest_surface_pair(here + model, cloud, tree)
+             samples.append({"segment": k, "fraction": float(s), "origin_m": here.tolist(),
+-                            "clearance_m": float(d[j]), "tool_point_m": (here + model[j]).tolist(),
+-                            "obstacle_m": cloud[idx[j]].tolist()})
+-            if d[j] < worst:
+-                worst, where = float(d[j]), cloud[idx[j]]
++                            "clearance_m": distance, "tool_point_m": (here + model[j]).tolist(),
++                            "obstacle_m": cloud[obstacle].tolist()})
++            if distance < worst:
++                worst, where = distance, cloud[obstacle]
+         inside = bool(np.all(b >= arm.wmin) and np.all(b <= arm.wmax))
+         seg_ok = worst >= margin_m and inside
+         report.append({"segment": k, "to_m": b.round(4).tolist(), "min_clearance_m": round(worst, 4),

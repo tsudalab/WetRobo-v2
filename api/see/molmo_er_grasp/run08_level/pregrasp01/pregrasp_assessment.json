@@ -1,0 +1,150 @@
+{
+  "kind": "readonly_pregrasp_assessment",
+  "robot_motion_executed": false,
+  "camera": "side",
+  "close_ready": null,
+  "close_ready_status": "unknown",
+  "frames": [
+    {
+      "frame_unix_s": 1791766229.6013148,
+      "capture_age_s": 0.024810314178466797,
+      "visible_cap": false,
+      "raw_image": {
+        "path": "experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp-raw-0-1791766229626739806.png",
+        "url": "http://100.64.0.1:8090/analysis/labowner/pregrasp-raw-0-1791766229626739806.png",
+        "sha256": "2e6ef1a052ece60ea11d818e0c8ced73896a5930b1c1e8485e766b3824dcdba3"
+      },
+      "accepted_cap_count": 0,
+      "annotated_image": {
+        "path": "experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp-cap-0-1791766231089318683.png",
+        "url": "http://100.64.0.1:8090/analysis/labowner/pregrasp-cap-0-1791766231089318683.png",
+        "sha256": "bfcfa55e76db8242c526a896d0f226675edd30d81ffa30cd89f8b48c9b9ae658"
+      }
+    },
+    {
+      "frame_unix_s": 1791766231.102591,
+      "capture_age_s": 0.05828380584716797,
+      "visible_cap": false,
+      "raw_image": {
+        "path": "experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp-raw-1-1791766231161441058.png",
+        "url": "http://100.64.0.1:8090/analysis/labowner/pregrasp-raw-1-1791766231161441058.png",
+        "sha256": "8431a627edd4961cd311d05ac7e1079d9b1c8264289832f3d697c98d1abd7103"
+      },
+      "accepted_cap_count": 0,
+      "annotated_image": {
+        "path": "experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp-cap-1-1791766232564646399.png",
+        "url": "http://100.64.0.1:8090/analysis/labowner/pregrasp-cap-1-1791766232564646399.png",
+        "sha256": "83cb3363b45a875b3d7b9a7e3a5e9ab1539825eeb1075e27d50dbbf69ef1e76e"
+      }
+    }
+  ],
+  "advisory_only_no_dispatch_gate": true,
+  "localization": "named_finder",
+  "target_point_raw_fractions": null,
+  "target_negative_point_raw_fractions": null,
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.09691,
+      -1.53163,
+      0.0088,
+      1.07846,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3916,
+      0.0912,
+      0.6914
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.006,
+      -1.847,
+      -0.975,
+      0.029,
+      -0.037,
+      0.018
+    ],
+    "torque_headroom_Nm": 2.153,
+    "inside_workspace": true
+  },
+  "observation_source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/observation.json",
+  "intended_jaw_goal": {
+    "robot_m": [
+      0.39118840897077645,
+      -0.001496931078451542,
+      0.5985300933724423
+    ],
+    "step": 2,
+    "metric_point_source": "explicit_fresh_target_recovery_grasp",
+    "source": "explicit_observation_bound_candidate_jaw_goal",
+    "note": "This goal is separate from the freshly observed cap center; endpoint overrides are not ER predictions.",
+    "candidate_path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/recovery_candidate.json",
+    "candidate_sha256": "98812b37aa7e4d242afa262a061033d2af1c7180dc143dce11385bc5079ae7c2"
+  },
+  "jaw_robot_m": [
+    0.39303319470538156,
+    0.00665239140265976,
+    0.6048583270045538
+  ],
+  "opening_ratio": 0.9914285714285714,
+  "closing_axis_robot": [
+    -0.597838984393598,
+    0.5687119152241207,
+    -0.5649383207230191
+  ],
+  "closing_axis_from_level_deg": 0.15288447291908225,
+  "encoder_derived_model_gap_m": 0.0694,
+  "empty_closed_ratio_runtime": 0.0014,
+  "empty_baseline_note": "Runtime registry baseline; no new empty closure performed",
+  "tool_mount_rotation_deg": 42.10402277970761,
+  "height_hypothesis_m": 0.015,
+  "visible_cap_in_both_frames": false,
+  "visibility_note": "Cap missing, ambiguous or occluded; no stale target substituted.",
+  "unresolved_metrology": {
+    "target_height_uncertainty_m": null,
+    "calibration_systematic_uncertainty_m": null,
+    "actual_pad_separation_error_m": null,
+    "pad_overlap_m": null,
+    "note": "Height is an explicit hypothesis, not a measured cap center. Unknowns qualify physical confidence; this report does not automatically block supervised load-guarded closure."
+  },
+  "gripper_overlay": {
+    "path": "experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp-tool-overlay-1791766232679663051.png",
+    "url": "http://100.64.0.1:8090/analysis/labowner/pregrasp-tool-overlay-1791766232679663051.png",
+    "sha256": "82eda7ebb35cbcc214e24194c8107f1477afd5cbf47706700259f52caa2df6c2",
+    "separate_snapshot_between_unix_s": [
+      1791766232.6449127,
+      1791766232.6898715
+    ]
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.09691,
+      -1.53163,
+      0.0088,
+      1.07846,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3916,
+      0.0912,
+      0.6914
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.001,
+      -1.846,
+      -0.975,
+      0.021,
+      -0.039,
+      0.03
+    ],
+    "torque_headroom_Nm": 2.154,
+    "inside_workspace": true
+  },
+  "measured_joint_change_rad": 0.0,
+  "page_url": "http://100.64.0.1:8090/analysis/labowner"
+}

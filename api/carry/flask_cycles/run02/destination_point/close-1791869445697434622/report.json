@@ -1,0 +1,133 @@
+{
+  "action": "close",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12821,
+      2.16599,
+      -1.5712,
+      0.40078,
+      0.82657,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4419,
+      0.0461,
+      0.7192
+    ],
+    "gripper_ratio": 0.7914,
+    "torque_Nm": [
+      0.041,
+      -2.01,
+      -0.99,
+      0.279,
+      -0.219,
+      0.021
+    ],
+    "torque_headroom_Nm": 1.99,
+    "inside_workspace": true
+  },
+  "dispatch_attempted": true,
+  "grasp_confirmed": false,
+  "reviewed_pregrasp": "experiments/flask_cycles/run02/regrasp_preclose/report.json",
+  "image_before": {
+    "frame_unix_s": 1791869445.6961987,
+    "local": "experiments/flask_cycles/run02/destination_point/close-1791869445697434622/er-close-before-1791869445721895147.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-close-before-1791869445721895147.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 155.22801986882715,
+      "fraction_pixels_below_8": 0.0041348379629629626,
+      "near_black": false
+    }
+  },
+  "jaw_before": {
+    "jaw_point_m": [
+      0.4692,
+      -0.0056,
+      0.6132
+    ],
+    "jaw_tip_m": [
+      0.4725,
+      -0.0119,
+      0.6002
+    ],
+    "tool_axis": [
+      0.225,
+      -0.427,
+      -0.876
+    ],
+    "ee_m": [
+      0.4419,
+      0.0461,
+      0.7192
+    ]
+  },
+  "requested_close_duration_s": 1.0,
+  "review_validation": {
+    "latest_review_image_unix_s": 1791869427.8638408,
+    "image_age_s": 17.882349491119385,
+    "state_matches": true,
+    "note": "Fresh evidence/state only; caller still reviews target and grasp geometry."
+  },
+  "error": "RuntimeError: Gripper feedback still moving at settling deadline; freezing measured aperture",
+  "contact_load": {
+    "phase": "close",
+    "sensor": "arm_joint_torque",
+    "finger_pressure_available": false,
+    "baseline_samples": 30,
+    "baseline_abs_Nm": [
+      0.03602812430472113,
+      2.017575005069375,
+      0.9993375185877084,
+      0.27986447588682173,
+      0.21852432011425493,
+      0.022523340121395886
+    ],
+    "rise_threshold_Nm": [
+      0.58,
+      1.08,
+      0.92,
+      0.5,
+      0.62,
+      3.5
+    ],
+    "peak_rise_Nm": [
+      0.014765627420274534,
+      0.017718803510069492,
+      0.003543704375624679,
+      0.007667535538673387,
+      0.026836331539750097,
+      0.009105179707221685
+    ],
+    "observations": 61,
+    "fault": null
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12821,
+      2.16599,
+      -1.5712,
+      0.40078,
+      0.82657,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4419,
+      0.0461,
+      0.7192
+    ],
+    "gripper_ratio": 0.2986,
+    "torque_Nm": [
+      0.035,
+      -2.014,
+      -0.995,
+      0.282,
+      -0.22,
+      0.024
+    ],
+    "torque_headroom_Nm": 1.986,
+    "inside_workspace": true
+  }
+}

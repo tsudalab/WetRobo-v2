@@ -1,0 +1,102 @@
+{
+  "attempts": 1,
+  "verified_complete_cycles": 0,
+  "verified_fraction": 0.0,
+  "wilson_95_interval": [
+    0,
+    0.7934567085261071
+  ],
+  "interval_note": "Descriptive only: adaptive supervised trials are not independent reliability certification.",
+  "portability_status": "single bench; no independent new-site replay",
+  "trials": [
+    {
+      "id": "run01-outbound",
+      "verified_success": false,
+      "predicates": {
+        "lift": true,
+        "supported_release": true,
+        "fresh_relocalization": true,
+        "regrasp_lift": false
+      },
+      "interventions": [
+        "Initial named finder returned zero accepted caps; caller supplied fresh SAM positive and negative points.",
+        "Axial carry preflight refused nominal terminal position residual; selected a valid 50 mm diagonal from runtime candidates.",
+        "Payload face-distance bound was too conservative; replaced with maximum of two valid lower bounds, retaining 20 mm margin.",
+        "Named finder at destination failed; a local verified exemplar reused the hub appearance model without shared-label changes.",
+        "Caller reviewed pregrasp, held flask, new support and released object images."
+      ],
+      "status": "awaiting_regrasp_lift",
+      "object_reference_displacement": {
+        "delta_m": [
+          -0.03151565409999996,
+          -0.02644589259999991,
+          0.025898468250000084
+        ],
+        "horizontal_m": 0.04861278134141627,
+        "vertical_m": -0.0003870874700715142,
+        "reference": "flask_cap",
+        "limitations": "Height-plane hypotheses and calibration error remain; not full object-pose metrology."
+      },
+      "primitive_durations": [
+        {
+          "recording": "experiments/flask_cycles/run01/descent_video/report.json",
+          "elapsed_s": 19.7936532497406,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791867997964927898.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/close_video/report.json",
+          "elapsed_s": 5.059474945068359,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868040887332486.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/lift_video/report.json",
+          "elapsed_s": 16.956307888031006,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868087088444040.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/carry_video/report.json",
+          "elapsed_s": 17.149126291275024,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868342341530403.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/carry_video2/report.json",
+          "elapsed_s": 29.266122341156006,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868449344313724.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/place_video/report.json",
+          "elapsed_s": 21.888145446777344,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868503198322537.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/release_video/report.json",
+          "elapsed_s": 5.066888809204102,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868530766207653.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/empty_retreat_video/report.json",
+          "elapsed_s": 17.090336084365845,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868569740342830.gif",
+          "post_cleanup_frame": true
+        }
+      ],
+      "recorded_primitive_total_s": 132.2700550556183,
+      "elapsed_note": "Includes preflight/cleanup; excludes gaps for implementation and visual reviews."
+    }
+  ]
+}

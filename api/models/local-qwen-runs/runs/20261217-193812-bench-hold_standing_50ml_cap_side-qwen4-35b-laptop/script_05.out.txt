@@ -1,0 +1,1 @@
+{'opened_mm': 26.4, 'residual_mm': 1.25}

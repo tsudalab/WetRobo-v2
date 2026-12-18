@@ -1,0 +1,44 @@
+{
+  "camera": "side",
+  "udid": "00008101-0000000000000002",
+  "unix_s": 1791520523.1249804,
+  "error": null,
+  "rgb_shape": [
+    960,
+    720,
+    3
+  ],
+  "depth_shape": [
+    256,
+    192
+  ],
+  "depth_valid_fraction": 1.0,
+  "depth_median_m": 0.8599,
+  "frames_published": 7905,
+  "intrinsics": {
+    "fx": 731.6329956054688,
+    "fy": 731.6329956054688,
+    "cx": 377.4002380371094,
+    "cy": 488.76507568359375,
+    "rgb_size": [
+      720,
+      960
+    ],
+    "depth_size": [
+      192,
+      256
+    ],
+    "depth_to_rgb_scale": [
+      3.75,
+      3.75
+    ],
+    "frame": "camera (x right, y down, z forward, metres)"
+  },
+  "up_in_camera": [
+    -0.97631,
+    0.21241,
+    0.04114
+  ],
+  "analysis_frame": "side.analysis.jpg",
+  "display_rotated_cw_deg": 90
+}

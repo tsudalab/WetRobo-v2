@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-18",
+  "scope": "Read-only audit of run11 side-camera RGB-D archives and the active hub reader/writer source; no robot motion or camera calibration changes.",
+  "coordinate_mapping": {
+    "rgb_width_height": [720, 960],
+    "depth_width_height": [192, 256],
+    "scale_xy": [3.75, 3.75],
+    "depth_cell_center_to_rgb": "u=(col+0.5)*3.75-0.5; v=(row+0.5)*3.75-0.5",
+    "display": "Both modalities rotated clockwise 90 degrees in audit overlays.",
+    "visual_review": "Large opaque outlines, including the brown box, robot base and microscope, broadly follow the depth overlay. No gross transpose, reflection or 90-degree mismatch is evident. This is visual review, not subpixel registration certification."
+  },
+  "finger_surface_correspondence": {
+    "left_patch_hover_m": 0.9833984375,
+    "left_patch_stationary_repeat_m": 0.9814453125,
+    "left_patch_corrected_m": 0.84814453125,
+    "right_patch_stationary_repeat_m": 0.91455078125,
+    "right_patch_corrected_m": 0.922119140625,
+    "visual_review": "In hover and stationary repeat, the left fingertip lacks a distinct >25 mm adjacent-cell depth boundary and its overlay blends toward the support/background depth. After correction a distinct contour follows this finger. The right finger has a more distinct contour before correction. Missing a thresholded contour alone does not prove invalid depth, but these observations do not support treating the patches as the same rigid surfaces through the move.",
+    "conclusion": "A pixel lying on a finger in RGB does not establish that its depth value measures that finger. Averaging the two medians did not establish jaw-centre depth."
+  },
+  "target": {
+    "visual_review": "The transparent flask body has no clean isolated contour in these depth overlays; the pink cap is small in the native depth grid.",
+    "conclusion": "Actual flask grasp-centre depth remains unverified; a valid numeric depth at the same pixel may come from support/background."
+  },
+  "temporal_correspondence": {
+    "synthetic_race_reproduced": true,
+    "reader": "hub.vision.snapshot",
+    "writer": "hub.camd.run",
+    "mechanism": "Writer replaces RGB, then depth, then metadata. A reader between the first two replacements can observe the same metadata counter before and after while accepting new RGB with old depth.",
+    "archived_failure_attributed_to_race": false,
+    "limitation": "Archived data lack per-modality sensor sequence IDs, exposure timestamps and confidence maps. Installed native acquisition-library source provenance was not established."
+  },
+  "next_requirements": [
+    "Publish immutable RGB/depth/intrinsics/confidence bundles per generation and atomically switch a manifest, or use a common writer/reader lock; metadata counter comparison alone is insufficient.",
+    "Establish pairing at native acquisition as well as broker publication; do not equate host publication time with exposure time.",
+    "Before using depth to control jaw translation, review surface identity and confidence of both finger patches and the target, then validate rigid-motion prediction independently."
+  ],
+  "manipulation_depth_gate_passed": false
+}

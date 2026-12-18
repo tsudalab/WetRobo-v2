@@ -1,0 +1,70 @@
+{
+  "kind": "readonly_joint6_limit_source_intersection",
+  "created_unix_s": 1791774900.3766952,
+  "hardware_calls": false,
+  "controller_constructed": false,
+  "active_instance_config_read": false,
+  "profile": {
+    "path": "/home/user/src/google/wetrobo-hub/arms/arm1.json",
+    "sha256": "5986c036b649644fd8c9299cd2bef719c1c5b7ea377d2d6cba74a1818b460cdd"
+  },
+  "arm_side": "right",
+  "source_initialization_mapping": "ConeE.right_arm -> ArmNode(is_left_arm=False) -> piper_description_left.xml",
+  "driver_urdf": {
+    "path": "/home/user/src/google/wetrobo-jev/robot/arm/urdf/piper_description_left.xml",
+    "sha256": "cb00e510554991830de8fc596b5cad5395d7f063b3e2b961c63441b5add17934",
+    "joint_type": "revolute",
+    "joint6_limits_rad": [
+      -2.0944,
+      2.0944
+    ]
+  },
+  "hub_ik_mjcf": {
+    "path": "/home/user/src/google/wetrobo-jev/robot/cone-e-description/robot-welded-base-and-lift.mjcf",
+    "sha256": "734406397eade498b519db98c3b3877c8de6d97ef819c7edd1fdb7578fc7d4c9",
+    "joint6_limits_rad": [
+      -3.0,
+      3.0
+    ]
+  },
+  "installed_binary_factory": {
+    "module_file": "/home/user/src/google/piperlib/python/piperlib/__init__.py",
+    "native_extension": {
+      "path": "/home/user/miniforge3/envs/robot-test/lib/python3.10/site-packages/piperlib/piperlib.cpython-310-x86_64-linux-gnu.so",
+      "sha256": "89c9904e757f8450d4c54ba20b471aeae326209bfa1f3cbfd0a64becc375d393"
+    },
+    "joint6_limits_rad": [
+      -2.95,
+      2.95
+    ],
+    "joint_dof": 6,
+    "motor_id": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "factory_urdf_path": "models/piper_description.xml",
+    "source_armnode_overrides": [
+      "urdf_path",
+      "gripper_on if native",
+      "joint_vel_max",
+      "controller timing/gains/gravity/interpolation"
+    ],
+    "joint_position_bounds_overridden_in_ArmNode_source": false
+  },
+  "conservative_joint6_intersection_rad": [
+    -2.0944,
+    2.0944
+  ],
+  "interpretation": [
+    "Controller command clamp uses its RobotConfig position bounds, not URDF joint limits.",
+    "Local source passes URDF to inverse-dynamics model; no source intersection with URDF limits is performed there.",
+    "Installed factory values are verified in this Python process; exact already-running instance values remain inaccessible via current ConeE getters.",
+    "Assuming active process follows audited initialization source, its joint6 command clip equals installed factory +/-2.95 rad.",
+    "Intersect these independently specified intervals for an explicit conservative software limit; do not infer physical drivability or authorize motion from it."
+  ],
+  "needed_runtime_accessor": "Read-only ConeE.get_right_driver_config should return serializable piper.get_robot_config bounds and urdf_path; do not serialize the controller or instantiate a second CAN controller."
+}

@@ -1,0 +1,40 @@
+{
+  "camera": "overhead",
+  "udid": "00008101-0000000000000001",
+  "unix_s": 1791520655.6371586,
+  "error": null,
+  "rgb_shape": [
+    640,
+    480,
+    3
+  ],
+  "depth_shape": [
+    640,
+    480
+  ],
+  "depth_valid_fraction": 0.9374,
+  "depth_median_m": 0.8986,
+  "frames_published": 511,
+  "intrinsics": {
+    "fx": 436.2756042480469,
+    "fy": 436.2756042480469,
+    "cx": 240.16798400878906,
+    "cy": 320.8394775390625,
+    "rgb_size": [
+      480,
+      640
+    ],
+    "depth_size": [
+      480,
+      640
+    ],
+    "depth_to_rgb_scale": [
+      1.0,
+      1.0
+    ],
+    "frame": "camera (x right, y down, z forward, metres)"
+  },
+  "up_in_camera": null,
+  "analysis_frame": "overhead.analysis.jpg",
+  "display_rotated_cw_deg": 0
+}

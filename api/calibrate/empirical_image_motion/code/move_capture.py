@@ -1,0 +1,126 @@
+"""One own-lease guarded calibration translation with native path preflight.
+
+First checked 2026-10-16. Displacements are run inputs from inspected free space.
+Uses public Arm.move_by only, one predicted pass, unchanged native guards, and
+saves measured states and fresh images before/after final hold cleanup.
+"""
+import argparse
+from contextlib import nullcontext
+import json
+from pathlib import Path
+import sys
+import time
+import numpy as np
+from PIL import Image
+
+def monotonic_retreat_ok(check,audit,samples):
+    """Narrow geometric review, never an override of runtime actuator guards."""
+    distances=np.array([v['clearance_m'] for v in samples],float)
+    return bool(audit.get('ok') is True and len(check.get('segments',[]))==1 and check['segments'][0]['inside_workspace']
+        and len(distances)>2 and np.isfinite(distances).all() and 0<distances[0]<check['margin_m']
+        and np.all(distances[1:]>=check['margin_m']) and np.all(np.diff(distances)>0))
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--hub-root',type=Path,required=True)
+    p.add_argument('--arm',required=True)
+    p.add_argument('--camera',required=True)
+    destination=p.add_mutually_exclusive_group(required=True)
+    destination.add_argument('--delta',type=float,nargs=3)
+    destination.add_argument('--approach-report',type=Path,
+        help='Previously reviewed empty-tool hover audit; fresh replan and both checks still required')
+    p.add_argument('--candidate',type=int,help='Original candidate index in approach-report')
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--observation-output',type=Path,help='Export this same settled image as a calibration observation')
+    p.add_argument('--self-review',type=Path,help='Explicit pose-bound attached-part review; masks only that part in fresh geometry')
+    p.add_argument('--execute',action='store_true')
+    p.add_argument('--settle-record-s',type=float,default=0,help='Record fresh images and joints after final hold; no extra motion')
+    p.add_argument('--axis-reference',type=Path,help='Observation report with runtime measured tool_axis')
+    p.add_argument('--review-monotonic-retreat',action='store_true',help='Reviewed exception: only the occupied start is below static margin and the entire path increases clearance; articulated audit must pass')
+    a=p.parse_args();sys.path.insert(0,str(a.hub_root))
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'molmo_er_grasp'))
+    from hub.motion import Arm
+    from hub import identity,leases,vision,clearance
+    from validate_pose import plan_pose,audit_sweep
+    token=identity.load_token(a.arm)
+    if not token:
+        raise RuntimeError('Own lease required')
+    leases.renew(a.arm,token)
+    arm=Arm(a.arm,token=token)
+    a.output.mkdir(parents=True,exist_ok=False)
+    preflight_started=time.time()
+    before=arm.state()
+    reviewed=None
+    if a.approach_report:
+        rows=json.loads(a.approach_report.read_text())
+        selected=[x for x in rows if x['candidate_index']==a.candidate]
+        if len(selected)!=1:raise RuntimeError('Unique reviewed candidate required')
+        reviewed=selected[0]
+        if not(reviewed['hover_plan']['valid'] and reviewed['audit']['ok']):
+            raise RuntimeError('Reviewed hover must pass plan and articulated audit')
+        if time.time()-reviewed['audit']['frame_unix_s']>300:raise RuntimeError('Reviewed hover aged out')
+        if np.max(abs(np.array(reviewed['hover_plan']['start_q'])-arm.q()))>.0015:
+            raise RuntimeError('Arm changed since reviewed hover')
+        if arm.gripper()<.9:raise RuntimeError('Reviewed empty open gripper required')
+        goal=np.array(reviewed['hover_plan']['goal']);a.delta=(goal-arm.ee()).tolist()
+    else:
+        goal=arm.ee()+np.array(a.delta)
+    axis=json.loads(a.axis_reference.read_text())['tool_axis'] if a.axis_reference else None
+    if reviewed is not None:axis=reviewed['hover_plan']['tool_axis']
+    plan=plan_pose(arm,goal,tool_axis=axis)
+    from reviewed_self import reviewed_self
+    with reviewed_self(arm,a.camera,a.self_review,a.output/'self_review') if a.self_review else nullcontext():
+        check=clearance.check_path(arm,[goal],camera=a.camera)
+        audit=audit_sweep(arm,plan,a.camera,False,[],a.output/'sweep')
+    report=dict(before=before,delta_m=a.delta,plan=plan,path=check,audit=audit,
+        started_s=time.time(),preflight_started_s=preflight_started,motion_commanded=False,
+        self_review=str(a.self_review) if a.self_review else None)
+    if reviewed is not None:report['reviewed_approach']=dict(path=str(a.approach_report),candidate=a.candidate)
+    path_accepted=bool(check['ok'])
+    if a.review_monotonic_retreat and not path_accepted and audit['ok']:
+        evidence=check.get('refusal_evidence',{}).get('arrays_path')
+        if evidence:
+            saved=json.loads(Path(evidence).with_suffix('.json').read_text())
+            path_accepted=monotonic_retreat_ok(check,audit,saved['samples'])
+            report['path_review']=dict(accepted=path_accepted,reason='Occupied start below static margin; every subsequent sample clears margin and distance strictly increases; full articulated audit passed',
+                evidence=str(Path(evidence).with_suffix('.json')),runtime_guards_unchanged=True)
+    def save():
+        (a.output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+    save()
+    f=vision.snapshot(a.camera)
+    if f.age_s>1:
+        raise RuntimeError('Stale camera')
+    Image.fromarray(f.rgb).save(a.output/'before.png')
+    if not(plan['valid'] and path_accepted and audit['ok']):
+        print(json.dumps(report,indent=2));return
+    if a.execute:
+        try:
+            report['motion_commanded']=True;report['motion_started_s']=time.time();save()
+            report['result']=arm.move_by(dx=a.delta[0],dy=a.delta[1],dz=a.delta[2],passes=1,tool_axis=axis)
+            report['motion_returned_s']=time.time()
+        finally:
+            report['hold_started_s']=time.time()
+            arm.hold()
+            report['hold_completed_s']=time.time();save()
+            if a.settle_record_s>0:
+                from settling import record
+                report['settling']=record(arm,a.camera,a.output/'settling',a.settle_record_s,report['hold_completed_s'])
+            from settling import wait_capture
+            capture_before=arm.state()
+            f,report['capture_gate']=wait_capture(arm,a.camera,after_s=report['hold_completed_s'])
+            report['after']=arm.state()
+            if np.max(np.abs(np.array(report['capture_gate']['q_after'])-report['after']['q_rad']))>.0008:
+                raise RuntimeError('Joint drift resumed after settled capture')
+            if a.observation_output:
+                from empirical_motion import save_observation
+                observed=save_observation(arm,a.camera,a.observation_output,a.hub_root,f,
+                    report['capture_gate'],capture_before,report['after'])
+                report['observation']=dict(path=str(a.observation_output),frame_s=observed['frame_s'],same_as_after_frame=True)
+            Image.fromarray(f.rgb).save(a.output/'after.png')
+            report['after_frame_s']=f.unix_s;report['completed_s']=time.time();save()
+    print(json.dumps(report,indent=2))
+
+
+if __name__=='__main__':
+    main()

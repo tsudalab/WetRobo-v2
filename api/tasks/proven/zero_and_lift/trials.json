@@ -1,0 +1,58 @@
+[
+  {
+    "samples": 233,
+    "start_ee_m": [
+      0.3082,
+      0.0378,
+      0.83
+    ],
+    "end_ee_m": [
+      0.3096,
+      0.0386,
+      0.8293
+    ],
+    "rose_mm": 49.0,
+    "returned_mm": 1.8,
+    "gripper_min": null,
+    "gripper_max": null,
+    "torque_faults": 0
+  },
+  {
+    "samples": 323,
+    "min_torque_headroom_nm": 1.679,
+    "start_ee_m": [
+      0.3069,
+      0.0391,
+      0.8269
+    ],
+    "end_ee_m": [
+      0.3073,
+      0.0389,
+      0.8277
+    ],
+    "rose_mm": 131.7,
+    "returned_mm": 0.9,
+    "gripper_min": 0.5014,
+    "gripper_max": 0.5014,
+    "torque_faults": 0
+  },
+  {
+    "samples": 377,
+    "min_torque_headroom_nm": 1.632,
+    "start_ee_m": [
+      0.3067,
+      0.0388,
+      0.8276
+    ],
+    "end_ee_m": [
+      0.307,
+      0.0388,
+      0.8276
+    ],
+    "rose_mm": 131.3,
+    "returned_mm": 0.3,
+    "gripper_min": 0.5014,
+    "gripper_max": 0.5014,
+    "torque_faults": 0
+  }
+]

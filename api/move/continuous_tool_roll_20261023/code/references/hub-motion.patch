@@ -1,0 +1,46 @@
+diff --git a/hub/motion.py b/hub/motion.py
+index e961ba06..891b686b 100644
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -284 +284 @@ class Arm:
+-    def _stream(self, target_q: np.ndarray, duration_s: float) -> dict:
++    def _stream(self, target_q: np.ndarray, duration_s: float, *, continuous_joint6_bounds=None, path_validator=None) -> dict:
+@@ -298 +298,4 @@ class Arm:
+-        for attempt in range(3):
++        attempts = 1 if continuous_joint6_bounds is not None else 3
++        extra = {} if continuous_joint6_bounds is None else dict(
++            continuous_joint6_bounds=continuous_joint6_bounds, path_validator=path_validator)
++        for attempt in range(attempts):
+@@ -305 +308 @@ class Arm:
+-                        motion_kp=MOTION_KP)
++                        motion_kp=MOTION_KP, **extra)
+@@ -307,0 +311 @@ class Arm:
++                exc.motion_log = str(log)
+@@ -310 +314 @@ class Arm:
+-                if not (transient and attempt < 2):
++                if not (transient and attempt < attempts-1):
+@@ -396,0 +401,9 @@ class Arm:
++    def roll_tool_continuous(self, angle_deg, camera, *, duration_s=5., **options):
++        """One uninterrupted bounded axial trajectory, with native live guards.
++
++        Duration describes the trajectory; planning/bring-up/settling are extra.
++        A limited wrist cannot make an unlimited or out-of-range revolution.
++        """
++        from hub.continuous_roll import roll_tool_continuous
++        return roll_tool_continuous(self, angle_deg, camera, duration_s=duration_s, **options)
++
+@@ -641,0 +655,8 @@ class Arm:
++    def _pose_driven_joints(self):
++        """Pose homing may retain an enabled wrist with unqualified zero travel."""
++        driven=self.profile.get('driven_joints',list(range(6)))
++        preserve=self.profile.get('pose_preserve_joints',[])
++        if any(type(i) is not int or i not in driven for i in preserve):
++            raise MotionRefused('Invalid pose_preserve_joints registry entry')
++        return [i for i in driven if i not in preserve]
++
+@@ -644 +665 @@ class Arm:
+-        driven = self.profile.get("driven_joints", list(range(len(pose))))
++        driven = self._pose_driven_joints()
+@@ -729 +750 @@ class Arm:
+-        driven = self.profile.get("driven_joints", list(range(len(zero))))
++        driven = self._pose_driven_joints()

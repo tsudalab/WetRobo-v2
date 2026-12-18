@@ -1,0 +1,80 @@
+{
+  "kind": "stationary_multicamera_RGB_review",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.09691,
+      -1.53163,
+      0.0088,
+      1.07846,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3916,
+      0.0912,
+      0.6914
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.008,
+      -1.839,
+      -0.976,
+      0.023,
+      -0.039,
+      0.028
+    ],
+    "torque_headroom_Nm": 2.161,
+    "inside_workspace": true
+  },
+  "frames": [
+    {
+      "camera": "side",
+      "frame_unix_s": 1791766229.3470898,
+      "raw": "experiments/molmo_er_grasp/run08_level/pregrasp_views/side-raw.png",
+      "display_rotated_cw_deg": 90,
+      "image": "experiments/molmo_er_grasp/run08_level/pregrasp_views/views-side-1791766229472115935.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/views-side-1791766229472115935.png"
+    },
+    {
+      "camera": "overhead",
+      "frame_unix_s": 1791766229.3335936,
+      "raw": "experiments/molmo_er_grasp/run08_level/pregrasp_views/overhead-raw.png",
+      "display_rotated_cw_deg": 0,
+      "image": "experiments/molmo_er_grasp/run08_level/pregrasp_views/views-overhead-1791766229553288228.png",
+      "url": "http://100.64.0.1:8090/analysis/labowner/views-overhead-1791766229553288228.png"
+    }
+  ],
+  "hardware_motion": false,
+  "note": "Sequential fresh RGB only; no unregistered camera metric conversion.",
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.09691,
+      -1.53163,
+      0.0088,
+      1.07846,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3916,
+      0.0912,
+      0.6914
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.0,
+      -1.852,
+      -0.979,
+      0.023,
+      -0.035,
+      0.02
+    ],
+    "torque_headroom_Nm": 2.148,
+    "inside_workspace": true
+  },
+  "max_joint_change_rad": 0.0,
+  "timestamp_span_s": 0.013496160507202148,
+  "stationary": true
+}

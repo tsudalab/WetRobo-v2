@@ -1,0 +1,218 @@
+{
+ "created_s": 1792591806.1282218,
+ "updates": [
+  {
+   "when": "2026-10-22",
+   "by": "labowner",
+   "note": "what (as this caller put it): Resumable top-grasp API with opt-in bounded position-axis solver, independent downward/contact checks, fresh all-view snapshot review, and checked correction of underreached Cartesian poses."
+  },
+  {
+   "when": "2026-10-22",
+   "by": "review, from a session",
+   "note": "(grasp-from-above) tried: The directly-above gates passed 15 tests and prevented closure when the cap was not between opposing pads, despite a measured downward error of 0.952 degrees. Later approaches remained outside the 2-degree criterion; no verified top cap grasp or rotation was completed. Use the composed API to separate downward pointing, above-target centering and opposing-pad contact; its physical task success remains unverified. Use instead: Resolve actual jaw/cap correspondence and final reachability before closing; an authorized relocation grasp can prepare a more accessible supported target.."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing TopGrasp composes current-state approach/closure and original-pixel image detail via imported face_alignment.render_alignment_detail and audit_calibration_depth.pixel_zoom."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extend existing body-first TopGrasp with post-action original-pixel details, importing face_alignment renderer and audit_calibration_depth.pixel_zoom."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing TopGrasp composition: runtime body-first targeting, integrated hub API search, current object-face and individual-pad review, public closure, current multi-camera capture/event review and raw-pixel detail."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extend existing TopGrasp with imported act_and_find action/search/optional reviewed continuation, retaining complete lower receipts and no automatic execution of search suggestions; expose existing image-directed axial-roll adapter inside face review."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing TopGrasp adds CLI --continue-args to act_and_find: current action, imported hub API search, explicitly reviewed next existing CLI action. --find-api-query already composes search before grasp. All stage receipts/images retained, no copied controller."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "review, from a session",
+   "note": "(grasp-from-above) in_use: 694/695: close in 2.706 s and lift in 8.336 s succeeded; 630/631 body regrasp and lift succeeded. 660, 705, 708, 713, 715 and 724 closed empty on the transparent body. One full table↔stage round trip was verified by images (683–700), with every leg over 10 s. Use for body-first flask grasps with fresh pad and body measurement before each attempt; read the aperture again after the lift."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing TopGrasp now composes mark_event -> current grasp action via act_and_continue(event_before=...) / --event-before, plus imported support search and reviewed release. entry=skills/grasp-from-above/scripts/grasp_from_above.py::TopGrasp. Existing transfer_reviewed imports reviewed_vertical_move and public grip/path/capture; no copied controller."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extend existing TopGrasp.act_and_continue with post-action event review and existing mark_reviewed_event/native clips backend; retain action/event/search/continuation evidence together."
+  },
+  {
+   "when": "2026-10-31",
+   "by": "review, from a session",
+   "note": "(grasp-from-above) rejected: Directly downward previews were rejected across the supplied trials; session 01a190c1 reported about 21° tool-direction error. Reachable oblique alternatives included 15° and 30° approaches and subsequently produced visually verified bottle lifts. Check the required downward pose before approach; these results reject the attempted poses at these bottle locations, not downward grasping in general. Use instead: culture_medium_bottle_front_transfer with a reviewed oblique cap grasp when the task permits it; these trials did not test lid opening or closing.."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1792940404.0735395,
+ "updated_by": "labowner",
+ "name": "grasp-from-above",
+ "what": "Resumable high-level API composing measured downward approach and independent per-finger, per-camera contact review. entry=skills/grasp-from-above/scripts/grasp_from_above.py::grasp_from_above. Requires directly_above_target before closing; lid turns remain separately gated.",
+ "results": "149 robot-free tests passed. Live800 preview and nested801 empty upward retreat used --event-after;801 native event recorded once in sequence. Move/capture8.0484s, flange residual5.568mm, no native contact; three images show empty hand clear and flask independently on stage.798 prior full-rotation descent stopped at q6 -0.92694rad/5.55991Nm, no closure.796 current pointing axis residual0.3deg. No successful loaded transfer in793–801.",
+ "verdict": "Reuse --event-after for subsequent actions instead of separate MCP mark_event. Empty retreat/event integration verified only; repeated ten-second loaded transfer remains incomplete. No new promotion on these results.",
+ "setup": "Commits31f12153 and4b13f7da. Current-state robot/camera measurement; caller-supplied points, height hypotheses, route durations and grip options. Head/side physical registration passes; RealSense RGB only. Own lease and native guards unchanged. Body preferred when it fits; actual moving-pad identity must be reviewed.",
+ "tags": [
+  "255",
+  "259",
+  "actual_feedback",
+  "alignment",
+  "api",
+  "body-first",
+  "body_grasp",
+  "cap",
+  "composition",
+  "current_state",
+  "downward",
+  "event",
+  "grasp",
+  "grasp_from_above",
+  "mark_event",
+  "microscope",
+  "multiview",
+  "pointing",
+  "raw-image",
+  "rotation",
+  "supported_release",
+  "timing"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-21",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/grasp-from-above/scripts",
+ "code_skipped": [],
+ "code_shared": {
+  "grasp_from_above_reviewed_pointing_tolerance": 1,
+  "triangulate_and_top_grasp": 2
+ },
+ "history": [
+  {
+   "when": "2026-10-22",
+   "by": "labowner",
+   "field": "results",
+   "text": "15 offline tests passed. Live top_api02 reached 0.952deg downward-axis error and 2.41mm Cartesian residual. All three actual views contradicted cap centering; target displaced, closure refused. No complete grasp or cap rotation. Snapshot with 3 views/crops composed in0.191s; review-speed comparison unmeasured."
+  },
+  {
+   "when": "2026-10-22",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Working independent review/refusal composition; physical complete top grasp remains unproven. Do not infer cap grasp from pointing success."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "Run05 established supported release and stable upright bottle. First position-axis approach measured5.277deg down error and7.27mm residual; bottle moved. Fresh head/side correspondence localized displaced cap with0.050mm ray residual; narrow side cap-rim depth measured background. Reviewed33mm proximal-pad candidate after bounded self-tip classification passed geometry and reached3.877deg/5.77mm. A fresh checked refinement achieved0mm with unchanged joints; do not replay.61 offline tests pass; public hub commit92792b56. Cap grasp remains unverified and verified rotation0deg."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use existing Arm.roll_tool_by only after directly-above2deg pointing and actual all-view opposing cap contact. Do not treat model limits as full physical range or encoder wrist motion as cap rotation. Need a new pose/approach to resolve small-motion plateau, not repeated identical correction."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "2026-10-25 directive118: searched find_api, extended existing API,86 related no-arm tests passed. Live body613 observe generated current crop in0.0304s; body615 real approach generated post-move crop in0.0112s and closure generated postclose crop in0.0102s. Closure0.4s ramp plus0.8s settle reached aperture0.41143 width28.7mm; current images show body in gap, attachment still awaiting lift verification. No promotion requested."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Combined image handoff works on real observations and physical actions; successful full grasp/transfer and ten-second legs remain unverified."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "Directive118 implemented and acknowledged.86 arm-free related tests passed. Real body615 approach/closure returned exact post-action details in0.0112/0.0102s. Closure stopped aperture0.41143 width28.7mm; body616 separate40mm-request lift achieved34.08mm upward flange motion and all3 images verified the whole same flask rose clear of table. Lift composition10.8713s, native residual6.04mm retained as goal_unconfirmed. Full microscope transfer and10-second legs not yet achieved."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Body grasp and image-handoff composition physically verified; preserve accepted orientation and continue measured stage transfer. No full-task success or promotion claimed."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Current runtime tool, accepted camera transforms, own lease; existing shared guarded adapters in experiments/bottle_to_front, molmo_er_grasp, position_calibration. No native guards changed. Commit df350df2e."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "2026-10-25 body630_stage_alignment used the combined search -> face correction -> approach -> closure/capture/event API. Search took0.6953s; raw detail after approach0.01487s and after closure0.01484s. Closure stopped at0.4129 (reported28.8mm). Separate body631_stage_lift images verified the whole same flask leaving microscope stage; 46.9mm vertical flange rise, endpoint residual3.67mm retained as goal_unconfirmed, API16.881s. Body633_table_hover retained whole flask after actual tableward transfer.87 offline tests pass. Corrected top-level snapshot to post-close rather than pre-close; existing event-only resume exercised this on actual630 receipt without another close."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Physical body grasp and composition handoffs verified on this bench. No ten-second removal/replacement leg achieved. Clear-object depth/occluded pads remain visual-review limitations; signed arm load is not support identity. No promotion claimed from unit tests alone."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Use existing --find-api-query and --body-fits-opening with current camera/face/box/run/action inputs. Lower hub.apis.search and face_alignment.render_alignment_detail -> audit_calibration_depth.pixel_zoom are imported; no run pose or target is a default. Current head/side accepted; RealSense images only."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "2026-10-25 body648: requested47deg, achieved37.303deg, native reached=false/endpoint_underreach,9.657s total; approximate image alignment retained, no closure. body649 live review->search composition returned needs_contact_review and current three-camera links; search0.763s, review44.794s includes agent selection.83 robot-free tests passed. Three-stage continuation only offline-tested.650 head near-pad depth hit table;651 head/side landmark rays residual10.987mm, unusable; no centering move executed. Earlier630/631 body grasp/lift evidence remains separate."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use composed call for next grasp->search sequence. No new promotion: current changes have not produced a successful physical grasp/transfer; ten-second goal remains incomplete. Do not average table-through depth into current fingertip midpoint."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "results",
+   "text": "660 physically exercised review/search/close/capture/event via single command. Empty closure0.00142857, width0mm; all cameras show flask on table; integrated missed_grasp event.661 reopened.662/663 downward plans unavailable.664 public bounds recovery partial, joint5 -1.23068rad and recovered=false, hand open.113 combined offline tests pass.658 pre-dispatch stale original image failure retained."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Three-stage composition exercised but physical grasp/transfer failed. No new promotion. Need current reachability and actual pad/body height correction while preserving approximate alignment."
+  },
+  {
+   "when": "2026-10-25",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Existing body-first TopGrasp and align-grasp-direction. No robot/profile guards changed. Python function act_and_find; existing CLI --find-api-after-query now uses it. --face-auto-roll uses selected face camera."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "labowner",
+   "field": "results",
+   "text": "107 arm-free tests pass. Real735/736 imported support descent/release:52.30mm native descent, load_event_unclassified retained, independent fresh visual review then opening; flask stayed on microscope stage.748 --event-before recorded747 contact then refresh-transfer without replay;749 current-state recovery completed to table.751-754 two consecutive complete down/up round trips: outer TopGrasp action9.989938/9.750934s and9.709547/9.695720s, including capture/measurement/grip/path/release/postcapture. Manual inter-leg image review/point selection excluded.755 next close empty, automatic reopen/event, no payload path.756 empty retreat freshly verifies whole flask independently retained on stage. Full record experiments/microscope_to_table_20261024/continuation725_756.md."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Imported event/recovery/support and supervised transfer compositions physically work. Two successive sub10-second round trips measured, but reliable continued repetition remains incomplete: release/pose drift caused755 missed regrasp. No autonomous/cross-site certification. Do not report goal complete. Full-orientation carry previously stalled positive q6; axis-only retained q6 but does not preserve all face orientation. Partial opening is an untested next hypothesis."
+  }
+ ],
+ "last_checked": "2026-10-31"
+}

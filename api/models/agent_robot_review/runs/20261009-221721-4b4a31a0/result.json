@@ -1,0 +1,16 @@
+{
+  "command": "decisions-capture",
+  "started_s": 1791551841.0952268,
+  "status": "error",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "decisions-capture",
+      "status": "error",
+      "error": "Blocked: Decision用の新規画像が暗い/古い状態です。照明・配信を直してください",
+      "elapsed_s": 0.069
+    }
+  ],
+  "error": "Blocked: Decision用の新規画像が暗い/古い状態です。照明・配信を直してください",
+  "elapsed_s": 0.074
+}

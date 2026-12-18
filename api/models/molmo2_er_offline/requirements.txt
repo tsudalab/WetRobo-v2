@@ -1,0 +1,10 @@
+# Isolated from MolmoAct v1's transformers 4.52 environment.
+# Checkpoint metadata says 4.56.2, but its code requires Cache.is_initialized.
+# 4.56.2 fails on first generation; the required property exists in 4.57.1.
+# Install CUDA torch==2.6.0 and torchvision==0.21.0 separately.
+transformers==4.57.1
+accelerate>=1.6,<2
+einops>=0.8,<0.9
+Pillow>=10,<12
+numpy>=1.26,<3
+requests>=2.32,<3

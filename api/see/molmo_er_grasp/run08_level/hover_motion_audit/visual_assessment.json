@@ -1,0 +1,26 @@
+{
+  "reviewed_at": "2026-10-12",
+  "source": "run08 source raw_0/raw_1 and saved hover side RGB; 90CW from capture metadata. Saved overhead viewed at recorded 0 rotation.",
+  "capture_or_motion": false,
+  "image_review": "No conspicuous large cap/body translation or rotation is visible across the upright source and hover crops. The cap becomes less hidden as the front finger changes position. Overhead confirms a visible pink portion near the fingers but has no saved pre-hover counterpart in this run.",
+  "best_cap_mask": {
+    "candidate": 2,
+    "mask_file": "candidate2.npz",
+    "overlay": "candidate2.png",
+    "score": 0.8356255292892456,
+    "default_threshold": 0.85,
+    "default_acceptance": false,
+    "area_pixels": 476,
+    "positive_raw_fractions": [0.733, 0.515],
+    "negative_raw_fractions": [0.762, 0.52],
+    "centroid_upright_px": [460.2920168067227, 528.2836134453781],
+    "visual_containment": "Mask covers the visible pink top and front and excludes the long transparent neck/body. Soft boundary pixels and the adjacent finger leave exact physical whole-cap containment unverified; this is a visual assessment, not a ground-truth mask.",
+    "source_to_hover_centroid_distance_px": 1.61683815326347,
+    "source_stationary_pair_centroid_distance_px": 0.9756206016877469
+  },
+  "bounded_prompt_audit": "Four initial candidates plus three final reviewed exclusion-point variants. None passes unchanged .85 threshold. The gripper-exclusion candidate leaks neck (729 pixels, score .791), so its centroid is not used. All original scores and masks preserved in hover_motion_audit and hover_motion_audit_final.",
+  "motion_conclusion": "Small apparent centroid change is observed, but post-hover pair repeatability is unavailable and source visibility differs. Cannot identify a physical shift beyond segmentation uncertainty or estimate rotation reliably. No evidence here of a large relocation; this is not proof of stationarity.",
+  "optical_flow_limit": "Source-to-hover cap/body matches retain only 3/2 coherent features; smooth-bench control only 1. This is insufficient for a robust rigid displacement or rotation estimate. Table seen through transparent body can contaminate tracks.",
+  "next_evidence": "If a supervising caller uses the visually reviewed mask despite heuristic score, keep explicit acceptance rationale and original score/default failure; require a fresh stationary pair rather than copying these saved points after motion. No threshold change or runtime acceptance override implemented here.",
+  "calibration_claim": "None. All reported displacements are image pixels; overhead is not used for metric conversion."
+}

@@ -1,0 +1,35 @@
+diff --git a/hub/pointing.py b/hub/pointing.py
+index 0be37bf9..76b1d02f 100644
+--- a/hub/pointing.py
++++ b/hub/pointing.py
+@@ -1,6 +1,6 @@
+ """Bounded position-and-axis IK for public Cartesian motion, 2026-10-22.
+ 
+-Non-driven joints are fixed throughout optimization. No actuator access, profile
++The axial wrist stays measured even when it is driven. No actuator access, profile
+ changes, learned overshoot, or axial-roll objective. Motion guards remain in Arm.
+ """
+ import numpy as np
+@@ -17,9 +17,11 @@ def solve_position_axis(arm, start, goal, axis):
+     if np.linalg.norm(axis) < 1e-8:
+         raise ValueError('Nonzero tool axis required')
+     axis = axis/np.linalg.norm(axis)
+-    if arm.profile.get('driven_joints') != [0,1,2,3,4]:
+-        raise ValueError('Position-axis solver currently supports the registered five-driven-joint adapter')
+-    driven = np.asarray(arm.profile['driven_joints'])
++    if arm.profile.get('driven_joints') not in ([0,1,2,3,4], [0,1,2,3,4,5]):
++        raise ValueError('Position-axis solver requires the five positioning joints, with optional driven axial wrist')
++    # Cartesian position/pointing has no roll objective. Preserve measured q6
++    # for both layouts; only the separate roll API may request axial rotation.
++    driven = np.arange(5)
+     bounds = np.asarray(arm.joint_ranges())[driven]
+     if bounds.shape != (5,2) or not np.isfinite(bounds).all() or np.any(bounds[:,0] >= bounds[:,1]):
+         raise ValueError('Finite runtime joint bounds required')
+@@ -48,6 +50,6 @@ def solve_position_axis(arm, start, goal, axis):
+                 joint_distance_rad=float(np.linalg.norm(q-start)),evaluations=fit.nfev))
+         rows.sort(key=lambda r:(not r['valid'],r['joint_distance_rad'] if r['valid'] else r['position_residual_m']/.0015+r['axis_error_deg']/TOOL_AXIS_TOLERANCE_DEG))
+         return dict(rows[0],solver='position_axis',position_compensation=False,
+-            non_driven_joints_fixed=True,candidates=rows,motion_commanded=False)
++            non_driven_joints_fixed=True,axial_wrist_fixed=True,candidates=rows,motion_commanded=False)
+     finally:
+         arm.ik.update_configuration(start)

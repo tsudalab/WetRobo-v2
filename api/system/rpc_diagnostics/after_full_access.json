@@ -1,0 +1,25 @@
+{
+  "host": "localhost",
+  "port": 8081,
+  "hardware_motion": false,
+  "stages": {
+    "tcp": {
+      "status": "connected"
+    },
+    "rpc": {
+      "status": "returned",
+      "q_rad": [
+        -0.2678382396697998,
+        2.228872776031494,
+        -2.222414970397949,
+        -0.6915867328643799,
+        1.1587415933609009,
+        -1.161918044090271
+      ]
+    }
+  },
+  "status": "read_succeeded",
+  "elapsed_s": 0.10508980415761471,
+  "arm": "arm1",
+  "unix_s": 1793093782.0761428
+}

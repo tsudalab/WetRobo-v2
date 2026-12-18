@@ -1,0 +1,67 @@
+{
+ "created_s": 1792824001.9837332,
+ "updates": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Reuse native calibration records, review bad auto marks with native refine_marks, then native held-out tests; local task image response remains separate."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "review, from a session",
+   "note": "(native_calibration_reference_and_mark_review) in_use: Sixteen poses were collected despite a 300 s response timeout. Side auto-mark depth RMS was about 126.5 mm; native remarking yielded 2.2 mm image-fit RMS and 7.4 mm depth RMS. Approved head/side calibrations later passed held-out checks with maximum errors of 2.5 and 8.7 mm respectively. Use the hub's measured workflow and independent validation; a low fitted error or table-normal check alone does not establish target correspondence."
+  },
+  {
+   "when": "2026-10-29",
+   "by": "review, from a session",
+   "note": "(native_calibration_reference_and_mark_review) in_use: Across the saved 16-pose record, an initial approximately 40 mm arm move corresponded to approximately 83 mm of depth-derived landmark motion. Historical and current image displacement were both approximately 34 px, despite recorded gripper depth changing from approximately 0.83 m to 1.29 m. Camera reconnection did not resolve the discrepancy; calibration remained unrecovered and no arm motion occurred. Use for read-only diagnosis of inconsistent calibration evidence; these observations do not establish a corrected transform or authorize metric manipulation. Use instead: Use the hub's"
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792826759.2789316,
+ "updated_by": "labowner",
+ "name": "native_calibration_reference_and_mark_review",
+ "what": "Read-only adapters call hub.calibrate.view_shift and refine_marks; native 16-pose calibrate and fit_marked establish pending camera candidates after physical scene recovery. No alternative calibration or transform installation.",
+ "results": "User approved both head and side candidates from run20261024-153034. Native check-marked head errors0.8/2.5/2.3/0.5mm, side1.4/3.3/1.4/8.7mm, both still_valid. Initial target mismatch was also a cross-view pairing of different flasks, corrected using RealSense RGB. Head local344 rank3 holdout0.569px and image goal1.281px passed. Grasp/transfer not established.",
+ "verdict": "Passing native calibration does not establish correct object correspondence or physical jaw-centre identification; use consistent all-camera identity and per-finger review.",
+ "setup": "Run /home/user/src/google/wetrobo-hub/state/calibration_runs/20261024-153034. Workspace adapters experiments/position_calibration/reference_shift.py and review_calibration_marks.py. Own lease; normal zero/home. All cameras reviewed.",
+ "tags": [
+  "calibration",
+  "depth",
+  "microscope",
+  "labowner",
+  "reference-shift",
+  "timeout",
+  "vision"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/position_calibration",
+ "code_skipped": [],
+ "code_shared": {
+  "empirical_image_motion": 43,
+  "position_calibration_sam_cad": 36,
+  "review_empty_upward_retreat": 2,
+  "empirical_calibration_workflow": 57,
+  "local_image_motion_frozen_fit_provenance_20261017": 2,
+  "post_motion_settling": 30,
+  "reviewed_carried_part_identity": 2,
+  "height_preserving_local_image_hover": 1
+ },
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Original side reference background shift41.7px over40 inliers; head only10 consistent matches so unknown. Corrected cap correspondence had31.628mm distance from each old-reference ray. Native MCP call timed out300s but capture continued: do not redispatch.16 poses saved. Head auto marks: image RMS1.5mm depth5.0mm. Side auto marks: depth126.5mm, refused; manually reviewed central tool marks plus pose13 correction, native refit: image RMS2.2mm depth7.4mm,16 inliers; pose13 image residual6.5px. Both table tilt0.32deg. Base-face tag unavailable. Both pending human approval; independent held-out validation not run. Current arm open stationary, EE[0.3072,0.0375,0.8298]m. No flask transfer."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Awaiting calibration approval; no claim of task success or ten-second transfers. Native image mark correction recovered side fit without another physical collection."
+  }
+ ],
+ "last_checked": "2026-10-29"
+}

@@ -1,0 +1,9 @@
+# WetRobo bench: let the hub's user open the Orbbec depth sensor (Dabai DC1: 2bc5:0557 colour, 2bc5:0657 depth).
+# Without this the device nodes are root-only for writing, and the hub can use the colour stream (UVC) but not the
+# depth (2026-12-05). Install once:
+#   sudo cp admin/site/81-wetrobo-orbbec.rules /etc/udev/rules.d/ && sudo udevadm control --reload
+# then apply it to the camera already plugged in, naming its devices (done on firstbench 2026-12-05); unplugging
+# and plugging does the same:
+#   for d in /sys/bus/usb/devices/*; do [ "$(cat $d/idVendor 2>/dev/null)" = 2bc5 ] && sudo udevadm trigger --action=add $d; done
+# and look: ls -l /dev/bus/usb/<bus>/<device> should say "root plugdev".
+SUBSYSTEM=="usb", ATTR{idVendor}=="2bc5", MODE="0664", GROUP="plugdev"

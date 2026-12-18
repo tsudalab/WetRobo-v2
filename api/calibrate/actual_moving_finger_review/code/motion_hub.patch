@@ -1,0 +1,116 @@
+diff --git a/hub/motion.py b/hub/motion.py
+index 65efeaa..ff46c02 100644
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -154,6 +154,25 @@ class Arm:
+         os.replace(tmp, path)
+ 
+     # ---- the guarded primitive ----------------------------------------
++    @contextlib.contextmanager
++    def tabletop_contact(self, phase):
++        """Monitor arm-load rises during an explicitly authorized contact phase.
++
++        Use check_path(..., allow_table_contact=True) separately for the measured
++        support surface. This changes no absolute torque or tracking guard.
++        """
++        if phase not in ('approach', 'align', 'descend', 'close', 'open', 'retreat'):
++            raise ValueError('Unknown tabletop contact phase')
++        if getattr(self, '_contact_load_guard', None) is not None:
++            raise RuntimeError('Nested contact phases are not supported')
++        from hub.contact_load import LoadRiseGuard
++        guard = LoadRiseGuard(self.profile, phase)
++        self._contact_load_guard = guard
++        try:
++            yield guard
++        finally:
++            self._contact_load_guard = None
++
+     @contextlib.contextmanager
+     def _in_checkout(self):
+         """The kit resolves src/configs/safety.json against the working directory."""
+@@ -164,7 +183,7 @@ class Arm:
+         finally:
+             os.chdir(previous)
+ 
+-    def _wait_still(self, tolerance_rad: float = 0.0015, timeout_s: float = 6.0) -> bool:
++    def _wait_still(self, tolerance_rad: float = 0.0008, timeout_s: float = 6.0) -> bool:
+         """Let the arm finish settling before the next segment measures its start.
+ 
+         The executor rejects a segment whose start pose moves while it takes its
+@@ -173,21 +192,29 @@ class Arm:
+         spurious fault every other move.
+         """
+         deadline = time.monotonic() + timeout_s
+-        previous = self.q()
+-        if float(np.max(np.abs(self.q() - previous))) < tolerance_rad:
+-            return True                      # already still: start immediately
++        anchor = self.q()
++        stable_since = time.monotonic()
+         while time.monotonic() < deadline:
+             time.sleep(0.25)
+             current = self.q()
+-            if float(np.max(np.abs(current - previous))) < tolerance_rad:
++            now = time.monotonic()
++            if float(np.max(np.abs(current - anchor))) >= tolerance_rad:
++                anchor = current
++                stable_since = now
++            elif now - stable_since >= 1.0:
+                 return True
+-            previous = current
+         return False
+ 
+     def _stream(self, target_q: np.ndarray, duration_s: float) -> dict:
+         """One segment, through the kit's guarded executor."""
+         from rollout.right_joint_motion import RightJointMotion
++        load_guard = getattr(self, '_contact_load_guard', None)
++        if load_guard is not None:
++            from hub.contact_load import monitored_executor
++            RightJointMotion = monitored_executor(RightJointMotion, load_guard)
+         settled = self._wait_still()
++        if not settled:
++            raise MotionRefused('Arm did not remain still for the baseline; no segment dispatched')
+         for attempt in range(3):
+             log = ROOT / "state" / "motion" / f"{self.name}-{time.time():.3f}"
+             start = self.q()
+@@ -208,8 +235,8 @@ class Arm:
+                     raise
+                 # The arm is still creeping. Wait for two consecutive still reads
+                 # rather than one, which is what makes the next baseline hold.
+-                self._wait_still(tolerance_rad=0.0008, timeout_s=10.0)
+-                self._wait_still(tolerance_rad=0.0008, timeout_s=10.0)
++                if not self._wait_still(tolerance_rad=0.0008, timeout_s=10.0):
++                    raise MotionRefused('Arm did not settle after the start-pose rejection') from exc
+         raise RuntimeError("unreachable")
+ 
+     def _fk_pose(self, q):
+@@ -450,10 +477,29 @@ class Arm:
+     def grip(self, ratio: float, settle_s: float = 1.2) -> dict:
+         """0 closed, 1 open. Returns what the gripper actually did."""
+         ratio = float(np.clip(ratio, 0.0, 1.0))
++        load_guard = getattr(self, '_contact_load_guard', None)
++        if load_guard is not None:
++            for _ in range(30):
++                load_guard.add_baseline(self.torque())
++                time.sleep(1 / 30)
+         q = self.q()
+         getattr(self.rpc, f"set_{self.side}_joint_target")(q, gripper_target=ratio,
+                                                            preview_time=0.3)
+-        time.sleep(settle_s)
++        if load_guard is None:
++            time.sleep(settle_s)
++        else:
++            try:
++                deadline = time.monotonic() + settle_s
++                while time.monotonic() < deadline:
++                    load_guard.observe(self.torque())
++                    time.sleep(min(1 / 30, max(0., deadline - time.monotonic())))
++            except BaseException:
++                try:
++                    getattr(self.rpc, f"set_{self.side}_joint_target")(
++                        self.q(), gripper_target=self.gripper(), preview_time=.1)
++                finally:
++                    self.hold()
++                raise
+         measured = self.gripper()
+         empty = self.profile.get("gripper", {}).get("empty_closed_ratio", 0.0014)
+         return {"commanded": ratio, "measured": round(measured, 4),

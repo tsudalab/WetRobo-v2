@@ -1,0 +1,7 @@
+{
+  "shared_source": "/home/user/src/google/wetrobo-hub/hub/clearance.py",
+  "shared_source_sha256": "39d4f4c71943769c6369aeeddf311cd71c74e31b05d482603529323bb5139d8f",
+  "proposed_sha256": "36a1473918966e1e33b84a7bd654d96cdff17ac769f836dec976fb32dd6e497c",
+  "shared_source_modified": false,
+  "behavior": "Optional normalized raw table point; None unchanged; exclusion .006m and default margin .02m unchanged"
+}

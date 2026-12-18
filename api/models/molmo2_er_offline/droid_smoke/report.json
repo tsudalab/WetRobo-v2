@@ -1,0 +1,96 @@
+{
+  "model": "allenai/MolmoAct2-DROID",
+  "revision": "d8c1abd8a27d8e859455bbe514df2bcc617db0fb",
+  "input_source": "allenai/droid_lerobot episode 1 frame 0, official model-card fixture",
+  "action_semantics": "absolute Franka joint pose and gripper",
+  "checks": [
+    {
+      "group": "warmups",
+      "index": 1,
+      "seconds": 10.13438921305351,
+      "shape": [
+        1,
+        15,
+        8
+      ],
+      "finite": true,
+      "recorded_shape_matches": true
+    },
+    {
+      "group": "warmups",
+      "index": 2,
+      "seconds": 0.2301026729401201,
+      "shape": [
+        1,
+        15,
+        8
+      ],
+      "finite": true,
+      "recorded_shape_matches": true
+    },
+    {
+      "group": "warmups",
+      "index": 3,
+      "seconds": 0.22796726203523576,
+      "shape": [
+        1,
+        15,
+        8
+      ],
+      "finite": true,
+      "recorded_shape_matches": true
+    },
+    {
+      "group": "measurements",
+      "index": 1,
+      "seconds": 0.23233406897634268,
+      "shape": [
+        1,
+        15,
+        8
+      ],
+      "finite": true,
+      "recorded_shape_matches": true
+    },
+    {
+      "group": "measurements",
+      "index": 2,
+      "seconds": 0.2269240680616349,
+      "shape": [
+        1,
+        15,
+        8
+      ],
+      "finite": true,
+      "recorded_shape_matches": true
+    },
+    {
+      "group": "measurements",
+      "index": 3,
+      "seconds": 0.22731279907748103,
+      "shape": [
+        1,
+        15,
+        8
+      ],
+      "finite": true,
+      "recorded_shape_matches": true
+    }
+  ],
+  "measured_median_seconds": 0.22731279907748103,
+  "measured_min_seconds": 0.2269240680616349,
+  "measured_max_seconds": 0.23233406897634268,
+  "model_load_seconds_excluded": 241.3562962319702,
+  "peak_allocated_gib": 11.132219314575195,
+  "peak_reserved_gib": 11.830078125,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "hardware_actions": false,
+  "piper_performance_evaluated": false,
+  "task_success_evaluated": false,
+  "limits": [
+    "One recorded scene, no environment rollout or robot movement",
+    "Finite tensors and latency do not establish correct actions or Piper transfer",
+    "Chunk throughput is not fresh-vision feedback frequency"
+  ],
+  "source": "https://huggingface.co/allenai/MolmoAct2-DROID/blob/d8c1abd8a27d8e859455bbe514df2bcc617db0fb/README.md"
+}

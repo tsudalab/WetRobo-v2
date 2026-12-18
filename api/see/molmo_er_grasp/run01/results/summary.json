@@ -1,0 +1,10 @@
+[
+  {
+    "case_id": "fresh_flask_cap",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 5.410976079991087
+  }
+]

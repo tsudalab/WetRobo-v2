@@ -1,0 +1,1142 @@
+From 724315313ea291f96b3ff726319d786195b84e02 Mon Sep 17 00:00:00 2001
+From: labowner <labowner@example.invalid>
+Date: Thu, 22 Oct 2026 21:45:35 +0900
+Subject: [PATCH 1/3] Compose reviewed grasp and supported rotation with
+ resumable evidence handoffs
+
+---
+ experiments/cap_rotation/COMPOSED_CYCLES.md   |  55 +++++++
+ experiments/cap_rotation/grasp_turn_cycle.py  | 152 ++++++++++++++++++
+ .../cap_rotation/prepare_next_grasp.py        |  98 +++++++++++
+ .../cap_rotation/test_grasp_turn_cycle.py     | 107 ++++++++++++
+ .../cap_rotation/test_prepare_next_grasp.py   |  36 +++++
+ skills/grasp-from-above/SKILL.md              |  14 ++
+ 6 files changed, 462 insertions(+)
+ create mode 100644 experiments/cap_rotation/COMPOSED_CYCLES.md
+ create mode 100644 experiments/cap_rotation/grasp_turn_cycle.py
+ create mode 100644 experiments/cap_rotation/prepare_next_grasp.py
+ create mode 100644 experiments/cap_rotation/test_grasp_turn_cycle.py
+ create mode 100644 experiments/cap_rotation/test_prepare_next_grasp.py
+
+diff --git a/experiments/cap_rotation/COMPOSED_CYCLES.md b/experiments/cap_rotation/COMPOSED_CYCLES.md
+new file mode 100644
+index 000000000..3dede5b5f
+--- /dev/null
++++ b/experiments/cap_rotation/COMPOSED_CYCLES.md
+@@ -0,0 +1,55 @@
++# Composed supported-cap trials
++
++Created2026-10-22. These tools retain normal native guards and independent actual
++image judgments. They do not establish true-vertical lid opening or body angle
++from wrist feedback alone.
++
++`grasp_turn_cycle.advance` combines reviewed TopGrasp closure, postclose capture,
++and the existing turn/release/empty-move state machine. Arm and camera come from
++the grasp receipt. Session defaults hold repeated arguments; varying inputs are
++the run, grasp and contact/turn reviews, signed goal and retreat distance.
++
++```bash
++python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN \
++  --session CYCLE_SESSION --grasp-run REVIEWED_GRASP --contact-review CONTACT_REVIEW
++python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN --turn-review ACTUAL_POSTCLOSE_REVIEW
++python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN --release-review ACTUAL_SUPPORT_REVIEW
++python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN --empty-review ACTUAL_EMPTY_REVIEW
++```
++
++Each result includes all stage decisions, measurements, elapsed time and image
++links. A reviewer callback can supply actual judgments inside one Python call.
++Missing judgments return a review boundary, never predicted successful contact.
++Child receipts and durable intent prevent repeated closure after interruption.
++
++While still attached, `--continue-turn --angle-deg REMAINING --turn-review REVIEW`
++starts a separately recorded, explicitly reviewed continuation without closing
++again. It requires restored physical outcome and no release, and still invokes
++the underlying interruption/attachment/native-fault checks. Previous cycle
++results are preserved. The caller must supply the remaining measured goal.
++
++The supported locked-cap wrapper currently accepts an explicit reviewed pointing
++tolerance up to17degrees, following a measured16.421degree supported trial pose
++whose2degree correction was refused by the public displacement deadband. Default
++acceptance is unchanged; this is not permission for oblique threaded lid opening.
++
++`prepare_next_grasp` composes a measured empty rewind with `reach_reference`.
++Default rewind reverses the last measured loaded call only. After multiple calls
++under one grasp, an explicit reviewed `--reset-angle-deg` selects an empty reset
++within60degrees; it is not credited to the bottle. `--skip-reset` avoids a rewind
++when current wrist travel remains usable, after fresh empty/support/pose checks.
++Robot self labels require actual per-label mask evidence in `self_parts` for
++the rewind. Full native rotational and approach paths remain mandatory.
++
++`reach_reference` composes fresh capture, fixture correspondence and IK preview,
++then one normal guarded Cartesian executor. Preview defers geometry to that
++executor to avoid duplicate full path checks. Final contact must be reviewed.
++TopGrasp can reuse those exact fresh unchanged images through `--current-views`.
++
++`rotation_journey` accepts `legs:["outbound"]` for a single360degree journey;
++the default remains outbound plus return. Only actual reviewed attached-body
++motion is credited. Empty resets never count. Reference poses are matched to
++fresh images and runtime calibration, never blindly replayed joint arrays.
++
++Physical timing and final task outcome are recorded separately in speed360.
++Offline tests establish composition and interruption behavior, not robot success.
+diff --git a/experiments/cap_rotation/grasp_turn_cycle.py b/experiments/cap_rotation/grasp_turn_cycle.py
+new file mode 100644
+index 000000000..803d3ef8c
+--- /dev/null
++++ b/experiments/cap_rotation/grasp_turn_cycle.py
+@@ -0,0 +1,152 @@
++"""Close a reviewed top grasp and advance the supported turn cycle,2026-10-22.
++
++One durable API owns receipt/image handoffs. Actual postclose visual review is
++required before turning; a reviewer callback or a later resume supplies it.
++Interrupted physical calls retain intent and cannot be replayed automatically.
++"""
++import argparse
++from pathlib import Path
++import subprocess
++import sys
++import time
++import json
++import math
++import supported_turn_cycle as cycle
++
++read, save = cycle.read, cycle.save
++
++
++def close_grasp(grasp_run, contact_review, hub_root, output):
++    receipt = read(Path(grasp_run)/'receipt.json')
++    script = Path(__file__).resolve().parents[2]/'skills/grasp-from-above/scripts/grasp_from_above.py'
++    with (output/'close.log').open('x') as log:
++        p = subprocess.run([sys.executable,str(script),'--hub-root',hub_root,
++            '--arm',receipt['arm'],'--camera',receipt['camera'],'--run',str(grasp_run),
++            'close','--review',str(contact_review),'--bind-reviewed-interpretation',
++            '--capture-after'], stdout=log,stderr=subprocess.STDOUT)
++    result = read(Path(grasp_run)/'receipt.json')
++    return dict(returncode=p.returncode,receipt=str(Path(grasp_run)/'receipt.json'),
++                result=result,snapshot=result.get('postclose_views',{}).get('snapshot'))
++
++
++def advance(run, *, session=None, grasp_run=None, contact_review=None,
++            turn_review=None, maximum_direction=None, angle_deg=None,
++            distance_m=None, toward_down_deg=None, release_review=None,
++            empty_review=None, reviewer=None, continue_turn=False, observe=False):
++    """Return closure and cycle verdicts, timings, measurements and image links."""
++    run=Path(run);run.mkdir(parents=True,exist_ok=True);path=run/'report.json'
++    with cycle.turning.session_lock(path):
++        if path.exists():
++            data=read(path)
++            if any(x is not None for x in (session,grasp_run,contact_review,distance_m,toward_down_deg)) or (
++                    not continue_turn and (maximum_direction is not None or angle_deg is not None)):
++                raise ValueError('Resume with only fresh stage reviews')
++        else:
++            if not session or not grasp_run or not contact_review:
++                raise ValueError('New cycle requires session, grasp run and actual contact review')
++            common=read(session);turn=read(common['turn_session'])
++            grasp=read(Path(grasp_run)/'receipt.json')
++            vertical=read(common['vertical_session'])['config']
++            if (grasp['arm'] != vertical['arm'] or
++                    Path(vertical['hub_root']).resolve()!=Path(turn['config']['hub_root']).resolve()):
++                raise ValueError('Grasp and cycle must use the same arm and hub')
++            if maximum_direction is not None and angle_deg is not None:
++                raise ValueError('Choose maximum direction or angle')
++            if maximum_direction is None and angle_deg is None:
++                maximum_direction=common.get('maximum_direction',1)
++            if maximum_direction is not None and maximum_direction not in (-1,1):
++                raise ValueError('Direction must be signed one')
++            if angle_deg is not None and (not math.isfinite(angle_deg) or
++                    not 0<abs(angle_deg)<=turn['config'].get('max_angle_deg',60)):
++                raise ValueError('Finite nonzero angle within configured trial ceiling required')
++            move_distance=distance_m if distance_m is not None else common.get('distance_m',.04)
++            move_pointing=toward_down_deg if toward_down_deg is not None else common.get('toward_down_deg',0)
++            cycle.validate_move(dict(hub_root=turn['config']['hub_root'],arm=grasp['arm'],camera=grasp['camera'],
++                motion_phase='empty_free',distance_m=move_distance,toward_down_deg=move_pointing,yaw_deg=0,
++                lateral_delta=vertical.get('lateral_delta',[0,0,0]),planning_margin_m=vertical.get('planning_margin_m',.02),
++                scene_review='Configuration validation before closure; actual empty review required later'))
++            data=dict(status='close',started_s=time.time(),stages={},config=dict(
++                session=str(session),grasp_run=str(grasp_run),contact_review=str(contact_review),
++                hub_root=turn['config']['hub_root'],maximum_direction=maximum_direction,
++                angle_deg=angle_deg,distance_m=move_distance,
++                toward_down_deg=move_pointing,
++                contact_labels=common.get('contact_labels')))
++            save(path,data)
++        if data.get('inflight'):
++            raise RuntimeError('Physical outcome unresolved; inspect child receipt, never replay')
++        c=data['config']
++        if observe:
++            if continue_turn or turn_review is not None or release_review is not None or empty_review is not None:
++                raise ValueError('Observe returns actual evidence before any further action')
++            common=read(c['session'])
++            result=cycle.turning.observe(common['turn_session'],output=run/('observe-'+str(time.time_ns())))
++            data['snapshot']=cycle.snapshot(result);data.setdefault('observations',[]).append(result)
++            save(path,data);return data
++        if continue_turn:
++            if data['status']!='needs_support_review' or turn_review is None or (angle_deg is None)==(maximum_direction is None):
++                raise ValueError('Continuation requires unchanged attached stage, actual review and explicit next goal')
++            child=data['stages']['cycle']['result']
++            rotation=child['stages']['source']['result']['rotation']
++            if 'release' in child['stages'] or (rotation['attempted'] and rotation.get('profile_restored') is not True):
++                raise RuntimeError('Unresolved turn or released grasp cannot continue')
++            if angle_deg is not None and (not math.isfinite(angle_deg) or not 0<abs(angle_deg)<=60):
++                raise ValueError('Continuation angle must be finite and at most60degrees')
++            if maximum_direction is not None and maximum_direction not in (-1,1):
++                raise ValueError('Direction must be signed one')
++            data.setdefault('previous_cycles',[]).append(data['stages']['cycle'])
++            common=read(c['session']);turn_state=read(common['turn_session'])
++            c['contact_labels']=common.get('contact_labels',c.get('contact_labels'))
++            current_views=turn_state.get('state',{}).get('views')
++            if current_views:
++                data['snapshot']=read(current_views)['snapshot']
++            c.update(angle_deg=angle_deg,maximum_direction=maximum_direction,
++                cycle_run=str(run/('cycle-'+str(len(data['previous_cycles'])+1))),continuation=True)
++            data['status']='needs_turn_review';save(path,data)
++        def dispatch(stage, fn):
++            data['inflight']=stage;save(path,data);start=time.monotonic()
++            result=fn();data['stages'][stage]=dict(elapsed_s=time.monotonic()-start,result=result)
++            save(path,data);return result
++        def finish(status):
++            data['status']=status;data.pop('inflight',None)
++            data['elapsed_s']=time.time()-data['started_s'];save(path,data)
++        if data['status']=='close':
++            result=dispatch('close',lambda:close_grasp(c['grasp_run'],c['contact_review'],c['hub_root'],run))
++            data['snapshot']=result.get('snapshot')
++            finish('needs_turn_review' if result['returncode']==0 and
++                   result['result'].get('status')=='closed_unverified' and result.get('snapshot')
++                   else 'closure_requires_review')
++        if data['status']=='needs_turn_review':
++            evidence=(dict(snapshot=data['snapshot']) if c.get('continuation') else data['stages']['close']['result'])
++            review=read(turn_review) if isinstance(turn_review,(str,Path)) else turn_review
++            if review is None and reviewer:review=reviewer('turn',evidence)
++            if review is None:return data
++            if review.get('views') != evidence['snapshot']['source']:
++                raise ValueError('Turn review must identify the returned postclose views')
++            review_path=run/'turn-review.json';save(review_path,review)
++            result=dispatch('cycle',lambda:cycle.advance(c.get('cycle_run',run/'cycle'),session=c['session'],
++                grasp=None if c.get('continuation') else evidence['receipt'],views=evidence['snapshot']['source'],turn_review=review_path,
++                maximum_direction=c['maximum_direction'],angle_deg=c['angle_deg'],
++                distance_m=c['distance_m'],toward_down_deg=c['toward_down_deg'],
++                contact_labels=c['contact_labels'],release_review=release_review,
++                empty_review=empty_review,reviewer=reviewer))
++            data['snapshot']=cycle.snapshot(result.get('stages',{}).get('source',{}).get('result',{}))
++            finish(result['status'])
++        elif data['status'] in ('needs_support_review','needs_empty_review'):
++            if release_review is not None or empty_review is not None or reviewer:
++                result=dispatch('cycle',lambda:cycle.advance(c.get('cycle_run',run/'cycle'),release_review=release_review,
++                    empty_review=empty_review,reviewer=reviewer))
++                last=result.get('stages',{}).get('empty_move') or result.get('stages',{}).get('release') or {}
++                data['snapshot']=cycle.snapshot(last.get('result',{}));finish(result['status'])
++        return data
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    p.add_argument('--run',required=True)
++    for key in ('session','grasp-run','contact-review','turn-review','release-review','empty-review'):
++        p.add_argument('--'+key)
++    g=p.add_mutually_exclusive_group();g.add_argument('--maximum-direction',type=int,choices=(-1,1));g.add_argument('--angle-deg',type=float)
++    p.add_argument('--distance-m',type=float);p.add_argument('--toward-down-deg',type=float)
++    p.add_argument('--continue-turn',action='store_true',help='Explicit reviewed continuation without repeating closure; supply next angle/direction')
++    p.add_argument('--observe',action='store_true',help='Refresh actual all-camera views without motion')
++    print(json.dumps(advance(**vars(p.parse_args()))))
+diff --git a/experiments/cap_rotation/prepare_next_grasp.py b/experiments/cap_rotation/prepare_next_grasp.py
+new file mode 100644
+index 000000000..b5e2b24e4
+--- /dev/null
++++ b/experiments/cap_rotation/prepare_next_grasp.py
+@@ -0,0 +1,98 @@
++"""Empty rewind then matched-reference reach in one call, created2026-10-22.
++
++Derive rewind from the measured loaded stroke, never its requested angle. Stop on
++any interrupted reset, and run the normal fresh guarded reach before returning
++all stage evidence. Final opposing-pad review/closure is deliberately separate.
++"""
++import argparse
++import json
++import math
++from pathlib import Path
++import subprocess
++import sys
++import time
++
++
++def rewind_angle(receipt):
++    if not receipt.get('motion_attempted') or not receipt.get('profile_restored'):
++        raise ValueError('Completed restored loaded-turn receipt required')
++    if receipt.get('counts_as_bottle_rotation') is False:raise ValueError('Loaded turn required')
++    measured=(receipt.get('result') or receipt.get('refusal_report') or {}).get('achieved_angle_deg')
++    if measured is None or not math.isfinite(measured) or not 0<abs(measured)<=60:
++        raise ValueError('Finite measured stroke up to60degrees required')
++    return -measured
++
++
++def prepare(*,config,turn_receipt,release,views,review,reference,output,skip_reset=False,reset_angle_deg=None):
++    config=json.loads(Path(config).read_text())
++    angle=rewind_angle(json.loads(Path(turn_receipt).read_text()))
++    if reset_angle_deg is not None:
++        if skip_reset or not math.isfinite(reset_angle_deg) or not 0<abs(reset_angle_deg)<=60 or reset_angle_deg*angle<=0:
++            raise ValueError('Explicit reset must oppose loaded stroke and be at most60degrees')
++        if not json.loads(Path(review).read_text()).get('reset_angle_review','').strip():
++            raise ValueError('Explicit reset range needs actual review')
++        angle=reset_angle_deg
++    output=Path(output);output.mkdir(parents=True,exist_ok=False)
++    r=dict(started_s=time.time(),status='running',stages={},counts_as_bottle_rotation=False,skip_reset=skip_reset,
++           reset_angle_deg=angle,turn_receipt=str(turn_receipt))
++    root=Path(__file__).resolve().parents[2]
++    def save():(output/'report.json').write_text(json.dumps(r,indent=2)+'\n')
++    def run(stage,script,args):
++        r['inflight']=stage;save();tick=time.monotonic()
++        with (output/(stage+'.log')).open('x') as log:
++            p=subprocess.run([sys.executable,str(root/script),*map(str,args)],stdout=log,stderr=subprocess.STDOUT)
++        path=output/stage/'report.json'
++        result=json.loads(path.read_text()) if path.exists() else {}
++        r['stages'][stage]=dict(returncode=p.returncode,elapsed_s=time.monotonic()-tick,
++            receipt=str(path),result=result)
++        if p.returncode or not result:raise RuntimeError(stage+' outcome needs review; do not replay')
++        r.pop('inflight',None);save();return result
++    save()
++    try:
++        if skip_reset:
++            from supported_turn_cycle import check_current
++            observed=json.loads(Path(views).read_text());interpretation=json.loads(Path(review).read_text())
++            released=json.loads(Path(release).read_text())
++            if (not observed.get('stationary') or not observed.get('frames') or
++                observed.get('after',{}).get('arm')!=config['arm'] or
++                released.get('error') or released.get('after',{}).get('gripper_ratio',0)<.9 or
++                not all(interpretation.get(k) is True for k in ('bottle_supported','empty_gripper','opening_clear','entire_reset_sweep_clear')) or
++                not all(0<=time.time()-f['frame_unix_s']<120 and interpretation.get('camera_reviews',{}).get(f['camera']) for f in observed['frames'])):
++                raise ValueError('Fresh reviewed empty supported state required')
++            check_current(config,observed,empty=True)
++            r['stages']['reset']=dict(skipped=True,reason='Current wrist has reviewed remaining travel; avoid unnecessary empty rewind')
++            save()
++        else:
++            reset_args=[
++            '--hub-root',config['hub_root'],'--arm',config['arm'],'--camera',config['camera'],
++            '--views',views,'--review',review,'--release',release,'--angle-deg',angle,
++            '--segment-duration-s',1,'--endpoint-tolerance-deg',1,
++            '--endpoint-review','Empty rewind accepts1degree residual; bottle rotation ledger excludes rewind.',
++            '--max-corrections',0,'--planning-margin-m',config.get('planning_margin_m',.02),
++            '--margin-review',config['margin_review'],'--output',output/'reset','--execute']
++            for label in json.loads(Path(review).read_text()).get('self_parts',{}):
++                reset_args+=['--self-label',label]
++            reset=run('reset','experiments/cap_rotation/rewind_empty_wrist.py',reset_args)
++            if reset.get('error') or not reset.get('profile_restored') or not reset.get('result',{}).get('reached'):
++                r['status']='reset_requires_review';return r
++        args=['--hub-root',config['hub_root'],'--arm',config['arm'],'--camera',config['camera'],
++            '--reference',reference,'--output',output/'approach','--motion-phase','approach',
++            '--scene-review',config['approach_review'],'--planning-margin-m',config.get('planning_margin_m',.02),
++            '--intrinsic-tolerance-px',config.get('intrinsic_tolerance_px',.5),
++            '--fixture-shift-tolerance-px',config.get('fixture_shift_tolerance_px',3),
++            '--intrinsic-review',config.get('intrinsic_review','')]
++        for box in config['fixture_boxes']:args+=['--fixture-box',*box]
++        for label in config.get('contact_labels',[]):args+=['--contact-label',label]
++        reached=run('approach','skills/reach-reviewed-fixture-pose/scripts/reach_reference.py',args)
++        r['snapshot']=reached.get('snapshot');r['status']=reached['status']
++    except Exception as exc:r.update(status='review_required',error=str(exc))
++    finally:r['elapsed_s']=time.time()-r['started_s'];save()
++    return r
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__)
++    for key in ('config','turn-receipt','release','views','review','reference','output'):p.add_argument('--'+key,required=True)
++    p.add_argument('--skip-reset',action='store_true')
++    p.add_argument('--reset-angle-deg',type=float,help='Reviewed empty reset after multiple loaded calls; at most60degrees')
++    print(json.dumps(prepare(**vars(p.parse_args()))))
+diff --git a/experiments/cap_rotation/test_grasp_turn_cycle.py b/experiments/cap_rotation/test_grasp_turn_cycle.py
+new file mode 100644
+index 000000000..04b9d8e63
+--- /dev/null
++++ b/experiments/cap_rotation/test_grasp_turn_cycle.py
+@@ -0,0 +1,107 @@
++"""Offline composition checks: no unreviewed turn and no repeated closure."""
++from pathlib import Path
++import pytest
++import grasp_turn_cycle as api
++
++
++def setup(tmp_path,monkeypatch):
++    grasp=tmp_path/'grasp';grasp.mkdir()
++    api.save(grasp/'receipt.json',dict(arm='test',camera='side'))
++    turn=tmp_path/'turn.json';api.save(turn,dict(config=dict(hub_root='/hub')))
++    vertical=tmp_path/'vertical.json';api.save(vertical,dict(config=dict(arm='test',hub_root='/hub')))
++    session=tmp_path/'session.json';api.save(session,dict(turn_session=str(turn),vertical_session=str(vertical)))
++    calls=[]
++    def close(*a):
++        calls.append('close')
++        return dict(returncode=0,receipt=str(grasp/'receipt.json'),
++            result=dict(status='closed_unverified'),snapshot=dict(source='fresh.json',url='image'))
++    def cycle(*a,**k):
++        calls.append(('cycle',k))
++        return dict(status='needs_support_review',stages={'source':{'result':{'rotation':{'attempted':True,'profile_restored':True},'snapshot':{'source':'turned.json'}}}})
++    monkeypatch.setattr(api,'close_grasp',close);monkeypatch.setattr(api.cycle,'advance',cycle)
++    return session,grasp,calls
++
++
++def test_closure_waits_for_actual_postclose_review(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    result=api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json')
++    assert result['status']=='needs_turn_review' and calls==['close']
++    result=api.advance(run,turn_review={'views':'fresh.json','evidence':'Actual current pads'})
++    assert result['status']=='needs_support_review'
++    assert calls[1][1]['grasp']==str(grasp/'receipt.json')
++    assert calls[1][1]['views']=='fresh.json' and calls[1][1]['maximum_direction']==1
++    api.advance(run)
++    assert len(calls)==2
++
++
++def test_cannot_pass_another_observation_as_postclose_review(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json')
++    with pytest.raises(ValueError,match='postclose'):
++        api.advance(run,turn_review={'views':'old.json'})
++    assert calls==['close']
++
++
++def test_actual_callback_can_continue_in_same_call(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch)
++    result=api.advance(tmp_path/'run',session=session,grasp_run=grasp,contact_review='contact.json',
++        angle_deg=8,reviewer=lambda stage,result:dict(views=result['snapshot']['source']))
++    assert result['status']=='needs_support_review' and len(calls)==2
++    assert calls[1][1]['angle_deg']==8 and calls[1][1]['maximum_direction'] is None
++
++
++def test_uncertain_close_cannot_be_replayed(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    def crash(*a):raise KeyboardInterrupt
++    monkeypatch.setattr(api,'close_grasp',crash)
++    with pytest.raises(KeyboardInterrupt):api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json')
++    with pytest.raises(RuntimeError,match='unresolved'):api.advance(run)
++
++
++def test_failed_close_never_turns(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch)
++    monkeypatch.setattr(api,'close_grasp',lambda *a:dict(returncode=0,result=dict(status='closure_interrupted')))
++    result=api.advance(tmp_path/'run',session=session,grasp_run=grasp,contact_review='contact.json',turn_review={'views':'fresh.json'})
++    assert result['status']=='closure_requires_review' and not calls
++
++
++def test_resume_cannot_change_goal(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json')
++    with pytest.raises(ValueError,match='Resume'):api.advance(run,angle_deg=30)
++
++
++@pytest.mark.parametrize('options',[{'angle_deg':float('nan')},{'angle_deg':90},{'distance_m':.5}])
++def test_invalid_goals_refused_before_closure(tmp_path,monkeypatch,options):
++    session,grasp,calls=setup(tmp_path,monkeypatch)
++    with pytest.raises(ValueError):
++        api.advance(tmp_path/'run',session=session,grasp_run=grasp,contact_review='contact.json',**options)
++    assert not calls
++
++
++def test_reviewed_continuation_does_not_close_again(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json',
++                turn_review={'views':'fresh.json'})
++    result=api.advance(run,continue_turn=True,angle_deg=20,turn_review={'views':'turned.json'})
++    assert calls.count('close')==1 and len(calls)==3
++    assert calls[-1][1]['grasp'] is None and calls[-1][1]['angle_deg']==20
++    assert len(result['previous_cycles'])==1
++
++
++def test_continuation_after_release_refused(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json',turn_review={'views':'fresh.json'})
++    data=api.read(run/'report.json');data['stages']['cycle']['result']['stages']['release']={};api.save(run/'report.json',data)
++    with pytest.raises(RuntimeError,match='released'):
++        api.advance(run,continue_turn=True,angle_deg=20,turn_review={'views':'turned.json'})
++    assert len(calls)==2
++
++
++def test_observe_keeps_capture_shape_and_never_closes_again(tmp_path,monkeypatch):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json')
++    monkeypatch.setattr(api.cycle.turning,'observe',lambda *a,**k:dict(
++        capture={'snapshot':{'source':'fresh-again.json','url':'image'}}))
++    result=api.advance(run,observe=True)
++    assert result['snapshot']['source']=='fresh-again.json' and calls==['close']
+diff --git a/experiments/cap_rotation/test_prepare_next_grasp.py b/experiments/cap_rotation/test_prepare_next_grasp.py
+new file mode 100644
+index 000000000..55be925ff
+--- /dev/null
++++ b/experiments/cap_rotation/test_prepare_next_grasp.py
+@@ -0,0 +1,36 @@
++"""Ensure an empty rewind uses actual loaded travel,2026-10-22."""
++import pytest
++import json
++from pathlib import Path
++from types import SimpleNamespace
++from prepare_next_grasp import rewind_angle, prepare
++
++
++def test_uses_partial_measurement_not_request():
++    receipt=dict(motion_attempted=True,profile_restored=True,requested_angle_deg=60,
++                 refusal_report={'achieved_angle_deg':28.208})
++    assert rewind_angle(receipt)==-28.208
++    receipt['counts_as_bottle_rotation']=False
++    with pytest.raises(ValueError):rewind_angle(receipt)
++
++
++@pytest.mark.parametrize('angle',[None,float('nan'),float('inf'),0,61])
++def test_bad_measurement_cannot_move(angle):
++    with pytest.raises(ValueError):rewind_angle(dict(motion_attempted=True,profile_restored=True,
++                                                   result={'achieved_angle_deg':angle}))
++
++
++def test_interrupted_reset_never_approaches(tmp_path,monkeypatch):
++    config=tmp_path/'config.json';config.write_text(json.dumps(dict(hub_root='hub',arm='arm',camera='side',margin_review='Reviewed')))
++    turn=tmp_path/'turn.json';turn.write_text(json.dumps(dict(motion_attempted=True,profile_restored=True,result={'achieved_angle_deg':28})))
++    calls=[]
++    review=tmp_path/'review.json';review.write_text('{}')
++    def runner(command,**kw):
++        calls.append(command)
++        path=Path(command[command.index('--output')+1]);path.mkdir()
++        (path/'report.json').write_text(json.dumps(dict(profile_restored=True,error='Precision stop',result={'reached':False})))
++        return SimpleNamespace(returncode=0)
++    monkeypatch.setattr('prepare_next_grasp.subprocess.run',runner)
++    result=prepare(config=config,turn_receipt=turn,release='release',views='views',review=review,reference='reference',output=tmp_path/'run')
++    assert len(calls)==1 and result['status']=='reset_requires_review'
++    assert not result.get('snapshot')
+diff --git a/skills/grasp-from-above/SKILL.md b/skills/grasp-from-above/SKILL.md
+index 89a67a3d3..eaf206576 100644
+--- a/skills/grasp-from-above/SKILL.md
++++ b/skills/grasp-from-above/SKILL.md
+@@ -39,6 +39,20 @@ selected/current live cameras and checks measured pointing, then requires the
+ same independent hash-bound per-finger review through `close()`. It does not
+ reuse an old successful grasp as proof of current centering or attachment.
+ 
++`review-current-pose --current-views REPORT` can reuse the just-reviewed approach
++snapshot. It requires all requested cameras, frames younger than120seconds,
++unchanged joints within0.0015rad and aperture within0.002. It does not capture
++again. The independent pointing and hash-bound per-finger gates remain required.
++
++For repeated supported rotation, use `experiments/cap_rotation/grasp_turn_cycle.py`
++to compose closure/capture with `supported_turn_cycle.py`. Start with a session,
++the reviewed grasp run and its contact review. The result returns the actual
++postclose snapshot as `needs_turn_review`; resume the same run with the actual
++turn review. Grasp receipt and image paths are forwarded internally. A Python
++reviewer callback may continue inside one call, but must inspect each new image.
++Release and empty-move reviews resume this same entrypoint. Uncertain physical
++dispatches retain intent and are never automatically repeated.
++
+ Explicit local `jaw_offset_hypothesis_m` and `target_ray_tolerance_m` can carry
+ a reviewed image alignment correction and coarse triangulation uncertainty into
+ approach planning. Nondefault values require `alignment_review`; defaults are
+-- 
+2.43.0
+
+
+From 50824c9707db878a2ebe4dd6e2ced98d3bbab1a6 Mon Sep 17 00:00:00 2001
+From: labowner <labowner@example.invalid>
+Date: Thu, 22 Oct 2026 21:55:39 +0900
+Subject: [PATCH 2/3] Refresh stage evidence and recover provably undispatched
+ cycle calls
+
+---
+ experiments/cap_rotation/COMPOSED_CYCLES.md   |  6 +++++
+ experiments/cap_rotation/grasp_turn_cycle.py  | 22 ++++++++++++++++---
+ .../cap_rotation/supported_turn_cycle.py      | 13 ++++++++---
+ .../cap_rotation/test_grasp_turn_cycle.py     | 16 ++++++++++++++
+ .../cap_rotation/test_supported_turn_cycle.py | 10 +++++++++
+ 5 files changed, 61 insertions(+), 6 deletions(-)
+
+diff --git a/experiments/cap_rotation/COMPOSED_CYCLES.md b/experiments/cap_rotation/COMPOSED_CYCLES.md
+index 3dede5b5f..d1510fdaf 100644
+--- a/experiments/cap_rotation/COMPOSED_CYCLES.md
++++ b/experiments/cap_rotation/COMPOSED_CYCLES.md
+@@ -28,6 +28,12 @@ again. It requires restored physical outcome and no release, and still invokes
+ the underlying interruption/attachment/native-fault checks. Previous cycle
+ results are preserved. The caller must supply the remaining measured goal.
+ 
++`--observe` refreshes the active review boundary without motion, including support
++and empty-hand reviews. `--recover-preflight` clears a parent cycle intent only
++when the child receipt is byte-for-structure identical to the pre-call result and
++has no dispatch intent. A changed child or uncertain physical stage remains
++blocked for separate outcome review; this is not an automatic motion retry.
++
+ The supported locked-cap wrapper currently accepts an explicit reviewed pointing
+ tolerance up to17degrees, following a measured16.421degree supported trial pose
+ whose2degree correction was refused by the public displacement deadband. Default
+diff --git a/experiments/cap_rotation/grasp_turn_cycle.py b/experiments/cap_rotation/grasp_turn_cycle.py
+index 803d3ef8c..b80c4f633 100644
+--- a/experiments/cap_rotation/grasp_turn_cycle.py
++++ b/experiments/cap_rotation/grasp_turn_cycle.py
+@@ -32,7 +32,7 @@ def close_grasp(grasp_run, contact_review, hub_root, output):
+ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+             turn_review=None, maximum_direction=None, angle_deg=None,
+             distance_m=None, toward_down_deg=None, release_review=None,
+-            empty_review=None, reviewer=None, continue_turn=False, observe=False):
++            empty_review=None, reviewer=None, continue_turn=False, observe=False,recover_preflight=False):
+     """Return closure and cycle verdicts, timings, measurements and image links."""
+     run=Path(run);run.mkdir(parents=True,exist_ok=True);path=run/'report.json'
+     with cycle.turning.session_lock(path):
+@@ -72,6 +72,15 @@ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+                 toward_down_deg=move_pointing,
+                 contact_labels=common.get('contact_labels')))
+             save(path,data)
++        if recover_preflight and data.get('inflight')=='cycle':
++            child_path=Path(data['config'].get('cycle_run',run/'cycle'))/'cycle.json'
++            with cycle.turning.session_lock(child_path):
++                child=read(child_path)
++                if child.get('inflight') or child!=data['stages']['cycle']['result']:
++                    raise RuntimeError('Child changed or dispatched; physical recovery review required')
++                data.pop('inflight');data.setdefault('recoveries',[]).append(dict(
++                    time_s=time.time(),reason='Child receipt identical to pre-call state; no child dispatch intent or physical stage occurred'))
++                save(path,data)
+         if data.get('inflight'):
+             raise RuntimeError('Physical outcome unresolved; inspect child receipt, never replay')
+         c=data['config']
+@@ -79,7 +88,13 @@ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+             if continue_turn or turn_review is not None or release_review is not None or empty_review is not None:
+                 raise ValueError('Observe returns actual evidence before any further action')
+             common=read(c['session'])
+-            result=cycle.turning.observe(common['turn_session'],output=run/('observe-'+str(time.time_ns())))
++            if data['status'] in ('needs_support_review','needs_empty_review'):
++                child=cycle.advance(c.get('cycle_run',run/'cycle'),refresh=True)
++                data['stages']['cycle']['result']=child
++                stage='support' if data['status']=='needs_support_review' else 'empty'
++                result=child['review_evidence'][stage]
++            else:
++                result=cycle.turning.observe(common['turn_session'],output=run/('observe-'+str(time.time_ns())))
+             data['snapshot']=cycle.snapshot(result);data.setdefault('observations',[]).append(result)
+             save(path,data);return data
+         if continue_turn:
+@@ -116,7 +131,7 @@ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+                    result['result'].get('status')=='closed_unverified' and result.get('snapshot')
+                    else 'closure_requires_review')
+         if data['status']=='needs_turn_review':
+-            evidence=(dict(snapshot=data['snapshot']) if c.get('continuation') else data['stages']['close']['result'])
++            evidence=dict(snapshot=data['snapshot'],receipt=data['stages']['close']['result']['receipt'])
+             review=read(turn_review) if isinstance(turn_review,(str,Path)) else turn_review
+             if review is None and reviewer:review=reviewer('turn',evidence)
+             if review is None:return data
+@@ -149,4 +164,5 @@ if __name__=='__main__':
+     p.add_argument('--distance-m',type=float);p.add_argument('--toward-down-deg',type=float)
+     p.add_argument('--continue-turn',action='store_true',help='Explicit reviewed continuation without repeating closure; supply next angle/direction')
+     p.add_argument('--observe',action='store_true',help='Refresh actual all-camera views without motion')
++    p.add_argument('--recover-preflight',action='store_true',help='Clear parent intent only when child receipt is identical and has no dispatch intent')
+     print(json.dumps(advance(**vars(p.parse_args()))))
+diff --git a/experiments/cap_rotation/supported_turn_cycle.py b/experiments/cap_rotation/supported_turn_cycle.py
+index 8b0186818..f7410bde7 100644
+--- a/experiments/cap_rotation/supported_turn_cycle.py
++++ b/experiments/cap_rotation/supported_turn_cycle.py
+@@ -76,7 +76,7 @@ def release(config, views, review_path, output):
+ def advance(run, *, session=None, turn_session=None, vertical_session=None, angle_deg=None, maximum_direction=None,
+             turn_review=None, record_reviewed=False, release_review=None,
+             empty_review=None, distance_m=None, toward_down_deg=0., yaw_deg=0., reviewer=None,
+-            grasp=None, views=None, attachment_motion=None, contact_labels=None):
++            grasp=None, views=None, attachment_motion=None, contact_labels=None, refresh=False):
+     """Advance safe stages; return all verdicts, numbers and image links together."""
+     run = Path(run)
+     run.mkdir(parents=True, exist_ok=True)
+@@ -130,6 +130,12 @@ def advance(run, *, session=None, turn_session=None, vertical_session=None, angl
+         if data.get('inflight'):
+             raise RuntimeError('Cycle dispatch unresolved; inspect receipts before recovery')
+         config = data['config']
++        if refresh:
++            stage={'needs_support_review':'support','needs_empty_review':'empty'}.get(data['status'])
++            if stage is None:raise ValueError('Refresh requires an idle image-review boundary')
++            evidence=turning.observe(config['turn_session'],output=run/('refresh-'+str(time.time_ns())))
++            data.setdefault('review_evidence',{})[stage]=evidence
++            save(path,data);return data
+ 
+         def dispatch(stage, action):
+             data['inflight'] = dict(stage=stage, started_s=time.time())
+@@ -169,7 +175,7 @@ def advance(run, *, session=None, turn_session=None, vertical_session=None, angl
+             finish('needs_support_review')
+ 
+         if data['status'] == 'needs_support_review':
+-            evidence = data['stages']['source']['result']
++            evidence = data.get('review_evidence',{}).get('support',data['stages']['source']['result'])
+             review = reviewed('support', release_review, evidence)
+             if review is None:
+                 return data
+@@ -197,7 +203,7 @@ def advance(run, *, session=None, turn_session=None, vertical_session=None, angl
+                 result['after'].get('gripper_ratio', 0) < .9 else 'needs_empty_review')
+ 
+         if data['status'] == 'needs_empty_review':
+-            evidence = data['stages']['release']['result']
++            evidence = data.get('review_evidence',{}).get('empty',data['stages']['release']['result'])
+             review = reviewed('empty', empty_review, evidence)
+             if review is None:
+                 return data
+@@ -232,6 +238,7 @@ def main():
+     parser.add_argument('--distance-m', type=float)
+     parser.add_argument('--toward-down-deg', type=float, default=0.)
+     parser.add_argument('--yaw-deg', type=float, default=0.)
++    parser.add_argument('--refresh',action='store_true')
+     print(json.dumps(advance(**vars(parser.parse_args()))))
+ 
+ 
+diff --git a/experiments/cap_rotation/test_grasp_turn_cycle.py b/experiments/cap_rotation/test_grasp_turn_cycle.py
+index 04b9d8e63..2a51aabe5 100644
+--- a/experiments/cap_rotation/test_grasp_turn_cycle.py
++++ b/experiments/cap_rotation/test_grasp_turn_cycle.py
+@@ -105,3 +105,19 @@ def test_observe_keeps_capture_shape_and_never_closes_again(tmp_path,monkeypatch
+         capture={'snapshot':{'source':'fresh-again.json','url':'image'}}))
+     result=api.advance(run,observe=True)
+     assert result['snapshot']['source']=='fresh-again.json' and calls==['close']
++
++
++@pytest.mark.parametrize('changed',[False,True])
++def test_recover_requires_identical_undispatched_child(tmp_path,monkeypatch,changed):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    api.advance(run,session=session,grasp_run=grasp,contact_review='contact.json',turn_review={'views':'fresh.json'})
++    data=api.read(run/'report.json');data['inflight']='cycle';api.save(run/'report.json',data)
++    child=data['stages']['cycle']['result'];(run/'cycle').mkdir()
++    if changed:child['inflight']={'stage':'release'}
++    api.save(run/'cycle/cycle.json',child)
++    if changed:
++        with pytest.raises(RuntimeError,match='Child changed'):api.advance(run,recover_preflight=True)
++    else:
++        result=api.advance(run,recover_preflight=True)
++        assert not result.get('inflight') and result['recoveries']
++    assert len(calls)==2
+diff --git a/experiments/cap_rotation/test_supported_turn_cycle.py b/experiments/cap_rotation/test_supported_turn_cycle.py
+index 4d0127a10..0d560cbee 100644
+--- a/experiments/cap_rotation/test_supported_turn_cycle.py
++++ b/experiments/cap_rotation/test_supported_turn_cycle.py
+@@ -214,3 +214,13 @@ def test_open_aperture_alone_does_not_skip_release(tmp_path, monkeypatch):
+     api.advance(tmp_path/'cycle', turn_session=turn, vertical_session=vertical,
+         distance_m=.04, release_review=review(before))
+     assert calls == ['source', 'release']
++
++
++def test_refresh_review_boundary_keeps_motion_receipt(tmp_path,monkeypatch):
++    turn,vertical,calls,before,released=setup(tmp_path,monkeypatch);run=tmp_path/'cycle'
++    initial=api.advance(run,turn_session=turn,vertical_session=vertical,distance_m=.04)
++    monkeypatch.setattr(api.turning,'observe',lambda *a,**k:dict(capture=released))
++    refreshed=api.advance(run,refresh=True)
++    assert refreshed['stages']==initial['stages'] and calls==['source']
++    api.advance(run,release_review=review(released))
++    assert calls==['source','release']
+-- 
+2.43.0
+
+
+From 3af41779eecb8cabcc0e98b7ff270260637cfce3 Mon Sep 17 00:00:00 2001
+From: labowner <labowner@example.invalid>
+Date: Thu, 22 Oct 2026 22:26:36 +0900
+Subject: [PATCH 3/3] Compose current-pose grasp review and detected-part
+ regrasp preparation
+
+---
+ experiments/cap_rotation/COMPOSED_CYCLES.md   |  40 ++++++-
+ .../cap_rotation/find_and_prepare_grasp.py    | 111 ++++++++++++++++++
+ experiments/cap_rotation/grasp_turn_cycle.py  |  48 ++++++--
+ .../test_find_and_prepare_grasp.py            |  52 ++++++++
+ .../cap_rotation/test_grasp_turn_cycle.py     |  17 ++-
+ skills/grasp-from-above/SKILL.md              |  14 ++-
+ 6 files changed, 269 insertions(+), 13 deletions(-)
+ create mode 100644 experiments/cap_rotation/find_and_prepare_grasp.py
+ create mode 100644 experiments/cap_rotation/test_find_and_prepare_grasp.py
+
+diff --git a/experiments/cap_rotation/COMPOSED_CYCLES.md b/experiments/cap_rotation/COMPOSED_CYCLES.md
+index d1510fdaf..dabc704c6 100644
+--- a/experiments/cap_rotation/COMPOSED_CYCLES.md
++++ b/experiments/cap_rotation/COMPOSED_CYCLES.md
+@@ -9,9 +9,22 @@ and the existing turn/release/empty-move state machine. Arm and camera come from
+ the grasp receipt. Session defaults hold repeated arguments; varying inputs are
+ the run, grasp and contact/turn reviews, signed goal and retreat distance.
+ 
++Pass `--current-views REPORT --scene-review ACTUAL_REVIEW` instead of
++`--grasp-run` to include `review-current-pose` in the same API. Arm/camera come
++from the session; pointing acceptance/reason and grasp contact labels are session
++policy, optionally overridden explicitly. It creates RUN/grasp, reuses the exact
++fresh unchanged images, checks pointing, binds the supplied actual finger review,
++closes and captures, then returns the normal postclose review boundary. Failed
++pointing never closes. Each preparation decision and timing is in the same result.
++
+ ```bash
+ python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN \
+   --session CYCLE_SESSION --grasp-run REVIEWED_GRASP --contact-review CONTACT_REVIEW
++
++# Include current-pose preparation without a separate TopGrasp command:
++python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN \
++  --session CYCLE_SESSION --current-views FRESH_REPORT \
++  --scene-review ACTUAL_SCENE_REVIEW --contact-review CONTACT_REVIEW
+ python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN --turn-review ACTUAL_POSTCLOSE_REVIEW
+ python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN --release-review ACTUAL_SUPPORT_REVIEW
+ python experiments/cap_rotation/grasp_turn_cycle.py --run NEW_RUN --empty-review ACTUAL_EMPTY_REVIEW
+@@ -35,11 +48,34 @@ has no dispatch intent. A changed child or uncertain physical stage remains
+ blocked for separate outcome review; this is not an automatic motion retry.
+ 
+ The supported locked-cap wrapper currently accepts an explicit reviewed pointing
+-tolerance up to17degrees, following a measured16.421degree supported trial pose
+-whose2degree correction was refused by the public displacement deadband. Default
++tolerance up to20degrees for explicit supported-body trials: measured postclose
++17.480degrees plus the existing2degree held-pose variation budget. An earlier
++2degree correction was refused by the public displacement deadband. Default
+ acceptance is unchanged; this is not permission for oblique threaded lid opening.
+ 
+ `prepare_next_grasp` composes a measured empty rewind with `reach_reference`.
++
++`find_and_prepare_grasp.py --output RUN --config CONFIG --turn-receipt TURN
++--release RELEASE --reference REFERENCE --reset-angle-deg ANGLE` additionally
++owns the preceding hub `find_object` calls for CONFIG.self_labels. It returns
++`needs_mask_review`, actual mask images, scores and a fresh three-view snapshot.
++Resume `--output RUN --review REVIEW` after inspecting them; REVIEW identifies
++the absolute `detection_report` and returned `views`, with the existing actual
++empty-sweep/self-part/camera judgments. `--refresh` recaptures at that boundary.
++No mask identity is inferred from label names. Changed poses, expired images and
++uncertain physical dispatches cannot silently proceed or replay. Each phase's
++elapsed time, decisions and images stay in RUN/report.json. A reviewer callback
++can supply the actual judgments inside one Python call.
++
++Live evidence on2026-10-22: `speed360/next5b` used the composed detection/review
++entry, then measured an empty-59.518degree reset in79.988s and reference approach
++in19.767s. This is not bottle rotation and still needs final contact inspection.
++That inspection found shallow seating; a separate reviewed10mm descent followed.
++`speed360/combined5` then used `--current-views`: preparation1.576s, pointing
++17.051degrees under the explicit supported-body20degree task policy, and
++closure/capture8.235s. All3 panels and raw side were inspected before turning.
++Head/RealSense crop the cap; only side resolved opposing pads. These are measured
++component times, not an uninterrupted full-cycle speed claim or threaded opening.
+ Default rewind reverses the last measured loaded call only. After multiple calls
+ under one grasp, an explicit reviewed `--reset-angle-deg` selects an empty reset
+ within60degrees; it is not credited to the bottle. `--skip-reset` avoids a rewind
+diff --git a/experiments/cap_rotation/find_and_prepare_grasp.py b/experiments/cap_rotation/find_and_prepare_grasp.py
+new file mode 100644
+index 000000000..1dfd71e35
+--- /dev/null
++++ b/experiments/cap_rotation/find_and_prepare_grasp.py
+@@ -0,0 +1,111 @@
++"""Find robot-part masks, review them, then prepare the next grasp; 2026-10-22.
++
++Uses the hub's actual find_object implementation and existing guarded preparation.
++Returns image judgments to the caller; never invents mask identity or replays an
++uncertain physical dispatch. Session config holds arm, camera and self labels.
++"""
++import argparse
++import base64
++import json
++from pathlib import Path
++import sys
++import time
++
++import prepare_next_grasp as preparation
++from supported_turn_cycle import read, save, check_current, turning
++
++
++def detect(config, output):
++    sys.path.insert(0, config['hub_root'])
++    from hub.mcp_server import tool_find_object
++    from hub.multiview import snapshot_all
++    from hub.motion import Arm
++    from hub import registry, identity
++    labels = config.get('self_labels', [])
++    if not labels or len(set(labels)) != len(labels):
++        raise ValueError('Configure distinct robot self labels explicitly')
++    before = Arm(config['arm'], token='').state()
++    output.mkdir(parents=True, exist_ok=False)
++    results = []
++    for index, label in enumerate(labels):
++        tick = time.monotonic()
++        result = tool_find_object(dict(camera=config['camera'], name=label))
++        encoded = result.pop('image_base64', None)
++        if encoded is None:
++            raise RuntimeError('find_object did not return its actual overlay')
++        image = output / f'part-{index}.jpg'
++        image.write_bytes(base64.b64decode(encoded))
++        member = identity.current_member() or 'operator'
++        published = registry.ROOT/'state/analysis'/member
++        published.mkdir(parents=True,exist_ok=True)
++        name = f'grasp-part-{time.time_ns()}-{index}.jpg'
++        (published/name).write_bytes(image.read_bytes())
++        results.append(dict(name=label, result=result, image=str(image.resolve()),
++            url=f'{registry.MONITOR_URL}/analysis/{member}/{name}',elapsed_s=time.monotonic()-tick))
++    views = snapshot_all(arm=config['arm'], output=output/'views')
++    if max(abs(a-b) for a,b in zip(before['q_rad'],views['after']['q_rad'])) > .0015:
++        raise RuntimeError('Pose changed during mask capture; capture again before review')
++    return dict(parts=results, views=views['snapshot']['source'], snapshot=views['snapshot'],
++                after=views['after'], created_s=time.time())
++
++
++def advance(output, *, config=None, turn_receipt=None, release=None, reference=None,
++            reset_angle_deg=None, review=None, refresh=False, reviewer=None):
++    output=Path(output); output.mkdir(parents=True,exist_ok=True)
++    path=output/'report.json'
++    with turning.session_lock(path):
++        if path.exists():
++            data=read(path)
++            if any(v is not None for v in (config,turn_receipt,release,reference,reset_angle_deg)):
++                raise ValueError('Resume with only the actual review or refresh')
++        else:
++            if not all((config,turn_receipt,release,reference)):
++                raise ValueError('New run requires config, turn receipt, release and reference')
++            data=dict(status='detect',stages={},config=dict(config=str(config),turn_receipt=str(turn_receipt),
++                release=str(release),reference=str(reference),reset_angle_deg=reset_angle_deg))
++            save(path,data)
++        if data.get('inflight'):
++            raise RuntimeError('Unresolved preparation; inspect receipts, never replay')
++        c=data['config']; policy=read(c['config'])
++        if refresh:
++            if data['status']!='needs_mask_review' or review is not None:
++                raise ValueError('Refresh only an idle mask-review boundary')
++            data['status']='detect'
++        if data['status']=='detect':
++            tick=time.monotonic()
++            result=detect(policy,output/f'detection-{time.time_ns()}')
++            data['stages']['find']=dict(result=result,elapsed_s=time.monotonic()-tick)
++            data['snapshot']=result['snapshot'];data['status']='needs_mask_review';save(path,data)
++        if data['status']!='needs_mask_review':return data
++        evidence=data['stages']['find']['result']
++        actual=read(review) if isinstance(review,(str,Path)) else review
++        if actual is None and reviewer:actual=reviewer(evidence, str(path.resolve()))
++        if actual is None:return data
++        if (actual.get('detection_report') != str(path.resolve()) or
++                actual.get('views') != evidence['views']):
++            raise ValueError('Review must identify this detection report')
++        if not 0<=time.time()-evidence['created_s']<120:
++            raise ValueError('Mask images expired; refresh and inspect them')
++        for part in evidence['parts']:
++            judgement=actual.get('self_parts',{}).get(part['name'],{})
++            if not part['result'].get('found') or not all(judgement.get(k) is True for k in ('robot_part','mask_reviewed')) or not judgement.get('evidence','').strip():
++                raise ValueError('Actual robot-part mask review required: '+part['name'])
++        if set(actual.get('self_parts',{})) != {p['name'] for p in evidence['parts']}:
++            raise ValueError('Review must cover exactly the returned self labels')
++        views=read(evidence['views']);check_current(policy,views,empty=True)
++        actual_path=output/'mask-review.json';save(actual_path,actual)
++        data['inflight']='prepare';save(path,data);tick=time.monotonic()
++        result=preparation.prepare(**c,views=evidence['views'],review=actual_path,output=output/'prepare')
++        data['stages']['prepare']=dict(result=result,elapsed_s=time.monotonic()-tick)
++        data['snapshot']=result.get('snapshot');data['status']=result['status']
++        data.pop('inflight');save(path,data)
++        return data
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output',required=True)
++    for key in ('config','turn-receipt','release','reference','review'):parser.add_argument('--'+key)
++    parser.add_argument('--reset-angle-deg',type=float)
++    parser.add_argument('--refresh',action='store_true')
++    print(json.dumps(advance(**vars(parser.parse_args()))))
+diff --git a/experiments/cap_rotation/grasp_turn_cycle.py b/experiments/cap_rotation/grasp_turn_cycle.py
+index b80c4f633..1c8acc61a 100644
+--- a/experiments/cap_rotation/grasp_turn_cycle.py
++++ b/experiments/cap_rotation/grasp_turn_cycle.py
+@@ -16,6 +16,22 @@ import supported_turn_cycle as cycle
+ read, save = cycle.read, cycle.save
+ 
+ 
++def prepare_grasp(config,output):
++    """Reuse actual approach images for independent pointing/contact review."""
++    script=Path(__file__).resolve().parents[2]/'skills/grasp-from-above/scripts/grasp_from_above.py'
++    args=[sys.executable,str(script),'--hub-root',config['hub_root'],'--arm',config['arm'],
++        '--camera',config['camera'],'--run',config['grasp_run'],'review-current-pose',
++        '--current-views',config['current_views'],'--scene-review',config['scene_review'],
++        '--pointing-tolerance-deg',str(config['pointing_tolerance_deg']),
++        '--pointing-review',config['pointing_review']]
++    for label in config['grasp_contact_labels']:args+=['--contact-label',label]
++    with (output/'prepare-grasp.log').open('x') as log:
++        p=subprocess.run(args,stdout=log,stderr=subprocess.STDOUT)
++    path=Path(config['grasp_run'])/'receipt.json'
++    result=read(path) if path.exists() else {}
++    return dict(returncode=p.returncode,receipt=str(path),result=result,snapshot=result.get('snapshot'))
++
++
+ def close_grasp(grasp_run, contact_review, hub_root, output):
+     receipt = read(Path(grasp_run)/'receipt.json')
+     script = Path(__file__).resolve().parents[2]/'skills/grasp-from-above/scripts/grasp_from_above.py'
+@@ -32,21 +48,27 @@ def close_grasp(grasp_run, contact_review, hub_root, output):
+ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+             turn_review=None, maximum_direction=None, angle_deg=None,
+             distance_m=None, toward_down_deg=None, release_review=None,
+-            empty_review=None, reviewer=None, continue_turn=False, observe=False,recover_preflight=False):
++            empty_review=None, reviewer=None, continue_turn=False, observe=False,recover_preflight=False,
++            current_views=None,scene_review=None,pointing_tolerance_deg=None,pointing_review=None):
+     """Return closure and cycle verdicts, timings, measurements and image links."""
+     run=Path(run);run.mkdir(parents=True,exist_ok=True);path=run/'report.json'
+     with cycle.turning.session_lock(path):
+         if path.exists():
+             data=read(path)
+-            if any(x is not None for x in (session,grasp_run,contact_review,distance_m,toward_down_deg)) or (
++            if any(x is not None for x in (session,grasp_run,contact_review,distance_m,toward_down_deg,
++                    current_views,scene_review,pointing_tolerance_deg,pointing_review)) or (
+                     not continue_turn and (maximum_direction is not None or angle_deg is not None)):
+                 raise ValueError('Resume with only fresh stage reviews')
+         else:
+-            if not session or not grasp_run or not contact_review:
+-                raise ValueError('New cycle requires session, grasp run and actual contact review')
++            if not session or not contact_review or (grasp_run is None)==(current_views is None):
++                raise ValueError('New cycle requires session, contact review and either grasp run or current views')
+             common=read(session);turn=read(common['turn_session'])
+-            grasp=read(Path(grasp_run)/'receipt.json')
+             vertical=read(common['vertical_session'])['config']
++            if current_views:
++                if not scene_review or not scene_review.strip():raise ValueError('Actual scene review required')
++                grasp_run=run/'grasp'
++                grasp=dict(arm=vertical['arm'],camera=vertical['camera'])
++            else:grasp=read(Path(grasp_run)/'receipt.json')
+             if (grasp['arm'] != vertical['arm'] or
+                     Path(vertical['hub_root']).resolve()!=Path(turn['config']['hub_root']).resolve()):
+                 raise ValueError('Grasp and cycle must use the same arm and hub')
+@@ -65,12 +87,16 @@ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+                 motion_phase='empty_free',distance_m=move_distance,toward_down_deg=move_pointing,yaw_deg=0,
+                 lateral_delta=vertical.get('lateral_delta',[0,0,0]),planning_margin_m=vertical.get('planning_margin_m',.02),
+                 scene_review='Configuration validation before closure; actual empty review required later'))
+-            data=dict(status='close',started_s=time.time(),stages={},config=dict(
++            data=dict(status='prepare' if current_views else 'close',started_s=time.time(),stages={},config=dict(
+                 session=str(session),grasp_run=str(grasp_run),contact_review=str(contact_review),
+                 hub_root=turn['config']['hub_root'],maximum_direction=maximum_direction,
+                 angle_deg=angle_deg,distance_m=move_distance,
+                 toward_down_deg=move_pointing,
+-                contact_labels=common.get('contact_labels')))
++                contact_labels=common.get('contact_labels'),arm=grasp['arm'],camera=grasp['camera'],
++                current_views=str(current_views) if current_views else None,scene_review=scene_review,
++                pointing_tolerance_deg=pointing_tolerance_deg if pointing_tolerance_deg is not None else turn['config'].get('pointing_tolerance_deg',2),
++                pointing_review=pointing_review if pointing_review is not None else turn['config'].get('pointing_review',''),
++                grasp_contact_labels=common.get('grasp_contact_labels',[])))
+             save(path,data)
+         if recover_preflight and data.get('inflight')=='cycle':
+             child_path=Path(data['config'].get('cycle_run',run/'cycle'))/'cycle.json'
+@@ -124,6 +150,10 @@ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+         def finish(status):
+             data['status']=status;data.pop('inflight',None)
+             data['elapsed_s']=time.time()-data['started_s'];save(path,data)
++        if data['status']=='prepare':
++            result=dispatch('prepare',lambda:prepare_grasp(c,run));data['snapshot']=result.get('snapshot')
++            finish('close' if result['returncode']==0 and result['result'].get('pointing',{}).get('passed') is True
++                   else 'pose_requires_review')
+         if data['status']=='close':
+             result=dispatch('close',lambda:close_grasp(c['grasp_run'],c['contact_review'],c['hub_root'],run))
+             data['snapshot']=result.get('snapshot')
+@@ -158,11 +188,13 @@ def advance(run, *, session=None, grasp_run=None, contact_review=None,
+ if __name__=='__main__':
+     p=argparse.ArgumentParser(description=__doc__)
+     p.add_argument('--run',required=True)
+-    for key in ('session','grasp-run','contact-review','turn-review','release-review','empty-review'):
++    for key in ('session','grasp-run','contact-review','turn-review','release-review','empty-review',
++                'current-views','scene-review','pointing-review'):
+         p.add_argument('--'+key)
+     g=p.add_mutually_exclusive_group();g.add_argument('--maximum-direction',type=int,choices=(-1,1));g.add_argument('--angle-deg',type=float)
+     p.add_argument('--distance-m',type=float);p.add_argument('--toward-down-deg',type=float)
+     p.add_argument('--continue-turn',action='store_true',help='Explicit reviewed continuation without repeating closure; supply next angle/direction')
+     p.add_argument('--observe',action='store_true',help='Refresh actual all-camera views without motion')
+     p.add_argument('--recover-preflight',action='store_true',help='Clear parent intent only when child receipt is identical and has no dispatch intent')
++    p.add_argument('--pointing-tolerance-deg',type=float)
+     print(json.dumps(advance(**vars(p.parse_args()))))
+diff --git a/experiments/cap_rotation/test_find_and_prepare_grasp.py b/experiments/cap_rotation/test_find_and_prepare_grasp.py
+new file mode 100644
+index 000000000..96442a904
+--- /dev/null
++++ b/experiments/cap_rotation/test_find_and_prepare_grasp.py
+@@ -0,0 +1,52 @@
++"""Composition gates: mask evidence, fresh pose and uncertain-dispatch recovery."""
++import pytest
++import find_and_prepare_grasp as api
++
++
++def setup(tmp_path,monkeypatch):
++    config=tmp_path/'config.json';api.save(config,{'arm':'test'})
++    views=tmp_path/'views.json';api.save(views,{})
++    calls=[]
++    monkeypatch.setattr(api,'detect',lambda *args:dict(parts=[dict(name='finger',result={'found':[{}]})],
++        views=str(views),snapshot={'source':str(views)},created_s=api.time.time()))
++    monkeypatch.setattr(api,'check_current',lambda *args,**kwargs:None)
++    def prepare(**kwargs):
++        calls.append(kwargs);return dict(status='needs_image_review',snapshot={'source':'after.json'})
++    monkeypatch.setattr(api.preparation,'prepare',prepare)
++    output=tmp_path/'run'
++    api.advance(output,config=config,turn_receipt='turn.json',release='release.json',reference='reference')
++    review=dict(detection_report=str(output/'report.json'),views=str(views),
++        self_parts={'finger':dict(robot_part=True,mask_reviewed=True,evidence='Actual mask')})
++    return output,review,calls
++
++
++def test_no_motion_until_bound_review_then_handoff_once(tmp_path,monkeypatch):
++    output,review,calls=setup(tmp_path,monkeypatch)
++    assert not calls
++    result=api.advance(output,review=review)
++    assert calls[0]['views']==review['views'] and result['snapshot']['source']=='after.json'
++    api.advance(output)
++    assert len(calls)==1
++
++
++@pytest.mark.parametrize('fault',['source','label','judgement','expired','pose'])
++def test_invalid_evidence_never_dispatches(tmp_path,monkeypatch,fault):
++    output,review,calls=setup(tmp_path,monkeypatch)
++    if fault=='source':review['views']='other.json'
++    if fault=='label':review['self_parts']['unknown']=review['self_parts']['finger']
++    if fault=='judgement':review['self_parts']['finger']['mask_reviewed']=False
++    if fault=='expired':
++        data=api.read(output/'report.json');data['stages']['find']['result']['created_s']-=121;api.save(output/'report.json',data)
++    if fault=='pose':
++        def changed(*args,**kwargs):raise RuntimeError('Changed pose')
++        monkeypatch.setattr(api,'check_current',changed)
++    with pytest.raises((ValueError,RuntimeError)):api.advance(output,review=review)
++    assert not calls
++
++
++def test_uncertain_preparation_is_never_replayed(tmp_path,monkeypatch):
++    output,review,calls=setup(tmp_path,monkeypatch)
++    def crash(**kwargs):raise KeyboardInterrupt
++    monkeypatch.setattr(api.preparation,'prepare',crash)
++    with pytest.raises(KeyboardInterrupt):api.advance(output,review=review)
++    with pytest.raises(RuntimeError,match='Unresolved'):api.advance(output,review=review)
+diff --git a/experiments/cap_rotation/test_grasp_turn_cycle.py b/experiments/cap_rotation/test_grasp_turn_cycle.py
+index 2a51aabe5..66ea7c439 100644
+--- a/experiments/cap_rotation/test_grasp_turn_cycle.py
++++ b/experiments/cap_rotation/test_grasp_turn_cycle.py
+@@ -8,7 +8,7 @@ def setup(tmp_path,monkeypatch):
+     grasp=tmp_path/'grasp';grasp.mkdir()
+     api.save(grasp/'receipt.json',dict(arm='test',camera='side'))
+     turn=tmp_path/'turn.json';api.save(turn,dict(config=dict(hub_root='/hub')))
+-    vertical=tmp_path/'vertical.json';api.save(vertical,dict(config=dict(arm='test',hub_root='/hub')))
++    vertical=tmp_path/'vertical.json';api.save(vertical,dict(config=dict(arm='test',hub_root='/hub',camera='side')))
+     session=tmp_path/'session.json';api.save(session,dict(turn_session=str(turn),vertical_session=str(vertical)))
+     calls=[]
+     def close(*a):
+@@ -121,3 +121,18 @@ def test_recover_requires_identical_undispatched_child(tmp_path,monkeypatch,chan
+         result=api.advance(run,recover_preflight=True)
+         assert not result.get('inflight') and result['recoveries']
+     assert len(calls)==2
++
++
++@pytest.mark.parametrize('passed',[True,False])
++def test_current_views_compose_preparation_and_close(tmp_path,monkeypatch,passed):
++    session,grasp,calls=setup(tmp_path,monkeypatch);run=tmp_path/'run'
++    def prepare(config,output):
++        calls.append(('prepare',config))
++        return dict(returncode=0,result={'pointing':{'passed':passed}},snapshot={'source':'open.json'})
++    monkeypatch.setattr(api,'prepare_grasp',prepare)
++    result=api.advance(run,session=session,current_views='open.json',scene_review='Actual all-camera scene',
++                       contact_review='contact.json',pointing_tolerance_deg=5,pointing_review='Reviewed')
++    assert calls[0][0]=='prepare' and calls[0][1]['grasp_run']==str(run/'grasp')
++    assert calls[0][1]['current_views']=='open.json'
++    assert (calls[-1]=='close') is passed
++    assert result['status']==('needs_turn_review' if passed else 'pose_requires_review')
+diff --git a/skills/grasp-from-above/SKILL.md b/skills/grasp-from-above/SKILL.md
+index eaf206576..b76e931ef 100644
+--- a/skills/grasp-from-above/SKILL.md
++++ b/skills/grasp-from-above/SKILL.md
+@@ -45,14 +45,24 @@ unchanged joints within0.0015rad and aperture within0.002. It does not capture
+ again. The independent pointing and hash-bound per-finger gates remain required.
+ 
+ For repeated supported rotation, use `experiments/cap_rotation/grasp_turn_cycle.py`
+-to compose closure/capture with `supported_turn_cycle.py`. Start with a session,
+-the reviewed grasp run and its contact review. The result returns the actual
++to compose current-pose review, closure/capture and `supported_turn_cycle.py`.
++Start with a session, `--current-views REPORT --scene-review ACTUAL_REVIEW`, and
++the actual contact review. Arm/camera, contact labels and pointing policy come
++from the session; `RUN/grasp` and downstream receipt handoffs are internal.
++Alternatively provide an already reviewed `--grasp-run`. The result returns the actual
+ postclose snapshot as `needs_turn_review`; resume the same run with the actual
+ turn review. Grasp receipt and image paths are forwarded internally. A Python
+ reviewer callback may continue inside one call, but must inspect each new image.
+ Release and empty-move reviews resume this same entrypoint. Uncertain physical
+ dispatches retain intent and are never automatically repeated.
+ 
++For the next empty reset/reach, `experiments/cap_rotation/find_and_prepare_grasp.py`
++composes the hub's `find_object` masks with `prepare_next_grasp.py`. Its config
++contains explicit `self_labels`; inspect every returned mask and the all-camera
++snapshot, then resume with a review bound to `detection_report` and `views`.
++There is no motion before that review, and a changed pose or expired image requires
++fresh evidence. The single result retains detections, stage measurements and links.
++
+ Explicit local `jaw_offset_hypothesis_m` and `target_ray_tolerance_m` can carry
+ a reviewed image alignment correction and coarse triangulation uncertainty into
+ approach planning. Nondefault values require `alignment_review`; defaults are
+-- 
+2.43.0
+

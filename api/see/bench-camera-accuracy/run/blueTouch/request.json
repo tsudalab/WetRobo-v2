@@ -1,0 +1,9 @@
+{
+  "id": "blueTouch",
+  "touch_mm": 29,
+  "clear_mm": 27,
+  "cams": [
+    "d405",
+    "side"
+  ]
+}

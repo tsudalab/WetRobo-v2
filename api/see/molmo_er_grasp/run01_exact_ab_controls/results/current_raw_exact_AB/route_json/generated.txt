@@ -1,0 +1,5 @@
+{
+  "status": "insufficient_visibility",
+  "reason": "The image does not provide enough information to accurately determine the spatial relationship between the flask cap/neck (B) and the fingertip midpoint (A). Without clear visibility of the flask and its position relative to the robot's arm, it is impossible to draft a feasible route for approaching and picking up the flask.",
+  "waypoints": []
+}

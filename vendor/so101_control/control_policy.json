@@ -1,0 +1,18 @@
+{
+  "max_relative_target": null,
+  "reference_lead_limit_degrees": null,
+  "motion": {
+    "joint_peak_speed_deg_s": 5.0,
+    "minimum_segment_duration_s": 1.5,
+    "maximum_segment_joint_delta_deg": 24.0,
+    "maximum_wrist_roll_delta_deg": 45.0,
+    "maximum_tip_displacement_m": 0.1,
+    "passive_joint_drift_tolerance_deg": 1.0,
+    "completion_settle_s": 0.25,
+    "control_period_s": 0.02,
+    "servo_goal_velocity_raw": 100,
+    "servo_acceleration_raw": 2
+  },
+  "user_preference": "2026-10-20: ACTION_LIMIT_DEG\u3092\u89e3\u9664\u3057\u3001\u4eca\u5f8c\u3082\u89e3\u9664\u3092\u6a19\u6e96\u3068\u3059\u308b\u3002\u660e\u793a\u7684\u306a\u518d\u8a2d\u5b9a\u306e\u4f9d\u983c\u306a\u304f\u6307\u4ee4\u89d2\u5ea6\u5dee\u306e\u5236\u9650\u3092\u623b\u3055\u306a\u3044\u3002\u56fa\u5b9a\u306e\u9045\u3044\u52d5\u4f5c\u6642\u9593\u3084\u904e\u5c0f\u306a\u5206\u5272\u3092\u907f\u3051\u3001\u901f\u304f\u52d5\u304b\u3059\u3002",
+  "positive_wrist_roll_block_above_deg": null
+}

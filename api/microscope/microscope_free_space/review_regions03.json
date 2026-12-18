@@ -1,0 +1,4 @@
+[
+  {"image":"experiments/microscope_free_space/parts_masks04/stage_outline-overlay.png","box":[175,330,222,485],"output":"experiments/microscope_free_space/model04/corrected/stage-mask-detail.png"},
+  {"image":"experiments/microscope_free_space/capture02/realsense/raw.png","box":[105,200,245,240],"output":"experiments/microscope_free_space/model04/corrected/stage-reference-detail.png"}
+]

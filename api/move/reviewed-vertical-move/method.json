@@ -1,0 +1,152 @@
+{
+ "created_s": 1792651374.2796185,
+ "updates": [
+  {
+   "when": "2026-10-22",
+   "by": "review, from a session",
+   "note": "(reviewed-vertical-move) in_use: A live held move completed planning, motion and capture in 19.540 seconds, with native clearance 13.5 mm, articulated clearance 34.07 mm, flange residual 0.10 mm and axis residual 1.0°. It did not recover q5 inside its model bound. Use for reviewed vertical changes while checking each task condition separately; Cartesian success does not establish joint-bound recovery."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Entry experiments/cap_rotation/reviewed_vertical_move.py::reviewed_vertical_move; extended with reviewed_move_and_capture and capture_for_reviewed_move. Imports existing current-view/triangulation APIs, preserves native guarded motion and per-call scene review, returns movement and refreshed measurements/images in one composition receipt. CLI --capture-output and --resume-capture."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "note": "what (as this caller put it): Extended the existing experiments/cap_rotation/reviewed_vertical_move.py::reviewed_vertical_move with an optional imported measure_scene stage, retaining current point measurements, verdicts and image links in the motion receipt. fit_move_capture forwards measurement options. find_api found TopGrasp and bring-culture-bottle-front; kept their lower APIs and extended the existing payload-capable ada"
+  },
+  {
+   "when": "2026-10-25",
+   "by": "review, from a session",
+   "note": "(reviewed-vertical-move) in_use: Withdrawal 478 succeeded: 11.553 s for the whole call, 9.187 s for move and capture, 2.809 mm flange residual; 88 offline tests pass; promotion 7f6847 requested. Use for empty withdrawals and lifts relative to the current pose with review handed over in the same call."
+  },
+  {
+   "when": "2026-10-27",
+   "by": "review, from a session",
+   "note": "(reviewed-vertical-move) in_use: The final empty-hand retreat completed in 11.55 s with 2.81 mm position error and three-view confirmation of separation. An earlier retreat took 12.06 s including search/capture and 9.07 s through post-motion capture. Reported 88 arm-free tests passed; promotion 20261024-labowner-7f6847 was submitted. Use for reviewed event-to-motion transitions; these trials validate empty-hand retreat, not grasp success or ten-second complete transfers."
+  },
+  {
+   "when": "2026-10-27",
+   "by": "review, from labowner",
+   "note": "(reviewed_vertical_move) Combines previous-event recording, optional API search, multiview capture and reviewed movement using the current measured arm state."
+  },
+  {
+   "when": "2026-10-28",
+   "by": "labowner",
+   "note": "what (as this caller put it): Existing capture-before-waypoint-motion API extended to forward optional level_closing configuration to move_capture_and_mark_event; native lower APIs own current geometry, arm state, capture and execution."
+  },
+  {
+   "when": "2026-10-29",
+   "by": "labowner",
+   "note": "what (as this caller put it): Entry experiments/cap_rotation/reviewed_vertical_move.py::reviewed_vertical_move composes runtime native movement, all-camera evidence and existing-own-lease renewal after actual dispatch. reconstruct_and_move imports the existing reconstruction API or explicitly continues a supplied scene receipt; preserves model uncertainty and actual motion verdict. No copied motion/calibration code or replay c"
+  },
+  {
+   "when": "2026-10-29",
+   "by": "review, from a session",
+   "note": "(reviewed-vertical-move) tried: The empty-tool centre move had 5.646 mm native endpoint residual, 0.215° closing tilt and no contact-load fault. Images showed gaps and unchanged fixture position. Horizontal withdrawal followed by a 100 mm rise outside the lamp footprint ended with 2.210 mm residual. The 73.832 mm measured-pose/model height difference was not a nearest-clearance certification; no payload or support force was tested. Use for locally reviewed empty-tool fixture entry and ordered retreat with current calibration, tool geometry and aperture selections. Use instead: Qualify payload geometry and support cont"
+  },
+  {
+   "when": "2026-11-10",
+   "by": "review, from a session",
+   "note": "(reviewed-vertical-move) tried: Fresh geometry established about 5 mm jaw rise, with the requested 10 mm bottom clearance unverified. One level-jaw lift reached 6.116° maximum tilt; subsequent withdrawal stopped on sustained wrist/base load rise. Judge recovery clearance from settled measured geometry and the payload envelope, not commanded lift distance or absence of a load warning. Use instead: Reobserve actual bottom clearance and resolve fixture engagement before attempting withdrawal.."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1793206690.830542,
+ "updated_by": "labowner",
+ "name": "reviewed-vertical-move",
+ "what": "Entry experiments/cap_rotation/reviewed_vertical_move.py::reviewed_vertical_move(session,**changes): runtime plan plus native/articulated checks, guarded move and multicamera evidence; stored common policy, actual per-call review.",
+ "results": "2026-10-29 placement01/final_withdrawal executed an empty withdrawal via cached-scene composition. Native flange residual2.768mm, lower motion stage12.880s; fresh three-camera image shows hand separated from flask. Same API renewed own lease at1793206077.868, ttl1800s, no reacquisition. 174 relevant robot-free tests passed. Commits c2f02ed3/fd9e4705; detailed evidence placement01/outcome.json. Fresh reconstruction round03 returned partial with stage height0.185943m and oversized stage mask; following down-pointing plan was unavailable, no motion. Later public park folded arm but reached=false residual0.0534rad, lease released.",
+ "verdict": "Move/evidence/renewal and cached-scene empty withdrawal are physically demonstrated. Successful grasp, microscope placement, full fresh-reconstruction-to-placement and cross-lab replay remain unverified. Failed renewal remains separate from physical motion outcome; read-only plans do not renew. Do not promote this as collision-free placement.",
+ "tags": [
+  "255",
+  "259",
+  "api",
+  "capture",
+  "composition",
+  "lease-renewal",
+  "level_closing",
+  "measurement",
+  "motion",
+  "multiview",
+  "payload",
+  "plan",
+  "reconstruction"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-22",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "runtime_tool_reference_approach": 9,
+  "reviewed_move_and_find_api": 4260,
+  "fitted_reviewed_move_and_capture": 5,
+  "reviewed_motion_import_orchestration": 1,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239,
+  "multiview_body_direction_review": 2
+ },
+ "last_checked": "2026-11-10",
+ "history": [
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Live invalid10mm lift preview returned reasons/images in4.147s with no motion. Selected held10_yawn15_api ran once, position residual0.10mm, requested-axis residual1.0degree, native13.5mm/articulated34.07mm, total19.540s, all3postpanels retained cap attachment. q5 remained1.20419rad; not a recovered-bound claim."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "One-call supervised motion evidence verified. No autonomous review, no native guard changes, unknown dispatch blocks replay, before/after image provenance explicit."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "results",
+   "text": "Prior held10_yawn15_api: residual0.10mm, axis1.0deg, total19.540s, cap retained; no joint-bound recovery claim. Extension commit9e10d3a94:45 robot-free tests passed. Actual carry193/composition.json on2026-10-24 completed guarded bounded payload carry plus after193 capture; target residual1.22mm, axis0.2deg, unchanged gripper0.5271; actual side/RGB overview verified same whole flask cap-held and clear. Move orchestration20.183s, extra capture2.357s. current191 refresh took2.348s and preserved original no_valid_plan. Images http://100.64.0.1:8090/analysis/labowner/snapshot-1792787336794036430.png ."
+  },
+  {
+   "when": "2026-10-24",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Supervised movement plus fresh capture composition physically demonstrated. Current-view refresh never repeats or certifies historical motion. No automatic object identity/contact/attachment approval, no supported microscope placement or10-second transfer certification. No guard/calibration changes."
+  },
+  {
+   "when": "2026-10-28",
+   "by": "labowner",
+   "field": "results",
+   "text": "95 offline tests passed. Real lift394: measurement0.0977s, existing movement adapter43.4036s, enclosing fitter48.1862s. Requested jaw rise75.28mm after fitting; achieved flange delta[17.1,23.1,67.2]mm; final flange residual3.31mm, numerical statusgoal_unconfirmed preserved. Head/side/RealSense show same flask retained and raised. Exact image http://100.64.0.1:8090/analysis/labowner/snapshot-1792833491605926383.png. Later body395 triangulation residual35.48mm each ray rejected; not used for movement."
+  },
+  {
+   "when": "2026-10-28",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Integrated measurement-to-movement has a real visually verified retained-payload lift. Full microscope placement and each-direction10s goal remain unachieved; do not certify support or exact positioning from this result."
+  },
+  {
+   "when": "2026-10-29",
+   "by": "labowner",
+   "field": "results",
+   "text": "Directive135 search found existing experiments/cap_rotation/reviewed_vertical_move.py already composes snapshot_all (through capture_views) then move_reviewed. Added --level-config / session config.level_closing forwarding, no copied implementations or run poses. 89 robot-free tests passed, including capture-before-move ordering, current aperture/image evidence and preservation of nested native contact-load warning. No physical attempt through this extension; recovery had already completed before directive arrived."
+  },
+  {
+   "when": "2026-10-29",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Use this existing combined entry for the next authorized attempt. Extension is offline-tested only; no promotion requested."
+  },
+  {
+   "when": "2026-10-29",
+   "by": "labowner",
+   "field": "setup",
+   "text": "Runtime arm/vertical and native public motion. Fresh named RGB selections supplied per call and excluded from session inheritance. Head/side registered; RealSense used for visual verification only. Offline tests need no arm."
+  }
+ ],
+ "setup": "Current firstbench: head camera refused and used for RGB only; side/RealSense accepted. Native path-check is disabled at this site; no substitute collision refusal added. Scene receipt is reviewed route context, not certified free space. Arm/vertical/aperture measured at call time."
+}

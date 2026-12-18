@@ -1,0 +1,167 @@
+{
+  "source_report": "experiments/molmo_er_grasp/run16_contact_seek/contact_trial/report.json",
+  "source_arrays": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261012-155456-path-refused-d19bbf26.npz",
+  "source_arrays_sha256": "a9f688cb7e82f27cd6e272b2d1d3ae9329ef153a982df8383f9f1040a3d41b87",
+  "frame_unix_s": 1791788092.1660671,
+  "blocking_points": 9,
+  "margin_m": 0.02,
+  "sample_count": 5,
+  "points": [
+    {
+      "number": 1,
+      "cloud_index": 13721,
+      "raw_uv": [
+        515.125,
+        515.125
+      ],
+      "robot_m": [
+        0.4449657631264444,
+        -0.021855028140424282,
+        0.6092837707838386
+      ],
+      "minimum_sampled_clearance_m": 0.019270332022452097,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.02667704019069924,
+      "excess_beyond_15mm_self_exclusion_m": 0.01167704019069924
+    },
+    {
+      "number": 2,
+      "cloud_index": 13722,
+      "raw_uv": [
+        518.875,
+        515.125
+      ],
+      "robot_m": [
+        0.4427268576138307,
+        -0.021923574294220427,
+        0.6049470114964169
+      ],
+      "minimum_sampled_clearance_m": 0.019434464913495566,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.02881246209852814,
+      "excess_beyond_15mm_self_exclusion_m": 0.013812462098528142
+    },
+    {
+      "number": 3,
+      "cloud_index": 13799,
+      "raw_uv": [
+        515.1250000000001,
+        518.875
+      ],
+      "robot_m": [
+        0.45389505202297675,
+        -0.024333884705283082,
+        0.6087847626257994
+      ],
+      "minimum_sampled_clearance_m": 0.015887695187673693,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.02585617326020411,
+      "excess_beyond_15mm_self_exclusion_m": 0.010856173260204112
+    },
+    {
+      "number": 4,
+      "cloud_index": 13800,
+      "raw_uv": [
+        518.875,
+        518.875
+      ],
+      "robot_m": [
+        0.4501872481698548,
+        -0.023098126856179624,
+        0.6041675589379829
+      ],
+      "minimum_sampled_clearance_m": 0.014597868178329278,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.026745058437341793,
+      "excess_beyond_15mm_self_exclusion_m": 0.011745058437341794
+    },
+    {
+      "number": 5,
+      "cloud_index": 13801,
+      "raw_uv": [
+        522.625,
+        518.875
+      ],
+      "robot_m": [
+        0.445751230361602,
+        -0.021170667653165776,
+        0.5994738661920328
+      ],
+      "minimum_sampled_clearance_m": 0.015878420236221578,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.028666051126650497,
+      "excess_beyond_15mm_self_exclusion_m": 0.013666051126650498
+    },
+    {
+      "number": 6,
+      "cloud_index": 13876,
+      "raw_uv": [
+        515.125,
+        522.625
+      ],
+      "robot_m": [
+        0.4621471942298614,
+        -0.02610141833850599,
+        0.6081304894603946
+      ],
+      "minimum_sampled_clearance_m": 0.01665622044518949,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.027480932538129277,
+      "excess_beyond_15mm_self_exclusion_m": 0.012480932538129277
+    },
+    {
+      "number": 7,
+      "cloud_index": 13877,
+      "raw_uv": [
+        518.875,
+        522.625
+      ],
+      "robot_m": [
+        0.45695672084723404,
+        -0.02357169334107645,
+        0.6032441233770787
+      ],
+      "minimum_sampled_clearance_m": 0.012164560230501721,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.02618661466061392,
+      "excess_beyond_15mm_self_exclusion_m": 0.011186614660613922
+    },
+    {
+      "number": 8,
+      "cloud_index": 13878,
+      "raw_uv": [
+        522.6250000000001,
+        522.625
+      ],
+      "robot_m": [
+        0.45249959346685986,
+        -0.02167482070174187,
+        0.59853862093536
+      ],
+      "minimum_sampled_clearance_m": 0.011604984698418835,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.027275153053290344,
+      "excess_beyond_15mm_self_exclusion_m": 0.012275153053290345
+    },
+    {
+      "number": 9,
+      "cloud_index": 13954,
+      "raw_uv": [
+        518.875,
+        526.375
+      ],
+      "robot_m": [
+        0.46560054723957234,
+        -0.02566324384350649,
+        0.6026077409388807
+      ],
+      "minimum_sampled_clearance_m": 0.015563039601776237,
+      "closest_sample_index": 4,
+      "distance_from_initial_tool_m": 0.02914467874488033,
+      "excess_beyond_15mm_self_exclusion_m": 0.014144678744880332
+    }
+  ],
+  "classification": "requires visual review; no exclusion inferred",
+  "limitation": "Saved sampled fixed-orientation tool translations only; not an articulated or continuous sweep.",
+  "url": "http://100.64.0.1:8090/analysis/labowner/contact_trial-all-path-blockers.png"
+}

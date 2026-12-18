@@ -1,0 +1,14 @@
+{
+  "id": "mkhover",
+  "tip": [
+    132,
+    -912,
+    27
+  ],
+  "seconds": 5,
+  "cams": [
+    "d405",
+    "side",
+    "orbbec"
+  ]
+}

@@ -1,0 +1,89 @@
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -444,7 +444,7 @@
+         return site @ Rotation.from_euler("xyz", SITE_IN_LINK6).as_matrix().T[:, 2]
+ 
+     def plan_path(self, waypoints_m, *, tool_axes=None, preserve_rotation=False,
+-                  level_closing=None) -> dict:
++                  level_closing=None, tool_rotations=None) -> dict:
+         """Plan current-state Cartesian waypoints with the existing pointing IK.
+ 
+         Reuse audit 2026-10-24: find_api found check_path, reviewed-vertical-move
+@@ -466,6 +466,12 @@
+         is Cartesian interpolation resolution, not a bound on allowed motion.
+         Native execution/contacts remain unchanged; sampled and actual levelness
+         still require measurement. No exact physical attitude guarantee is made.
++
++        tool_rotations supplies measured site rotations for registered Cartesian
++        references (one 3x3 matrix, or one per waypoint). Reuse audit2026-10-29:
++        reach-reviewed-fixture-pose previously retained only the pointing axis;
++        use the existing rotation IK objective to include roll, without replaying
++        old joint commands. This objective adds no execution guard.
+         """
+         from hub.pointing import solve_position_axis, level_closing_settings
+         points = np.asarray(waypoints_m, float)
+@@ -473,6 +479,16 @@
+             raise ValueError('Finite Cartesian waypoints required')
+         start = self.q()
+         requested_points = points.copy()
++        rotations = None
++        if tool_rotations is not None:
++            if preserve_rotation or level_closing is not None or tool_axes is not None:
++                raise ValueError('Choose explicit rotations, axes, level closing or preserved rotation')
++            rotations = np.broadcast_to(np.asarray(tool_rotations, float),
++                                         (len(points), 3, 3)).copy()
++            if (not np.isfinite(rotations).all() or
++                    not np.allclose(rotations @ rotations.transpose(0, 2, 1), np.eye(3)) or
++                    not np.allclose(np.linalg.det(rotations), 1.)):
++                raise ValueError('tool_rotations must be proper rotation matrices')
+         if level_closing is not None:
+             if preserve_rotation:
+                 raise ValueError('Choose level closing or full rotation')
+@@ -519,8 +535,9 @@
+         stages = []
+         q = start.copy()
+         try:
+-            for point, axis in zip(points, axes):
+-                options = {} if rotation is None else {'rotation': rotation}
++            for index, (point, axis) in enumerate(zip(points, axes)):
++                objective = rotations[index] if rotations is not None else rotation
++                options = {} if objective is None else {'rotation': objective}
+                 if level_closing is not None:
+                     options['level_closing'] = level_closing
+                 plan = solve_position_axis(self, q, point, axis, **options)
+@@ -530,13 +547,15 @@
+                         requested_waypoints_m=requested_points.tolist(),
+                         level_closing=level_closing,
+                         preserve_rotation=preserve_rotation,
+-                        target_rotation=None if rotation is None else rotation.tolist(),
++                        target_rotation=(rotations[-1].tolist() if rotations is not None
++                                         else None if rotation is None else rotation.tolist()),
++                        target_rotations=None if rotations is None else rotations.tolist(),
+                         stages=stages, valid=all(p['valid'] for p in stages), motion_commanded=False)
+         finally:
+             self.ik.update_configuration(start)
+ 
+     def move_path(self, waypoints_m, *, duration_s, tool_axes=None, preserve_rotation=False,
+-                  level_closing=None) -> dict:
++                  level_closing=None, tool_rotations=None) -> dict:
+         """One public Cartesian route, one native bring-up and final settle.
+ 
+         Contact exits through the existing native backoff and reports the
+@@ -551,6 +570,8 @@
+         options = {'preserve_rotation': True} if preserve_rotation else {}
+         if level_closing is not None:
+             options['level_closing'] = level_closing
++        if tool_rotations is not None:
++            options['tool_rotations'] = tool_rotations
+         plan = self.plan_path(waypoints_m, tool_axes=tool_axes, **options)
+         if not plan['valid']:
+             raise MotionRefused(f'Cartesian path IK unreachable: {plan}')
+@@ -574,7 +595,7 @@
+                         result['measured_level_trace'] = level_trace(self, result['stream']['log'], level_closing)
+                     except Exception as exc:
+                         result['level_trace_error'] = str(exc)
+-            if preserve_rotation:
++            if preserve_rotation or tool_rotations is not None:
+                 from scipy.spatial.transform import Rotation
+                 actual = np.asarray(self._fk_pose(np.asarray(result['after']['q_rad'])).rotation().as_matrix())
+                 result['rotation_error_deg'] = float(np.degrees(Rotation.from_matrix(

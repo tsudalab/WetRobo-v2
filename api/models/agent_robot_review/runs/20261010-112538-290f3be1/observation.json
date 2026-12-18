@@ -1,0 +1,11 @@
+{
+  "observation_usable": true,
+  "reasons": [],
+  "age_s": 0.023333311080932617,
+  "luminance_p01": 13.447600000000001,
+  "luminance_p50": 122.8516,
+  "luminance_p99": 248.57999999999998,
+  "note": "Passing does not establish target visibility, calibration, or motion readiness",
+  "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112538-290f3be1/observation.jpg",
+  "source_frame_s": 1791599138.0849257
+}

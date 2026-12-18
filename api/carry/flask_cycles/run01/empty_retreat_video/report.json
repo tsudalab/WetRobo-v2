@@ -1,0 +1,389 @@
+{
+  "kind": "actual_camera_primitive_recording",
+  "camera": "side",
+  "command": [
+    "/home/user/miniforge3/envs/robot-test/bin/python",
+    "experiments/molmo_er_grasp/finish_grasp.py",
+    "retreat",
+    "--hub-root",
+    "/home/user/src/google/wetrobo-hub",
+    "--run-dir",
+    "experiments/flask_cycles/run01/localize_point",
+    "--include-gripper-fingers",
+    "--retreat-m",
+    ".04",
+    "--execute"
+  ],
+  "exit_code": 0,
+  "started_unix_s": 1791868551.2500281,
+  "ended_unix_s": 1791868568.3403642,
+  "elapsed_s": 17.090336084365845,
+  "frames": [
+    {
+      "frame_unix_s": 1791868551.1645482,
+      "file": "frame-00000.jpg",
+      "sha256": "8924d9562d43ef56e59b6c32a91ccb00ff2faeb48431c4155949febb514c9145"
+    },
+    {
+      "frame_unix_s": 1791868551.415436,
+      "file": "frame-00001.jpg",
+      "sha256": "643bda7afae1924ad6efda3ab59c48b255d9537e2c8a9dc648fa9546767c593d"
+    },
+    {
+      "frame_unix_s": 1791868551.6663315,
+      "file": "frame-00002.jpg",
+      "sha256": "438a1ba558cf399eeff901ef2b22a44139dfdc6572ccf8eafddcba234469f95c"
+    },
+    {
+      "frame_unix_s": 1791868551.9177196,
+      "file": "frame-00003.jpg",
+      "sha256": "71b4a0e45049b7d3522a3da392d372326770317ad1d7ff706e59819ec55590a2"
+    },
+    {
+      "frame_unix_s": 1791868552.1684487,
+      "file": "frame-00004.jpg",
+      "sha256": "4a665aad980ce2f772c3de4b3ccbb792dfc12d6995d131f4b524cfe41d59925d"
+    },
+    {
+      "frame_unix_s": 1791868552.4199355,
+      "file": "frame-00005.jpg",
+      "sha256": "1fc8122bc6fc34e97b4b84dc667f1d62e6f0672197a7dada77085acb61dc1824"
+    },
+    {
+      "frame_unix_s": 1791868552.6655245,
+      "file": "frame-00006.jpg",
+      "sha256": "0311959c12b62d85f655e357b9c0b46cae02392e2eabd974c8fcfe3d2e94750b"
+    },
+    {
+      "frame_unix_s": 1791868552.9207048,
+      "file": "frame-00007.jpg",
+      "sha256": "e8cb304ee33a341cdc921df9bfee3b5d5dc2a48905c90d648d08983eab7ba0b5"
+    },
+    {
+      "frame_unix_s": 1791868553.1834116,
+      "file": "frame-00008.jpg",
+      "sha256": "f039cd5b02aae51d5f73c05c4693c39783405ec50eadca8a36ce10cc133c31fb"
+    },
+    {
+      "frame_unix_s": 1791868553.4320052,
+      "file": "frame-00009.jpg",
+      "sha256": "d13858eb347bca0b39970d0115dc2e01127fe1d2c3afb596d11a86ea1cda266a"
+    },
+    {
+      "frame_unix_s": 1791868553.6869948,
+      "file": "frame-00010.jpg",
+      "sha256": "2b492661f0b52314c4666b3e8173fa0b4fbab7cc84a031f82b862afb58ff6e1a"
+    },
+    {
+      "frame_unix_s": 1791868553.9334028,
+      "file": "frame-00011.jpg",
+      "sha256": "83f4d0b7f01273d8f144da4e8752a14ca48504f09ef2c8ade6c46f981f075afb"
+    },
+    {
+      "frame_unix_s": 1791868554.1862097,
+      "file": "frame-00012.jpg",
+      "sha256": "af90d8e349dc8e52c03739e8634c5f4cc7c53fb50f4fed95ee69883a2e16f540"
+    },
+    {
+      "frame_unix_s": 1791868554.437529,
+      "file": "frame-00013.jpg",
+      "sha256": "547cb6b3dbdffc0c45485d81eea10e38d546438207fc19d131a51aaac8405582"
+    },
+    {
+      "frame_unix_s": 1791868554.671204,
+      "file": "frame-00014.jpg",
+      "sha256": "b62d2e34ecaf0d6600720d6d24b32eb6412e1b22c025f7dac0b9cb348877e4eb"
+    },
+    {
+      "frame_unix_s": 1791868554.9290662,
+      "file": "frame-00015.jpg",
+      "sha256": "3cd2c3dd7a499b2a6b633d32b5db9ce2622f30ca2ac92deade047ba9e9748426"
+    },
+    {
+      "frame_unix_s": 1791868555.1815882,
+      "file": "frame-00016.jpg",
+      "sha256": "c647da9f81cdb84250ee7693e453a298889fe7057e51971a03418157bd799db2"
+    },
+    {
+      "frame_unix_s": 1791868555.4263253,
+      "file": "frame-00017.jpg",
+      "sha256": "5cebd7a0d4c4d004841c2b4219b223878f3e36110777efdb9e4fc5715d276f5e"
+    },
+    {
+      "frame_unix_s": 1791868555.6947267,
+      "file": "frame-00018.jpg",
+      "sha256": "9c945df3f478af57d2546a575bdaa4b8567576885b519d1d5f72553b68de7b4f"
+    },
+    {
+      "frame_unix_s": 1791868555.9339764,
+      "file": "frame-00019.jpg",
+      "sha256": "83db5fa03c1d7a61bef82a1cc4cc6e53e7563ecc355f649fe2a0ecfd0492a993"
+    },
+    {
+      "frame_unix_s": 1791868556.1967716,
+      "file": "frame-00020.jpg",
+      "sha256": "cc7c60ec9f3e5bb0803e62bfef201ae435df9d5d9455afa770534e8b346df7de"
+    },
+    {
+      "frame_unix_s": 1791868556.4359906,
+      "file": "frame-00021.jpg",
+      "sha256": "c51c259b73c10c6e9829799d71766203c28b09e230702c40a5ac0aabe3e36fc5"
+    },
+    {
+      "frame_unix_s": 1791868556.6873147,
+      "file": "frame-00022.jpg",
+      "sha256": "abd1f8997e2d7639c442f167e5dabca50a19b24b9f03cddacddc471a42a90c94"
+    },
+    {
+      "frame_unix_s": 1791868556.9381917,
+      "file": "frame-00023.jpg",
+      "sha256": "544d3337d2084d3fe1352410dc5dfa95efa49dfde04f7e02764f0e8e0cc0fb15"
+    },
+    {
+      "frame_unix_s": 1791868557.1897726,
+      "file": "frame-00024.jpg",
+      "sha256": "067375ac0c776d8fc4d4098d251293a780df9450b33245a00458bf2cd1a0bf73"
+    },
+    {
+      "frame_unix_s": 1791868557.4483647,
+      "file": "frame-00025.jpg",
+      "sha256": "800c468b79aed15bf7279ce2fd227b30923658ec0020a065af3f8f0b21e36d43"
+    },
+    {
+      "frame_unix_s": 1791868557.7000203,
+      "file": "frame-00026.jpg",
+      "sha256": "374c6c533721f3a71e0ea0bcb8e002039a893ec8f4f4ade22e4cd1270a3eaa0a"
+    },
+    {
+      "frame_unix_s": 1791868557.9485483,
+      "file": "frame-00027.jpg",
+      "sha256": "1c543f6c836a67508dc2bd329e1f3a52232e86d9b9107474204840df388f678b"
+    },
+    {
+      "frame_unix_s": 1791868558.2120564,
+      "file": "frame-00028.jpg",
+      "sha256": "1fa5da8e994a2ed877f8995afe65a589a3522ea444ab834d4288c474c67a64bf"
+    },
+    {
+      "frame_unix_s": 1791868558.4576688,
+      "file": "frame-00029.jpg",
+      "sha256": "d687baf6f9ed2c0d2446a8abf2f35bf621c6208019490676f15b93954cdb9cb4"
+    },
+    {
+      "frame_unix_s": 1791868558.7010112,
+      "file": "frame-00030.jpg",
+      "sha256": "574700622d54bd23d82dd9a62541cccd39fcef13dd12dda6f0694fccf26972ed"
+    },
+    {
+      "frame_unix_s": 1791868558.946788,
+      "file": "frame-00031.jpg",
+      "sha256": "90ddafbd3d3f4138d76b216f6d1082c2f206f316f0aa776657b3275ab14e2c42"
+    },
+    {
+      "frame_unix_s": 1791868559.1967592,
+      "file": "frame-00032.jpg",
+      "sha256": "0130346a3dc8c94432947511569c4d2777c7f8db25c04159c3ce16bce5b584a9"
+    },
+    {
+      "frame_unix_s": 1791868559.455476,
+      "file": "frame-00033.jpg",
+      "sha256": "fb8221c93017cce6c54e74344f3209cb95a725213815b2e7313ab6fe07504c2b"
+    },
+    {
+      "frame_unix_s": 1791868559.7020144,
+      "file": "frame-00034.jpg",
+      "sha256": "e2b4e04c950fb5d83c02ec870d239d3ebb17296b72394ac807df5751d1241361"
+    },
+    {
+      "frame_unix_s": 1791868559.9431183,
+      "file": "frame-00035.jpg",
+      "sha256": "31b02228becdba19c57f1927c00b6f49c0bf4dec3cdf2374bb2496e599a1ca2c"
+    },
+    {
+      "frame_unix_s": 1791868560.193303,
+      "file": "frame-00036.jpg",
+      "sha256": "f18b1934fd3139a8303ae6af8bac527a07a44c73196a3a9a711fccc24e059b24"
+    },
+    {
+      "frame_unix_s": 1791868560.4449058,
+      "file": "frame-00037.jpg",
+      "sha256": "bf62f0cc8787d659d4f883393bd18fbdfe3cfb100105d7f58f42d16b0fc71c29"
+    },
+    {
+      "frame_unix_s": 1791868560.6959949,
+      "file": "frame-00038.jpg",
+      "sha256": "df565234375096d1d2c3ad5835bfe14e89eef593e9b326b665623e2816881c45"
+    },
+    {
+      "frame_unix_s": 1791868560.9466338,
+      "file": "frame-00039.jpg",
+      "sha256": "c6e35f81acfe461c7a54c090a13bb98342b4a945b2b1660db098309e68539a28"
+    },
+    {
+      "frame_unix_s": 1791868561.1982133,
+      "file": "frame-00040.jpg",
+      "sha256": "62b18ba78de14b50c0e21861743e4ee9365771805755c27a08afc36489212208"
+    },
+    {
+      "frame_unix_s": 1791868561.4525852,
+      "file": "frame-00041.jpg",
+      "sha256": "fc6c40deb4c1fa9f698a66df1433462b57700a2e1e362e15e5143d285a978996"
+    },
+    {
+      "frame_unix_s": 1791868561.7008047,
+      "file": "frame-00042.jpg",
+      "sha256": "541b78eb626ec05fa0b45c5a77799d0f30c4714dcb9d052ed0647d80a567356a"
+    },
+    {
+      "frame_unix_s": 1791868561.951478,
+      "file": "frame-00043.jpg",
+      "sha256": "92b6e2e4947faaeec7ce73fefd20ac5e7bdc0a0e6302d55a605422dfd1813d4d"
+    },
+    {
+      "frame_unix_s": 1791868562.202529,
+      "file": "frame-00044.jpg",
+      "sha256": "77bf26b4817e3e1f398e300dde8250c1f8042f53cd242355ae2131ccf79bfc3d"
+    },
+    {
+      "frame_unix_s": 1791868562.4536433,
+      "file": "frame-00045.jpg",
+      "sha256": "1fd376986dd1daf86ec945dbadf533062fee5548feb84c8a4dba60139c78b7ff"
+    },
+    {
+      "frame_unix_s": 1791868562.70517,
+      "file": "frame-00046.jpg",
+      "sha256": "6562b29c0e1aec70e6cce564702fb69dddd9859d7be273d878e462c2e035d7b8"
+    },
+    {
+      "frame_unix_s": 1791868562.9558442,
+      "file": "frame-00047.jpg",
+      "sha256": "ff6fe02193af3bb1fa90dcbe8f5983ebd7c445677e8bd6ca51c3d7d4918e2472"
+    },
+    {
+      "frame_unix_s": 1791868563.2073412,
+      "file": "frame-00048.jpg",
+      "sha256": "c48a1fefdadd09c3631e648277a40cf8ae3c09d9a964ce153011e33e7b69dd8a"
+    },
+    {
+      "frame_unix_s": 1791868563.4585865,
+      "file": "frame-00049.jpg",
+      "sha256": "82085e6eea67d32e5204a4342e7e9b2be5c5ccbbebba3c3447b2609880cfa2e8"
+    },
+    {
+      "frame_unix_s": 1791868563.709859,
+      "file": "frame-00050.jpg",
+      "sha256": "975d56be05c83dfe1a934e874087a903da0dbe3286df898fa916eb056dff66c1"
+    },
+    {
+      "frame_unix_s": 1791868563.9608986,
+      "file": "frame-00051.jpg",
+      "sha256": "15fe87f81da1064f9a9f2d42daaa297278abafd3b86b131f1450f0308bfda2f2"
+    },
+    {
+      "frame_unix_s": 1791868564.2123928,
+      "file": "frame-00052.jpg",
+      "sha256": "eb9e3aa02777b5c5819f526e5e33a0c2460fcc3876bb41465d15c55f40225804"
+    },
+    {
+      "frame_unix_s": 1791868564.4627976,
+      "file": "frame-00053.jpg",
+      "sha256": "b12cf22fe5387154b6f9f5c23e1b557d6ccacac0b90a8a8704bb8ba5084d17b9"
+    },
+    {
+      "frame_unix_s": 1791868564.7143905,
+      "file": "frame-00054.jpg",
+      "sha256": "da6dfed8f8d21075bfeb1b90f24da97cf95f16eea53018e635afc317c069081c"
+    },
+    {
+      "frame_unix_s": 1791868564.9656289,
+      "file": "frame-00055.jpg",
+      "sha256": "c45e5b5529650686f689bc2a15af88916a37e45888c5722e180f2dbf2e09bc50"
+    },
+    {
+      "frame_unix_s": 1791868565.2163134,
+      "file": "frame-00056.jpg",
+      "sha256": "b2661ce31ab58318ce2a603f06447d593170c6b1dd4127b40896705456137190"
+    },
+    {
+      "frame_unix_s": 1791868565.4672275,
+      "file": "frame-00057.jpg",
+      "sha256": "5d8f1682fc1660a0d27b2013bd3a202b987d80bfd553ca0e146560b62a38bdb4"
+    },
+    {
+      "frame_unix_s": 1791868565.7182736,
+      "file": "frame-00058.jpg",
+      "sha256": "266683dbc44933147c56d10545eb93f7b1f71e5614ca7ff43d379250d88134a7"
+    },
+    {
+      "frame_unix_s": 1791868565.9689472,
+      "file": "frame-00059.jpg",
+      "sha256": "a6039ea9f0d432c67110817e4609056ebb6b510dbda37a7022c2fd7a74282cd6"
+    },
+    {
+      "frame_unix_s": 1791868566.2205207,
+      "file": "frame-00060.jpg",
+      "sha256": "0b421390636ba3a0121ea76f7987cc9d4c2ede0038d608974d8a093dc366ee07"
+    },
+    {
+      "frame_unix_s": 1791868566.470202,
+      "file": "frame-00061.jpg",
+      "sha256": "d4bc8c6628e75249ba3c4ea1ba020ac3d3e756cb5ddc13af22bdb36f2ef117ef"
+    },
+    {
+      "frame_unix_s": 1791868566.7211092,
+      "file": "frame-00062.jpg",
+      "sha256": "68174b9923e99bf912d7a1b392ef4bf1e1d1a97f79df3d85281b154754393881"
+    },
+    {
+      "frame_unix_s": 1791868566.9725826,
+      "file": "frame-00063.jpg",
+      "sha256": "912989c26c87f326cedc1be67080e391a79415d6bfb82c26a9901c5d29420042"
+    },
+    {
+      "frame_unix_s": 1791868567.2231436,
+      "file": "frame-00064.jpg",
+      "sha256": "7921de3f86c066d468796e39b384abd0edadda3a303ef4464ed127015001e679"
+    },
+    {
+      "frame_unix_s": 1791868567.4751663,
+      "file": "frame-00065.jpg",
+      "sha256": "ad4e2a23d52f50f77aa658853c91e7464441dbafe4174b780776507f52e06fdd"
+    },
+    {
+      "frame_unix_s": 1791868567.7268114,
+      "file": "frame-00066.jpg",
+      "sha256": "ed16f4b866f480b5e160a7c88ee23ca28e9e4336a39867f762b3f3f1a6a7e479"
+    },
+    {
+      "frame_unix_s": 1791868567.977135,
+      "file": "frame-00067.jpg",
+      "sha256": "f4b5f5591d5d25b1a4c55284a4258cbcccb6973ed41b8bde9080030eff81a6ab"
+    },
+    {
+      "frame_unix_s": 1791868568.228803,
+      "file": "frame-00068.jpg",
+      "sha256": "5eabc1791182f73eae325cee14884ff9cfd0f1df6b60b84e148f7f8b18e9f22d"
+    },
+    {
+      "frame_unix_s": 1791868568.4792728,
+      "file": "frame-00069.jpg",
+      "sha256": "a881d8c48b935c84699f5ae2b7a1e6de8750c377206a1d393b5770aaaf4d3214"
+    },
+    {
+      "frame_unix_s": 1791868568.7305377,
+      "file": "frame-00070.jpg",
+      "sha256": "a5a7ebb921198ec656b619f4ed13dfc62ce6fed11aa5240923d54da58eee891a"
+    },
+    {
+      "frame_unix_s": 1791868568.9811397,
+      "file": "frame-00071.jpg",
+      "sha256": "a4196fb2e9b87af2b4e34c29414b4f29550e1930a59ec6dd24e1ee3640411d7f"
+    }
+  ],
+  "frame_count": 72,
+  "maximum_frame_gap_s": 0.2684013843536377,
+  "post_cleanup_frame": true,
+  "capture_errors": [],
+  "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868569740342830.gif",
+  "limitations": "Host/broker timestamps; not hardware-synchronized; no outcome inferred."
+}

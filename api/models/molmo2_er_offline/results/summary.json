@@ -1,0 +1,162 @@
+[
+  {
+    "case_id": "pre_approach",
+    "task_id": "fingertips",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 2.6110716839320958
+  },
+  {
+    "case_id": "pre_approach",
+    "task_id": "flask",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.19295499403961
+  },
+  {
+    "case_id": "pre_approach",
+    "task_id": "gripper",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.1173630279954523
+  },
+  {
+    "case_id": "pre_approach",
+    "task_id": "next_step",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.3472468189429492
+  },
+  {
+    "case_id": "occluded_before_close",
+    "task_id": "fingertips",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.0548433840740472
+  },
+  {
+    "case_id": "occluded_before_close",
+    "task_id": "flask",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.24708606209605932
+  },
+  {
+    "case_id": "occluded_before_close",
+    "task_id": "gripper",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.8064177988562733
+  },
+  {
+    "case_id": "occluded_before_close",
+    "task_id": "next_step",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.3468782198615372
+  },
+  {
+    "case_id": "empty_close",
+    "task_id": "fingertips",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.054873522138223
+  },
+  {
+    "case_id": "empty_close",
+    "task_id": "flask",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.24885357613675296
+  },
+  {
+    "case_id": "empty_close",
+    "task_id": "gripper",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.8066729730926454
+  },
+  {
+    "case_id": "empty_close",
+    "task_id": "next_step",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.34680192288942635
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "task_id": "fingertips",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.055465267971158
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "task_id": "flask",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.24641152005642653
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "task_id": "gripper",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.8073732010088861
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "task_id": "next_step",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.34634988801553845
+  },
+  {
+    "case_id": "dark_uncertain_cap",
+    "task_id": "fingertips",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.055532047059387
+  },
+  {
+    "case_id": "dark_uncertain_cap",
+    "task_id": "flask",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.24730217410251498
+  },
+  {
+    "case_id": "dark_uncertain_cap",
+    "task_id": "gripper",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.8068220179993659
+  },
+  {
+    "case_id": "dark_uncertain_cap",
+    "task_id": "next_step",
+    "condition": "image_only",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 0.34781591896899045
+  }
+]

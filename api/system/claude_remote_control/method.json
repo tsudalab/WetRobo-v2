@@ -1,0 +1,26 @@
+{
+ "created_s": 1792583018.2484918,
+ "updates": [
+  {
+   "when": "2026-10-27",
+   "by": "review, from a session",
+   "note": "(Claude Remote Control) tried: The assistant reported finding the original conversation history, observing stale-connection403 failures, and reconnecting the original session through a Remote Control-enabled resume. Final reconnection was claimed by the assistant, with no subsequent person or image verification supplied. Identify and resume the requested original conversation when history preservation is required; creating a new remote session does not satisfy that request."
+  },
+  {
+   "when": "2026-10-28",
+   "by": "review, from a session",
+   "note": "(Claude Remote Control) in_use: The session reports that the temporary host had exited, the persistent host initially received HTTP 403 under API Usage Billing authentication, and subscription login cleared the rejection and restored the original chat; long-term uptime was not demonstrated. Use persistent hosting and verify authentication separately; a live host alone does not establish a working remote connection."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792583018.2484927,
+ "updated_by": "review, from a session",
+ "name": "Claude Remote Control",
+ "what": "Recovered remote access with existing conversation history by forking the original Claude CLI session.",
+ "results": "The original session continued returning HTTP 403 after restart with CLI 2.1.293. Using --resume ID --fork-session --remote-control reportedly produced an active Remote Control status and a new session URL with the original history visible locally; phone/browser access was not independently checked. The original session and unsent draft were preserved, and the unused historyless server was stopped.",
+ "verdict": "Consider a history-preserving fork when the original remote session remains inaccessible after restart; verify the remote client separately before claiming end-to-end recovery.",
+ "tried_by": "review, from a session",
+ "tried_on": "2026-10-21",
+ "has_code": false,
+ "last_checked": "2026-10-28"
+}

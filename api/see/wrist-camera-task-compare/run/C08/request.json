@@ -1,0 +1,85 @@
+{
+  "row": {
+    "id": "C08",
+    "task": "cap",
+    "camera": "M",
+    "target": "Pink ribbed cap of the flat lying flask between green and red racks",
+    "index": 7,
+    "start": 1797357304.015355,
+    "success": null
+  },
+  "target": {
+    "name": "Pink ribbed cap of the flat lying flask between green and red racks",
+    "centre": [
+      169,
+      -471,
+      19
+    ],
+    "first": [
+      [
+        -10,
+        -13,
+        71
+      ],
+      [
+        0.045,
+        -0.026,
+        -1
+      ]
+    ],
+    "second": [
+      [
+        34,
+        6,
+        76
+      ],
+      [
+        0.07,
+        -0.025,
+        -1
+      ]
+    ],
+    "pre": 22,
+    "depth": 9,
+    "opening": 0.52,
+    "close_to": 0.16,
+    "retreat": 70,
+    "vary": [
+      10,
+      10,
+      5
+    ],
+    "tilt": [
+      0.035,
+      0.03,
+      0
+    ],
+    "feed": "grasp-feed2.json"
+  },
+  "views": [
+    [
+      [
+        150.12432966418496,
+        -488.6067858741136,
+        85.42326141730275
+      ],
+      [
+        0.013935153824647335,
+        -0.039820357622340874,
+        -1.0
+      ]
+    ],
+    [
+      [
+        194.32797820514418,
+        -460.0204379721159,
+        94.22132931674844
+      ],
+      [
+        0.03964792371800466,
+        -0.010061313916347538,
+        -1.0
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "status": "insufficient_visibility",
+  "waypoints": [],
+  "reason": "The transparent cell culture flask and the robot gripper's fingertips are not clearly visible in the image. The provided landmarks are too vague and do not provide enough information to accurately determine the flask's position or the gripper's current location. Without clear visibility of these key elements, it is impossible to propose a valid 2D route for the task."
+}

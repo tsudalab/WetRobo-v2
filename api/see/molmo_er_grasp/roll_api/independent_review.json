@@ -1,0 +1,31 @@
+{
+  "reviewed_date": "2026-10-12",
+  "scope": "Offline code and mocked response review; no shared apply, no motion or capture",
+  "source": "tool_roll.py",
+  "source_sha256": "ba775fbed912e35c40407c9ef15c04fe9cea1834308585ac676812e9455358fe",
+  "result": "No remaining concrete dispatch-contract bug identified in this bounded review",
+  "corrected_findings": [
+    "IK-only joint limits replaced with required explicit sourced runtime command bounds intersected with model bounds.",
+    "Stock tool label now accepts the actual registered explanatory suffix.",
+    "Planning restores shared FK state on success and refusal."
+  ],
+  "verified_behavior": [
+    "Missing sixth driven-joint capability refuses before capture or dispatch.",
+    "Measured sixth-joint response, residual, full orientation, fixed-jaw error and held-joint drift are checked after each segment.",
+    "Other-joint motion below held-joint threshold cannot hide a completely unresponsive sixth joint.",
+    "Successful sixth-joint encoder tracking and unchanged jaw position do not override a failed full-orientation residual.",
+    "Existing native guarded-stream exceptions propagate; no retry bypass was added."
+  ],
+  "tests": {
+    "command": "/home/user/miniforge3/envs/robot-test/bin/python -m pytest -q experiments/molmo_er_grasp/roll_api/test_tool_roll.py experiments/molmo_er_grasp/roll_api/test_roll_review.py",
+    "passed": 15,
+    "hardware_used": false
+  },
+  "limits": [
+    "The new sixth-joint/full-orientation checks operate after each at-most-0.14-rad guarded segment, not at the 30 Hz observation cadence.",
+    "Existing torque and whole-arm tracking guards continue at 30 Hz; they are not independently per-joint no-response checks.",
+    "Orientation is calculated from measured encoders and FK, not independently observed physical pad orientation.",
+    "The actual arm profile still does not advertise driven joint 6; physical drivability and registered capability remain unresolved.",
+    "The conservative limit intersection is software evidence only. No source inspection or mocked test establishes sixth-motor capability."
+  ]
+}

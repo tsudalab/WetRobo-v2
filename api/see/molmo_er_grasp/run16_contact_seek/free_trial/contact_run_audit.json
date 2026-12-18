@@ -1,0 +1,122 @@
+{
+  "source_report": "experiments/molmo_er_grasp/run16_contact_seek/free_trial/report.json",
+  "dispatch_attempted": false,
+  "operation_status": null,
+  "reported_error": "ContactSeekRefused: Descent geometric path refused",
+  "declared_free_space_condition": true,
+  "table_touch_verified": false,
+  "limitations": [
+    "Archived host timestamps do not establish hardware sample freshness.",
+    "FK geometry is model-derived, not independent observed contact.",
+    "No force calibration or detector sensitivity is established by this audit."
+  ],
+  "reported_before_after": {
+    "joint_delta_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "ee_delta_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gripper_ratio_before": 0.7929,
+    "gripper_ratio_after": 0.7929,
+    "after": {
+      "arm": "arm1",
+      "q_rad": [
+        0.48651,
+        2.02743,
+        -1.52927,
+        -0.48388,
+        1.05481,
+        -1.9932
+      ],
+      "ee_xyz_m": [
+        0.3856,
+        0.1348,
+        0.6991
+      ],
+      "gripper_ratio": 0.7929,
+      "torque_Nm": [
+        0.024,
+        -1.863,
+        -0.96,
+        -0.462,
+        -0.101,
+        0.023
+      ],
+      "torque_headroom_Nm": 2.137,
+      "inside_workspace": true
+    },
+    "precision_note": "Public state vectors are rounded."
+  },
+  "audit_result": "preflight_only_not_a_detector_trial",
+  "negative_control_assessment": "not_evaluable_no_execution_log",
+  "timing_cleanup_and_detector": "not_evaluable_no_execution_log",
+  "geometric_path": {
+    "ok": false,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3856,
+          0.1277,
+          0.692
+        ],
+        "min_clearance_m": 0.0176,
+        "closest_obstacle_m": [
+          0.4348,
+          0.0361,
+          0.6488
+        ],
+        "inside_workspace": true,
+        "ok": false
+      }
+    ],
+    "contact_policy": "tabletop_load_guard_required",
+    "table_contact": {
+      "allowed": true,
+      "plane": {
+        "normal": [
+          -0.95453,
+          0.20524,
+          -0.21621
+        ],
+        "offset_m": 0.35532,
+        "other_surfaces": [
+          {
+            "normal": [
+              -0.04528503604121667,
+              -0.7269205881918237,
+              -0.6852267682844846
+            ],
+            "offset_m": 0.8569641993735944
+          }
+        ],
+        "distance_from_camera_m": 0.3553,
+        "share_of_points": 0.267,
+        "rms_mm": 2.12,
+        "chosen_as": "the most horizontal plane (tilted 17.0 degrees)",
+        "frame": "camera"
+      },
+      "excluded_depth_pixels": 13188
+    },
+    "gripper_opening_ratio": 0.7928571428571428,
+    "frame_unix_s": 1791787525.7764418,
+    "note": "front surfaces only: what is hidden behind objects is not checked",
+    "refusal_evidence": {
+      "animation_url": "http://100.64.0.1:8090/analysis/labowner/20261012-154529-path-refused-6d541542.gif",
+      "video_url": "http://100.64.0.1:8090/analysis/labowner/20261012-154529-path-refused-6d541542.mp4",
+      "evidence_url": "http://100.64.0.1:8090/analysis/labowner/20261012-154529-path-refused-6d541542.json",
+      "arrays_path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261012-154529-path-refused-6d541542.npz",
+      "page_url": "http://100.64.0.1:8090/analysis/labowner"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "id": "P04",
+  "task": "circle",
+  "camera": "M",
+  "target": "33.6 mm witness circle centred on the triangular black speck on bare bench between dish and blue rack",
+  "index": 3,
+  "start": 1797353789.3903353,
+  "success": 0,
+  "gap": 0.22018722705860738,
+  "method": "colour stereo",
+  "point": [
+    327.9408465181183,
+    -700.8975180301168,
+    -3.47147909155117
+  ],
+  "fraction": null,
+  "pictures_start": 1797353798.481847,
+  "hover": {
+    "goal": [
+      327.9408465181183,
+      -700.8975180301168,
+      22.52852090844883
+    ],
+    "tip": [
+      323.6046438162063,
+      -699.0159663246792,
+      25.370510193586938
+    ],
+    "axis": [
+      -0.009030101507691525,
+      0.012733090390156878,
+      -0.9998781554148871
+    ],
+    "flange_mm": [
+      -3.109914917167612,
+      0.15239803045439324,
+      2.8254427904797894
+    ],
+    "tip_error": [
+      -4.336202701911986,
+      1.8815517054375732,
+      2.8419892851381086
+    ],
+    "norm_mm": 5.515414199236869,
+    "xy_mm": 4.726826704280986,
+    "drift": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "contact": null
+  },
+  "before": [
+    323.6046438162063,
+    -699.0159663246792,
+    25.370510193586938
+  ],
+  "goal": [
+    327.9408465181183,
+    -700.8975180301168,
+    -6.471479091551171
+  ],
+  "pictures_to_action_s": 153.17100501060486,
+  "onset": null,
+  "contact": true,
+  "min_z": -0.07656790282656312,
+  "deck_delta": 3.394911188724607,
+  "xy_mm": 2.108658724030417,
+  "endpoint": [
+    325.8692343372251,
+    -700.5039896494317,
+    -0.07656790282656312
+  ],
+  "travel": [
+    2.2645905210188175,
+    -1.4880233247524757,
+    -25.447078096413502
+  ],
+  "motion_error": [
+    -2.071612180893169,
+    0.39352838068509755,
+    6.394911188724608
+  ],
+  "total_s": 304.85470366477966,
+  "recovery": "Process exited 143 during post frame. Captured at untouched retreat. Times from receipts incl. interruption.",
+  "evidence": "P04/review.jpg",
+  "pictures": [
+    "P04/a/module20.png",
+    "P04/a/module21.png",
+    "P04/after/module20.png",
+    "P04/b/module20.png",
+    "P04/b/module21.png",
+    "P04/pre/module20.png"
+  ],
+  "reference": [
+    331.9007533848321,
+    -694.1026905392399,
+    0.0
+  ],
+  "post_pixel": [
+    410.0,
+    203.0
+  ],
+  "landing_mm": 8.795217582287988,
+  "cam_error": [
+    -3.9599068667138226,
+    -6.794827490876855,
+    -3.47147909155117
+  ],
+  "arrival": true,
+  "note": "Table arrival confirmed by load stop and backoff. Final photograph recovered at unchanged hover."
+}

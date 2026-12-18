@@ -1,0 +1,46 @@
+{
+  "source": "experiments/molmo_er_grasp/run09_alignment/orientation_audit/report.json",
+  "states": [
+    {
+      "state": "current",
+      "angle_candidates_deg": [
+        -83.48560679312811,
+        96.5143932068719
+      ],
+      "minimum_direction_residual_deg": 5.228780833968274,
+      "projected_desired_closing_robot": [
+        0.8604599936915994,
+        0.4189124946931657,
+        -0.29003606852631425
+      ],
+      "semantics": "Positive right-hand rotation about current mounted tool z; parallel-jaw sign is interchangeable.",
+      "hardware_motion": false,
+      "limits_checked": false
+    },
+    {
+      "state": "prior_close_after",
+      "angle_candidates_deg": [
+        -83.50906096400695,
+        96.49093903599302
+      ],
+      "minimum_direction_residual_deg": 0.9343266818483358,
+      "projected_desired_closing_robot": [
+        0.8643889710762367,
+        0.36689319146891014,
+        -0.34383294306323026
+      ],
+      "semantics": "Positive right-hand rotation about current mounted tool z; parallel-jaw sign is interchangeable.",
+      "hardware_motion": false,
+      "limits_checked": false
+    }
+  ],
+  "limitations": [
+    "Manual image long-axis line has endpoint uncertainty; cap and body are not guaranteed equal height.",
+    "Desired 3D direction assumes a table-parallel flask axis; not a measured full 3D flask pose.",
+    "Image-perpendicular is not a 3D perpendicular under perspective.",
+    "FK projection uses saved measured joints and accepted calibration; not independent visual finger measurement.",
+    "No roll command or hardware feasibility is established. Overhead image is qualitative only.",
+    "Angles do not establish actuator availability, joint limits, or rotational clearance."
+  ],
+  "hardware_motion": false
+}

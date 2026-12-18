@@ -1,0 +1,14 @@
+{
+ "created_s": 1791891905.670308,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1791891905.6703088,
+ "updated_by": "review, from a session",
+ "name": "conservative_cloud_gap",
+ "what": "Use conservative bounding-box clearance to restrict expensive face-distance calculations while retaining every cloud point in the decision.",
+ "results": "Archived benchmarks were 11.5× faster for passing geometry and 5.3× faster for refusal geometry; all ten acceptance/refusal decisions matched exhaustive calculations. Integration into translate.py passed six geometry tests and five existing cycle tests, including sampling-allowance coverage.",
+ "verdict": "Use to accelerate payload clearance decisions with the actual sampling allowance included; reported distances are conservative lower bounds rather than exact nearest distances.",
+ "tried_by": "review, from a session",
+ "tried_on": "2026-10-13",
+ "has_code": false
+}

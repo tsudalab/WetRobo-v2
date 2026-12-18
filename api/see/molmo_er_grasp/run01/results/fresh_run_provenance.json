@@ -1,0 +1,27 @@
+{
+  "manifest_sha256": "30f00fca72e2673cc40e52cf59fb35d8767b4a31ffdb39195a94d585ae761531",
+  "image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+  "case_id": "fresh_flask_cap",
+  "question_sha256": "ed54fa291c60218036eff71aeb139494ca9ddd8021c1e9e958d9a17cd5eba8d4",
+  "model": "allenai/Molmo2-ER",
+  "revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "start_normalized_xy": [
+    504.7283,
+    460.4745
+  ],
+  "target_normalized_xy": [
+    428.5393,
+    740.1949
+  ],
+  "rotation_clockwise_deg": 90,
+  "input_condition": "supplied S/T endpoints, ordered image-space candidate only",
+  "previous_condition_difference": "fresh frame and endpoints; anchor names A/B replaced by S/T",
+  "generation_settings": {
+    "max_new_tokens": 768,
+    "do_sample": false,
+    "max_image_side": 0
+  },
+  "metric_inference": false,
+  "waypoint_repair": false,
+  "robot_actions": false
+}

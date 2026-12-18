@@ -1,0 +1,213 @@
+{
+  "kind": "historical_actual_image_review_packet",
+  "contains_outcome_labels": false,
+  "live_motion_authority": false,
+  "instructions": "Inspect full frames and enlarged body region. Judge whether the object rose with the fingers; use unknown when evidence is insufficient. These historical images cannot authorize live motion.",
+  "crop_purpose": "Editorial enlargement only; no detection or metric localization.",
+  "cases": [
+    {
+      "case_id": "case-01",
+      "sheet": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/intervention_review_cases/flask-intervention-review-case-01.jpg",
+      "sheet_sha256": "04e51bb94571fd385c1a929e06dea00540d3ed7549508d125fa0c37769e85980",
+      "url": "http://100.64.0.1:8090/analysis/labowner/flask-intervention-review-case-01.jpg",
+      "recording_report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/lift_video/report.json",
+      "recording_report_sha256": "bc0498f0d7bb59bc83170bc9c4b41833c5db3b5ca58065f9556a3eb9962758b5",
+      "ended_unix_s": 1791868085.696056,
+      "post_cleanup_frame": true,
+      "frames": [
+        {
+          "stage": "Before",
+          "frame_index": 0,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/lift_video/frame-00000.jpg",
+          "source_sha256": "341c87f46386467ee24f74511c9567a4c87f226ec88ef02b3472301576b56bac",
+          "frame_unix_s": 1791868068.6095233,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "Late motion (~70%)",
+          "frame_index": 48,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/lift_video/frame-00048.jpg",
+          "source_sha256": "3d0fd91884be99c79607cc9daa8e6457619ed5e5345ce2f9b67708cbc328ca30",
+          "frame_unix_s": 1791868080.6508095,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "After process cleanup",
+          "frame_index": 71,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/lift_video/frame-00071.jpg",
+          "source_sha256": "198c321394ce15b13ce390283d7541a4e0f9140602e9d2c2644f982520211324",
+          "frame_unix_s": 1791868086.4252682,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "case-02",
+      "sheet": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/intervention_review_cases/flask-intervention-review-case-02.jpg",
+      "sheet_sha256": "64910b00325e4ca9889b9eee42867fad563974289884cc228da3c0b8fbe17178",
+      "url": "http://100.64.0.1:8090/analysis/labowner/flask-intervention-review-case-02.jpg",
+      "recording_report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/regrasp_lift_video/report.json",
+      "recording_report_sha256": "734f182f141922a76ee4958b08960da7e3a947300089b88c9d84c2313d6fedfe",
+      "ended_unix_s": 1791868772.4393902,
+      "post_cleanup_frame": true,
+      "frames": [
+        {
+          "stage": "Before",
+          "frame_index": 0,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/regrasp_lift_video/frame-00000.jpg",
+          "source_sha256": "ef4caac8731fa01db5841b56461df501235695c2f0f531f07c942fa97e50e5ed",
+          "frame_unix_s": 1791868753.7698967,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "Late motion (~70%)",
+          "frame_index": 52,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/regrasp_lift_video/frame-00052.jpg",
+          "source_sha256": "240c2cccec41499ddb4f1620449d8294f9927ccc615343339c7c68bc9110c748",
+          "frame_unix_s": 1791868766.8212647,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "After process cleanup",
+          "frame_index": 77,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run01/regrasp_lift_video/frame-00077.jpg",
+          "source_sha256": "97c16105f33542d4f2a5d8325404899b0aa343e1cf33be2233a38ed53347b76b",
+          "frame_unix_s": 1791868773.1051328,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "case-03",
+      "sheet": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/intervention_review_cases/flask-intervention-review-case-03.jpg",
+      "sheet_sha256": "73bb24921ac522916628dd0610b2bdaa3f583b9de8510ed1739927abc7885eb9",
+      "url": "http://100.64.0.1:8090/analysis/labowner/flask-intervention-review-case-03.jpg",
+      "recording_report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/regrasp_lift_video/report.json",
+      "recording_report_sha256": "a965bef76c5effc942d0fdd6b45897c5af102b12db5703290c3260edb7891c96",
+      "ended_unix_s": 1791869611.207361,
+      "post_cleanup_frame": true,
+      "frames": [
+        {
+          "stage": "Before",
+          "frame_index": 0,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/regrasp_lift_video/frame-00000.jpg",
+          "source_sha256": "9d8df069d614da8833de48aee15834ef2d720f2bd0b63669d6c526acac8caadb",
+          "frame_unix_s": 1791869592.0558774,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "Late motion (~70%)",
+          "frame_index": 54,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/regrasp_lift_video/frame-00054.jpg",
+          "source_sha256": "dd28621479e936215c1cf91b11ea70e51d410986b17ed6976c7a84f878220236",
+          "frame_unix_s": 1791869605.613153,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "After process cleanup",
+          "frame_index": 79,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/regrasp_lift_video/frame-00079.jpg",
+          "source_sha256": "c140017c750ccb31cbdae77fe530301c9d84c0cd5023410c88af4e11fbaa7f40",
+          "frame_unix_s": 1791869611.8892875,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "case-04",
+      "sheet": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/intervention_review_cases/flask-intervention-review-case-04.jpg",
+      "sheet_sha256": "bacb9235a93c3da8cada6a48b99c187f8ab295b06b63e3a706abf535bc46d714",
+      "url": "http://100.64.0.1:8090/analysis/labowner/flask-intervention-review-case-04.jpg",
+      "recording_report": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/recovery_lift_video/report.json",
+      "recording_report_sha256": "90f4b3e15ea9c48ce99030c49a7eb6b0753641a4aba0d9674bf5f9e933e86ce8",
+      "ended_unix_s": 1791870779.376963,
+      "post_cleanup_frame": true,
+      "frames": [
+        {
+          "stage": "Before",
+          "frame_index": 0,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/recovery_lift_video/frame-00000.jpg",
+          "source_sha256": "05be17d1b92ae2e19e2136a3663f586e3b994aa27674bb5816ffb0dad824e01a",
+          "frame_unix_s": 1791870761.7037673,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "Late motion (~70%)",
+          "frame_index": 50,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/recovery_lift_video/frame-00050.jpg",
+          "source_sha256": "b27121b7a74829e00c612146c3d21bf1081c7b8234187e5f11e9ffcc83b21998",
+          "frame_unix_s": 1791870774.254988,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        },
+        {
+          "stage": "After process cleanup",
+          "frame_index": 73,
+          "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_cycles/run02/recovery_lift_video/frame-00073.jpg",
+          "source_sha256": "6275744667169c9fdd61b1bdd9192f582206756b0f9859ae2d39ecc4f9f281fa",
+          "frame_unix_s": 1791870780.0332596,
+          "crop_box_upright_pixels": [
+            260,
+            385,
+            510,
+            615
+          ]
+        }
+      ]
+    }
+  ]
+}

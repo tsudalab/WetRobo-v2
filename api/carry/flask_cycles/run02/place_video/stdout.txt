@@ -1,0 +1,7 @@
+[safety] loaded 0 keep-out zone(s) from /home/user/src/google/wetrobo-jev/src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from /home/user/src/google/wetrobo-jev/src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from src/configs/safety.json; max_step=40mm
+{"error": null, "dispatch_attempted": true, "measured_height_above_episode_grasp_m": 0.06639732675341684, "after": {"arm": "arm1", "q_rad": [0.12821, 2.16152, -1.56444, 0.39083, 0.8317, -1.9932], "ee_xyz_m": [0.4401, 0.0455, 0.7197], "gripper_ratio": 0.3543, "torque_Nm": [-0.004, -1.984, -0.643, 0.324, -0.252, 0.012], "torque_headroom_Nm": 2.016, "inside_workspace": true}}

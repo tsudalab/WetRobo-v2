@@ -1,0 +1,1 @@
+<points coords="1 1 468 767">robot gripper.</points><|im_end|>

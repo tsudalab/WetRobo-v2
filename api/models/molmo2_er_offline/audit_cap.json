@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-10-10",
+  "reviewer": "offline_cases agent; independent visual inspection of all five cap overlays and responses",
+  "condition": "Same five saved side RGBs, clockwise 90 degrees, fixed cap-specific pointing question; separate from whole-flask query",
+  "summary": {
+    "points_returned": 5,
+    "coarse_cap_region_matches": 1,
+    "wrong_part_or_object_points": 4,
+    "conclusion": "Asking specifically for the cap produces five point outputs, but four point to the flask body or unrelated objects. Only target_after_withdrawal overlaps the existing cyan cap annotation. More returned points did not establish more reliable localization."
+  },
+  "limits": [
+    "Manual visual findings, not automatic scores or physical success rates.",
+    "The one matching point overlaps an existing SAM cap annotation, so this is annotation-assisted agreement rather than independent cap detection proof.",
+    "Three other outputs point to a white bulb-like object or the robot base; those are visibly different objects even though the true cap is occluded in some inputs.",
+    "No calibrated 3D target, safe grasp pose, executed motion or successful pickup was evaluated."
+  ],
+  "entries": [
+    {
+      "case_id": "pre_approach", "task_id": "cap", "verdict": "fail",
+      "pixel_xy": [503.04, 526.32],
+      "evidence": "The point overlaps the faint transparent flask body to the right of the cyan cap near (450,556), rather than the cap requested. A similar location was acceptable for the whole-flask query, but does not pass the cap-specific part query."
+    },
+    {
+      "case_id": "occluded_before_close", "task_id": "cap", "verdict": "fail",
+      "pixel_xy": [929.28, 609.12],
+      "evidence": "The point is on the red feature of the robot base at the far lower right, not a flask cap. Although the true target is occluded, this selected visible object is clearly the wrong object; no precise cap ground truth is needed for that distinction."
+    },
+    {
+      "case_id": "empty_close", "task_id": "cap", "verdict": "fail",
+      "pixel_xy": [100.8, 537.12],
+      "evidence": "The point is on the large white bulb-like object at the left side of the table, far from the hidden flask near the gripper. This is a visibly unrelated object, not successful cap localization."
+    },
+    {
+      "case_id": "target_after_withdrawal", "task_id": "cap", "verdict": "pass",
+      "pixel_xy": [441.6, 544.32],
+      "evidence": "The point falls within the existing cyan SAM cap annotation and is coarsely consistent with the intended cap region. This passes annotation-assisted image-region agreement only; independent unannotated detection, exact cap center and metric grasp pose are unverified."
+    },
+    {
+      "case_id": "dark_uncertain_cap", "task_id": "cap", "verdict": "fail",
+      "pixel_xy": [97.92, 539.28],
+      "evidence": "The point is on the white bulb-like object at image left, while the annotated cap lies near (411,540) under the gripper. This is a clear wrong-object prediction despite the model labeling it a flask cap."
+    }
+  ]
+}

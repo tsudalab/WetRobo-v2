@@ -1,0 +1,35 @@
+{
+ "created_s": 1793155535.130381,
+ "updates": [
+  {
+   "when": "2026-10-28",
+   "by": "review, from a session",
+   "note": "(microscope_imaging_cycle_coordinator) tried: Commit 400e5ea0 added the coordinator and release/search composition with 21 offline tests. The coordinator covers request-ID resume, no uncertain-action redispatch and relocalization on substantial change or motion over 0.03 m, but has no commissioned physical site backend or completed cycle. Use as integration scaffolding once real localization, movement receipts and visual verifiers are bound and physically validated."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1793155535.1303825,
+ "updated_by": "labowner",
+ "name": "microscope_imaging_cycle_coordinator",
+ "what": "Full deterministic inventory/pick/initial-pose/stage/PC-wait/regrasp/unload coordinator calling existing flask-cycles atomic journal and hub.imaging APIs. Runtime site backend owns measured recipes and physical verification; no hardware binding installed.",
+ "results": "10 coordinator tests plus7 isolated real imaging handshake tests and4 shared release/search tests passed (21total). Tests establish ordering, matching-request wait/resume, no blind redispatch after uncertain action, and 3cm/scene-change relocalization callbacks. No arm motion or real imaging request was made. Fresh actual snapshot1793153760340491254 corrects prior cap visibility claim: foreground flask cap visible in head RGB after parking, outside accepted side/RS metric views. Head remains refused. User cannot reposition.",
+ "verdict": "Software-only progress. Missing site detector, grasp/support/centering verifiers and measured whole-route recipes prevent physical autonomous execution. No promotion or completion claim.",
+ "tags": [
+  "imaging",
+  "microscope",
+  "offline",
+  "resume",
+  "workflow"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-28",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/skills/microscope-imaging-cycle",
+ "code_skipped": [],
+ "code_shared": {
+  "microscope_imaging_cycle_commissioning": 2,
+  "level_jaw_two_view_stage_approach": 1,
+  "microscope_level_route_commissioning": 1
+ },
+ "last_checked": "2026-10-28"
+}

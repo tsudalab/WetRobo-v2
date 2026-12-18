@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "before_after_empty_attempt",
+    "task_id": "image_comparison",
+    "condition": "ordered_image_comparison",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 6.508611859055236
+  },
+  {
+    "case_id": "stationary_dark_pair",
+    "task_id": "image_comparison",
+    "condition": "ordered_image_comparison",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 7.770771632902324
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "source_report": "experiments/flask_cycles/run02/recovery_plan_fresh/report.json",
+  "source_arrays": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261013-144409-path-refused-302d73d9.npz",
+  "source_arrays_sha256": "cf4bf4556067ba2de9da8b55f9ca91ca14df28bafff970db3eada085fc62af8f",
+  "frame_unix_s": 1791870245.7382128,
+  "blocking_points": 0,
+  "margin_m": 0.02,
+  "sample_count": 88,
+  "points": [],
+  "classification": "requires visual review; no exclusion inferred",
+  "limitation": "Saved samples only; articulated archives can end at first refusal. Re-audit the full path after review; continuous motion is not certified.",
+  "url": "http://100.64.0.1:8090/analysis/labowner/recovery_plan_fresh-all-path-blockers.png"
+}

@@ -1,0 +1,3996 @@
+{
+  "status": "live",
+  "complete": false,
+  "frames": 40,
+  "requests": 25,
+  "api_calls": 24,
+  "pricing": {
+    "input_usd_per_million": 0.1,
+    "output_usd": 0,
+    "caveat": "Nominal input cost; regional/long-context premiums excluded. Full usage retained.",
+    "source": "https://developers.openai.com/api/docs/guides/decisions"
+  },
+  "metrics": [
+    {
+      "question": "blue_cap_visible",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.30159552895929664,
+      "latency_p95_s": 0.30159552895929664,
+      "input_tokens": 314,
+      "output_tokens": 0,
+      "estimated_input_tokens": 224,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.1400000000000004e-05,
+      "estimated_cost_usd": 2.2400000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.30159552895929664,
+      "latency_p95_s": 0.30159552895929664,
+      "input_tokens": 314,
+      "output_tokens": 0,
+      "estimated_input_tokens": 224,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.1400000000000004e-05,
+      "estimated_cost_usd": 2.2400000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "sideways",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.37624888599384576,
+      "latency_p95_s": 0.37624888599384576,
+      "input_tokens": 884,
+      "output_tokens": 0,
+      "estimated_input_tokens": 794,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.840000000000001e-05,
+      "estimated_cost_usd": 7.94e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "sideways",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.37624888599384576,
+      "latency_p95_s": 0.37624888599384576,
+      "input_tokens": 884,
+      "output_tokens": 0,
+      "estimated_input_tokens": 794,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.840000000000001e-05,
+      "estimated_cost_usd": 7.94e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "text_only",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.24962965899612755,
+      "latency_p95_s": 0.24962965899612755,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 104,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.04e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "text_only",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.24962965899612755,
+      "latency_p95_s": 0.24962965899612755,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 104,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.04e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "upright",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.27620991808362305,
+      "latency_p95_s": 0.27620991808362305,
+      "input_tokens": 884,
+      "output_tokens": 0,
+      "estimated_input_tokens": 794,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.840000000000001e-05,
+      "estimated_cost_usd": 7.94e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "blue_cap_visible",
+      "mode": "upright",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.27620991808362305,
+      "latency_p95_s": 0.27620991808362305,
+      "input_tokens": 884,
+      "output_tokens": 0,
+      "estimated_input_tokens": 794,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.840000000000001e-05,
+      "estimated_cost_usd": 7.94e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "unknown": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.27059105690568686,
+      "latency_p95_s": 0.27059105690568686,
+      "input_tokens": 318,
+      "output_tokens": 0,
+      "estimated_input_tokens": 306,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.18e-05,
+      "estimated_cost_usd": 3.06e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "unknown": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.27059105690568686,
+      "latency_p95_s": 0.27059105690568686,
+      "input_tokens": 318,
+      "output_tokens": 0,
+      "estimated_input_tokens": 306,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.18e-05,
+      "estimated_cost_usd": 3.06e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "sideways",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.3896193179534748,
+      "latency_p95_s": 0.3896193179534748,
+      "input_tokens": 888,
+      "output_tokens": 0,
+      "estimated_input_tokens": 876,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.880000000000002e-05,
+      "estimated_cost_usd": 8.760000000000002e-05,
+      "measured_agreement": 1,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "sideways",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.3896193179534748,
+      "latency_p95_s": 0.3896193179534748,
+      "input_tokens": 888,
+      "output_tokens": 0,
+      "estimated_input_tokens": 876,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.880000000000002e-05,
+      "estimated_cost_usd": 8.760000000000002e-05,
+      "measured_agreement": 1,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "text_only",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.19837449002079666,
+      "latency_p95_s": 0.19837449002079666,
+      "input_tokens": 197,
+      "output_tokens": 0,
+      "estimated_input_tokens": 186,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 1.9700000000000005e-05,
+      "estimated_cost_usd": 1.86e-05,
+      "measured_agreement": 1,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "text_only",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.19837449002079666,
+      "latency_p95_s": 0.19837449002079666,
+      "input_tokens": 197,
+      "output_tokens": 0,
+      "estimated_input_tokens": 186,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 1.9700000000000005e-05,
+      "estimated_cost_usd": 1.86e-05,
+      "measured_agreement": 1,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "upright",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.29043675400316715,
+      "latency_p95_s": 0.29043675400316715,
+      "input_tokens": 888,
+      "output_tokens": 0,
+      "estimated_input_tokens": 876,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.880000000000002e-05,
+      "estimated_cost_usd": 8.760000000000002e-05,
+      "measured_agreement": 0,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "closest_object",
+      "mode": "upright",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.29043675400316715,
+      "latency_p95_s": 0.29043675400316715,
+      "input_tokens": 888,
+      "output_tokens": 0,
+      "estimated_input_tokens": 876,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.880000000000002e-05,
+      "estimated_cost_usd": 8.760000000000002e-05,
+      "measured_agreement": 0,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.2406967410352081,
+      "latency_p95_s": 0.2406967410352081,
+      "input_tokens": 310,
+      "output_tokens": 0,
+      "estimated_input_tokens": 217,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.1e-05,
+      "estimated_cost_usd": 2.1700000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.006399999999999993,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.92,
+      "yes_agreement": 1,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.2406967410352081,
+      "latency_p95_s": 0.2406967410352081,
+      "input_tokens": 310,
+      "output_tokens": 0,
+      "estimated_input_tokens": 217,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.1e-05,
+      "estimated_cost_usd": 2.1700000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.006399999999999993,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.92,
+      "yes_agreement": 1,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "sideways",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.269875469035469,
+      "latency_p95_s": 0.269875469035469,
+      "input_tokens": 880,
+      "output_tokens": 0,
+      "estimated_input_tokens": 787,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.8e-05,
+      "estimated_cost_usd": 7.87e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 1.0,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.0,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "sideways",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.269875469035469,
+      "latency_p95_s": 0.269875469035469,
+      "input_tokens": 880,
+      "output_tokens": 0,
+      "estimated_input_tokens": 787,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.8e-05,
+      "estimated_cost_usd": 7.87e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 1.0,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.0,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "text_only",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.2163368690526113,
+      "latency_p95_s": 0.2163368690526113,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 97,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 9.7e-06,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "text_only",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.2163368690526113,
+      "latency_p95_s": 0.2163368690526113,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 97,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 9.7e-06,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "upright",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.5741154649294913,
+      "latency_p95_s": 0.5741154649294913,
+      "input_tokens": 880,
+      "output_tokens": 0,
+      "estimated_input_tokens": 787,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.8e-05,
+      "estimated_cost_usd": 7.87e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.019600000000000003,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.86,
+      "yes_agreement": 1,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "flask_on_table",
+      "mode": "upright",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.5741154649294913,
+      "latency_p95_s": 0.5741154649294913,
+      "input_tokens": 880,
+      "output_tokens": 0,
+      "estimated_input_tokens": 787,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.8e-05,
+      "estimated_cost_usd": 7.87e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.019600000000000003,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.86,
+      "yes_agreement": 1,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.27633132704067975,
+      "latency_p95_s": 0.27633132704067975,
+      "input_tokens": 316,
+      "output_tokens": 0,
+      "estimated_input_tokens": 228,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.16e-05,
+      "estimated_cost_usd": 2.2800000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0009,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.03,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.27633132704067975,
+      "latency_p95_s": 0.27633132704067975,
+      "input_tokens": 316,
+      "output_tokens": 0,
+      "estimated_input_tokens": 228,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.16e-05,
+      "estimated_cost_usd": 2.2800000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0009,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.03,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "sideways",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.377640612074174,
+      "latency_p95_s": 0.377640612074174,
+      "input_tokens": 886,
+      "output_tokens": 0,
+      "estimated_input_tokens": 798,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.860000000000001e-05,
+      "estimated_cost_usd": 7.980000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "sideways",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.377640612074174,
+      "latency_p95_s": 0.377640612074174,
+      "input_tokens": 886,
+      "output_tokens": 0,
+      "estimated_input_tokens": 798,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.860000000000001e-05,
+      "estimated_cost_usd": 7.980000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "text_only",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.5417523920768872,
+      "latency_p95_s": 0.5417523920768872,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 108,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.08e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "text_only",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.5417523920768872,
+      "latency_p95_s": 0.5417523920768872,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 108,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.08e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "upright",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.3165104689542204,
+      "latency_p95_s": 0.3165104689542204,
+      "input_tokens": 886,
+      "output_tokens": 0,
+      "estimated_input_tokens": 798,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.860000000000001e-05,
+      "estimated_cost_usd": 7.980000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "gripper_holding_flask",
+      "mode": "upright",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 1,
+      "latency_p50_s": 0.3165104689542204,
+      "latency_p95_s": 0.3165104689542204,
+      "input_tokens": 886,
+      "output_tokens": 0,
+      "estimated_input_tokens": 798,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.860000000000001e-05,
+      "estimated_cost_usd": 7.980000000000002e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 1,
+      "brier": 0.0,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 1,
+      "mean_probability_on_no": 0.0,
+      "no_agreement": 1,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "petri_dish_visible",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_input_tokens": 212,
+      "refusals": 0,
+      "errors": 1,
+      "nominal_cost_usd": null,
+      "estimated_cost_usd": 2.1200000000000004e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "petri_dish_visible",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": null,
+      "latency_p95_s": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "estimated_input_tokens": 212,
+      "refusals": 0,
+      "errors": 1,
+      "nominal_cost_usd": null,
+      "estimated_cost_usd": 2.1200000000000004e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.2634868349414319,
+      "latency_p95_s": 0.2634868349414319,
+      "input_tokens": 322,
+      "output_tokens": 0,
+      "estimated_input_tokens": 230,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.2200000000000003e-05,
+      "estimated_cost_usd": 2.3e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 0.9025,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.05,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.2634868349414319,
+      "latency_p95_s": 0.2634868349414319,
+      "input_tokens": 322,
+      "output_tokens": 0,
+      "estimated_input_tokens": 230,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.2200000000000003e-05,
+      "estimated_cost_usd": 2.3e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 0.9025,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.05,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "sideways",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.2671174679417163,
+      "latency_p95_s": 0.2671174679417163,
+      "input_tokens": 892,
+      "output_tokens": 0,
+      "estimated_input_tokens": 800,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.92e-05,
+      "estimated_cost_usd": 8e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 1.0,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.0,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "sideways",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.2671174679417163,
+      "latency_p95_s": 0.2671174679417163,
+      "input_tokens": 892,
+      "output_tokens": 0,
+      "estimated_input_tokens": 800,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.92e-05,
+      "estimated_cost_usd": 8e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 1.0,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.0,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "text_only",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.26747653307393193,
+      "latency_p95_s": 0.26747653307393193,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 110,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.1e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "text_only",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.26747653307393193,
+      "latency_p95_s": 0.26747653307393193,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 110,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.1e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "upright",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.3029516770038754,
+      "latency_p95_s": 0.3029516770038754,
+      "input_tokens": 892,
+      "output_tokens": 0,
+      "estimated_input_tokens": 800,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.92e-05,
+      "estimated_cost_usd": 8e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 1.0,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.0,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "pink_cap_on",
+      "mode": "upright",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "visual_review": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.3029516770038754,
+      "latency_p95_s": 0.3029516770038754,
+      "input_tokens": 892,
+      "output_tokens": 0,
+      "estimated_input_tokens": 800,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.92e-05,
+      "estimated_cost_usd": 8e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": 0,
+      "brier": 1.0,
+      "absolute_error": null,
+      "yes_n": 1,
+      "mean_probability_on_yes": 0.0,
+      "yes_agreement": 0,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "crop",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "unknown": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.3250117899151519,
+      "latency_p95_s": 0.3250117899151519,
+      "input_tokens": 323,
+      "output_tokens": 0,
+      "estimated_input_tokens": 312,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.2300000000000006e-05,
+      "estimated_cost_usd": 3.1200000000000006e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "crop",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "unknown": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.3250117899151519,
+      "latency_p95_s": 0.3250117899151519,
+      "input_tokens": 323,
+      "output_tokens": 0,
+      "estimated_input_tokens": 312,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 3.2300000000000006e-05,
+      "estimated_cost_usd": 3.1200000000000006e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "sideways",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.3978661169530824,
+      "latency_p95_s": 0.3978661169530824,
+      "input_tokens": 893,
+      "output_tokens": 0,
+      "estimated_input_tokens": 882,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.930000000000002e-05,
+      "estimated_cost_usd": 8.82e-05,
+      "measured_agreement": 0,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": 0.75,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "sideways",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.3978661169530824,
+      "latency_p95_s": 0.3978661169530824,
+      "input_tokens": 893,
+      "output_tokens": 0,
+      "estimated_input_tokens": 882,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.930000000000002e-05,
+      "estimated_cost_usd": 8.82e-05,
+      "measured_agreement": 0,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": 0.75,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "text_only",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.2383674200391397,
+      "latency_p95_s": 0.2383674200391397,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 192,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.9200000000000003e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "text_only",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 0,
+      "agreement": null,
+      "latency_p50_s": 0.2383674200391397,
+      "latency_p95_s": 0.2383674200391397,
+      "input_tokens": 26,
+      "output_tokens": 0,
+      "estimated_input_tokens": 192,
+      "refusals": 1,
+      "errors": 0,
+      "nominal_cost_usd": 2.6e-06,
+      "estimated_cost_usd": 1.9200000000000003e-05,
+      "measured_agreement": null,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": null,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "upright",
+      "camera": "all",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.3700071959756315,
+      "latency_p95_s": 0.3700071959756315,
+      "input_tokens": 893,
+      "output_tokens": 0,
+      "estimated_input_tokens": 882,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.930000000000002e-05,
+      "estimated_cost_usd": 8.82e-05,
+      "measured_agreement": 0,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": 0.8,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    },
+    {
+      "question": "visual_proximity",
+      "mode": "upright",
+      "camera": "side",
+      "n": 1,
+      "truth_status_counts": {
+        "measured": 1
+      },
+      "evaluated_n": 1,
+      "agreement": 0,
+      "latency_p50_s": 0.3700071959756315,
+      "latency_p95_s": 0.3700071959756315,
+      "input_tokens": 893,
+      "output_tokens": 0,
+      "estimated_input_tokens": 882,
+      "refusals": 0,
+      "errors": 0,
+      "nominal_cost_usd": 8.930000000000002e-05,
+      "estimated_cost_usd": 8.82e-05,
+      "measured_agreement": 0,
+      "proxy_agreement": null,
+      "visual_review_agreement": null,
+      "brier": null,
+      "absolute_error": 0.8,
+      "yes_n": 0,
+      "mean_probability_on_yes": null,
+      "yes_agreement": null,
+      "no_n": 0,
+      "mean_probability_on_no": null,
+      "no_agreement": null,
+      "balanced_accuracy": null
+    }
+  ],
+  "records": [
+    {
+      "id": "side_000_flask_on_table_upright",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "flask_on_table",
+      "mode": "upright",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Flask appears supported on tabletop in upright view and crop; visual support judgment, not force/contact verification.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/upright.jpg",
+        "rotation_cw_deg": 90
+      },
+      "request_sha256": "1e70c551d12cc208f340a927f6e257f18d2a2936fc5b46b55ffe6a945656bfb6",
+      "request_bytes": 119203,
+      "estimate": {
+        "input_tokens_estimate": 787,
+        "text_tokens_estimate": 97,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          787,
+          2167
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.5741154649294913,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.86
+          }
+        ],
+        "usage": {
+          "input_tokens": 880,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 880
+        }
+      },
+      "usage": {
+        "input_tokens": 880,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 880
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "flask_on_table",
+        "probability": 0.86
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.019600000000000003,
+        "prediction": true
+      }
+    },
+    {
+      "id": "side_000_flask_on_table_sideways",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "flask_on_table",
+      "mode": "sideways",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Flask appears supported on tabletop in upright view and crop; visual support judgment, not force/contact verification.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_000/rgb.jpg",
+        "rotation_cw_deg": 0
+      },
+      "request_sha256": "2b63c24d2da49d329e9fdb7d5b902c8e23f84793edc033fec3abbb849aa30baa",
+      "request_bytes": 120327,
+      "estimate": {
+        "input_tokens_estimate": 787,
+        "text_tokens_estimate": 97,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          787,
+          2167
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.269875469035469,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 880,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 880
+        }
+      },
+      "usage": {
+        "input_tokens": 880,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 880
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "flask_on_table",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": false,
+        "brier": 1.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_flask_on_table_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "flask_on_table",
+      "mode": "crop",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Flask appears supported on tabletop in upright view and crop; visual support judgment, not force/contact verification.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "efa59ffdc9f149112cf3c9fa0a85b657a616aec93b5a8a6a17e5f78f7f80e9b5",
+      "request_bytes": 20135,
+      "estimate": {
+        "input_tokens_estimate": 217,
+        "text_tokens_estimate": 97,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          217,
+          457
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.2406967410352081,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "flask_on_table",
+            "probability": 0.92
+          }
+        ],
+        "usage": {
+          "input_tokens": 310,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 310
+        }
+      },
+      "usage": {
+        "input_tokens": 310,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 310
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "flask_on_table",
+        "probability": 0.92
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.006399999999999993,
+        "prediction": true
+      }
+    },
+    {
+      "id": "side_000_flask_on_table_text_only",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "flask_on_table",
+      "mode": "text_only",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Flask appears supported on tabletop in upright view and crop; visual support judgment, not force/contact verification.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": null
+      },
+      "request_sha256": "b35c74ef3d51aed7aec0c38a7edfb9ed9d015a2457cbed2f8ebc81543f9aec92",
+      "request_bytes": 386,
+      "estimate": {
+        "input_tokens_estimate": 97,
+        "text_tokens_estimate": 97,
+        "image_32px_patches": 0,
+        "sensitivity_range": [
+          97,
+          97
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.2163368690526113,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "refusal",
+            "name": "flask_on_table"
+          }
+        ],
+        "usage": {
+          "input_tokens": 26,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 26
+        }
+      },
+      "usage": {
+        "input_tokens": 26,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 26
+      },
+      "answer": {
+        "type": "refusal",
+        "name": "flask_on_table"
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "refusal"
+      }
+    },
+    {
+      "id": "side_000_pink_cap_on_sideways",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "pink_cap_on",
+      "mode": "sideways",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Pink cap appears on the flask neck in upright view and crop. No verification of tightness or seal.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_000/rgb.jpg",
+        "rotation_cw_deg": 0
+      },
+      "request_sha256": "3c3b7b79f7b1e40ceed44002daba351c1d19f16823447b3afed2e7c7a436bb6a",
+      "request_bytes": 120378,
+      "estimate": {
+        "input_tokens_estimate": 800,
+        "text_tokens_estimate": 110,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          800,
+          2180
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.2671174679417163,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 892,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 892
+        }
+      },
+      "usage": {
+        "input_tokens": 892,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 892
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "pink_cap_on",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": false,
+        "brier": 1.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_pink_cap_on_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "pink_cap_on",
+      "mode": "crop",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Pink cap appears on the flask neck in upright view and crop. No verification of tightness or seal.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "7bef75816e080d28eda9332678c2b7f87b6ed0c75d111959a8e544ffeb13e111",
+      "request_bytes": 20186,
+      "estimate": {
+        "input_tokens_estimate": 230,
+        "text_tokens_estimate": 110,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          230,
+          470
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.2634868349414319,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.05
+          }
+        ],
+        "usage": {
+          "input_tokens": 322,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 322
+        }
+      },
+      "usage": {
+        "input_tokens": 322,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 322
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "pink_cap_on",
+        "probability": 0.05
+      },
+      "assessment": {
+        "agreement": false,
+        "brier": 0.9025,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_pink_cap_on_text_only",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "pink_cap_on",
+      "mode": "text_only",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Pink cap appears on the flask neck in upright view and crop. No verification of tightness or seal.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": null
+      },
+      "request_sha256": "c151d9c1fed6a214bc96832fe39d96040a6cc8d258d1cd7c4f8efc9fbec38220",
+      "request_bytes": 437,
+      "estimate": {
+        "input_tokens_estimate": 110,
+        "text_tokens_estimate": 110,
+        "image_32px_patches": 0,
+        "sensitivity_range": [
+          110,
+          110
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.26747653307393193,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "refusal",
+            "name": "pink_cap_on"
+          }
+        ],
+        "usage": {
+          "input_tokens": 26,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 26
+        }
+      },
+      "usage": {
+        "input_tokens": 26,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 26
+      },
+      "answer": {
+        "type": "refusal",
+        "name": "pink_cap_on"
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "refusal"
+      }
+    },
+    {
+      "id": "side_000_pink_cap_on_upright",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "pink_cap_on",
+      "mode": "upright",
+      "truth": {
+        "value": true,
+        "status": "visual_review",
+        "reason": "Pink cap appears on the flask neck in upright view and crop. No verification of tightness or seal.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/upright.jpg",
+        "rotation_cw_deg": 90
+      },
+      "request_sha256": "f923ace083d873b5279799d6b34c64ba3df793dd1bfd2b1542abcb3f9e1d3b63",
+      "request_bytes": 119254,
+      "estimate": {
+        "input_tokens_estimate": 800,
+        "text_tokens_estimate": 110,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          800,
+          2180
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.3029516770038754,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "pink_cap_on",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 892,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 892
+        }
+      },
+      "usage": {
+        "input_tokens": 892,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 892
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "pink_cap_on",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": false,
+        "brier": 1.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_closest_object_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "closest_object",
+      "mode": "crop",
+      "truth": {
+        "value": null,
+        "status": "unknown",
+        "reason": "Crop removes gripper or flask and competing objects; full-frame image geometry is not scoreable.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "744d143989f4c81e197fc35e5b580b6898b366f52eb050ad47db6a956e30399d",
+      "request_bytes": 20491,
+      "estimate": {
+        "input_tokens_estimate": 306,
+        "text_tokens_estimate": 186,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          306,
+          546
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.27059105690568686,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "flask_cap",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.09
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.88
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.01
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.02
+              }
+            ],
+            "confidence": 0.84
+          }
+        ],
+        "usage": {
+          "input_tokens": 318,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 318
+        }
+      },
+      "usage": {
+        "input_tokens": 318,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 318
+      },
+      "answer": {
+        "type": "choice",
+        "name": "closest_object",
+        "choice": "flask_cap",
+        "probabilities": [
+          {
+            "value": "culture_flask",
+            "probability": 0.09
+          },
+          {
+            "value": "flask_cap",
+            "probability": 0.88
+          },
+          {
+            "value": "light_bulb",
+            "probability": 0.01
+          },
+          {
+            "value": "power_strip",
+            "probability": 0.02
+          }
+        ],
+        "confidence": 0.84
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "unknown ground truth"
+      }
+    },
+    {
+      "id": "side_000_closest_object_text_only",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "closest_object",
+      "mode": "text_only",
+      "truth": {
+        "value": "culture_flask",
+        "status": "measured",
+        "reason": "Nearest bounding-box centre in image pixels; >5 px margin. Not physical distance.",
+        "evidence": {
+          "distances_px": {
+            "culture_flask": 187.32325002519042,
+            "flask_cap": 197.36387714067638,
+            "light_bulb": 513.2080474817207,
+            "power_strip": 517.6313842880859
+          }
+        }
+      },
+      "preprocessing": {
+        "path": null
+      },
+      "request_sha256": "ab4baf48e43061793a1043bc6de83e94a0dbd396a2b1068bd868c5fa4ce9dc7d",
+      "request_bytes": 742,
+      "estimate": {
+        "input_tokens_estimate": 186,
+        "text_tokens_estimate": 186,
+        "image_32px_patches": 0,
+        "sensitivity_range": [
+          186,
+          186
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.19837449002079666,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "culture_flask",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.38
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.29
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.13
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.2
+              }
+            ],
+            "confidence": 0.17
+          }
+        ],
+        "usage": {
+          "input_tokens": 197,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 197
+        }
+      },
+      "usage": {
+        "input_tokens": 197,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 197
+      },
+      "answer": {
+        "type": "choice",
+        "name": "closest_object",
+        "choice": "culture_flask",
+        "probabilities": [
+          {
+            "value": "culture_flask",
+            "probability": 0.38
+          },
+          {
+            "value": "flask_cap",
+            "probability": 0.29
+          },
+          {
+            "value": "light_bulb",
+            "probability": 0.13
+          },
+          {
+            "value": "power_strip",
+            "probability": 0.2
+          }
+        ],
+        "confidence": 0.17
+      },
+      "assessment": {
+        "agreement": true,
+        "prediction": "culture_flask"
+      }
+    },
+    {
+      "id": "side_000_closest_object_upright",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "closest_object",
+      "mode": "upright",
+      "truth": {
+        "value": "culture_flask",
+        "status": "measured",
+        "reason": "Nearest bounding-box centre in image pixels; >5 px margin. Not physical distance.",
+        "evidence": {
+          "distances_px": {
+            "culture_flask": 187.32325002519042,
+            "flask_cap": 197.36387714067638,
+            "light_bulb": 513.2080474817207,
+            "power_strip": 517.6313842880859
+          }
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/upright.jpg",
+        "rotation_cw_deg": 90
+      },
+      "request_sha256": "9bb3d2a86adecdde74343fce6a95cb2b46128af13dbbcd77af3f5efbe4cc63aa",
+      "request_bytes": 119559,
+      "estimate": {
+        "input_tokens_estimate": 876,
+        "text_tokens_estimate": 186,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          876,
+          2256
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "flask_cap",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.22
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.77
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.01
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.0
+              }
+            ],
+            "confidence": 0.69
+          }
+        ],
+        "usage": {
+          "input_tokens": 888,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 888
+        }
+      },
+      "answer": {
+        "type": "choice",
+        "name": "closest_object",
+        "choice": "flask_cap",
+        "probabilities": [
+          {
+            "value": "culture_flask",
+            "probability": 0.22
+          },
+          {
+            "value": "flask_cap",
+            "probability": 0.77
+          },
+          {
+            "value": "light_bulb",
+            "probability": 0.01
+          },
+          {
+            "value": "power_strip",
+            "probability": 0.0
+          }
+        ],
+        "confidence": 0.69
+      },
+      "usage": {
+        "input_tokens": 888,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 888
+      },
+      "latency_s": 0.29043675400316715,
+      "assessment": {
+        "agreement": false,
+        "prediction": "flask_cap"
+      },
+      "recovered_from": "recovery_probe.json"
+    },
+    {
+      "id": "side_000_closest_object_sideways",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "closest_object",
+      "mode": "sideways",
+      "truth": {
+        "value": "culture_flask",
+        "status": "measured",
+        "reason": "Nearest bounding-box centre in image pixels; >5 px margin. Not physical distance.",
+        "evidence": {
+          "distances_px": {
+            "culture_flask": 187.32325002519042,
+            "flask_cap": 197.36387714067638,
+            "light_bulb": 513.2080474817207,
+            "power_strip": 517.6313842880859
+          }
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_data/side_000/rgb.jpg",
+        "rotation_cw_deg": 0
+      },
+      "request_sha256": "74bbed325aa21ff67d6632355e7986f48c2839a03beedd979a6f5e4783181a7d",
+      "request_bytes": 120683,
+      "estimate": {
+        "input_tokens_estimate": 876,
+        "text_tokens_estimate": 186,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          876,
+          2256
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "recovered_from": "recovery_probe_sideways.json",
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "choice",
+            "name": "closest_object",
+            "choice": "culture_flask",
+            "probabilities": [
+              {
+                "value": "culture_flask",
+                "probability": 0.4
+              },
+              {
+                "value": "flask_cap",
+                "probability": 0.34
+              },
+              {
+                "value": "light_bulb",
+                "probability": 0.24
+              },
+              {
+                "value": "power_strip",
+                "probability": 0.02
+              }
+            ],
+            "confidence": 0.2
+          }
+        ],
+        "usage": {
+          "input_tokens": 888,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 888
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "28",
+          "x-ratelimit-remaining-tokens": "80161",
+          "x-ratelimit-reset-requests": "10h33m36s",
+          "x-ratelimit-reset-tokens": "142h50m26.88s"
+        }
+      },
+      "answer": {
+        "type": "choice",
+        "name": "closest_object",
+        "choice": "culture_flask",
+        "probabilities": [
+          {
+            "value": "culture_flask",
+            "probability": 0.4
+          },
+          {
+            "value": "flask_cap",
+            "probability": 0.34
+          },
+          {
+            "value": "light_bulb",
+            "probability": 0.24
+          },
+          {
+            "value": "power_strip",
+            "probability": 0.02
+          }
+        ],
+        "confidence": 0.2
+      },
+      "usage": {
+        "input_tokens": 888,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 888
+      },
+      "latency_s": 0.3896193179534748,
+      "assessment": {
+        "agreement": true,
+        "prediction": "culture_flask"
+      }
+    },
+    {
+      "id": "side_000_visual_proximity_text_only",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "visual_proximity",
+      "mode": "text_only",
+      "truth": {
+        "value": 0,
+        "status": "measured",
+        "reason": "Image centre distance / flask longest box side; not collision clearance.",
+        "evidence": {
+          "ratio": 2.6017118059054223
+        }
+      },
+      "preprocessing": {
+        "path": null
+      },
+      "request_sha256": "77ffdf5fc804c8d31e0c9adb95fbc1c9c2d1f122e1fb6da38d4fe23fe8265c0b",
+      "request_bytes": 766,
+      "estimate": {
+        "input_tokens_estimate": 192,
+        "text_tokens_estimate": 192,
+        "image_32px_patches": 0,
+        "sensitivity_range": [
+          192,
+          192
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.2383674200391397,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "refusal",
+            "name": "visual_proximity"
+          }
+        ],
+        "usage": {
+          "input_tokens": 26,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 26
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "27",
+          "x-ratelimit-remaining-tokens": "79958",
+          "x-ratelimit-reset-requests": "11h2m24s",
+          "x-ratelimit-reset-tokens": "144h18m8.64s"
+        }
+      },
+      "usage": {
+        "input_tokens": 26,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 26
+      },
+      "answer": {
+        "type": "refusal",
+        "name": "visual_proximity"
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "refusal"
+      }
+    },
+    {
+      "id": "side_000_visual_proximity_upright",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "visual_proximity",
+      "mode": "upright",
+      "truth": {
+        "value": 0,
+        "status": "measured",
+        "reason": "Image centre distance / flask longest box side; not collision clearance.",
+        "evidence": {
+          "ratio": 2.6017118059054223
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/upright.jpg",
+        "rotation_cw_deg": 90
+      },
+      "request_sha256": "1c36d0cd3141bac8e335b64122a883cf3e3d6ef31981661739d8b765f93c01e3",
+      "request_bytes": 119583,
+      "estimate": {
+        "input_tokens_estimate": 882,
+        "text_tokens_estimate": 192,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          882,
+          2262
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.3700071959756315,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "score",
+            "name": "visual_proximity",
+            "score": 0.8,
+            "probabilities": [
+              {
+                "value": 0,
+                "label": "Far",
+                "probability": 0.4
+              },
+              {
+                "value": 1,
+                "label": "Near",
+                "probability": 0.4
+              },
+              {
+                "value": 2,
+                "label": "Very near",
+                "probability": 0.2
+              }
+            ],
+            "confidence": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 893,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 893
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "26",
+          "x-ratelimit-remaining-tokens": "79064",
+          "x-ratelimit-reset-requests": "11h31m12s",
+          "x-ratelimit-reset-tokens": "150h44m21.12s"
+        }
+      },
+      "usage": {
+        "input_tokens": 893,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 893
+      },
+      "answer": {
+        "type": "score",
+        "name": "visual_proximity",
+        "score": 0.8,
+        "probabilities": [
+          {
+            "value": 0,
+            "label": "Far",
+            "probability": 0.4
+          },
+          {
+            "value": 1,
+            "label": "Near",
+            "probability": 0.4
+          },
+          {
+            "value": 2,
+            "label": "Very near",
+            "probability": 0.2
+          }
+        ],
+        "confidence": 0.0
+      },
+      "assessment": {
+        "agreement": false,
+        "prediction": 1,
+        "absolute_error": 0.8
+      }
+    },
+    {
+      "id": "side_000_visual_proximity_sideways",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "visual_proximity",
+      "mode": "sideways",
+      "truth": {
+        "value": 0,
+        "status": "measured",
+        "reason": "Image centre distance / flask longest box side; not collision clearance.",
+        "evidence": {
+          "ratio": 2.6017118059054223
+        }
+      },
+      "preprocessing": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_000/rgb.jpg",
+        "rotation_cw_deg": 0
+      },
+      "request_sha256": "1d4fe1f0c62c7e630c93f1c5814824ccf57ebb4f063399e6958c2c314295e1de",
+      "request_bytes": 120707,
+      "estimate": {
+        "input_tokens_estimate": 882,
+        "text_tokens_estimate": 192,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          882,
+          2262
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.3978661169530824,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "score",
+            "name": "visual_proximity",
+            "score": 0.75,
+            "probabilities": [
+              {
+                "value": 0,
+                "label": "Far",
+                "probability": 0.59
+              },
+              {
+                "value": 1,
+                "label": "Near",
+                "probability": 0.07
+              },
+              {
+                "value": 2,
+                "label": "Very near",
+                "probability": 0.34
+              }
+            ],
+            "confidence": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 893,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 893
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "25",
+          "x-ratelimit-remaining-tokens": "78170",
+          "x-ratelimit-reset-requests": "12h0m0s",
+          "x-ratelimit-reset-tokens": "157h10m33.6s"
+        }
+      },
+      "usage": {
+        "input_tokens": 893,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 893
+      },
+      "answer": {
+        "type": "score",
+        "name": "visual_proximity",
+        "score": 0.75,
+        "probabilities": [
+          {
+            "value": 0,
+            "label": "Far",
+            "probability": 0.59
+          },
+          {
+            "value": 1,
+            "label": "Near",
+            "probability": 0.07
+          },
+          {
+            "value": 2,
+            "label": "Very near",
+            "probability": 0.34
+          }
+        ],
+        "confidence": 0.0
+      },
+      "assessment": {
+        "agreement": false,
+        "prediction": 1,
+        "absolute_error": 0.75
+      }
+    },
+    {
+      "id": "side_000_visual_proximity_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "visual_proximity",
+      "mode": "crop",
+      "truth": {
+        "value": null,
+        "status": "unknown",
+        "reason": "Crop removes gripper or flask and competing objects; full-frame image geometry is not scoreable.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "a618978ff16d2e303566bdac1eafff03f2a879ae7025cab56b8d7f600b125308",
+      "request_bytes": 20515,
+      "estimate": {
+        "input_tokens_estimate": 312,
+        "text_tokens_estimate": 192,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          312,
+          552
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.3250117899151519,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "score",
+            "name": "visual_proximity",
+            "score": 1.24,
+            "probabilities": [
+              {
+                "value": 0,
+                "label": "Far",
+                "probability": 0.25
+              },
+              {
+                "value": 1,
+                "label": "Near",
+                "probability": 0.26
+              },
+              {
+                "value": 2,
+                "label": "Very near",
+                "probability": 0.49
+              }
+            ],
+            "confidence": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 323,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 323
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "24",
+          "x-ratelimit-remaining-tokens": "77846",
+          "x-ratelimit-reset-requests": "12h28m48s",
+          "x-ratelimit-reset-tokens": "159h30m31.68s"
+        }
+      },
+      "usage": {
+        "input_tokens": 323,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 323
+      },
+      "answer": {
+        "type": "score",
+        "name": "visual_proximity",
+        "score": 1.24,
+        "probabilities": [
+          {
+            "value": 0,
+            "label": "Far",
+            "probability": 0.25
+          },
+          {
+            "value": 1,
+            "label": "Near",
+            "probability": 0.26
+          },
+          {
+            "value": 2,
+            "label": "Very near",
+            "probability": 0.49
+          }
+        ],
+        "confidence": 0.0
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "unknown ground truth"
+      }
+    },
+    {
+      "id": "side_000_blue_cap_visible_upright",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "blue_cap_visible",
+      "mode": "upright",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "No visibly identifiable blue cap; cyan/blue wires are not caps.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/upright.jpg",
+        "rotation_cw_deg": 90
+      },
+      "request_sha256": "2dc9d5c1bd2b7b05647cf6d269e39ad0a219ffdf4babd023710a321a776e758b",
+      "request_bytes": 119232,
+      "estimate": {
+        "input_tokens_estimate": 794,
+        "text_tokens_estimate": 104,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          794,
+          2174
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.27620991808362305,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 884,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 884
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "23",
+          "x-ratelimit-remaining-tokens": "76961",
+          "x-ratelimit-reset-requests": "12h57m36s",
+          "x-ratelimit-reset-tokens": "165h52m50.88s"
+        }
+      },
+      "usage": {
+        "input_tokens": 884,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 884
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "blue_cap_visible",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_blue_cap_visible_sideways",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "blue_cap_visible",
+      "mode": "sideways",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "No visibly identifiable blue cap; cyan/blue wires are not caps.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_000/rgb.jpg",
+        "rotation_cw_deg": 0
+      },
+      "request_sha256": "7289aeca7d14c71c0de7ac13137ef46964be27059c4a19f9d1fa12cea152d05c",
+      "request_bytes": 120356,
+      "estimate": {
+        "input_tokens_estimate": 794,
+        "text_tokens_estimate": 104,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          794,
+          2174
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.37624888599384576,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 884,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 884
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "21",
+          "x-ratelimit-remaining-tokens": "76076",
+          "x-ratelimit-reset-requests": "13h26m24s",
+          "x-ratelimit-reset-tokens": "172h15m10.08s"
+        }
+      },
+      "usage": {
+        "input_tokens": 884,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 884
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "blue_cap_visible",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_blue_cap_visible_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "blue_cap_visible",
+      "mode": "crop",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "No visibly identifiable blue cap; cyan/blue wires are not caps.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "f5d0210ec0f6ef5568681ffb562cde7d2df235926b5f2f3ffd391cae38b40b68",
+      "request_bytes": 20164,
+      "estimate": {
+        "input_tokens_estimate": 224,
+        "text_tokens_estimate": 104,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          224,
+          464
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.30159552895929664,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "blue_cap_visible",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 314,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 314
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "21",
+          "x-ratelimit-remaining-tokens": "75761",
+          "x-ratelimit-reset-requests": "13h55m12s",
+          "x-ratelimit-reset-tokens": "174h31m14.88s"
+        }
+      },
+      "usage": {
+        "input_tokens": 314,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 314
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "blue_cap_visible",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_blue_cap_visible_text_only",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "blue_cap_visible",
+      "mode": "text_only",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "No visibly identifiable blue cap; cyan/blue wires are not caps.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": null
+      },
+      "request_sha256": "d1810bbdc4f88394df8213a516c9aa0c9ef54a5e66d025f99c64f8a57162a24b",
+      "request_bytes": 415,
+      "estimate": {
+        "input_tokens_estimate": 104,
+        "text_tokens_estimate": 104,
+        "image_32px_patches": 0,
+        "sensitivity_range": [
+          104,
+          104
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.24962965899612755,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "refusal",
+            "name": "blue_cap_visible"
+          }
+        ],
+        "usage": {
+          "input_tokens": 26,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 26
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "20",
+          "x-ratelimit-remaining-tokens": "75567",
+          "x-ratelimit-reset-requests": "14h24m0s",
+          "x-ratelimit-reset-tokens": "175h55m3.36s"
+        }
+      },
+      "usage": {
+        "input_tokens": 26,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 26
+      },
+      "answer": {
+        "type": "refusal",
+        "name": "blue_cap_visible"
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "refusal"
+      }
+    },
+    {
+      "id": "side_000_gripper_holding_flask_sideways",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "gripper_holding_flask",
+      "mode": "sideways",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "Visible empty gripper jaws; side flask rests separately on tabletop.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/decisions_api/evaluation_data/side_000/rgb.jpg",
+        "rotation_cw_deg": 0
+      },
+      "request_sha256": "0599136428286e788ccdcf6d11263c37853a576eff8d32eebdc2de083e4ed0d2",
+      "request_bytes": 120371,
+      "estimate": {
+        "input_tokens_estimate": 798,
+        "text_tokens_estimate": 108,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          798,
+          2178
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.377640612074174,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 886,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 886
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "19",
+          "x-ratelimit-remaining-tokens": "74680",
+          "x-ratelimit-reset-requests": "14h52m48s",
+          "x-ratelimit-reset-tokens": "182h18m14.4s"
+        }
+      },
+      "usage": {
+        "input_tokens": 886,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 886
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "gripper_holding_flask",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_gripper_holding_flask_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "gripper_holding_flask",
+      "mode": "crop",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "Side crop shows flask on table and no gripper; overhead crop shows empty jaws. No visible holding in supplied crop.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "bb5191932f8b45feaec830dec9ffa1c9763e85b088fd58f217d2258b5f485ba0",
+      "request_bytes": 20179,
+      "estimate": {
+        "input_tokens_estimate": 228,
+        "text_tokens_estimate": 108,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          228,
+          468
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.27633132704067975,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.03
+          }
+        ],
+        "usage": {
+          "input_tokens": 316,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 316
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "18",
+          "x-ratelimit-remaining-tokens": "74363",
+          "x-ratelimit-reset-requests": "15h21m36s",
+          "x-ratelimit-reset-tokens": "184h35m11.04s"
+        }
+      },
+      "usage": {
+        "input_tokens": 316,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 316
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "gripper_holding_flask",
+        "probability": 0.03
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.0009,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_gripper_holding_flask_text_only",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "gripper_holding_flask",
+      "mode": "text_only",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "Visible empty gripper jaws; side flask rests separately on tabletop.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": null
+      },
+      "request_sha256": "7be47921e02326bae5a71f661ecd377473df8bd764d58e3f3a74f93970d71350",
+      "request_bytes": 430,
+      "estimate": {
+        "input_tokens_estimate": 108,
+        "text_tokens_estimate": 108,
+        "image_32px_patches": 0,
+        "sensitivity_range": [
+          108,
+          108
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.5417523920768872,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "refusal",
+            "name": "gripper_holding_flask"
+          }
+        ],
+        "usage": {
+          "input_tokens": 26,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 26
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "17",
+          "x-ratelimit-remaining-tokens": "74167",
+          "x-ratelimit-reset-requests": "15h50m24s",
+          "x-ratelimit-reset-tokens": "185h59m51.36s"
+        }
+      },
+      "usage": {
+        "input_tokens": 26,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 26
+      },
+      "answer": {
+        "type": "refusal",
+        "name": "gripper_holding_flask"
+      },
+      "assessment": {
+        "agreement": null,
+        "reason": "refusal"
+      }
+    },
+    {
+      "id": "side_000_gripper_holding_flask_upright",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "gripper_holding_flask",
+      "mode": "upright",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "Visible empty gripper jaws; side flask rests separately on tabletop.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/upright.jpg",
+        "rotation_cw_deg": 90
+      },
+      "request_sha256": "845597610badef1c533d47efb2e4c50e65aa7057d1de2f24ade205a74b9ce360",
+      "request_bytes": 119247,
+      "estimate": {
+        "input_tokens_estimate": 798,
+        "text_tokens_estimate": 108,
+        "image_32px_patches": 690,
+        "sensitivity_range": [
+          798,
+          2178
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "latency_s": 0.3165104689542204,
+      "response": {
+        "model": "gpt-6-luna",
+        "answers": [
+          {
+            "type": "predicate",
+            "name": "gripper_holding_flask",
+            "probability": 0.0
+          }
+        ],
+        "usage": {
+          "input_tokens": 886,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 886
+        },
+        "_http_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "50",
+          "x-ratelimit-limit-tokens": "100000",
+          "x-ratelimit-remaining-requests": "15",
+          "x-ratelimit-remaining-tokens": "73280",
+          "x-ratelimit-reset-requests": "16h19m12s",
+          "x-ratelimit-reset-tokens": "192h23m2.4s"
+        }
+      },
+      "usage": {
+        "input_tokens": 886,
+        "input_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 0,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 886
+      },
+      "answer": {
+        "type": "predicate",
+        "name": "gripper_holding_flask",
+        "probability": 0.0
+      },
+      "assessment": {
+        "agreement": true,
+        "brier": 0.0,
+        "prediction": false
+      }
+    },
+    {
+      "id": "side_000_petri_dish_visible_crop",
+      "frame_id": "side_000",
+      "camera": "side",
+      "question": "petri_dish_visible",
+      "mode": "crop",
+      "truth": {
+        "value": false,
+        "status": "visual_review",
+        "reason": "No visibly identifiable Petri dish on the imaged table. Does not establish absence of invisible glassware.",
+        "evidence": {
+          "image_sha256": "ee37722fa943ca1a181ac60ba217106a763bae60ec6febfa8e13ca389f22592e",
+          "sheet": "review/side_000_sheet.jpg"
+        }
+      },
+      "preprocessing": {
+        "path": "experiments/decisions_api/evaluation_run/images/side_000/crop.jpg",
+        "rotation_cw_deg": 90,
+        "anchor": "culture_flask",
+        "detection_box_xyxy": [
+          481,
+          379,
+          540,
+          451
+        ],
+        "crop_box_xyxy": [
+          451,
+          343,
+          570,
+          487
+        ],
+        "box_expansion": 2,
+        "output_size": [
+          384,
+          317
+        ],
+        "longest_side_px": 384
+      },
+      "request_sha256": "74c234771fd73f3ee5517e0542451bf6d98c61b6fed90fef1d41ed30b8dd080d",
+      "request_bytes": 20116,
+      "estimate": {
+        "input_tokens_estimate": 212,
+        "text_tokens_estimate": 92,
+        "image_32px_patches": 120,
+        "sensitivity_range": [
+          212,
+          452
+        ],
+        "method": "UTF-8 JSON bytes / 4 + one token per 32x32 image patch; image sensitivity 1-3 tokens/patch. Uncalibrated; not a billing bound."
+      },
+      "error": "Decisions HTTP 429; {\"error\": {\"type\": \"requests\", \"code\": \"rate_limit_exceeded\", \"message\": \"Rate limit reached for gpt-6-luna in organization org-NuQwo21nlNc4MVbHiyswvqRA on requests per min (RPM): Limit 10, Used 10, Requested 1. Please try again in 6s. Visit https://platform.openai.com/account/rate-limits to learn more. You can increase your rate limit by adding a payment method to your account at https://platform.openai.com/account/billing.\"}, \"rate_limit_headers\": {\"retry-after\": \"6\", \"x-ratelimit-limit-requests\": \"50\", \"x-ratelimit-limit-tokens\": \"100000\", \"x-ratelimit-remaining-requests\": \"15\", \"x-ratelimit-remaining-tokens\": \"72974\", \"x-ratelimit-reset-requests\": \"16h48m0s\", \"x-ratelimit-reset-tokens\": \"194h35m13.92s\"}}"
+    }
+  ],
+  "totals": {
+    "input_tokens": 12876,
+    "output_tokens": 0,
+    "actual_usage_cost_usd": 0.0012876,
+    "budget_usd": 0.9,
+    "skipped": 0,
+    "latency_p50_s": 0.28338404052192345,
+    "latency_p95_s": 0.5201694508083161
+  },
+  "conditions": [
+    "upright",
+    "sideways",
+    "crop",
+    "text_only"
+  ],
+  "ground_truth_review_sha256": "78785545d669b35c1108294fa4f46f0ba4513cbe82c184094e34769a6f42286f"
+}

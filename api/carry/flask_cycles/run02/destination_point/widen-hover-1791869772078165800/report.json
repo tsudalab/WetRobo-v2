@@ -1,0 +1,88 @@
+{
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12821,
+      2.11948,
+      -1.64632,
+      0.3683,
+      0.93829,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4427,
+      0.0728,
+      0.7453
+    ],
+    "gripper_ratio": 0.3,
+    "torque_Nm": [
+      0.035,
+      -1.983,
+      -1.019,
+      0.333,
+      -0.291,
+      0.024
+    ],
+    "torque_headroom_Nm": 2.017,
+    "inside_workspace": true
+  },
+  "requested_ratio": 0.8,
+  "dispatch_attempted": true,
+  "caller_visually_empty_frozen_close": "experiments/flask_cycles/run02/destination_point/close-1791869445697434622/report.json",
+  "empty_identity_note": "Caller reviewed flask remaining on table after lift; frozen aperture alone is not emptiness proof.",
+  "minimum_tool_support_height_m": 0.0438895159307236,
+  "image_before": {
+    "frame_unix_s": 1791869772.8207994,
+    "local": "experiments/flask_cycles/run02/destination_point/widen-hover-1791869772078165800/er-widen-hover-before-1791869772933325447.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-widen-hover-before-1791869772933325447.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 155.0494777199074,
+      "fraction_pixels_below_8": 0.004063946759259259,
+      "near_black": false
+    }
+  },
+  "gripper_result": {
+    "commanded": 0.8,
+    "measured": 0.7929,
+    "holding_something": false
+  },
+  "image_after": {
+    "frame_unix_s": 1791869774.0731847,
+    "local": "experiments/flask_cycles/run02/destination_point/widen-hover-1791869772078165800/er-widen-hover-after-1791869774182976938.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-widen-hover-after-1791869774182976938.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 155.02558015046296,
+      "fraction_pixels_below_8": 0.004622395833333333,
+      "near_black": false
+    }
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.12821,
+      2.11948,
+      -1.64632,
+      0.3683,
+      0.93829,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.4427,
+      0.0728,
+      0.7453
+    ],
+    "gripper_ratio": 0.7929,
+    "torque_Nm": [
+      0.033,
+      -1.992,
+      -1.041,
+      0.334,
+      -0.286,
+      0.026
+    ],
+    "torque_headroom_Nm": 2.008,
+    "inside_workspace": true
+  }
+}

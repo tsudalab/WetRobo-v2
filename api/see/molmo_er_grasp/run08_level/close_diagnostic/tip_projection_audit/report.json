@@ -1,0 +1,55 @@
+{
+  "hardware_actions": false,
+  "capture_actions": false,
+  "annotation_source": "experiments/molmo_er_grasp/run08_level/close_diagnostic/tip_annotation.json",
+  "annotation_sha256": "97b32994e456e33b9bf34a9c1a94a14d946d3b5d8b6e66ef43855f8d46e7c194",
+  "image_source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+  "image_sha256": "05f6dcdf71170f07b955b835648152388b2a33715cdcc9ce254c87cfb69b0d60",
+  "FK_jaw_projected_upright_px": [
+    456.72808781259334,
+    516.8381129883016
+  ],
+  "FK_axis_tip_projected_upright_px": [
+    459.2653985279693,
+    528.948510937061
+  ],
+  "CAD_distal_vertices_bbox_upright_px": [
+    [
+      449.7512279582407,
+      525.3006771493215
+    ],
+    [
+      468.68994110812463,
+      532.6424873509736
+    ]
+  ],
+  "manually_marked_visible_outer_edge_upright_px": [
+    [
+      447.6666666666667,
+      534.3333333333334
+    ],
+    [
+      454.3333333333333,
+      535.3333333333334
+    ],
+    [
+      465.0,
+      534.3333333333334
+    ],
+    [
+      467.3333333333333,
+      532.0
+    ]
+  ],
+  "manual_annotation_uncertainty_original_px": 2,
+  "manual_edge_to_CAD_distal_vertex_distance_px": [
+    2.905843892319848,
+    4.632976293703586,
+    3.6066242184918074,
+    1.6932763385777272
+  ],
+  "CAD_distal_model_is_not_measured_contact_pad": true,
+  "FK_jaw_height_saved_plane_m": 0.03125961652919939,
+  "minimum_CAD_finger_height_saved_plane_m": 0.016302064898364936,
+  "interpretation": "Compares only visible distal outline with projected CAD. Broad agreement cannot resolve depth along viewing ray, cap height or hidden opposing-pad contact."
+}

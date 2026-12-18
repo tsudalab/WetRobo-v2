@@ -1,0 +1,26 @@
+{
+ "created_s": 1792371876.8219893,
+ "updates": [],
+ "status": "tried",
+ "updated_s": 1792371876.8219907,
+ "updated_by": "labowner",
+ "name": "render_candidate_route",
+ "what": "Render saved nominal articulated jaw-center trajectory and moving gripper model over the original camera image; separately mark an unvalidated next approach leg.",
+ "results": "Run13/front_turn_preview passed native and articulated checks, modeled minimum24.22 mm, no robot command. Created PNG and animated GIF in route_view2 and analysis page. Cyan is model trajectory/tool; dashed amber is unvalidated cap approach. Visual review of animation reveals apparent start-pose model/finger correspondence mismatch requiring diagnosis before dispatch. No calibration or geometry change.",
+ "verdict": "User-visible planned-route evidence, not executed motion or independent collision proof. Preserve background and label predicted quantities and unchecked leg explicitly.",
+ "tags": [
+  "gripper",
+  "path_check",
+  "review",
+  "visualization"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-19",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/camera_near_flask/empty_withdrawal_method",
+ "code_skipped": [],
+ "code_shared": {
+  "cap_supported_broad_face_placement": 1,
+  "empty_tool_withdrawal_union_cloud": 2
+ }
+}

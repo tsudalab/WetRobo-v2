@@ -1,0 +1,157 @@
+{
+  "hardware_actions": false,
+  "capture_actions": false,
+  "operator_confirmed_flask_contact": true,
+  "task": "Preserve successful approach; assess final finger orientation adjustment. Empty closure is not evidence of no contact.",
+  "source_raw": "experiments/molmo_er_grasp/run09_alignment/current_views/side-raw.png",
+  "source_raw_sha256": "f33093dab1c2634320621ee58b4bcec6e7bc0a1783cdb37a21292d4b1657ff89",
+  "observation_sha256": "c97e9646eb41241740eed415fd508f38cc27f3bbe334603fc7b7a27abbd90d9d",
+  "annotation": {
+    "source_raw_sha256": "f33093dab1c2634320621ee58b4bcec6e7bc0a1783cdb37a21292d4b1657ff89",
+    "long_axis_body_to_neck_upright_xy": [
+      [
+        435,
+        579
+      ],
+      [
+        457,
+        540
+      ]
+    ],
+    "endpoint_uncertainty_pixels": 3,
+    "annotation_method": "Manual review of 6x upright crop: approximate centre of lower body edge toward centre of visible neck below pink cap. This is a visible image axis, not a calibrated 3D flask pose.",
+    "operator_confirmed_flask_contact": true
+  },
+  "long_axis_image_deg": -60.57254359681026,
+  "naive_image_perpendicular_deg": 29.427456403189737,
+  "equal_height_support_plane_long_axis_robot": [
+    0.5027110585063329,
+    -0.61117356353213,
+    0.6113497091639775
+  ],
+  "desired_closing_axis_robot_under_equal_height_hypothesis": [
+    0.8644545029872072,
+    0.3554704012046155,
+    -0.3554704012046155
+  ],
+  "desired_axis_projection_at_neck_15mm_hypothesis": [
+    [
+      478.72098462576037,
+      538.324011690557
+    ],
+    [
+      435.6714110673232,
+      541.6457111095086
+    ]
+  ],
+  "states": [
+    {
+      "state": "current",
+      "q_rad": [
+        0.33221,
+        1.99191,
+        -1.55416,
+        0.01054,
+        1.12961,
+        -1.04969
+      ],
+      "closing_axis_robot": [
+        -0.5970680695016288,
+        0.5536728832616906,
+        -0.5804791630388514
+      ],
+      "tool_axis_robot": [
+        0.08312155171332362,
+        -0.6770216394239931,
+        -0.7312540648724075
+      ],
+      "FK_jaw_robot_m": [
+        0.39471643451549737,
+        0.0415395489477029,
+        0.6383501409483556
+      ],
+      "FK_jaw_projected_upright_xy": [
+        446.0032318242892,
+        476.95064209963346
+      ],
+      "closing_axis_projected_segment_upright_xy": [
+        [
+          449.7046295929408,
+          468.25848149866596
+        ],
+        [
+          442.076461557211,
+          486.1720551813682
+        ]
+      ],
+      "closing_axis_image_angle_deg": 113.06584371358967,
+      "image_axis_acute_angle_to_flask_long_axis_deg": 6.361612689600071,
+      "image_angle_from_naive_perpendicular_deg": 83.63838731039993,
+      "support_plane_closing_axis_acute_difference_deg": 83.51166081065706,
+      "closing_axis_tilt_from_level_deg": 1.0861009415001928
+    },
+    {
+      "state": "prior_close_after",
+      "q_rad": [
+        0.33221,
+        2.09691,
+        -1.53163,
+        0.01054,
+        1.07846,
+        -1.04969
+      ],
+      "closing_axis_robot": [
+        -0.5971952746673227,
+        0.5700906805896209,
+        -0.5642290490748284
+      ],
+      "tool_axis_robot": [
+        0.011066780895164148,
+        -0.6975200570527551,
+        -0.7164797948091358
+      ],
+      "FK_jaw_robot_m": [
+        0.39292726311428205,
+        0.006872733013635071,
+        0.6046404973325725
+      ],
+      "FK_jaw_projected_upright_xy": [
+        456.7072600396906,
+        516.9812481071929
+      ],
+      "closing_axis_projected_segment_upright_xy": [
+        [
+          460.16736389055444,
+          507.7117036846498
+        ],
+        [
+          453.0378640680039,
+          526.81148165783
+        ]
+      ],
+      "closing_axis_image_angle_deg": 110.469425575143,
+      "image_axis_acute_angle_to_flask_long_axis_deg": 8.958030828046727,
+      "image_angle_from_naive_perpendicular_deg": 81.04196917195327,
+      "support_plane_closing_axis_acute_difference_deg": 83.50987170492408,
+      "closing_axis_tilt_from_level_deg": 0.23748019210608234
+    }
+  ],
+  "limitations": [
+    "Manual image long-axis line has endpoint uncertainty; cap and body are not guaranteed equal height.",
+    "Desired 3D direction assumes a table-parallel flask axis; not a measured full 3D flask pose.",
+    "Image-perpendicular is not a 3D perpendicular under perspective.",
+    "FK projection uses saved measured joints and accepted calibration; not independent visual finger measurement.",
+    "No roll command or hardware feasibility is established. Overhead image is qualitative only."
+  ],
+  "closing_direction_robot": [
+    0.8644545029872072,
+    0.3554704012046155,
+    -0.3554704012046155
+  ],
+  "closing_direction_semantics": "Alias for equal-height support-plane hypothesis; sign is interchangeable for parallel jaws.",
+  "manual_endpoint_3px_sampling_planar_deviation_range_deg": [
+    77.41392948266592,
+    88.66884762838103
+  ],
+  "uncertainty_scope": "256 radial endpoint perturbations; excludes unknown unequal body/neck heights and calibration uncertainty."
+}

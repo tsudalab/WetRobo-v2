@@ -1,0 +1,580 @@
+{
+  "kind": "published_saved_diagnostic",
+  "hardware_actions": false,
+  "image_unchanged": true,
+  "source_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/transverse_pad_audit/report.png",
+  "source_image_sha256": "e460bbb83dd22d42f8690ea055d77c391fb06254768c08ca12d561f4c4e28d3b",
+  "source_report_sha256": "75fc9faa2f1438ccada0b738604389bc4b473d9d9cbca69b03770dde0adaacca",
+  "source_visual_review_sha256": "36b5c733cea00a517b8952d53247748c39be94f41bbb47c5cca6a348009655a0",
+  "numeric_evidence": {
+    "hardware_actions": false,
+    "capture_actions": false,
+    "candidate_index": 65,
+    "candidate_label": "clearance_fraction_1.0_azimuth_-40.0_jaw_offset_0.006",
+    "probe_path": "experiments/molmo_er_grasp/run08_level/robust_endpoint_probe.json",
+    "probe_sha256": "d19c38183b0a88c0242d8d79f3b6586db4aee93801155b2083908b6c795ad7c7",
+    "runtime_profile_sha256": "5986c036b649644fd8c9299cd2bef719c1c5b7ea377d2d6cba74a1818b460cdd",
+    "runtime_tool_matches_saved": true,
+    "declared_height_envelope": {
+      "range_m": [
+        0.01,
+        0.02
+      ],
+      "corner_labels": [
+        {
+          "frame_index": 0,
+          "height_hypothesis_m": 0.01
+        },
+        {
+          "frame_index": 0,
+          "height_hypothesis_m": 0.02
+        },
+        {
+          "frame_index": 1,
+          "height_hypothesis_m": 0.01
+        },
+        {
+          "frame_index": 1,
+          "height_hypothesis_m": 0.02
+        }
+      ],
+      "points_robot_m": [
+        [
+          0.3989038987271504,
+          -0.013889521478996802,
+          0.5953248949261026
+        ],
+        [
+          0.3813256810084953,
+          0.003271468986269066,
+          0.5923091695885337
+        ],
+        [
+          0.4011167179198697,
+          -0.014798255240396685,
+          0.5962349906092717
+        ],
+        [
+          0.3834740301499977,
+          0.002389211003971714,
+          0.593192749813278
+        ]
+      ],
+      "nominal_height_unchanged_m": 0.015,
+      "nominal_target_unchanged_m": [
+        0.39118840897077645,
+        -0.005739571765570828,
+        0.594287452685323
+      ],
+      "note": "Additional hypothetical ray intersections only; not a new current target, measurement or covariance."
+    },
+    "candidate_local_cap_corners_m": [
+      [
+        -0.0015916179562352377,
+        -0.009911973688541017,
+        0.010483522384299693
+      ],
+      [
+        0.003814449693202355,
+        0.012071766773745921,
+        0.00047964718108197964
+      ],
+      [
+        -0.0025801994424186543,
+        -0.012272767239045279,
+        0.010482860288596898
+      ],
+      [
+        0.0028546703338514934,
+        0.009779754478219231,
+        0.0004790043754069337
+      ]
+    ],
+    "nominal_local_cap_centres_m": [
+      [
+        0.0011581267976820033,
+        0.0010788996213327603,
+        0.005457183210461201
+      ],
+      [
+        0.00012119461432124325,
+        -0.0012308011043968997,
+        0.005449882028855389
+      ]
+    ],
+    "axis_convention": "Mounted tool local x transverse; y closing; z axial. Probe already includes actual mount in r6, so do not rotate these offsets again.",
+    "prior_check_omission": "endpoint_probe.envelope_fit tests y gap and inferred z center span only; x is reported but not accepted/rejected.",
+    "fingers": [
+      {
+        "name": "link7",
+        "source_mesh_sha256": "475a7d8db056524d7659fadf5a2c307d62791047b6214d733dfc7846ed1c613d",
+        "all_planar_y_groups": [
+          {
+            "plane_y_m": 0.0,
+            "area_m2": 0.0002296241657829085,
+            "triangle_count": 4,
+            "min_xyz_m": [
+              -0.012714881449937819,
+              -2.177157725294722e-19,
+              0.12577782170779314
+            ],
+            "max_xyz_m": [
+              0.012714881449937819,
+              3.6813516449472785e-08,
+              0.1358
+            ],
+            "area_weighted_normal_y": 0.9999999999932537,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              true,
+              true
+            ]
+          },
+          {
+            "plane_y_m": -0.002,
+            "area_m2": 0.001964262960672971,
+            "triangle_count": 31,
+            "min_xyz_m": [
+              -0.027431186288595196,
+              -0.00200000009498141,
+              0.0647999903294873
+            ],
+            "max_xyz_m": [
+              0.028000000864267346,
+              -0.001997232285626377,
+              0.13579999265358947
+            ],
+            "area_weighted_normal_y": 0.7684828418541636,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              true,
+              true
+            ]
+          },
+          {
+            "plane_y_m": -0.004,
+            "area_m2": 0.003180450157376522,
+            "triangle_count": 55,
+            "min_xyz_m": [
+              -0.028000000864267346,
+              -0.0039998726641776025,
+              0.05929998673820645
+            ],
+            "max_xyz_m": [
+              0.028000000864267346,
+              -0.003994347105005682,
+              0.10183668876528146
+            ],
+            "area_weighted_normal_y": 0.029098416521887577,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          },
+          {
+            "plane_y_m": -0.00825,
+            "area_m2": 0.0008823173684248239,
+            "triangle_count": 13,
+            "min_xyz_m": [
+              -0.008849780075252054,
+              -0.008254415764648608,
+              0.07179996665665295
+            ],
+            "max_xyz_m": [
+              0.00880487449467182,
+              -0.008246882865867331,
+              0.12237496038227053
+            ],
+            "area_weighted_normal_y": -0.9999963233204258,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          },
+          {
+            "plane_y_m": -0.01078,
+            "area_m2": 1.8712043709698717e-06,
+            "triangle_count": 2,
+            "min_xyz_m": [
+              -0.00031186753767542536,
+              -0.010782521138660971,
+              0.06279996146601995
+            ],
+            "max_xyz_m": [
+              0.00031186753767542536,
+              -0.010782510119050697,
+              0.06579996009509287
+            ],
+            "area_weighted_normal_y": -0.9999999999932538,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          },
+          {
+            "plane_y_m": -0.0265,
+            "area_m2": 0.00015960331189808158,
+            "triangle_count": 17,
+            "min_xyz_m": [
+              -0.017999999225139614,
+              -0.026499751059712695,
+              0.05929990409109348
+            ],
+            "max_xyz_m": [
+              0.017999999225139614,
+              -0.02649971868671169,
+              0.06811318842855463
+            ],
+            "area_weighted_normal_y": -0.999999999993254,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          }
+        ],
+        "selected_inner_face_plane_closed_y_m": 0.0,
+        "selected_face_width_x_m": 0.025429762899875637,
+        "selected_face_x_bounds_about_jaw_m": [
+          -0.012714881449937819,
+          0.012714881449937819
+        ],
+        "selected_face_z_bounds_about_jaw_m": [
+          0.004777821707793145,
+          0.014800000000000008
+        ],
+        "cap_corner_x_interval_margin_m": [
+          0.01112326349370258,
+          0.008900431756735463,
+          0.010134682007519165,
+          0.009860211116086325
+        ],
+        "cap_corner_center_xz_projects_inside_actual_face": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "nominal_center_xz_projects_inside_actual_face": [
+          true,
+          true
+        ],
+        "note": "Selected planar mesh face closest to closed gap center; geometry is CAD, not measured compliant contact-pad material.",
+        "cap_corner_closing_ray_actual_mesh_hits": [
+          {
+            "all_closed_mesh_y_intersections_m": [
+              -0.007155702,
+              -0.001999984,
+              1.6e-08
+            ],
+            "closest_gap_surface_closed_y_m": 1.6e-08,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          },
+          {
+            "all_closed_mesh_y_intersections_m": [
+              -0.008249947,
+              -0.002389892,
+              -0.000382007
+            ],
+            "closest_gap_surface_closed_y_m": -0.000382007,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          },
+          {
+            "all_closed_mesh_y_intersections_m": [
+              -0.007156424,
+              -0.001999984,
+              1.6e-08
+            ],
+            "closest_gap_surface_closed_y_m": 1.6e-08,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          },
+          {
+            "all_closed_mesh_y_intersections_m": [
+              -0.008249947,
+              -0.002389949,
+              -0.000382064
+            ],
+            "closest_gap_surface_closed_y_m": -0.000382064,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          }
+        ]
+      },
+      {
+        "name": "link8",
+        "source_mesh_sha256": "3f88d534a85e28a33ef7d2061adacbd1d25214aa9325f9e464aad0f9e4b74606",
+        "all_planar_y_groups": [
+          {
+            "plane_y_m": 0.0,
+            "area_m2": 0.00022962416578290856,
+            "triangle_count": 4,
+            "min_xyz_m": [
+              -0.012714881449865158,
+              -1.3022225130754596e-07,
+              0.12577782170779314
+            ],
+            "max_xyz_m": [
+              0.012714881449324264,
+              7.346410042362053e-08,
+              0.1358
+            ],
+            "area_weighted_normal_y": -0.9999999999662689,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              true,
+              true
+            ]
+          },
+          {
+            "plane_y_m": 0.002,
+            "area_m2": 0.0019642629606729713,
+            "triangle_count": 31,
+            "min_xyz_m": [
+              -0.027999986172593094,
+              0.0019971113268130196,
+              0.0647999903294873
+            ],
+            "max_xyz_m": [
+              0.027431200978895082,
+              0.002000073559027865,
+              0.13579999265358947
+            ],
+            "area_weighted_normal_y": -0.7684828418334264,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              true,
+              false,
+              true,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              true,
+              true
+            ]
+          },
+          {
+            "plane_y_m": 0.004,
+            "area_m2": 0.003180450157376523,
+            "triangle_count": 55,
+            "min_xyz_m": [
+              -0.027999971479771985,
+              0.003994226460632182,
+              0.05929998673820645
+            ],
+            "max_xyz_m": [
+              0.028000030247346007,
+              0.003999994294947819,
+              0.10183668876528146
+            ],
+            "area_weighted_normal_y": -0.02909841652110239,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          },
+          {
+            "plane_y_m": 0.00825,
+            "area_m2": 0.000882317368424824,
+            "triangle_count": 13,
+            "min_xyz_m": [
+              -0.008804813882555057,
+              0.00824681931919498,
+              0.07179996665665295
+            ],
+            "max_xyz_m": [
+              0.008849840704762923,
+              0.008254351015912882,
+              0.12237496038227053
+            ],
+            "area_weighted_normal_y": 0.999996323669625,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              true,
+              false,
+              true
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          },
+          {
+            "plane_y_m": 0.01078,
+            "area_m2": 1.8712043709698722e-06,
+            "triangle_count": 2,
+            "min_xyz_m": [
+              -0.0003117883249246179,
+              0.010782507827652865,
+              0.06279996146601995
+            ],
+            "max_xyz_m": [
+              0.0003119467504903562,
+              0.010782523429476863,
+              0.06579996009509287
+            ],
+            "area_weighted_normal_y": 0.9999999999662691,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          },
+          {
+            "plane_y_m": 0.0265,
+            "area_m2": 0.00015960331189808166,
+            "triangle_count": 17,
+            "min_xyz_m": [
+              -0.01799980454668815,
+              0.026499617672843118,
+              0.05929990409109348
+            ],
+            "max_xyz_m": [
+              0.018000193902695548,
+              0.026499883294375623,
+              0.06811318842855463
+            ],
+            "area_weighted_normal_y": 0.9999999999662689,
+            "cap_corner_center_xz_inside_this_plane_triangles": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "nominal_center_xz_inside_this_plane_triangles": [
+              false,
+              false
+            ]
+          }
+        ],
+        "selected_inner_face_plane_closed_y_m": 0.0,
+        "selected_face_width_x_m": 0.025429762899189422,
+        "selected_face_x_bounds_about_jaw_m": [
+          -0.012714881449865158,
+          0.012714881449324264
+        ],
+        "selected_face_z_bounds_about_jaw_m": [
+          0.004777821707793145,
+          0.014800000000000008
+        ],
+        "cap_corner_x_interval_margin_m": [
+          0.01112326349362992,
+          0.008900431756121908,
+          0.010134682007446504,
+          0.009860211115472771
+        ],
+        "cap_corner_center_xz_projects_inside_actual_face": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "nominal_center_xz_projects_inside_actual_face": [
+          true,
+          true
+        ],
+        "note": "Selected planar mesh face closest to closed gap center; geometry is CAD, not measured compliant contact-pad material.",
+        "cap_corner_closing_ray_actual_mesh_hits": [
+          {
+            "all_closed_mesh_y_intersections_m": [
+              -4e-09,
+              0.001999996,
+              0.007153555
+            ],
+            "closest_gap_surface_closed_y_m": -4e-09,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          },
+          {
+            "all_closed_mesh_y_intersections_m": [
+              0.000381979,
+              0.002389864,
+              0.008249919
+            ],
+            "closest_gap_surface_closed_y_m": 0.000381979,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          },
+          {
+            "all_closed_mesh_y_intersections_m": [
+              3e-09,
+              0.002000003,
+              0.007152944
+            ],
+            "closest_gap_surface_closed_y_m": 3e-09,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          },
+          {
+            "all_closed_mesh_y_intersections_m": [
+              0.000382043,
+              0.002389928,
+              0.008249926
+            ],
+            "closest_gap_surface_closed_y_m": 0.000382043,
+            "note": "A center ray can hit a sloped or recessed surface even outside the closest flat tip pad. No cap surface/finite-area contact is inferred."
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Local x center overlap does not prove finite cap contact area; cap orientation/thickness and actual compliant pads are unmeasured.",
+      "Height interval is declared sensitivity, not a measurement bound; calibration error is outside this check.",
+      "No extra fit gate, candidate change or hardware command is introduced."
+    ]
+  },
+  "visual_review": {
+    "reviewed_at": "2026-10-12",
+    "scope": "Saved candidate65 and runtime finger CAD only; no physical observations or motion",
+    "transverse_result": "Both actual closest opposing flat faces span approximately -12.715 to +12.715 mm in local x. Cap center height corners span -2.580 to +3.814 mm; minimum x interval margin is 8.900 mm. Missing x in the previous gate is a coverage gap, but does not explain this candidate's miss.",
+    "axial_result": "The closest flat face spans jaw-relative z +4.778 to +14.800 mm, not symmetric +/-14.8 mm. Nominal centers project inside; 20 mm height corner centers are outside the flat face. Exact closing-axis rays nevertheless hit sloped neighboring CAD surface at approximately 0.382 mm recession on each finger.",
+    "interpretation": "Actual face geometry deserves explicit audit, but neither the flat-face center exclusion nor this center-ray overlap determines finite cap contact. Cap surface orientation, thickness, compliant pad material and calibration uncertainty are not resolved. No new gate, correction or motion is proposed."
+  },
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261012-004801-saved-diagnostic-d485dab3.png",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261012-004801-saved-diagnostic-d485dab3.json"
+  }
+}

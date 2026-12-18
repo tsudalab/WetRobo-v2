@@ -1,0 +1,16 @@
+{
+ "created_s": 1792280680.2802844,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792280680.2802851,
+ "updated_by": "review, from labowner",
+ "name": "Move with the gripper pointing downward",
+ "what": "Move to a specified position with the tool pointing along the robot's downward direction and existing motion guards.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "Arm.move_to_down",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-18",
+ "has_code": false
+}

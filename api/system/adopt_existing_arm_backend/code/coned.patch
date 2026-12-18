@@ -1,0 +1,87 @@
+diff --git a/hub/coned.py b/hub/coned.py
+index 3843bc5e..ab4b5967 100644
+--- a/hub/coned.py
++++ b/hub/coned.py
+@@ -17,6 +17,8 @@ from __future__ import annotations
+ 
+ import argparse
+ import json
++import errno
++import socket
+ import subprocess
+ import sys
+ import time
+@@ -82,6 +84,54 @@ def initialise(profile: dict, attempts: int = 10) -> dict:
+     return {"initialised": False, "error": last}
+ 
+ 
++def existing_server(profile: dict) -> dict | None:
++    """Read an existing backend without CAN setup, init, or holding commands.
++
++    2026-10-24: find_api('coned existing server port adopt') identified this
++    supervisor as the existing owner. A duplicate backend failed its bind after
++    opening CAN and applied damping on exit. Reuse the listener instead.
++    An occupied but unresponsive endpoint is reported, never replaced blindly.
++    """
++    try:
++        with socket.create_connection(("127.0.0.1", profile["backend_port"]), timeout=1):
++            pass
++    except OSError as exc:
++        if exc.errno == errno.ECONNREFUSED:
++            return None
++        return {"running": False, "adopted": True, "initialised": False,
++                "error": f"backend connection: {type(exc).__name__}: {exc}"}
++    from hub.rt.rpc import RPCClient
++    import numpy as np
++    rpc = None
++    try:
++        rpc = RPCClient("127.0.0.1", profile["backend_port"], timeout_ms=2000)
++        q = np.asarray(rpc.get_right_joint_positions(), float)
++        if q.shape != (6,) or not np.isfinite(q).all():
++            raise ValueError("backend returned invalid joint feedback")
++        return {"running": True, "adopted": True, "initialised": True,
++                "q_rad": q.round(5).tolist()}
++    except Exception as exc:
++        return {"running": False, "adopted": True, "initialised": False,
++                "error": f"backend read: {type(exc).__name__}: {exc}"}
++    finally:
++        if rpc is not None:
++            rpc.socket.close(linger=0)
++            rpc.context.term()
++
++
++def start_or_adopt(profile: dict):
++    """Reuse an existing server, otherwise perform the original bring-up."""
++    existing = existing_server(profile)
++    if existing is not None:
++        return None, existing
++    mode = set_can_control_mode(
++        registry.DEVICES["can_adapters"][profile["can_usb_port"]]["interface"])
++    proc = start_server(profile)
++    time.sleep(8)
++    return proc, {"running": True, "pid": proc.pid, "can_mode": mode,
++                  **initialise(profile)}
++
++
+ def main() -> int:
+     parser = argparse.ArgumentParser(description=__doc__,
+                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+@@ -103,15 +153,10 @@ def main() -> int:
+             continue
+ 
+         if proc is None or proc.poll() is not None:
+-            mode = set_can_control_mode(
+-                registry.DEVICES["can_adapters"][profile["can_usb_port"]]["interface"])
+-            proc = start_server(profile)
+-            time.sleep(8)
+-            result = initialise(profile)
++            proc, result = start_or_adopt(profile)
+             report.write_text(json.dumps({"unix_s": time.time(), "arm": args.arm,
+-                                          "running": True, "pid": proc.pid,
+-                                          "can_mode": mode, **result}, indent=2))
+-            print(json.dumps({"arm": args.arm, "pid": proc.pid, **result}), flush=True)
++                                          **result}, indent=2))
++            print(json.dumps({"arm": args.arm, **result}), flush=True)
+         time.sleep(args.check_interval_s)
+ 
+ 

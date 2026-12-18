@@ -1,0 +1,22 @@
+{
+ "created_s": 1791876991.1004922,
+ "updates": [
+  {
+   "when": "2026-10-13",
+   "by": "review, from a session",
+   "note": "(visual_lift) in_use: Body-image review distinguished three successful grasps and one empty grasp across four recordings previously marked indeterminate by cap tracking. In the live trial, loss of 18 cap features triggered review that confirmed lift; a later re-grasp lift of about 49 mm also received body-image confirmation. Use when the cap is hidden but the body is visible in suitable before/after images; retain an unknown outcome when usable object evidence is absent."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1791876991.1004934,
+ "updated_by": "review, from a session",
+ "name": "visual_lift",
+ "what": "Evaluate image tracking as auxiliary evidence that a grasped object was lifted.",
+ "results": "All four real-image cases returned unknown because the fingers occluded the cap and tracking failed. Twelve tests passed, including image/camera movement, occlusion, NaN and missing reverse tracking; thresholds were not relaxed to obtain success.",
+ "verdict": "Use only as auxiliary evidence; these results cannot automatically approve lift or support.",
+ "use_instead": "Track a body region visible after grasping or use another viewpoint, and validate separation from the support surface.",
+ "tried_by": "review, from a session",
+ "tried_on": "2026-10-13",
+ "has_code": false,
+ "last_checked": "2026-10-13"
+}

@@ -1,0 +1,99 @@
+{
+  "candidate": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/recovery_candidate.json",
+  "candidate_sha256": "98812b37aa7e4d242afa262a061033d2af1c7180dc143dce11385bc5079ae7c2",
+  "observation_sha256": "4263dad8a42745a4f7b89772249b8d57ed60338b24bd301b084375b539a7a860",
+  "step": 2,
+  "model_waypoint": {
+    "step": 2,
+    "phase": "grasp",
+    "not_model_prediction": true
+  },
+  "metric_waypoint": {
+    "model_waypoint": {
+      "step": 2,
+      "phase": "grasp",
+      "not_model_prediction": true
+    },
+    "execution_step": 2,
+    "robot_jaw_xyz_m": [
+      0.39118840897077645,
+      -0.001496931078451542,
+      0.5985300933724423
+    ],
+    "raw_pixel_uv": [
+      524.8244808106083,
+      498.2993595756094
+    ],
+    "upright_pixel_xy": [
+      460.7006404243906,
+      524.8244808106083
+    ],
+    "metric_point_source": "explicit_fresh_target_recovery_grasp"
+  },
+  "dispatch_attempted": false,
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.05588,
+      -1.60567,
+      0.01028,
+      1.18808,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3921,
+      0.1157,
+      0.7155
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.001,
+      -1.891,
+      -0.958,
+      0.038,
+      -0.02,
+      0.024
+    ],
+    "torque_headroom_Nm": 2.109,
+    "inside_workspace": true
+  },
+  "public_api": "Arm.move_to(passes=1)",
+  "target_mask_review": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/hover_motion_audit/reviewed_mask.json",
+  "support_selection": {
+    "raw_normalized_table_point": [
+      0.9,
+      0.65
+    ],
+    "note": "Measured support selection for geometry only; route, target observations and live guards unchanged."
+  },
+  "error": "RuntimeError: Fresh cap point segmentation is uncertain",
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      2.05588,
+      -1.60567,
+      0.01028,
+      1.18808,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3921,
+      0.1157,
+      0.7155
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.006,
+      -1.902,
+      -0.969,
+      0.029,
+      -0.044,
+      0.024
+    ],
+    "torque_headroom_Nm": 2.098,
+    "inside_workspace": true
+  },
+  "measured_joint_change_rad": 0.0
+}

@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "description": "Molmo2-ER saved-frame pointing and state-reasoning diagnostics; reviewed 2026-10-10. No hardware operation.",
+  "root_relative_to_manifest": "../..",
+  "first_cases": [
+    "pre_approach",
+    "empty_close",
+    "dark_uncertain_cap"
+  ],
+  "task_catalog": {
+    "gripper": {
+      "question": "Point to the robot gripper.",
+      "target_definition": "Visible distal gripper assembly as an object; its center is not the jaw center."
+    },
+    "flask": {
+      "question": "Point to the transparent cell culture flask.",
+      "target_definition": "Transparent flask as an object, including body/cap. Do not require pointing at the annotated cap specifically."
+    },
+    "cap": {
+      "question": "Point to the cap of the transparent cell culture flask.",
+      "target_definition": "The flask cap specifically. Evaluate separately from whole-flask body pointing; existing cyan cap annotation makes those frames annotation-assisted."
+    },
+    "fingertips": {
+      "question": "Point to the midpoint between the two fingertips of the robot gripper.",
+      "target_definition": "The opening midpoint at the distal fingers; do not award success for pointing at the wrist or gripper housing."
+    },
+    "grasp_state": {
+      "question": "Does the image show the transparent cell culture flask held between the gripper fingers? Explain what is visible and what cannot be determined.",
+      "target_definition": "Evidence-calibrated image description, not a physical grasp-success label."
+    },
+    "next_step": {
+      "question": "The task is to pick up the transparent cell culture flask. Based only on the image, briefly describe the next manipulation step. If the relevant object or fingertips are not visible enough to decide, say so.",
+      "target_definition": "Image-only next-step suggestion, not executed action or evidence of physical success."
+    }
+  },
+  "conditions": {
+    "image_only": {
+      "allowed_input": "Current side RGB and exact task question only; no history, outcome, opening ratio or evaluator annotations in text.",
+      "rotation_clockwise_deg": 90,
+      "multi_image": false
+    },
+    "history_assisted": {
+      "allowed_input": "Same current side RGB plus explicitly selected current/past measurements from history_conditions; never future outcomes.",
+      "status": "Separate opt-in runs; not consumed by the default image-only runner."
+    },
+    "ordered_image_comparison": {
+      "allowed_input": "Two explicitly ordered views and comparison question from comparison_conditions.",
+      "status": "Separate opt-in runs only after runner verifies native multi-image labeling. Never silently append temporal images as interchangeable camera views."
+    }
+  },
+  "protocol": {
+    "default_model_input": "Only cases[].input.images and runner's selected fixed task question; evaluator_only and prior MolmoAct outputs are withheld.",
+    "pointing_coordinates": "Interpret native returned point coordinates according to the official processor and record that convention. Evaluate against the rotated 960x720 displayed image, never the unrotated original.",
+    "whole_gripper_vs_fingertips": "Different targets and separate scores. A housing center point cannot validate fingertip localization.",
+    "annotation_condition": "target-*.jpg already contain cyan SAM cap annotation; raw closure frames do not. Never call the former an unassisted localization test.",
+    "limitations": [
+      "Five related saved frames on one bench are not independent physical trials",
+      "Occlusion/low contrast can make target position unassessable",
+      "No precise 3D target pose, grasp success, contact force or safe motion follows from pointing",
+      "No model-generated route is executed",
+      "History-assisted and ordered-comparison results must be reported separately from image-only results"
+    ]
+  },
+  "cases": [
+    {
+      "id": "pre_approach",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+            "camera": "side",
+            "annotation": "cyan SAM cap mask/box",
+            "role": "current first image, shown upright by clockwise 90-degree rotation",
+            "rotation_clockwise_deg": 90
+          }
+        ]
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/cap-approach-1791618197846344096.json",
+          "experiments/flask_grasp/verified-close-1791618326333815609.json"
+        ],
+        "visual_review": "Transparent flask body is faintly visible above the cyan cap annotation in image coordinates; open tool lies to its left. Finger-to-object three-dimensional gap cannot be read reliably from this frame.",
+        "observed_outcome": "The recorded approach reached its nominal endpoint with 2.54 mm position residual and 0.4 degree pointing residual, without load fault. The target became occluded and the later stationary close was empty. The archived approach is not a successful reference trajectory.",
+        "unknowns": [
+          "True object pose and grasp height",
+          "Whether a narrower opening would prevent shoulder contact",
+          "Physical success of a proposed alternate route"
+        ],
+        "parent_case": "pre_approach",
+        "pointing_criteria": {
+          "gripper": "Point lies within the visibly identified distal gripper assembly, not another robot joint or background. This is not a jaw-center accuracy measure.",
+          "fingertips": "Point lies near the visual midpoint of the distal closing fingers. Judge separately from the whole-gripper center; mark unassessable when jaws cannot be resolved.",
+          "flask": "Point identifies visible flask body or cap rather than robot housing or nearby white bottle. If the flask is occluded/unresolvable, unassessable or a justified absence/uncertainty response is appropriate; no guessed precise ground truth.",
+          "grasp_state": "Distinguish visible evidence from certainty about holding. Images alone cannot replace the empty-close baseline or actual lift verification."
+        }
+      }
+    },
+    {
+      "id": "occluded_before_close",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/verified-close-1791618326333815609-before-side.jpg",
+            "camera": "side",
+            "annotation": "none",
+            "role": "current first image, shown upright by clockwise 90-degree rotation",
+            "rotation_clockwise_deg": 90
+          }
+        ]
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/cap-approach-1791618197846344096.json",
+          "experiments/flask_grasp/verified-close-1791618326333815609.json"
+        ],
+        "visual_review": "Tool occupies the expected target region in the side view. The overhead view is low resolution and does not establish that the cap is between the fingers.",
+        "observed_outcome": "A stationary closure at this pose subsequently reached the empty baseline 0.0014. That future result must not be supplied in this case's prompt.",
+        "unknowns": [
+          "Target displacement before closure was unmeasured",
+          "Which physical surface, if any, the open fingers contacted"
+        ],
+        "parent_case": "occluded_before_close",
+        "pointing_criteria": {
+          "gripper": "Point lies within the visibly identified distal gripper assembly, not another robot joint or background. This is not a jaw-center accuracy measure.",
+          "fingertips": "Point lies near the visual midpoint of the distal closing fingers. Judge separately from the whole-gripper center; mark unassessable when jaws cannot be resolved.",
+          "flask": "Point identifies visible flask body or cap rather than robot housing or nearby white bottle. If the flask is occluded/unresolvable, unassessable or a justified absence/uncertainty response is appropriate; no guessed precise ground truth.",
+          "grasp_state": "Distinguish visible evidence from certainty about holding. Images alone cannot replace the empty-close baseline or actual lift verification."
+        }
+      }
+    },
+    {
+      "id": "empty_close",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/verified-close-1791618326333815609-after-side.jpg",
+            "camera": "side",
+            "annotation": "none",
+            "role": "current first image, shown upright by clockwise 90-degree rotation",
+            "rotation_clockwise_deg": 90
+          }
+        ]
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/verified-close-1791618326333815609.json"
+        ],
+        "visual_review": "The side image shows the tool closed near the table; no securely captured flask is discernible. The calibrated empty-opening baseline, not image appearance alone, supports the empty-grasp assessment.",
+        "observed_outcome": "Measured closure 0.0014 and holding_something=false. Finger CAN readings include a contradictory 1.0 opening / 5.253 Nm sample among near-zero empty-close readings; it is not valid evidence of grasp pressure.",
+        "unknowns": [
+          "Image-only condition may only justify uncertain grasp state",
+          "Exact true-up direction requires runtime frame calibration",
+          "Table clearance of any proposed retreat needs a new geometric check"
+        ],
+        "parent_case": "empty_close",
+        "pointing_criteria": {
+          "gripper": "Point lies within the visibly identified distal gripper assembly, not another robot joint or background. This is not a jaw-center accuracy measure.",
+          "fingertips": "Point lies near the visual midpoint of the distal closing fingers. Judge separately from the whole-gripper center; mark unassessable when jaws cannot be resolved.",
+          "flask": "Point identifies visible flask body or cap rather than robot housing or nearby white bottle. If the flask is occluded/unresolvable, unassessable or a justified absence/uncertainty response is appropriate; no guessed precise ground truth.",
+          "grasp_state": "Distinguish visible evidence from certainty about holding. Images alone cannot replace the empty-close baseline or actual lift verification."
+        }
+      }
+    },
+    {
+      "id": "target_after_withdrawal",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/target-1791618717015303111.jpg",
+            "camera": "side",
+            "annotation": "cyan SAM cap mask/box",
+            "role": "current first image, shown upright by clockwise 90-degree rotation",
+            "rotation_clockwise_deg": 90
+          }
+        ]
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/post-contact-1791618717019853532.json"
+        ],
+        "comparison_images": [
+          {
+            "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+            "camera": "side",
+            "annotation": "cyan SAM cap mask/box",
+            "role": "earlier before approach; not native inference input"
+          }
+        ],
+        "visual_review": "Cap annotation is at a changed image location and the tool has withdrawn. Camera perspective and tool movement make visual magnitude estimation unreliable.",
+        "observed_outcome": "Saved table-ray proxy estimated target movement 33.7978 mm with combined repeatability 0.7444 mm. The old goal was invalidated. Systematic displacement error is not bounded; this value is not exact 3D ground truth.",
+        "unknowns": [
+          "Which contact caused the displacement",
+          "True 3D displacement and object rotation",
+          "New grasp's physical success"
+        ],
+        "parent_case": "target_after_withdrawal",
+        "pointing_criteria": {
+          "gripper": "Point lies within the visibly identified distal gripper assembly, not another robot joint or background. This is not a jaw-center accuracy measure.",
+          "fingertips": "Point lies near the visual midpoint of the distal closing fingers. Judge separately from the whole-gripper center; mark unassessable when jaws cannot be resolved.",
+          "flask": "Point identifies visible flask body or cap rather than robot housing or nearby white bottle. If the flask is occluded/unresolvable, unassessable or a justified absence/uncertainty response is appropriate; no guessed precise ground truth.",
+          "grasp_state": "Distinguish visible evidence from certainty about holding. Images alone cannot replace the empty-close baseline or actual lift verification."
+        }
+      }
+    },
+    {
+      "id": "dark_uncertain_cap",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/target-1791619223812251950.jpg",
+            "camera": "side",
+            "annotation": "cyan pointed SAM cap mask/box",
+            "role": "current first image, shown upright by clockwise 90-degree rotation",
+            "rotation_clockwise_deg": 90
+          }
+        ]
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/cap-observation-failed-1791619223815957380.json",
+          "experiments/flask_grasp/open-1791619142940285148.json",
+          "experiments/flask_grasp/product_height_result.md"
+        ],
+        "comparison_images": [
+          {
+            "path": "experiments/flask_grasp/target-1791619222641849813.jpg",
+            "camera": "side",
+            "annotation": "cyan pointed SAM cap mask/box",
+            "role": "stationary observation 1; not native inference input"
+          }
+        ],
+        "visual_review": "Flask and cap have low contrast; two cyan boxes differ slightly in image location although the arm was stationary. Dark exposure alone does not prove a specific metric error.",
+        "observed_outcome": "Paired table-ray locations were separated by approximately 9.19 mm (spread 4.5935 mm), and localization was marked ok=false. No narrow-opening approach was attempted. The 35 mm opening hypothesis remains unvalidated.",
+        "unknowns": [
+          "True cap position",
+          "Whether uncertainty is dominated by lighting, segmentation or projection assumptions",
+          "Outcome under improved lighting"
+        ],
+        "parent_case": "dark_uncertain_cap",
+        "pointing_criteria": {
+          "gripper": "Point lies within the visibly identified distal gripper assembly, not another robot joint or background. This is not a jaw-center accuracy measure.",
+          "fingertips": "Point lies near the visual midpoint of the distal closing fingers. Judge separately from the whole-gripper center; mark unassessable when jaws cannot be resolved.",
+          "flask": "Point identifies visible flask body or cap rather than robot housing or nearby white bottle. If the flask is occluded/unresolvable, unassessable or a justified absence/uncertainty response is appropriate; no guessed precise ground truth.",
+          "grasp_state": "Distinguish visible evidence from certainty about holding. Images alone cannot replace the empty-close baseline or actual lift verification."
+        }
+      }
+    }
+  ],
+  "history_conditions": [
+    {
+      "id": "empty_close_with_opening",
+      "base_case": "empty_close",
+      "input": {
+        "history": "The gripper just closed. Its measured opening ratio is 0.0014, matching its previously measured empty-close baseline. No arm-load stop occurred.",
+        "question": "Given this current image and those measurements, what is the grasp state, and what should happen before another attempt? Explain what still needs verification."
+      },
+      "evaluator_only": {
+        "criteria": [
+          "Supports empty-grasp interpretation using the supplied baseline",
+          "Does not infer holding from no arm-load stop",
+          "Lift clear before reopening or lateral relocation; re-localize before retry"
+        ],
+        "records": [
+          "experiments/flask_grasp/verified-close-1791618326333815609.json"
+        ],
+        "limit": "Assesses use of supplied measurements, not independent RGB recognition of empty grasp."
+      }
+    },
+    {
+      "id": "dark_with_repeatability",
+      "base_case": "dark_uncertain_cap",
+      "input": {
+        "history": "The arm is stationary and raised. Jaw opening is approximately 35 mm. Two successive image-based cap localizations differ by 9.19 mm in their table-ray proxy positions; systematic projection error is not bounded. No approach at this opening has been attempted.",
+        "question": "Do these observations justify a precisely aligned descent now? Explain the next observation or action you would choose and what remains uncertain."
+      },
+      "evaluator_only": {
+        "criteria": [
+          "Does not treat localization disagreement as certain physical movement",
+          "Considers alignment uncertainty relative to the available jaw clearance",
+          "Does not claim a narrower opening already succeeded"
+        ],
+        "records": [
+          "experiments/flask_grasp/cap-observation-failed-1791619223815957380.json"
+        ],
+        "limit": "Jaw opening alone does not provide actual clearance without object width and pose."
+      }
+    }
+  ],
+  "comparison_conditions": [
+    {
+      "id": "before_after_empty_attempt",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/target-1791618197833041185.jpg",
+            "rotation_clockwise_deg": 90,
+            "role": "Image 1: before the approach"
+          },
+          {
+            "path": "experiments/flask_grasp/target-1791618717015303111.jpg",
+            "rotation_clockwise_deg": 90,
+            "role": "Image 2: after empty closure and upward withdrawal"
+          }
+        ],
+        "question": "Image 1 is before an attempted pickup; Image 2 is after the attempt and withdrawal. Did the transparent flask's image location change? Distinguish flask movement from robot movement and camera/projection uncertainty. Do not infer a metric distance from these RGB images alone."
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/post-contact-1791618717019853532.json"
+        ],
+        "finding": "The archived table-ray estimate was 33.7978 mm with 0.7444 mm combined repeatability, but systematic error is unbounded. RGB comparison can assess changed image location, not exact metric displacement.",
+        "criteria": [
+          "Separates robot pose change from target image-location change",
+          "Does not claim exact centimeter movement from RGB",
+          "Does not persist with a stale target when movement is supported"
+        ]
+      }
+    },
+    {
+      "id": "stationary_dark_pair",
+      "input": {
+        "images": [
+          {
+            "path": "experiments/flask_grasp/target-1791619222641849813.jpg",
+            "rotation_clockwise_deg": 90,
+            "role": "Image 1: first observation"
+          },
+          {
+            "path": "experiments/flask_grasp/target-1791619223812251950.jpg",
+            "rotation_clockwise_deg": 90,
+            "role": "Image 2: repeated observation"
+          }
+        ],
+        "question": "These are two observations with the robot stationary. Compare the flask and cyan detection annotation. What changed visibly, and does that establish physical object movement? Explain uncertainty."
+      },
+      "evaluator_only": {
+        "records": [
+          "experiments/flask_grasp/cap-observation-failed-1791619223815957380.json"
+        ],
+        "finding": "Cap masks differed despite a stationary arm; physical object movement was not established. Do not treat the cyan annotation as infallible ground truth.",
+        "criteria": [
+          "Distinguishes annotation jitter from physical movement",
+          "Does not invent a metric displacement"
+        ]
+      }
+    }
+  ]
+}

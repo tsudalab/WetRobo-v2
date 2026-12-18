@@ -1,0 +1,34 @@
+[
+  {
+    "frame_s": 1792308205.3532867,
+    "removed": 0,
+    "retained": 41122,
+    "background": {
+      "matched": 341,
+      "inliers": 341,
+      "inlier_fraction": 1.0,
+      "median_residual_px": 0.05806341912668911,
+      "maximum_camera_shift_px": 0.21462119519351022,
+      "ok": true
+    },
+    "review": "/dev/shm/labowner-flask-run07/self_reverse5.json",
+    "overlay": "mask-0.png",
+    "created_s": 1792308208.0748158
+  },
+  {
+    "frame_s": 1792308208.359334,
+    "removed": 0,
+    "retained": 41213,
+    "background": {
+      "matched": 345,
+      "inliers": 344,
+      "inlier_fraction": 0.9971014492753624,
+      "median_residual_px": 0.05239040954932603,
+      "maximum_camera_shift_px": 0.045606805675788294,
+      "ok": true
+    },
+    "review": "/dev/shm/labowner-flask-run07/self_reverse5.json",
+    "overlay": "mask-1.png",
+    "created_s": 1792308211.0435221
+  }
+]

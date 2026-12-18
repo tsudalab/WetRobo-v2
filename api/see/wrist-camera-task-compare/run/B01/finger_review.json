@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/B01/down/module20.png",
+    "image_sha256": "d21c113b404baddf3af07c8a253c415b1914fb765ed0cfb7193a93a132992db0",
+    "frame_s": 1797357864.5490716,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Open pad out of crop. Low alongside parallel left wall per upper outline and measured stroke."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Opposing right wall straight from shoulder to heel. Rear closure line with 77 mm aperture."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/B01/down/module20.png",
+    "frame_s": 1797357864.5490716,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

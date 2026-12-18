@@ -1,0 +1,67 @@
+{
+  "outcome": "Mounted gripper opening/closing works; stable tube lift was not achieved.",
+  "mounted_round_trip_report": "/home/user/.local/state/so101-control/mounted-gripper-1792474349572137170.json",
+  "mounted_round_trip_measured_deg": [
+    -11.340659340659341,
+    10.725274725274726
+  ],
+  "mounted_round_trip_peak_current_raw": 2,
+  "free_motion_observed_percent": [
+    0.7953723788864787,
+    86.40636297903109
+  ],
+  "full_0_to_100_percent_range_tested": false,
+  "contact_guard_report": "/home/user/.local/state/so101-control/gripper-1792475536982817436.json",
+  "contact_guard_diagnostic": {
+    "load_raw": 196,
+    "current_raw": 24,
+    "hardware_status_all_zero": true
+  },
+  "holding_candidate_report": "/home/user/.local/state/so101-control/gripper-1792475584299088270.json",
+  "last_test_lift_report": "/home/user/.local/state/so101-control/compliant-1792475901510219951.json",
+  "tube_retained_in_rack": true,
+  "stable_lift_confirmed": false,
+  "rack_displaced_during_grasp_attempts": true,
+  "released_report": "/home/user/.local/state/so101-control/gripper-1792475964201416358.json",
+  "retreat_report": "/home/user/.local/state/so101-control/compliant-1792475995336997505.json",
+  "final_snapshot": "/home/user/.local/state/so101-control/state-readonly-1792476015948437223.json",
+  "final_position": {
+    "shoulder_pan": 24.571428571428573,
+    "shoulder_lift": 28.923076923076923,
+    "elbow_flex": -62.15384615384615,
+    "wrist_flex": 85.8021978021978,
+    "wrist_roll": -111.07692307692308,
+    "gripper": 31.308749096167755
+  },
+  "torque_enable": {
+    "shoulder_pan": 1,
+    "shoulder_lift": 1,
+    "elbow_flex": 1,
+    "wrist_flex": 1,
+    "wrist_roll": 1,
+    "gripper": 1
+  },
+  "STOP_present": true,
+  "hardware_status": {
+    "shoulder_pan": 0,
+    "shoulder_lift": 0,
+    "elbow_flex": 0,
+    "wrist_flex": 0,
+    "wrist_roll": 0,
+    "gripper": 0
+  },
+  "calibration_matches": true,
+  "final_images": [
+    "/tmp/tube-lift-20261020/final_retreat_front.jpg",
+    "/tmp/tube-lift-20261020/final_retreat_wrist.jpg",
+    "/tmp/tube-lift-20261020/final_retreat_realsense.jpg"
+  ],
+  "next_work": "Re-establish finger/contact geometry from fresh views. Old target coordinates are stale after rack motion. Do not repeat the same unverified grasp or increase drive to compensate for misalignment.",
+  "runtime_changes": [
+    "Mounted diagnostic labeling",
+    "Verified gripper-only priming/resume",
+    "Bounded optional contact preload 0.2..2 percent (default 0.8)",
+    "Optional gripper speed 1..8 percent/s (default 8)"
+  ],
+  "protections_changed": false
+}

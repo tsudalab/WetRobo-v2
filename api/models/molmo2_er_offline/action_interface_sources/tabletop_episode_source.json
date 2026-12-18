@@ -1,0 +1,7 @@
+{
+  "dataset": "allenai/MolmoAct2-MolmoAct-Dataset-Tabletop",
+  "revision": "fe932b71549b3f01fc5b89ef8be452ca8f51de68",
+  "file": "data/chunk-000/file-000.parquet",
+  "size": 43035713,
+  "lfs_sha256": "a21d35a12e6e0e0f186033e9144b9d29fc6d3becea3c507c70446ee5f64917ae"
+}

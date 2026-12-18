@@ -1,0 +1,42 @@
+{
+ "created_s": 1792839323.6186268,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792839323.618628,
+ "updated_by": "labowner",
+ "name": "operator-confirmed-fixture-release",
+ "what": "Extension of existing microscope_stack/release_reviewed_support.py: current operator support quote replaces metric support evidence route, without fabricating load contact; uses same public monitored opening and capture, optional all-camera snapshot.",
+ "results": "Operator answered乗ってる. release417 physically opened0.5257->0.9914, ramp1.004s, total5.252s. Fresh all-camera images and separate empty50mm retreat418 show flask stays on microscope stage. Commit2abeffc8; promotion20261024-labowner-00a159.",
+ "verdict": "Verified operator-confirmed release and independent support for this placement. No autonomous support detection or10second full transfer claim. Support quote is actual user observation, not inferred from image or reused episode.",
+ "setup": "experiments/microscope_stack/release_reviewed_support.py --operator-support ACTUAL_QUOTE --capture-all; exact fresh image-bound review remains required.",
+ "tags": [
+  "microscope",
+  "operator_confirmation",
+  "public_api",
+  "release",
+  "support"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_stack",
+ "code_skipped": [],
+ "code_shared": {
+  "paired_transfer_pointing_preview": 743,
+  "observed_finger_target_depth_alignment": 6,
+  "operator_qualified_flask_gripper_roll_20261017": 169,
+  "single_view_stage_support_release": 2,
+  "reviewed_payload_pointing_carry": 2,
+  "top_down_body_visual_alignment_20261017": 39,
+  "camera_near_flask_cap_lift": 1,
+  "bounded_horizontal_depth_contact_search": 7,
+  "microscope_stack_roll_capability_check": 2,
+  "closed_grip_support_arrival_timing_verification": 6,
+  "microscope_flask_stack_preflight": 4,
+  "side_only_microscope_flask_stack_20261017": 113,
+  "molmo2_er": 14,
+  "side_only_body_contact_grasp_20261017": 139,
+  "one_sided_contact_review_20261017": 113,
+  "deterministic_object_transfer_workflow": 5
+ }
+}

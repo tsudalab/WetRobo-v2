@@ -1,0 +1,162 @@
+{
+ "_comment": "Which knowledge rides on which tool result. tool -> {always: tags, when_refused: tags added when the result refuses or fails, from_args: argument names whose values become tags}. An entry also matches a tool directly if it carries the tag tool:<name>. Edit here; no code change needed.",
+ "check_path": {
+  "always": [
+   "path_check"
+  ],
+  "when_refused": [
+   "approach"
+  ]
+ },
+ "grasp_target": {
+  "always": [
+   "grasp",
+   "gripper"
+  ]
+ },
+ "clearance": {
+  "always": [
+   "grasp",
+   "gripper"
+  ]
+ },
+ "gripper_overlay": {
+  "always": [
+   "grasp",
+   "gripper"
+  ]
+ },
+ "find_object": {
+  "always": [
+   "object"
+  ],
+  "from_args": [
+   "name"
+  ]
+ },
+ "label_object": {
+  "always": [
+   "object"
+  ],
+  "from_args": [
+   "name"
+  ]
+ },
+ "describe_object": {
+  "always": [
+   "object"
+  ],
+  "from_args": [
+   "name"
+  ]
+ },
+ "locate": {
+  "always": [
+   "perceive",
+   "depth"
+  ],
+  "when_see_through": [
+   "transparent"
+  ]
+ },
+ "acquire_arm": {
+  "always": [
+   "policy",
+   "lease"
+  ]
+ },
+ "calibrate_camera": {
+  "always": [
+   "calibration"
+  ]
+ },
+ "calibrate_mount": {
+  "always": [
+   "calibration",
+   "gripper"
+  ]
+ },
+ "calibration_status": {
+  "always": [
+   "calibration"
+  ]
+ },
+ "table": {
+  "always": [
+   "perceive"
+  ]
+ },
+ "find_objects": {
+  "always": [
+   "perceive"
+  ]
+ },
+ "look": {
+  "always": [
+   "perceive"
+  ]
+ },
+ "measure": {
+  "always": [
+   "perceive"
+  ]
+ },
+ "start_sam3_on_cluster": {
+  "always": [
+   "gpu"
+  ]
+ },
+ "gpu_status": {
+  "always": [
+   "gpu"
+  ]
+ },
+ "submit_work": {
+  "always": [
+   "review",
+   "workspace"
+  ]
+ },
+ "tags": {
+  "always": [
+   "calibration",
+   "camera"
+  ]
+ },
+ "register_tags": {
+  "always": [
+   "calibration"
+  ]
+ },
+ "calibrate_from_tags": {
+  "always": [
+   "calibration"
+  ]
+ },
+ "object_from_tag": {
+  "always": [
+   "object",
+   "grasp"
+  ],
+  "from_args": [
+   "name"
+  ]
+ },
+ "register_grasp_from_tag": {
+  "always": [
+   "grasp",
+   "object"
+  ],
+  "from_args": [
+   "name"
+  ]
+ },
+ "object_displacement": {
+  "always": [
+   "object"
+  ],
+  "from_args": [
+   "name"
+  ]
+ }
+}

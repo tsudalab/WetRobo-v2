@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "current_raw_exact_AB",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 3.2313008529599756
+  },
+  {
+    "case_id": "old_success_exact_AB_positive_control",
+    "task_id": "route_json",
+    "condition": "explicit_route",
+    "point_status": "no_documented_points",
+    "point_count": 0,
+    "generation_seconds": 11.830840985057876
+  }
+]

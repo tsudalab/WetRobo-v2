@@ -1,0 +1,8 @@
+VERDICT: FAR (37.6 mm from nearest hole) - re-describe TUBE
+{'ok': True, 'picture': 'eye.jpg', 'why': None} tube row 0 col 0 off_mm 37.6 TOP [0.1468, -0.1745, 0.7934]
+hole 0 2 . [0.1722, -0.1867, 0.7844]
+hole 0 3 . [0.1849, -0.1875, 0.7852]
+hole 0 4 o [0.1976, -0.1883, 0.786]
+hole 2 0 . [0.1449, -0.2031, 0.8009]
+hole 3 0 . [0.1439, -0.2122, 0.8099]
+hole 4 0 o [0.1429, -0.2212, 0.819]

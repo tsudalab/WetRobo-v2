@@ -1,0 +1,9 @@
+{
+  "id": "home",
+  "action": "home",
+  "cams": [
+    "front",
+    "side",
+    "d405"
+  ]
+}

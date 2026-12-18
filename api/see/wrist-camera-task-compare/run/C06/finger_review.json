@@ -1,0 +1,36 @@
+{
+  "review": {
+    "image_path": "run/C06/down/d4050.png",
+    "image_sha256": "b8cd0e31960b1640ef288cb2aac06cf777db19226eaa18b632a4ed49bdcd00c0",
+    "frame_s": 1797356566.9940817,
+    "target_in_gap": false,
+    "opposing_sides": false,
+    "target_moved": false,
+    "bounded_trial_justified": false,
+    "fingers": {
+      "left": {
+        "placement": "unknown",
+        "evidence": "Open pad now behind displaced cap."
+      },
+      "right": {
+        "placement": "unknown",
+        "evidence": "Right pad against shoulder region, no squeeze."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "review_required",
+    "closure_candidate": false,
+    "reasons": [
+      "both_side_overlaps_not_reviewed",
+      "target_in_gap_not_established",
+      "opposing_sides_not_established",
+      "bounded_trial_justified_not_established"
+    ],
+    "grasp_confirmed": false,
+    "image_path": "run/C06/down/d4050.png",
+    "frame_s": 1797356566.9940817,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

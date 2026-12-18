@@ -1,0 +1,28 @@
+{
+ "created_s": 1792842420.4457037,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1792842420.4457045,
+ "updated_by": "review, from labowner",
+ "name": "multiview body-direction review",
+ "what": "Estimate transparent-object directions from reviewed lines in registered camera images without treating transparent-body depth as its surface.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "review_body_vertical.py",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "reviewed_move_and_find_api": 4261,
+  "fitted_reviewed_move_and_capture": 11,
+  "reviewed_vertical_move": 6,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239
+ }
+}

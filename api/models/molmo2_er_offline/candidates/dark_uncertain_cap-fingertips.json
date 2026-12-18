@@ -1,0 +1,55 @@
+{
+  "description": "Bind saved ER points to original image pixels; emit inert JSON only.\n\nLast checked 2026-10-10. No calibrated geometry, SAM verification or robot client.\nCoordinates follow infer_saved.py's continuous edge convention: normalized 1\nmeans width/height, not the last pixel centre. Explicit rotation is inverted;\nthumbnail resizing does not change normalized coordinates. Nonidentity EXIF is\nrefused because current result metadata does not preserve its inverse mapping.\n",
+  "status": "inert_unverified_candidates",
+  "case_id": "dark_uncertain_cap",
+  "task_id": "fingertips",
+  "input_condition": "image_only_fixed_question",
+  "model": "allenai/Molmo2-ER",
+  "model_revision": "dab22564403d2607855bb1fffb0721285b445081",
+  "image_order": "current observation(s)",
+  "candidates": [
+    {
+      "image_index": 1,
+      "point_index": 1,
+      "feature": "midpoint_between_fingertips",
+      "frame": {
+        "sha256": "7253f9169418592379091ffe53af06e6a6cec5646824dec9e7fc9b705f882d28",
+        "camera": "side",
+        "path": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/flask_grasp/target-1791619223812251950.jpg",
+        "raw_size_wh": [
+          720,
+          960
+        ],
+        "oriented_size_wh": [
+          960,
+          720
+        ],
+        "inference_size_wh": [
+          960,
+          720
+        ],
+        "rotation_clockwise_deg": 90,
+        "annotation": "cyan pointed SAM cap mask/box",
+        "capture_unix_s": null
+      },
+      "raw_normalized_xy": [
+        0.194,
+        0.29200000000000004
+      ],
+      "raw_pixel_xy": [
+        139.68,
+        280.32000000000005
+      ],
+      "pixel_sampling_in_bounds": true,
+      "status": "unverified_candidate",
+      "sam_verified": false,
+      "metric_position": null
+    }
+  ],
+  "coordinate_convention": "continuous image edges; no rounding or clipping; model resize undone by normalized coordinates",
+  "uncertainty": "not calibrated; no metric or probabilistic confidence supplied",
+  "hardware_actions": false,
+  "execution_authorized": false,
+  "result_sha256": "cb4281feb6eaa1401d6654ac6da3d8475455e33045e0cdffbda84c96b655299a",
+  "manifest_sha256": "746cbf429c10fb7d01c14d6d53ed378603f5041eab4cfd6152568d93540e55ea"
+}

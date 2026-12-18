@@ -1,0 +1,307 @@
+{
+  "hardware_calls": 0,
+  "kind": "offline boundary probes, not physical trials",
+  "sources": {
+    "/home/user/src/google/wetrobo-hub/hub/motion.py": "89e85724f3a45d2cef25897d0e0f94dd2279931e03a7fb1a2e50bdb1400fc28d",
+    "/home/user/src/google/wetrobo-hub/hub/clearance.py": "24ea017965de4a9e6c6d5407c78c0970cdf0c94ea192632b37405b3cd2e89e21"
+  },
+  "probes": {
+    "nominal_control": {
+      "fake_dispatch_count": 1,
+      "fake_joint_targets": [
+        [
+          0.05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "result": {
+        "goal_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "reached_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "within_tolerance": true,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "residual_mm": 0.0,
+            "seconds": 2.55
+          }
+        ]
+      },
+      "exception": null
+    },
+    "ik_reports_failure": {
+      "fake_dispatch_count": 1,
+      "fake_joint_targets": [
+        [
+          0.05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "result": {
+        "goal_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "reached_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "within_tolerance": true,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "residual_mm": 0.0,
+            "seconds": 2.55
+          }
+        ]
+      },
+      "exception": null
+    },
+    "solution_changes_frozen_joint": {
+      "fake_dispatch_count": 1,
+      "fake_joint_targets": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.05
+        ]
+      ],
+      "result": {
+        "goal_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "reached_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "within_tolerance": true,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "residual_mm": 0.0,
+            "seconds": 2.55
+          }
+        ]
+      },
+      "exception": null
+    },
+    "executor_makes_no_progress": {
+      "fake_dispatch_count": 1,
+      "fake_joint_targets": [
+        [
+          0.05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "result": {
+        "goal_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "reached_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 30.0,
+        "within_tolerance": false,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "residual_mm": 30.0,
+            "seconds": 2.55
+          }
+        ]
+      },
+      "exception": null
+    },
+    "aperture_only_grasp": {
+      "result": {
+        "commanded": 0.0,
+        "measured": 0.2,
+        "holding_something": true
+      },
+      "fixture": "Measured opening 0.2; no object identity or image evidence supplied",
+      "interpretation": "Contact proxy, not proof that the intended flask is held"
+    },
+    "open_finger_vs_path_model": {
+      "max_nearest_vertex_distance_mm": 35.00108029715384,
+      "p95_nearest_vertex_distance_mm": 34.15345009603422,
+      "interpretation": "Difference between checker mesh vertices and open-finger vertices; not a measured collision or a continuous surface distance"
+    },
+    "synthetic_alternative_tool": {
+      "configured_jaw_offset_m": 0.2,
+      "expected_flange_m": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "actual": {
+        "ee_target_m": [
+          0.0,
+          0.0,
+          0.379
+        ],
+        "jaw_point_m": [
+          0,
+          0,
+          0.5
+        ],
+        "tool_axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "inside_workspace": true,
+        "note": "valid for the current wrist orientation; move_to keeps it"
+      },
+      "interpretation": "Portability probe; installed robot profile was not changed"
+    }
+  },
+  "candidate_contract": {
+    "nominal_control": {
+      "fake_dispatch_count": 1,
+      "fake_joint_targets": [
+        [
+          0.05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "result": {
+        "goal_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "reached_m": [
+          0.03,
+          0.0,
+          0.0
+        ],
+        "residual_mm": 0.0,
+        "within_tolerance": true,
+        "passes": [
+          {
+            "pass": 0,
+            "commanded_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "achieved_mm": [
+              30.0,
+              0.0,
+              0.0
+            ],
+            "residual_mm": 0.0,
+            "seconds": 2.55
+          }
+        ]
+      },
+      "exception": null
+    },
+    "ik_reports_failure": {
+      "fake_dispatch_count": 0,
+      "fake_joint_targets": [],
+      "result": null,
+      "exception": "IK did not converge"
+    },
+    "solution_changes_frozen_joint": {
+      "fake_dispatch_count": 0,
+      "fake_joint_targets": [],
+      "result": null,
+      "exception": "IK changes a frozen joint"
+    },
+    "executor_makes_no_progress": {
+      "fake_dispatch_count": 1,
+      "fake_joint_targets": [
+        [
+          0.05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "result": null,
+      "exception": "Motion returned without reaching its requested tolerance"
+    }
+  },
+  "candidate_status": "Offline comparison only; not integrated into hub"
+}

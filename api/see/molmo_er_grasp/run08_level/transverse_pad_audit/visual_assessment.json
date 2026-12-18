@@ -1,0 +1,7 @@
+{
+  "reviewed_at": "2026-10-12",
+  "scope": "Saved candidate65 and runtime finger CAD only; no physical observations or motion",
+  "transverse_result": "Both actual closest opposing flat faces span approximately -12.715 to +12.715 mm in local x. Cap center height corners span -2.580 to +3.814 mm; minimum x interval margin is 8.900 mm. Missing x in the previous gate is a coverage gap, but does not explain this candidate's miss.",
+  "axial_result": "The closest flat face spans jaw-relative z +4.778 to +14.800 mm, not symmetric +/-14.8 mm. Nominal centers project inside; 20 mm height corner centers are outside the flat face. Exact closing-axis rays nevertheless hit sloped neighboring CAD surface at approximately 0.382 mm recession on each finger.",
+  "interpretation": "Actual face geometry deserves explicit audit, but neither the flat-face center exclusion nor this center-ray overlap determines finite cap contact. Cap surface orientation, thickness, compliant pad material and calibration uncertainty are not resolved. No new gate, correction or motion is proposed."
+}

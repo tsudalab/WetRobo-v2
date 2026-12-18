@@ -1,0 +1,25 @@
+{
+  "created_on": "2026-10-10",
+  "login_host": "cluster.tsudalab.org",
+  "cluster_user": "user",
+  "ssh_agent_socket": "/home/user/.ssh/agent.sock",
+  "remote_workspace": "/home/user/wetrobo/labowner/molmo2-er-offline-20261010",
+  "jobs": [
+    {"id": "41730", "kind": "CPU Molmo2-ER download", "gpu": false, "status": "completed"},
+    {"id": "41731", "kind": "CPU MolmoAct2-DROID download", "gpu": false, "status": "completed"},
+    {"id": "41732", "kind": "Molmo2-ER five-case perception evaluation", "gpu": "A100:1", "dependency": "afterok:41730", "limit": "01:00:00", "status": "failed", "reason": "Transformers 4.56.2 DynamicCache lacks is_initialized required by checkpoint code; failed at first generation"},
+    {"id": "41733", "kind": "MolmoAct2-DROID official archived-fixture smoke", "gpu": "A100:1", "dependency": "afterok:41731", "limit": "01:00:00", "status": "completed", "result": "droid_smoke/result.json"},
+    {"id": "41734", "kind": "Molmo2-ER history and ordered-pair evaluation", "gpu": "A100:1", "dependency": "afterok:41732", "limit": "00:30:00", "status": "cancelled_before_start", "reason": "DependencyNeverSatisfied after baseline failed; replacing after compatibility fix"},
+    {"id": "41735", "kind": "Molmo2-ER all 24 questions with Transformers 4.57.1", "gpu": "A100:1", "limit": "01:00:00", "status": "completed", "script": "cluster_all_conditions.sh", "log": "er-all-41735.log"},
+    {"id": "41736", "kind": "Molmo2-ER explicit cap question on same five frames", "gpu": "A100:1", "limit": "00:20:00", "status": "completed", "script": "cluster_cap.sh", "result_directory": "results-cap"},
+    {"id": "41737", "kind": "Molmo2-ER explicit ordered route prompt on five frames", "gpu": "A100:1", "limit": "00:20:00", "status": "completed", "script": "cluster_routes.sh", "result_directory": "results-route", "outcome": "All five returned insufficient_visibility with empty waypoints; no route generated"},
+    {"id": "41738", "kind": "Molmo2-ER two frames times three grounding conditions", "gpu": "A100:1", "limit": "00:20:00", "status": "completed", "script": "cluster_grounded.sh", "result_directory": "results-grounded", "outcome": "All six returned insufficient_visibility; no route with coarse coordinate hints or markers"},
+    {"id": "41739", "kind": "Molmo2-ER hypothetical route with stipulated endpoints", "gpu": "A100:1", "limit": "00:20:00", "status": "completed", "script": "cluster_assumed.sh", "result_directory": "results-assumed", "outcome": "Both returned hypothetical 2D routes; one grasp misses supplied target region, one reaches it; no physical planning validation"},
+    {"id": "41740", "kind": "CPU MolmoAct2 base download", "gpu": false, "status": "failed", "reason": "SLURM_SUBMIT_DIR differed from --chdir; fixed by explicit workspace argument"},
+    {"id": "41741", "kind": "CPU MolmoAct2 base download", "gpu": false, "status": "completed", "revision": "e432d85f6e039edca44afb93c262f3084ab72a9c", "download_seconds": 278.5912640094757},
+    {"id": "41742", "kind": "Base MolmoAct2 recorded Piper Cartesian shadow: unverified transfer conventions", "gpu": "A100:1", "dependency": "afterok:41741", "status": "completed", "script": "cluster_base_shadow.sh", "result_directory": "base_shadow", "hardware_actions": false, "outcome": "Six finite outputs; under the declared mapping both down instructions yield positive vertical sums and both hold instructions yield nonzero translation (36–56 mm conditional norm). Five input dimensions saturate source normalization. No source-to-Piper action contract verified; no dispatch."}
+  ],
+  "robot_actions_executed": false,
+  "status_at_recording": "DROID, ER and base-model Piper shadow complete; allocated GPUs released; no hardware actions",
+  "note": "Read result files and Slurm for current status. DROID results are not Piper performance."
+}

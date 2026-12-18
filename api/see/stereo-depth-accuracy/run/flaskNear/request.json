@@ -1,0 +1,15 @@
+{
+  "id": "flaskNear",
+  "tip": [
+    149,
+    -527,
+    58
+  ],
+  "seconds": 6,
+  "pairs": 5,
+  "surface_mm": 27,
+  "cams": [
+    "d405",
+    "side"
+  ]
+}

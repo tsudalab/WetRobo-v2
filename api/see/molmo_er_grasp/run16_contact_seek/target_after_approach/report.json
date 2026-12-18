@@ -1,0 +1,105 @@
+{
+  "hardware_motion": false,
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.48651,
+      2.0864,
+      -1.45004,
+      -0.53124,
+      0.92757,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3865,
+      0.1056,
+      0.6693
+    ],
+    "gripper_ratio": 0.7957,
+    "torque_Nm": [
+      0.034,
+      -1.892,
+      -0.992,
+      -0.466,
+      -0.025,
+      0.034
+    ],
+    "torque_headroom_Nm": 2.108,
+    "inside_workspace": true
+  },
+  "target": {
+    "ok": true,
+    "frame_unix_s": 1791788075.1142278,
+    "target_m": [
+      0.42215851057077647,
+      -0.01044373151557082,
+      0.598019226135323
+    ],
+    "shift_m": 0.0030070694139264155,
+    "delta_m": [
+      0.001509527900000085,
+      -0.001838993200000083,
+      0.001838993200000083
+    ],
+    "paired_difference_m": 0.0024535686089617315,
+    "repeatability_allowance_m": 0.002565626730121906,
+    "replan_threshold_m": 0.01,
+    "opening_m": 0.055700000000000006,
+    "nominal_cap_diameter_m": 0.0231,
+    "images": [
+      "http://100.64.0.1:8090/analysis/labowner/er-target-1791788075211690267.jpg",
+      "http://100.64.0.1:8090/analysis/labowner/er-target-1791788076414760128.jpg"
+    ],
+    "localization": "fresh_raw_point_SAM_before_motion_only",
+    "target_point_raw_fractions": [
+      0.728,
+      0.533
+    ],
+    "target_negative_point_raw_fractions": [
+      0.768,
+      0.56
+    ],
+    "segmentation_acceptance": [
+      {
+        "score": 0.8960270285606384,
+        "original_threshold": 0.85,
+        "original_threshold_pass": true,
+        "review_exception_used": false
+      },
+      {
+        "score": 0.9033566117286682,
+        "original_threshold": 0.85,
+        "original_threshold_pass": true,
+        "review_exception_used": false
+      }
+    ],
+    "note": "Same saved height plane; allowance sums pair radii about their means; systematic error is not bounded."
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.48651,
+      2.0864,
+      -1.45004,
+      -0.53124,
+      0.92757,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3865,
+      0.1056,
+      0.6693
+    ],
+    "gripper_ratio": 0.7957,
+    "torque_Nm": [
+      0.024,
+      -1.896,
+      -1.001,
+      -0.467,
+      -0.027,
+      0.026
+    ],
+    "torque_headroom_Nm": 2.104,
+    "inside_workspace": true
+  }
+}

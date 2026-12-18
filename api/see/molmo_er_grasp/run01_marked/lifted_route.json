@@ -1,0 +1,56 @@
+{
+  "kind": "er_2d_route_height_plane_candidate",
+  "hardware_actions": false,
+  "dispatch_eligible": false,
+  "motion_candidate": false,
+  "status": "awaiting_model_result",
+  "observation_sha256": "13b1c3c17a2173d95cc93fdef01504d43e1bee62a893e04e00e8a8a10d6a4474",
+  "manifest_sha256": "9637c793730cb62b2a7abb68f380200a2ca6f30d0d37fe931b73aaaff5ebccc7",
+  "frame_sha256": "f23aea8e8fdf82bc4faa843b654aee72347b0c8371603a29726f8c48390a067a",
+  "source_raw_image_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+  "model_image_sha256": "2b1355101e93f2bf0821d9d11e1d88b8060b2604299a69b4fb1306926f0b347e",
+  "image_transform": {
+    "original_upright_size_wh": [
+      960,
+      720
+    ],
+    "crop_box_xyxy": [
+      0,
+      0,
+      960,
+      720
+    ],
+    "resize_scale": 1,
+    "source_raw_sha256": "d72c82c1209640fdef878ade4faa7f349d02985e50fcfc85e118b93a9477fd01",
+    "source_raw_rotation_clockwise_deg": 90,
+    "source_manifest_sha256": "30f00fca72e2673cc40e52cf59fb35d8767b4a31ffdb39195a94d585ae761531",
+    "source_observation_sha256": "13b1c3c17a2173d95cc93fdef01504d43e1bee62a893e04e00e8a8a10d6a4474",
+    "input_size_wh": [
+      960,
+      720
+    ],
+    "crop_margin_px": null,
+    "to_original_upright": "x_original=x_input/resize_scale+crop_box_xyxy[0]; y_original=y_input/resize_scale+crop_box_xyxy[1]",
+    "same_observation_as": "experiments/molmo_er_grasp/run01"
+  },
+  "height_assumptions": {
+    "grasp_m": 0.015,
+    "hover_above_grasp_m": 0.05,
+    "current_measured_jaw_height_above_table_m": 0.21146991689509728,
+    "method": "approach heights linearly interpolate current jaw height to grasp+hover; grasp=height hypothesis; lift=grasp+hover"
+  },
+  "supplied_start_projection_residual_px": 0.00020794114898437538,
+  "saved_jaw_projection_residual_px": 0.00017651661679336464,
+  "start_tolerance_px": 5.0,
+  "additional_vertical_retreat_required": false,
+  "additional_vertical_retreat_m": 0.0,
+  "waypoints": [],
+  "blocking_reasons": [],
+  "limitations": [
+    "The model predicts only 2D pixels; metric heights are explicit adapter assumptions.",
+    "Tiny reprojection error checks algebra, not calibration accuracy or a correct grasp.",
+    "Only the first 3D point may use the measured jaw when its model pixel residual is within tolerance.",
+    "No IK, collision, freshness, torque or actual grasp checks have been performed here.",
+    "Original model points are not corrected, added, clamped or reordered."
+  ]
+}

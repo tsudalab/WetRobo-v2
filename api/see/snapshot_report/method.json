@@ -1,0 +1,16 @@
+{
+ "created_s": 1793274515.641312,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1793274515.6413128,
+ "updated_by": "review, from operator",
+ "name": "snapshot_report",
+ "what": "Capture available hub camera views through snapshot_all and print original and combined-image paths plus unavailable cameras, without arm access.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "tools/snapshot_report.py",
+ "tried_by": "review, from operator",
+ "tried_on": "2026-10-29",
+ "has_code": false
+}

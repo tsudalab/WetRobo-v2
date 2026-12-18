@@ -1,0 +1,208 @@
+{
+  "command": "reachability-sweep",
+  "started_s": 1791600407.7041757,
+  "status": "completed",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "observe",
+      "status": "passed",
+      "result": {
+        "observation_usable": true,
+        "reasons": [],
+        "age_s": 0.015164375305175781,
+        "luminance_p01": 13.153599999999997,
+        "luminance_p50": 124.1886,
+        "luminance_p99": 248.57999999999998,
+        "note": "Passing does not establish target visibility, calibration, or motion readiness",
+        "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-114647-cf779d23/observation.jpg",
+        "source_frame_s": 1791600407.7083623
+      },
+      "elapsed_s": 0.031
+    },
+    {
+      "stage": "context",
+      "status": "passed",
+      "result": {
+        "state": {
+          "arm": "arm1",
+          "q_rad": [
+            -0.00175,
+            1.58516,
+            -0.58786,
+            0.00897,
+            -0.90359,
+            -1.06439
+          ],
+          "ee_xyz_m": [
+            0.3096,
+            0.0371,
+            0.8284
+          ],
+          "gripper_ratio": 0.9914,
+          "torque_Nm": [
+            0.017,
+            -1.095,
+            -0.947,
+            0.021,
+            -1.164,
+            0.026
+          ],
+          "torque_headroom_Nm": 1.836,
+          "inside_workspace": true
+        },
+        "profile_file": "profile.json",
+        "calibration": "accepted_by_hub"
+      },
+      "elapsed_s": 1.207
+    },
+    {
+      "stage": "detect",
+      "status": "passed",
+      "result": {
+        "target": "culture_flask",
+        "detection": [
+          {
+            "match": 0.885,
+            "sam_score": 0.939,
+            "box_rgb_xyxy": [
+              481,
+              383,
+              537,
+              448
+            ],
+            "measurement": {
+              "mask_depth_pixels": 184,
+              "valid_fraction": 1.0,
+              "frame": "camera",
+              "centroid_m": [
+                0.1571,
+                -0.0872,
+                0.8694
+              ],
+              "extent_m": [
+                0.0338,
+                0.0667,
+                0.114
+              ],
+              "height_above_table_m": 0.0004,
+              "table_under_mask_centre_m": [
+                0.1549,
+                -0.089,
+                0.873
+              ],
+              "see_through": true,
+              "note": "the depth inside this mask lies on the table — the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+            },
+            "checks": {},
+            "accepted": true
+          },
+          {
+            "match": 0.793,
+            "sam_score": 0.947,
+            "box_rgb_xyxy": [
+              158,
+              188,
+              193,
+              211
+            ],
+            "measurement": {
+              "mask_depth_pixels": 51,
+              "valid_fraction": 1.0,
+              "frame": "camera",
+              "centroid_m": [
+                -0.3634,
+                -0.5204,
+                1.3281
+              ],
+              "extent_m": [
+                0.0492,
+                0.0521,
+                0.0576
+              ],
+              "height_above_table_m": 0.3315,
+              "table_under_mask_centre_m": [
+                -2.6153,
+                -3.7433,
+                9.5029
+              ]
+            },
+            "checks": {},
+            "accepted": false
+          },
+          {
+            "match": 0.739,
+            "sam_score": 0.944,
+            "box_rgb_xyxy": [
+              128,
+              26,
+              169,
+              58
+            ],
+            "measurement": {
+              "mask_depth_pixels": 85,
+              "valid_fraction": 1.0,
+              "frame": "camera",
+              "centroid_m": [
+                -0.2165,
+                -0.4259,
+                0.7036
+              ],
+              "extent_m": [
+                0.0582,
+                0.0681,
+                0.0876
+              ],
+              "height_above_table_m": 0.3416,
+              "table_under_mask_centre_m": [
+                -2.4575,
+                -4.7978,
+                7.8799
+              ]
+            },
+            "checks": {},
+            "accepted": false
+          }
+        ],
+        "image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-114647-cf779d23/target-raw.jpg",
+        "source_frame_s": 1791600408.9495366
+      },
+      "elapsed_s": 1.894
+    },
+    {
+      "stage": "hover-150mm",
+      "status": "blocked",
+      "error": "Blocked: IK did not converge",
+      "elapsed_s": 0.018
+    },
+    {
+      "stage": "hover-120mm",
+      "status": "blocked",
+      "error": "Blocked: IK did not converge; IK position residual exceeds diagnostic 5 mm tolerance",
+      "elapsed_s": 0.014
+    },
+    {
+      "stage": "hover-100mm",
+      "status": "blocked",
+      "error": "Blocked: IK did not converge; IK position residual exceeds diagnostic 5 mm tolerance",
+      "elapsed_s": 0.015
+    },
+    {
+      "stage": "hover-80mm",
+      "status": "blocked",
+      "error": "Blocked: IK did not converge; IK position residual exceeds diagnostic 5 mm tolerance",
+      "elapsed_s": 0.013
+    }
+  ],
+  "source_hashes": {
+    "/home/user/src/google/wetrobo-hub/hub/motion.py": "89e85724f3a45d2cef25897d0e0f94dd2279931e03a7fb1a2e50bdb1400fc28d",
+    "/home/user/src/google/wetrobo-hub/hub/clearance.py": "24ea017965de4a9e6c6d5407c78c0970cdf0c94ea192632b37405b3cd2e89e21",
+    "/home/user/src/google/wetrobo-hub/hub/vision.py": "88228372857d21d7b367d60b6964bca97f77116eff2fd5e426d3f582c8ec1e8c",
+    "/home/user/src/google/wetrobo-hub/arms/arm1.json": "90c9d56699616cd2c3b1f6c6fffe70484ef16153f51aa00e1dd11289dd688bd9",
+    "/home/user/src/google/wetrobo-hub/registry/calibration/side.json": "25fa61e0449221e419317b9c1e16cf430ad9c7d2f9bfc3c49c945953dbded1c7"
+  },
+  "runner_hash": "6492cbe6d6f2e2e2387e6c476d85ba646d13e1e0ed54e41f83aa204511b3d695",
+  "camera": "side",
+  "arm": "arm1",
+  "note": "Completed diagnostics only; inspect each candidate; no execution."
+}

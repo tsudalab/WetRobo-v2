@@ -1,0 +1,13 @@
+{
+  "status": "proposal_only_not_applied",
+  "enable_joint": false,
+  "proposed_limits_fields": {
+    "tool_roll_joint_rad": [-2.0944, 2.0944],
+    "tool_roll_limit_source": "Conservative intersection from run09_alignment/joint6_limit_audit.json: audited driver URDF +/-2.0944, hub MJCF +/-3, installed native factory +/-2.95 rad; active controller instance bounds not exposed. Requires reviewer confirmation before registration."
+  },
+  "limitations": [
+    "Does not add joint6 to driven_joints.",
+    "Does not establish physical actuator capability.",
+    "Contains no hardware command or instruction to apply the proposal."
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "pre_approach",
+    "task_id": "cap",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 1.3443953501991928
+  },
+  {
+    "case_id": "occluded_before_close",
+    "task_id": "cap",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.9225393359083682
+  },
+  {
+    "case_id": "empty_close",
+    "task_id": "cap",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.9254958650562912
+  },
+  {
+    "case_id": "target_after_withdrawal",
+    "task_id": "cap",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.9268393970560282
+  },
+  {
+    "case_id": "dark_uncertain_cap",
+    "task_id": "cap",
+    "condition": "image_only",
+    "point_status": "parsed_unvalidated_points",
+    "point_count": 1,
+    "generation_seconds": 0.9241000150796026
+  }
+]

@@ -1,0 +1,383 @@
+{
+  "kind": "published_saved_diagnostic",
+  "hardware_actions": false,
+  "image_unchanged": true,
+  "source_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close_diagnostic/comparison.jpg",
+  "source_image_sha256": "61064ede2121ad7817e0123391ef5b0755537caf104d93dc2b914b588c8793fb",
+  "source_report_sha256": "6c3d918937663300ead7c904d41df77fc79a18cb2861ecf5bd84740b349b7bc6",
+  "source_visual_review_sha256": "7d6509cf3d7be189dead756048f505ff652c3859ea9f0927b5947419ba4d467b",
+  "numeric_evidence": {
+    "kind": "saved_empty_close_pixel_diagnostic",
+    "hardware_actions": false,
+    "pregrasp_report_sha256": "42771eb891b856828577a2291091df16fbee1398e956d2eb3ad9143a1d8182c5",
+    "close_report_sha256": "61e2b170b4f045152fbcc1063bc38262b218dd226b1cc28140bf3abd76e2eeb9",
+    "source_observation_sha256": "4263dad8a42745a4f7b89772249b8d57ed60338b24bd301b084375b539a7a860",
+    "display_rotation_cw": 90,
+    "crop_box_original_upright_xyxy": [
+      362,
+      422,
+      552,
+      612
+    ],
+    "resize_scale": 3.0,
+    "projection_source": "Saved robot jaw + saved calibration/intrinsics; not visual jaw measurement",
+    "calibration_currentness_rechecked": false,
+    "same_close_arm_pose": false,
+    "empty_baseline_ratio": 0.0014,
+    "measured_ratio": 0.0014285714285714286,
+    "archived_target_geometry": {
+      "close_before": {
+        "jaw_target_error_m_each_frame": [
+          0.016520408770305573,
+          0.0163593649188061
+        ],
+        "target_offset_tool_frame_m_each_frame": [
+          [
+            0.0030408319134068175,
+            0.001175862101553194,
+            0.0161955115859465
+          ],
+          [
+            0.0019878117700046424,
+            -0.0011265573566611202,
+            0.016199021372781997
+          ]
+        ],
+        "closing_axis_robot": [
+          -0.5978382222881435,
+          0.5687158491024327,
+          -0.5649351670333974
+        ],
+        "closing_axis_from_level_deg": 0.15317162133062237,
+        "model_gap_m": 0.069398,
+        "cap_product_diameter_prior_m": 0.0231,
+        "nominal_lateral_half_budget_m": 0.023149000000000003,
+        "cap_closing_axis_offset_m_each_frame": [
+          0.001175862101553194,
+          0.0011265573566611202
+        ],
+        "cap_inside_model_gap": true,
+        "paired_target_difference_m": 0.002531797603004288,
+        "pair_radius_repeatability_allowance_m": 0.001265898801502144,
+        "inside_gap_after_repeatability_allowance": true,
+        "jaw_error_within_2mm": false,
+        "geometric_close_candidate": false,
+        "note": "Conditional on height plane and calibrated CAD; repeatability does not bound systematic error.",
+        "target_axial_offset_from_jaw_m_each_frame": [
+          0.0161955115859465,
+          0.016199021372781997
+        ],
+        "inferred_pad_axial_span_about_jaw_m": [
+          -0.014800000000000008,
+          0.014800000000000008
+        ],
+        "cap_centre_inside_inferred_pad_span_with_repeatability": false,
+        "cap_diameter_envelope_pad_axial_overlap_m_each_frame": [
+          0.010154488414053508,
+          0.01015097862721801
+        ],
+        "pad_span_note": "Symmetric pad span inferred from runtime jaw-middle/tip geometry. Diameter envelope is an overlap proxy, not measured cap axial thickness or verified contact patch.",
+        "jaw_robot_m": [
+          0.3930312644147676,
+          0.0066529800573443265,
+          0.6048563886107412
+        ],
+        "tool_axis_robot": [
+          0.011557244928895614,
+          -0.698556393875829,
+          -0.7154616654055288
+        ],
+        "q_rad": [
+          0.33221,
+          2.09691,
+          -1.53163,
+          0.0088,
+          1.07846,
+          -1.04969
+        ],
+        "target_is_archived_not_relocalized": true,
+        "minimum_finger_height_above_saved_table_m": 0.01624983670131057,
+        "jaw_height_above_saved_table_m": 0.031257443286887655,
+        "closing_axis_angle_to_camera_ray_deg": 26.592959974015443,
+        "archived_cap_ray_height_sensitivity": [
+          {
+            "assumed_cap_height_m": 0.0,
+            "mean_target_offset_tool_frame_m": [
+              -0.005618961027852186,
+              -0.03299262428412996,
+              0.031275578336121594
+            ]
+          },
+          {
+            "assumed_cap_height_m": 0.005,
+            "mean_target_offset_tool_frame_m": [
+              -0.0029128458570189496,
+              -0.02198930594483877,
+              0.026258791299436243
+            ]
+          },
+          {
+            "assumed_cap_height_m": 0.01,
+            "mean_target_offset_tool_frame_m": [
+              -0.00020673068618575548,
+              -0.010985987605547707,
+              0.021242004262750896
+            ]
+          },
+          {
+            "assumed_cap_height_m": 0.015,
+            "mean_target_offset_tool_frame_m": [
+              0.0024993844846475273,
+              1.733073374342428e-05,
+              0.016225217226065465
+            ]
+          },
+          {
+            "assumed_cap_height_m": 0.02,
+            "mean_target_offset_tool_frame_m": [
+              0.0052054996554807215,
+              0.011020649073034489,
+              0.011208430189380118
+            ]
+          },
+          {
+            "assumed_cap_height_m": 0.025,
+            "mean_target_offset_tool_frame_m": [
+              0.00791161482631398,
+              0.02202396741232565,
+              0.0061916431526947285
+            ]
+          },
+          {
+            "assumed_cap_height_m": 0.03,
+            "mean_target_offset_tool_frame_m": [
+              0.010617729997147154,
+              0.033027285751616745,
+              0.0011748561160094197
+            ]
+          }
+        ],
+        "height_sensitivity_note": "Changes the hypothesis on archived pixels only; not a measured target or recommended new goal.",
+        "fixed_target_upward_jaw_translation_whatifs": [
+          {
+            "jaw_translation_true_up_m": 0.004,
+            "minimum_finger_height_above_saved_table_m": 0.02024983670131057,
+            "archived_cap_mean_offset_tool_frame_m": [
+              0.0025799653924493513,
+              1.3958988731930426e-05,
+              0.0201967135131166
+            ],
+            "scope": "Rigid translation only, not new ray height, IK, path or current target verification."
+          },
+          {
+            "jaw_translation_true_up_m": 0.006,
+            "minimum_finger_height_above_saved_table_m": 0.022249836701310567,
+            "archived_cap_mean_offset_tool_frame_m": [
+              0.0026127871678211373,
+              8.61229687490982e-06,
+              0.022196437029992813
+            ],
+            "scope": "Rigid translation only, not new ray height, IK, path or current target verification."
+          }
+        ]
+      },
+      "close_after": {
+        "jaw_target_error_m_each_frame": [
+          0.016520407351996363,
+          0.016396337961972256
+        ],
+        "target_offset_tool_frame_m_each_frame": [
+          [
+            0.0031500355975394357,
+            0.0008405444156985587,
+            0.016195512338156158
+          ],
+          [
+            0.002095123118026734,
+            -0.0014610112180927796,
+            0.016196166333553443
+          ]
+        ],
+        "closing_axis_robot": [
+          -0.5971952746673227,
+          0.5700906805896209,
+          -0.5642290490748284
+        ],
+        "closing_axis_from_level_deg": 0.23748019210608234,
+        "model_gap_m": 9.800000000000001e-05,
+        "cap_product_diameter_prior_m": 0.0231,
+        "nominal_lateral_half_budget_m": -0.011500999999999999,
+        "cap_closing_axis_offset_m_each_frame": [
+          0.0008405444156985587,
+          0.0014610112180927796
+        ],
+        "cap_inside_model_gap": false,
+        "paired_target_difference_m": 0.002531797603004288,
+        "pair_radius_repeatability_allowance_m": 0.001265898801502144,
+        "inside_gap_after_repeatability_allowance": false,
+        "jaw_error_within_2mm": false,
+        "geometric_close_candidate": false,
+        "note": "Conditional on height plane and calibrated CAD; repeatability does not bound systematic error.",
+        "target_axial_offset_from_jaw_m_each_frame": [
+          0.016195512338156158,
+          0.016196166333553443
+        ],
+        "inferred_pad_axial_span_about_jaw_m": [
+          -0.014800000000000008,
+          0.014800000000000008
+        ],
+        "cap_centre_inside_inferred_pad_span_with_repeatability": false,
+        "cap_diameter_envelope_pad_axial_overlap_m_each_frame": [
+          0.010154487661843849,
+          0.010153833666446564
+        ],
+        "pad_span_note": "Symmetric pad span inferred from runtime jaw-middle/tip geometry. Diameter envelope is an overlap proxy, not measured cap axial thickness or verified contact patch.",
+        "jaw_robot_m": [
+          0.39292726311428205,
+          0.006872733013635071,
+          0.6046404973325725
+        ],
+        "tool_axis_robot": [
+          0.011066780895164148,
+          -0.6975200570527551,
+          -0.7164797948091358
+        ],
+        "q_rad": [
+          0.33221,
+          2.09691,
+          -1.53163,
+          0.01054,
+          1.07846,
+          -1.04969
+        ],
+        "target_is_archived_not_relocalized": true,
+        "minimum_finger_height_above_saved_table_m": 0.016302064898364936,
+        "jaw_height_above_saved_table_m": 0.03125961652919939,
+        "closing_axis_angle_to_camera_ray_deg": 26.556708814233268
+      }
+    },
+    "close_joint_delta_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0017400000000000002,
+      0.0,
+      0.0
+    ],
+    "records": [
+      {
+        "name": "prehover",
+        "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/raw_1.png",
+        "source_sha256": "d5cb0f198e2bdf24c1b060d4cca62982ee3edd3fbedaead20008c73c1a0f0121",
+        "saved_fk_jaw_upright_xy": [
+          475.5985786332334,
+          488.96497790682236
+        ],
+        "old_target_upright_xy": [
+          461.5359223300971,
+          529.316504854369
+        ],
+        "raw_size_wh": [
+          720,
+          960
+        ],
+        "projected_jaw_is_not_measured_image_jaw": true
+      },
+      {
+        "name": "pregrasp",
+        "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/pregrasp01/pregrasp-raw-1-1791766231161441058.png",
+        "source_sha256": "8431a627edd4961cd311d05ac7e1079d9b1c8264289832f3d697c98d1abd7103",
+        "saved_fk_jaw_upright_xy": [
+          456.85900984452195,
+          516.7078747742542
+        ],
+        "old_target_upright_xy": [
+          461.5359223300971,
+          529.316504854369
+        ],
+        "raw_size_wh": [
+          720,
+          960
+        ],
+        "projected_jaw_is_not_measured_image_jaw": true
+      },
+      {
+        "name": "close_before",
+        "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-before-1791766301441450719.jpg",
+        "source_sha256": "175feb57e852dd349c4295902850d02e06385e2ab333abc06a56fc304b5b8f88",
+        "saved_fk_jaw_upright_xy": [
+          456.86475089246096,
+          516.6623302646075
+        ],
+        "old_target_upright_xy": [
+          461.5359223300971,
+          529.316504854369
+        ],
+        "raw_size_wh": [
+          720,
+          960
+        ],
+        "projected_jaw_is_not_measured_image_jaw": true
+      },
+      {
+        "name": "close_after",
+        "source": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close-1791766301417098024/er-close-after-1791766303715145909.jpg",
+        "source_sha256": "05f6dcdf71170f07b955b835648152388b2a33715cdcc9ce254c87cfb69b0d60",
+        "saved_fk_jaw_upright_xy": [
+          456.72808781259334,
+          516.8381129883016
+        ],
+        "old_target_upright_xy": [
+          461.5359223300971,
+          529.316504854369
+        ],
+        "raw_size_wh": [
+          720,
+          960
+        ],
+        "projected_jaw_is_not_measured_image_jaw": true
+      }
+    ],
+    "comparison_image": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run08_level/close_diagnostic/comparison.jpg"
+  },
+  "visual_review": {
+    "reviewed_at": "2026-10-12",
+    "kind": "saved_run08_empty_close_visual_and_projection_audit",
+    "hardware_actions": false,
+    "images_reviewed": [
+      "comparison.jpg",
+      "close_before_upright_roi.png",
+      "close_after_upright_roi.png",
+      "tip_projection_audit/comparison.png",
+      "../pregrasp_views/views-side-1791766229472115935.png",
+      "../pregrasp_views/views-overhead-1791766229553288228.png"
+    ],
+    "confirmed": [
+      "Closure reaches ratio 0.0014286 at the empty baseline and records no contact-load fault. No grasp is established.",
+      "Pregrasp and close-before show a small pink portion beside the front finger, while the cap center and opposing pads are occluded. Closed image hides the cap under/behind the distal silhouette; transparent body remains visible below.",
+      "Overhead pregrasp also does not expose opposing pad/cap contact. It is used only as qualitative RGB evidence, with no metric conversion.",
+      "Actual descent reported 10.538 mm jaw error to the explicit +6 mm goal. Saved-FK close geometry places the jaw 31.26 mm and lowest finger about16.30 mm above the saved bench, with the archived15 mm cap center about16.20 mm distal to jaw. This actual pose differs materially from the candidate65 nominal pose."
+    ],
+    "projection_comparison": {
+      "separate_report": "tip_projection_audit/report.json",
+      "FK_jaw_upright_px": [
+        456.72808781259334,
+        516.8381129883016
+      ],
+      "FK_axis_tip_upright_px": [
+        459.2653985279693,
+        528.948510937061
+      ],
+      "visible_outer_edge": "Manually marked original-image coordinates approximately x448-467,y532-535, with +/-2px annotation uncertainty. These are visible outer silhouette points, not inner contact pads.",
+      "distance": "Marked silhouette to projected CAD distal vertices is1.69-4.63px. Nearest-vertex distance is not a calibrated reprojection-error bound or full contour registration.",
+      "interpretation": "Broad silhouette overlap and a few-pixel lower visible edge do not show a gross transform/frame mismatch. They also do not certify calibration depth along the viewing ray or actual finger-pad geometry."
+    },
+    "motion_uncertainty": "No full cap is visible both immediately before and after closure, so cap translation/rotation cannot be quantified reliably. Transparent body/bench appearance and changed occlusion are insufficient to prove stationarity or assign movement to closure. Do not use archived target pixels as a new cap detection.",
+    "height_vs_calibration": "Unmeasured cap height and achieved high residual remain concrete uncertainties. With this view, a small height-prior error can cause large lateral inference error. The images cannot uniquely separate incorrect target height, target movement, along-ray calibration bias or hidden-pad mismatch. No numeric calibration correction or deeper motion is inferred.",
+    "next_step_constraint": "Do not interpret these overlays as justification for another blind closure. A new action needs fresh visible cap/pad evidence or independent height/relative alignment evidence, plus the existing public motion checks."
+  },
+  "publication": {
+    "image_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005539-saved-diagnostic-d49d5cf1.jpg",
+    "summary_url": "http://100.64.0.1:8090/analysis/labowner/20261012-005539-saved-diagnostic-d49d5cf1.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "reviewed_at": "2026-10-11",
+  "job_id": "41762",
+  "gpu_released": true,
+  "current_raw_exact_AB": {"status": "insufficient_visibility", "waypoint_count": 0},
+  "old_success_exact_AB_positive_control": {
+    "status": "proposed",
+    "waypoint_count": 5,
+    "byte_identical_to_previous_generated_txt": true,
+    "previous_result": "experiments/molmo2_er_offline/results-assumed/target_after_withdrawal__coordinates_assumed/route_json/generated.txt"
+  },
+  "current_input_evidence": {
+    "pixel_values_shape": [7, 729, 588],
+    "image_token_pooling_shape": [955, 4],
+    "image_grids_shape": [1, 4],
+    "image_num_crops_shape": [1],
+    "image_start_token_count": 1,
+    "low_res_image_start_token_count": 1,
+    "image_end_token_count": 2,
+    "input_token_count": 1315,
+    "generation_limit_reached": false
+  },
+  "interpretation": "The old positive control reproduces exactly and both inputs contain image tensors and image tokens. The current raw image still abstains with the original A/B wording, so S/T renaming alone does not explain the change. Image content and supplied endpoint geometry both differ between old and current observations; this comparison does not isolate which causes abstention.",
+  "robot_actions": false,
+  "old_route_reused_for_current_scene": false,
+  "waypoint_changes": false
+}

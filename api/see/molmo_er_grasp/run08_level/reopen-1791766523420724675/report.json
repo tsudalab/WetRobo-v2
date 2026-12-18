@@ -1,0 +1,87 @@
+{
+  "action": "reopen_after_verified_empty_retreat",
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      1.99191,
+      -1.55416,
+      0.01054,
+      1.12961,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3847,
+      0.1235,
+      0.7268
+    ],
+    "gripper_ratio": 0.0014,
+    "torque_Nm": [
+      0.012,
+      -1.877,
+      -0.965,
+      0.024,
+      -0.159,
+      0.023
+    ],
+    "torque_headroom_Nm": 2.123,
+    "inside_workspace": true
+  },
+  "dispatch_attempted": true,
+  "close_report": "experiments/molmo_er_grasp/run08_level/close-1791766301417098024/report.json",
+  "retreat_report": "experiments/molmo_er_grasp/run08_level/retreat-1791766459574590587/report.json",
+  "image_before": {
+    "frame_unix_s": 1791766523.339212,
+    "local": "experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/er-reopen-before-1791766523446297276.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-reopen-before-1791766523446297276.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 127.60617476851851,
+      "fraction_pixels_below_8": 0.0007161458333333333,
+      "near_black": false
+    }
+  },
+  "gripper_result": {
+    "commanded": 0.5,
+    "measured": 0.4929,
+    "holding_something": false
+  },
+  "image_after": {
+    "frame_unix_s": 1791766524.5920103,
+    "local": "experiments/molmo_er_grasp/run08_level/reopen-1791766523420724675/er-reopen-after-1791766524684296376.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-reopen-after-1791766524684296376.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 127.73328221450618,
+      "fraction_pixels_below_8": 0.0007190393518518519,
+      "near_black": false
+    }
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.33221,
+      1.99191,
+      -1.55416,
+      0.01054,
+      1.12961,
+      -1.04969
+    ],
+    "ee_xyz_m": [
+      0.3847,
+      0.1235,
+      0.7268
+    ],
+    "gripper_ratio": 0.4929,
+    "torque_Nm": [
+      0.008,
+      -1.882,
+      -0.96,
+      0.021,
+      -0.163,
+      0.023
+    ],
+    "torque_headroom_Nm": 2.118,
+    "inside_workspace": true
+  }
+}

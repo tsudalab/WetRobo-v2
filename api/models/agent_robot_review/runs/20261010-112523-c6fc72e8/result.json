@@ -1,0 +1,22 @@
+{
+  "command": "decisions",
+  "started_s": 1791599123.0376637,
+  "status": "completed",
+  "motion_ready": false,
+  "stages": [
+    {
+      "stage": "decisions",
+      "status": "passed",
+      "result": {
+        "output": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/agent_robot_review/runs/20261010-112523-c6fc72e8/decisions",
+        "complete": true,
+        "new_calls": 2,
+        "api_calls_completed": 2,
+        "actual_usage_cost_usd": 0.00034,
+        "advisory_only": true
+      },
+      "elapsed_s": 7.102
+    }
+  ],
+  "elapsed_s": 7.104
+}

@@ -1,0 +1,786 @@
+{
+  "status": "Detached gripper servo completed approximately 12-degree outward and return motions with low current. Assembly remains incomplete; gripper torque off, other five joints holding, STOP retained. Tube not lifted.",
+  "supported_runner": "move_compliant.py",
+  "method": "P32/D32/I0, previous holding targets preserved, velocity 100, acceleration 2, nominal peak 5 degrees/s; original servo profile restored after each segment",
+  "action_error_limit_degrees": null,
+  "completion_tolerance_degrees": 2.5,
+  "offline_tests_passed": 42,
+  "hardware_results": [
+    {
+      "log": "evidence/isolated-1792468454610341669.json",
+      "result": "diagnostic completed",
+      "joint": "shoulder_pan",
+      "requested_delta": 0.7,
+      "start": {
+        "shoulder_pan": -3.120879120879121,
+        "shoulder_lift": -102.32967032967034,
+        "elbow_flex": 97.23076923076923,
+        "wrist_flex": 42.02197802197802,
+        "wrist_roll": -145.62637362637363,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -102.32967032967034,
+        "elbow_flex": 97.23076923076923,
+        "wrist_flex": 42.02197802197802,
+        "wrist_roll": -145.62637362637363,
+        "gripper": 0.5061460592913956
+      },
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/isolated-1792468758988666497.json",
+      "result": "diagnostic completed",
+      "joint": "wrist_flex",
+      "requested_delta": -0.7,
+      "start": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -101.97802197802197,
+        "elbow_flex": 97.4065934065934,
+        "wrist_flex": 42.02197802197802,
+        "wrist_roll": -145.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -101.97802197802197,
+        "elbow_flex": 97.4065934065934,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/isolated-1792468855013171469.json",
+      "result": "diagnostic completed",
+      "joint": "elbow_flex",
+      "requested_delta": -0.7,
+      "start": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -101.97802197802197,
+        "elbow_flex": 97.4065934065934,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -101.97802197802197,
+        "elbow_flex": 96.79120879120879,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/isolated-1792469372162386426.json",
+      "result": "diagnostic completed",
+      "joint": "elbow_flex",
+      "requested_delta": -2.0,
+      "start": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -101.0989010989011,
+        "elbow_flex": 97.49450549450549,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": -2.5054945054945055,
+        "shoulder_lift": -101.0989010989011,
+        "elbow_flex": 96.61538461538461,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792469524243025431.json",
+      "result": "completed; final target held",
+      "joint": null,
+      "requested_delta": {
+        "shoulder_lift": 1.6,
+        "elbow_flex": -4
+      },
+      "start": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -101.0989010989011,
+        "elbow_flex": 96.61538461538461,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": -2.4175824175824174,
+        "shoulder_lift": -99.6043956043956,
+        "elbow_flex": 93.8021978021978,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792470726680560756.json",
+      "result": "completed; final target held",
+      "requested_delta": {
+        "shoulder_pan": 4
+      },
+      "start": {
+        "shoulder_pan": 1.5384615384615385,
+        "shoulder_lift": -99.6043956043956,
+        "elbow_flex": 88.7032967032967,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 5.318681318681318,
+        "shoulder_lift": -99.6043956043956,
+        "elbow_flex": 88.7032967032967,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 1.7772964530013269,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792470782251104786.json",
+      "result": "completed; final target held",
+      "requested_delta": {
+        "shoulder_lift": 8,
+        "elbow_flex": -12
+      },
+      "start": {
+        "shoulder_pan": 5.318681318681318,
+        "shoulder_lift": -99.6043956043956,
+        "elbow_flex": 88.7032967032967,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 5.318681318681318,
+        "shoulder_lift": -91.86813186813187,
+        "elbow_flex": 78.32967032967034,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 6.266047735998654,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792471125286459920.json",
+      "result": "completed; final target held",
+      "requested_delta": {
+        "shoulder_lift": 12,
+        "elbow_flex": -12
+      },
+      "start": {
+        "shoulder_pan": 17.0989010989011,
+        "shoulder_lift": -67.95604395604396,
+        "elbow_flex": 57.05494505494506,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 17.0989010989011,
+        "shoulder_lift": -56.0,
+        "elbow_flex": 46.417582417582416,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -145.71428571428572,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 4.776126521001061,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792471237751662011.json",
+      "result": "completed; final target held",
+      "requested_delta": {
+        "shoulder_pan": 9,
+        "shoulder_lift": 12,
+        "elbow_flex": -12,
+        "wrist_roll": 12
+      },
+      "start": {
+        "shoulder_pan": 17.0989010989011,
+        "shoulder_lift": -56.0,
+        "elbow_flex": 46.417582417582416,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -141.93406593406593,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 25.53846153846154,
+        "shoulder_lift": -44.13186813186813,
+        "elbow_flex": 35.78021978021978,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -130.15384615384616,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 4.774204478999309,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792471688197176630.json",
+      "result": "stopped",
+      "error": "shoulder_pan temperature guard: 91 C; stop threshold 60 C",
+      "thermal_monitor": null,
+      "requested_delta": {
+        "shoulder_pan": 9.5,
+        "shoulder_lift": 24,
+        "elbow_flex": -24,
+        "wrist_roll": 45
+      },
+      "start": {
+        "shoulder_pan": 25.53846153846154,
+        "shoulder_lift": -43.956043956043956,
+        "elbow_flex": 36.395604395604394,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -129.53846153846155,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": -33.142857142857146,
+        "elbow_flex": 26.54945054945055,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -109.93406593406593,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 8.056539696999607,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792471906589372139.json",
+      "result": "stopped",
+      "error": "wrist_roll temperature guard: 150 C; stop threshold 60 C",
+      "thermal_monitor": null,
+      "requested_delta": {
+        "shoulder_lift": 24,
+        "elbow_flex": -24,
+        "wrist_roll": 45
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": -33.05494505494506,
+        "elbow_flex": 27.076923076923077,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -109.4065934065934,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": -25.67032967032967,
+        "elbow_flex": 20.747252747252748,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -97.89010989010988,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 6.606143005999911,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792472055748180688.json",
+      "result": "stopped",
+      "error": "wrist_roll: drive/current guard",
+      "thermal_monitor": "firmware",
+      "requested_delta": {
+        "shoulder_lift": 24,
+        "elbow_flex": -24,
+        "wrist_roll": 45
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": -25.318681318681318,
+        "elbow_flex": 21.274725274725274,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -98.24175824175825,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": -23.032967032967033,
+        "elbow_flex": 19.692307692307693,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -96.3956043956044,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 4.193185097999958,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792472324608211250.json",
+      "result": "completed; final target held",
+      "error": null,
+      "thermal_monitor": "firmware",
+      "requested_delta": {
+        "shoulder_lift": 24,
+        "elbow_flex": -24
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": -22.76923076923077,
+        "elbow_flex": 20.307692307692307,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -97.0989010989011,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.2857142857142856,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -97.0989010989011,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 9.272215674000108,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792472358143492191.json",
+      "result": "completed; final target held",
+      "error": null,
+      "thermal_monitor": "firmware",
+      "requested_delta": {
+        "wrist_roll": -8
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.2857142857142856,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -97.0989010989011,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.2857142857142856,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -104.92307692307692,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 3.2687815879999107,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792472408763355646.json",
+      "result": "stopped",
+      "error": "wrist_roll: drive/current guard",
+      "thermal_monitor": "firmware",
+      "requested_delta": {
+        "wrist_roll": 12
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -104.92307692307692,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -96.13186813186813,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 4.331194551999943,
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792472630183899310.json",
+      "result": "completed; final target held",
+      "requested_delta": {
+        "wrist_roll": -45
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -96.83516483516483,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -141.67032967032966,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 17.143424814001264,
+      "thermal_monitor": "firmware",
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/compliant-1792472693374356130.json",
+      "result": "completed; final target held",
+      "requested_delta": {
+        "wrist_roll": -14.3
+      },
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -141.67032967032966,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -155.73626373626374,
+        "gripper": 0.5061460592913956
+      },
+      "active_duration_s": 5.6422202679987095,
+      "thermal_monitor": "firmware",
+      "restoration_errors": null
+    },
+    {
+      "log": "evidence/gripper-1792472924652488261.json",
+      "result": "stopped",
+      "error": "Gripper drive/current guard",
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -155.73626373626374,
+        "gripper": 0.5061460592913956
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.4945054945054945,
+        "elbow_flex": -2.3736263736263736,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -155.73626373626374,
+        "gripper": 0.5061460592913956
+      },
+      "torque_enable": null
+    },
+    {
+      "log": "evidence/compliant-1792473078300161487.json",
+      "result": "completed; final target held",
+      "error": null,
+      "start": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.6703296703296704,
+        "elbow_flex": -2.2857142857142856,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -155.73626373626374,
+        "gripper": 0.5784526391901663
+      },
+      "final": {
+        "shoulder_pan": 29.142857142857142,
+        "shoulder_lift": 1.6703296703296704,
+        "elbow_flex": -2.2857142857142856,
+        "wrist_flex": 41.494505494505496,
+        "wrist_roll": -110.98901098901099,
+        "gripper": 0.5784526391901663
+      },
+      "torque_enable": null
+    },
+    {
+      "log": "evidence/gripper-release-1792473107439721690.json",
+      "result": "gripper torque off; all five arm joints remain enabled",
+      "error": null,
+      "start": null,
+      "final": null,
+      "torque_enable": {
+        "shoulder_pan": 1,
+        "shoulder_lift": 1,
+        "elbow_flex": 1,
+        "wrist_flex": 1,
+        "wrist_roll": 1,
+        "gripper": 0
+      }
+    },
+    {
+      "log": "evidence/detached-gripper-1792474041225374607.json",
+      "result": "outward and return movements completed",
+      "segments": [
+        {
+          "stage": 0,
+          "first_raw": 3222,
+          "final_raw": 3089,
+          "measured_delta_deg": -11.692307692307693,
+          "elapsed_s": 4.773692049999227
+        },
+        {
+          "stage": 1,
+          "first_raw": 3089,
+          "final_raw": 3216,
+          "measured_delta_deg": 11.164835164835166,
+          "elapsed_s": 4.774671274000866
+        }
+      ],
+      "final_torque_enable": {
+        "shoulder_pan": 1,
+        "shoulder_lift": 1,
+        "elbow_flex": 1,
+        "wrist_flex": 1,
+        "wrist_roll": 1,
+        "gripper": 0
+      },
+      "other_holding_goals_unchanged": true
+    }
+  ],
+  "limitations": [
+    "Coarse camera transform is independently motion-checked, but has a 15 mm translation uncertainty allowance and requires visual refinement for contact",
+    "Tube grasp and lift not performed",
+    "Integral startup transients make PD the operational profile",
+    "45-degree wrist rotation remains unverified; repeated positive wrist stall near -96 degrees needs diagnosis before contact with tube."
+  ],
+  "persistent_policy": "control_policy.json",
+  "temperature_anomaly": {
+    "motion_log": "evidence/compliant-1792471307069157034.json",
+    "read_only_followup": "evidence/telemetry-readonly-1792471374737092247.json",
+    "reported_base_temperature_C": 68,
+    "previous_sample_C": 35,
+    "followup_base_temperature_C": 35,
+    "followup_samples": 40,
+    "followup_methods": [
+      "15-byte feedback block",
+      "individual temperature register"
+    ],
+    "followup_hardware_status": "all zero",
+    "cause": "undetermined; isolated telemetry spike suspected based on repeated normal readings and user physical check",
+    "motor_configuration_restored": true,
+    "motion_resumed": true,
+    "additional_read_only_followup": "evidence/telemetry-readonly-1792471581896576146.json",
+    "additional_samples": 500,
+    "additional_base_temperature_range_C": [
+      34,
+      36
+    ],
+    "user_report": "User reports an actual physical check and no warmth; no numeric measurement provided.",
+    "monitor_choice": "Explicit firmware mode requires manufacturer thermal unloading bit 2 and max limit <=70 C; all hardware faults still stop. Additional raw-temperature stop omitted; raw readings retained. Default remains temperature mode.",
+    "subsequent_spikes_C": {
+      "shoulder_pan": [
+        91
+      ],
+      "wrist_roll": [
+        86,
+        150
+      ]
+    },
+    "hardware_protection_configuration_changed": false
+  },
+  "wrist_diagnosis": {
+    "axis": 5,
+    "joint": "wrist_roll",
+    "observations": [
+      "Long positive movement stopped near -96 degrees with current 53 raw",
+      "Reverse request -8 degrees moved -7.824 degrees with peak current 3 raw and load 64 raw",
+      "Forward retest +12 degrees stalled again at -96.132 degrees with current 51 raw and load -296 raw; all hardware fault flags zero",
+      "Reverse 45-degree request moved -44.835 degrees to -141.670 degrees; peak current 3 raw, load 72 raw, duration 17.143 s",
+      "Reverse range test moved total -58.901 degrees to -155.736 degrees without a drive/current guard stop; stopped near URDF lower bound without probing physical end stop."
+    ],
+    "user_cable_observation": "No visible tension or pinch",
+    "cause": "unresolved directional/angle-dependent resistance; hidden mechanical contact remains possible",
+    "extra_current_threshold_raised": false,
+    "final_readonly_check": "evidence/telemetry-readonly-1792472489792556603.json",
+    "pending": "Positive-direction stall cause unresolved; latest requested reverse range test completed.",
+    "holding_check": {
+      "samples": 60,
+      "all_status_zero": true,
+      "wrist_max_current_raw": 2
+    }
+  },
+  "latest_pose": {
+    "shoulder_pan": 29.054945054945055,
+    "shoulder_lift": 1.7582417582417582,
+    "elbow_flex": -2.8131868131868134,
+    "wrist_flex": 41.75824175824176,
+    "wrist_roll": -110.98901098901099,
+    "gripper": 0.5784526391901663
+  },
+  "wrist_reverse_range_test": {
+    "first_log": "evidence/compliant-1792472630183899310.json",
+    "second_log": "evidence/compliant-1792472693374356130.json",
+    "requested_deltas_deg": [
+      -45,
+      -14.3
+    ],
+    "start_deg": -96.83516483516483,
+    "final_deg": -155.73626373626374,
+    "actual_total_delta_deg": -58.901098901098905,
+    "second_peak_current_raw": 2,
+    "second_peak_load_raw": 56,
+    "stopping_reason": "Reviewed endpoint near URDF lower bound, not resistance or hardware fault",
+    "urdf_lower_bound_deg": -157.21102461697095,
+    "mechanical_end_stop_contacted": false,
+    "manufacturer_protection_changed": false
+  },
+  "gripper_diagnosis": {
+    "command_percent": 32,
+    "before_percent": 0.5061460593,
+    "after_percent": 0.5061460593,
+    "goal_raw_at_stop": 2071,
+    "actual_raw_at_stop": 2029,
+    "drive_raw_at_stop": -184,
+    "current_raw_at_stop": 16,
+    "actual_stop": "Extra load guard (180 raw), not temperature or manufacturer fault",
+    "all_hardware_fault_flags_zero": true,
+    "manual_user_result": "With gripper torque off, catches/does not open. User confirms hands removed.",
+    "drive_released_only_on": "gripper (id 6)",
+    "arm_torque_enable": "all five remain enabled",
+    "STOP_kept": true,
+    "cause": "Assembly interference/mounting alignment suspected after successful detached test; no specific component fault established",
+    "new_offline_contact_tests_passed": 5,
+    "manual_readonly_log": "evidence/telemetry-readonly-1792473167609878201.json",
+    "manual_readonly_samples": 1000,
+    "manual_encoder_raw_range": [
+      2020,
+      2036
+    ],
+    "manual_encoder_span_deg": 1.4065934065934067,
+    "final_encoder_raw": 2030,
+    "last_camera": "gripper_manual_blocked_front.jpg; person close to arm, no motion authorized until fresh clearance",
+    "after_replug": {
+      "connection": "gripper 3-pin servo cable",
+      "snapshot": "evidence/state-readonly-1792473612272736685.json",
+      "voltage_V": 12.0,
+      "status": 0,
+      "torque_enable": 0,
+      "goal_position_raw": 0,
+      "present_position_raw": 2030,
+      "calibration_matches": true,
+      "user_manual_result": "Still catches/does not open. Hands removed.",
+      "resume_requirement": "Resolve resistance; before any later enabling, write verified current position as gripper holding goal because reboot reset Goal_Position to 0. Do not enable against 0."
+    },
+    "detached_test": {
+      "log": "evidence/detached-gripper-1792474041225374607.json",
+      "start_raw": 3222,
+      "target_raw": 3086,
+      "final_raw": 3216,
+      "segments": [
+        {
+          "stage": 0,
+          "first_raw": 3222,
+          "final_raw": 3089,
+          "measured_delta_deg": -11.692307692307693,
+          "elapsed_s": 4.773692049999227
+        },
+        {
+          "stage": 1,
+          "first_raw": 3089,
+          "final_raw": 3216,
+          "measured_delta_deg": 11.164835164835166,
+          "elapsed_s": 4.774671274000866
+        }
+      ],
+      "peak_current_raw": 1,
+      "peak_load_raw": 52,
+      "hardware_faults": {
+        "shoulder_pan": 0,
+        "shoulder_lift": 0,
+        "elbow_flex": 0,
+        "wrist_flex": 0,
+        "wrist_roll": 0,
+        "gripper": 0
+      },
+      "gripper_torque_after": 0,
+      "other_arm_goals_unchanged": true,
+      "offline_priming_tests_passed": 4,
+      "interpretation": "Servo moves both directions over tested sector. Assembly interference or mounting alignment is a candidate; full travel and formerly blocked sector near raw 2030 have not been validated."
+    },
+    "assembly_state": "Servo with moving finger removed from gripper body and placed on supported box. Wrist camera/mount also appears removed onto table. Original kinematic/contact geometry not currently assembled."
+  },
+  "gripper_kinematics_note": "URDF gripper hinge axis is gripper_link -Y. Jaw opens in root XZ plane, so closing direction is tool X, not tool Y. Tool origin lies on fixed-finger inner face, not centered in the opening. Validate actual geometry before contact.",
+  "grasp_planning_limitations": [
+    "Current pink-cap depth fit has a front/back circle-center ambiguity; selected tube is Logitech right / D405 right. Do not use historical cap coordinates blindly.",
+    "Grasp was not approached after the gripper failed to open.",
+    "After disassembly the rack moved and wrist camera/mount is detached: reacquire geometry and target location after reassembly."
+  ],
+  "latest_raw_position": {
+    "shoulder_pan": 2468,
+    "shoulder_lift": 1983,
+    "elbow_flex": 1965,
+    "wrist_flex": 2567,
+    "wrist_roll": 786,
+    "gripper": 3216
+  },
+  "reassembly_followup": {
+    "outcome": "Mounted gripper opening/closing works; stable tube lift was not achieved.",
+    "mounted_round_trip_report": "/home/user/.local/state/so101-control/mounted-gripper-1792474349572137170.json",
+    "mounted_round_trip_measured_deg": [
+      -11.340659340659341,
+      10.725274725274726
+    ],
+    "mounted_round_trip_peak_current_raw": 2,
+    "free_motion_observed_percent": [
+      0.7953723788864787,
+      86.40636297903109
+    ],
+    "full_0_to_100_percent_range_tested": false,
+    "contact_guard_report": "/home/user/.local/state/so101-control/gripper-1792475536982817436.json",
+    "contact_guard_diagnostic": {
+      "load_raw": 196,
+      "current_raw": 24,
+      "hardware_status_all_zero": true
+    },
+    "holding_candidate_report": "/home/user/.local/state/so101-control/gripper-1792475584299088270.json",
+    "last_test_lift_report": "/home/user/.local/state/so101-control/compliant-1792475901510219951.json",
+    "tube_retained_in_rack": true,
+    "stable_lift_confirmed": false,
+    "rack_displaced_during_grasp_attempts": true,
+    "released_report": "/home/user/.local/state/so101-control/gripper-1792475964201416358.json",
+    "retreat_report": "/home/user/.local/state/so101-control/compliant-1792475995336997505.json",
+    "final_snapshot": "/home/user/.local/state/so101-control/state-readonly-1792476015948437223.json",
+    "final_position": {
+      "shoulder_pan": 24.571428571428573,
+      "shoulder_lift": 28.923076923076923,
+      "elbow_flex": -62.15384615384615,
+      "wrist_flex": 85.8021978021978,
+      "wrist_roll": -111.07692307692308,
+      "gripper": 31.308749096167755
+    },
+    "torque_enable": {
+      "shoulder_pan": 1,
+      "shoulder_lift": 1,
+      "elbow_flex": 1,
+      "wrist_flex": 1,
+      "wrist_roll": 1,
+      "gripper": 1
+    },
+    "STOP_present": true,
+    "hardware_status": {
+      "shoulder_pan": 0,
+      "shoulder_lift": 0,
+      "elbow_flex": 0,
+      "wrist_flex": 0,
+      "wrist_roll": 0,
+      "gripper": 0
+    },
+    "calibration_matches": true,
+    "final_images": [
+      "/tmp/tube-lift-20261020/final_retreat_front.jpg",
+      "/tmp/tube-lift-20261020/final_retreat_wrist.jpg",
+      "/tmp/tube-lift-20261020/final_retreat_realsense.jpg"
+    ],
+    "next_work": "Re-establish finger/contact geometry from fresh views. Old target coordinates are stale after rack motion. Do not repeat the same unverified grasp or increase drive to compensate for misalignment.",
+    "runtime_changes": [
+      "Mounted diagnostic labeling",
+      "Verified gripper-only priming/resume",
+      "Bounded optional contact preload 0.2..2 percent (default 0.8)",
+      "Optional gripper speed 1..8 percent/s (default 8)"
+    ],
+    "protections_changed": false
+  }
+}

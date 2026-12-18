@@ -1,0 +1,252 @@
+{
+  "frame_unix_s": 1791610786.4470158,
+  "check": {
+    "ok": false,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3631,
+          0.0526,
+          0.7976
+        ],
+        "min_clearance_m": 0.0191,
+        "closest_obstacle_m": [
+          0.3479,
+          -0.0964,
+          0.6585
+        ],
+        "inside_workspace": true,
+        "ok": false
+      }
+    ],
+    "gripper_opening_ratio": 0.007142857142857143,
+    "frame_unix_s": 1791610786.4470158,
+    "note": "front surfaces only: what is hidden behind objects is not checked",
+    "refusal_evidence": {
+      "animation_url": "http://100.64.0.1:8090/analysis/labowner/20261010-143950-path-refused-a2592326.gif",
+      "video_url": "http://100.64.0.1:8090/analysis/labowner/20261010-143950-path-refused-a2592326.mp4",
+      "evidence_url": "http://100.64.0.1:8090/analysis/labowner/20261010-143950-path-refused-a2592326.json",
+      "arrays_path": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261010-143950-path-refused-a2592326.npz",
+      "page_url": "http://100.64.0.1:8090/analysis/labowner"
+    }
+  },
+  "opening_ratio": 0.007142857142857143,
+  "q_rad": [
+    0.08459611237049103,
+    1.9464784860610962,
+    -1.2668123245239258,
+    0.017174039036035538,
+    0.979356586933136,
+    -1.0491174459457397
+  ],
+  "closest_pixel_uv": [
+    518.8279776632983,
+    421.38509265159917
+  ],
+  "detections": {
+    "gripper": [
+      {
+        "match": 0.884,
+        "sam_score": 0.947,
+        "box_rgb_xyxy": [
+          381,
+          46,
+          470,
+          140
+        ],
+        "measurement": {
+          "mask_depth_pixels": 435,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            0.0403,
+            -0.3051,
+            0.5713
+          ],
+          "extent_m": [
+            0.0579,
+            0.0515,
+            0.0225
+          ]
+        },
+        "checks": {},
+        "accepted": true,
+        "closest_point_in_mask": false
+      },
+      {
+        "match": 0.875,
+        "sam_score": 0.934,
+        "box_rgb_xyxy": [
+          180,
+          339,
+          502,
+          495
+        ],
+        "measurement": {
+          "mask_depth_pixels": 1052,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            -0.0216,
+            -0.0494,
+            0.8076
+          ],
+          "extent_m": [
+            0.2483,
+            0.0798,
+            0.3547
+          ]
+        },
+        "checks": {},
+        "accepted": false,
+        "closest_point_in_mask": false
+      },
+      {
+        "match": 0.874,
+        "sam_score": 0.943,
+        "box_rgb_xyxy": [
+          405,
+          0,
+          668,
+          182
+        ],
+        "measurement": {
+          "mask_depth_pixels": 1944,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            0.154,
+            -0.3206,
+            0.5605
+          ],
+          "extent_m": [
+            0.1123,
+            0.1127,
+            0.104
+          ]
+        },
+        "checks": {},
+        "accepted": false,
+        "closest_point_in_mask": false
+      }
+    ],
+    "culture_flask": [
+      {
+        "match": 0.866,
+        "sam_score": 0.892,
+        "box_rgb_xyxy": [
+          497,
+          429,
+          554,
+          466
+        ],
+        "measurement": {
+          "mask_depth_pixels": 94,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            0.1686,
+            -0.045,
+            0.855
+          ],
+          "extent_m": [
+            0.0313,
+            0.0381,
+            0.1223
+          ]
+        },
+        "checks": {},
+        "accepted": false,
+        "closest_point_in_mask": false
+      },
+      {
+        "match": 0.809,
+        "sam_score": 0.935,
+        "box_rgb_xyxy": [
+          129,
+          26,
+          168,
+          72
+        ],
+        "measurement": {
+          "mask_depth_pixels": 109,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            -0.3497,
+            -0.6742,
+            1.1143
+          ],
+          "extent_m": [
+            0.0598,
+            0.0326,
+            0.1148
+          ]
+        },
+        "checks": {},
+        "accepted": false,
+        "closest_point_in_mask": false
+      },
+      {
+        "match": 0.719,
+        "sam_score": 0.923,
+        "box_rgb_xyxy": [
+          505,
+          823,
+          678,
+          901
+        ],
+        "measurement": {
+          "mask_depth_pixels": 482,
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "centroid_m": [
+            0.168,
+            0.3438,
+            0.6724
+          ],
+          "extent_m": [
+            0.1195,
+            0.0834,
+            0.0892
+          ]
+        },
+        "checks": {},
+        "accepted": false,
+        "closest_point_in_mask": false
+      }
+    ]
+  },
+  "table": {
+    "normal": [
+      -0.95467,
+      0.20298,
+      -0.21772
+    ],
+    "offset_m": 0.35661,
+    "other_surfaces": [
+      {
+        "normal": [
+          -0.040519084898857166,
+          -0.735255841613284,
+          -0.6765774539049468
+        ],
+        "offset_m": 0.8522553567267458
+      }
+    ],
+    "distance_from_camera_m": 0.3566,
+    "share_of_points": 0.252,
+    "rms_mm": 2.33,
+    "chosen_as": "the most horizontal plane (tilted 15.8 degrees)",
+    "frame": "camera"
+  },
+  "closest_point_height_above_table_m": 0.00021499456095741554,
+  "minimum_tool_height_above_table_m": 0.017749939007877635,
+  "table_normal_vs_robot_up_deg": 0.1860230060517922,
+  "motion_commanded": false,
+  "joint_change_rad": 0.0,
+  "image_url": "http://100.64.0.1:8090/analysis/labowner/audit-1791610801034760343.jpg"
+}

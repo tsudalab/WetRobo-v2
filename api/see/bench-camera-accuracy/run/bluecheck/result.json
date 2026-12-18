@@ -1,0 +1,202 @@
+{
+  "seconds": 9.088810682296753,
+  "result": {
+    "plan": {
+      "start_q_rad": [
+        0.007208209950476885,
+        1.7364280223846436,
+        -1.5469027757644653,
+        0.008796459063887596,
+        1.1572057008743286,
+        1.2802687883377075
+      ],
+      "waypoints_m": [
+        [
+          0.38461145625930626,
+          0.0861533239613528,
+          0.8710418510784207
+        ]
+      ],
+      "requested_waypoints_m": [
+        [
+          0.38461145625930626,
+          0.0861533239613528,
+          0.8710418510784207
+        ]
+      ],
+      "level_closing": null,
+      "preserve_rotation": false,
+      "target_rotation": null,
+      "target_rotations": null,
+      "stages": [
+        {
+          "goal_m": [
+            0.38461145625930626,
+            0.0861533239613528,
+            0.8710418510784207
+          ],
+          "tool_axis": [
+            0.30477572710378376,
+            -0.6734655730504565,
+            -0.6734655730504565
+          ],
+          "q": [
+            0.009868090260165042,
+            1.7981180497467852,
+            -1.550788235484775,
+            -0.002618284159283394,
+            1.1015405428357388,
+            1.2802687883377075
+          ],
+          "position_residual_m": 6.145836234183065e-13,
+          "axis_error_deg": 0.0,
+          "valid": true,
+          "joint_distance_rad": 0.08400438928266735,
+          "largest_joint_change_rad": 0.061690027362141686,
+          "evaluations": 6,
+          "solver": "position_axis",
+          "position_compensation": false,
+          "non_driven_joints_fixed": true,
+          "axial_wrist_fixed": true,
+          "candidates": [
+            {
+              "q": [
+                0.009868090260165042,
+                1.7981180497467852,
+                -1.550788235484775,
+                -0.002618284159283394,
+                1.1015405428357388,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.145836234183065e-13,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.08400438928266735,
+              "largest_joint_change_rad": 0.061690027362141686,
+              "evaluations": 6
+            },
+            {
+              "q": [
+                0.00986809026016507,
+                1.7981180497467861,
+                -1.5507882354847757,
+                -0.0026182841592834825,
+                1.101540542835739,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.143326852388342e-13,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.0840043892826679,
+              "largest_joint_change_rad": 0.061690027362142574,
+              "evaluations": 14
+            },
+            {
+              "q": [
+                0.009868090260165907,
+                1.7981180497467768,
+                -1.550788235484759,
+                -0.0026182841592864384,
+                1.101540542835712,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.146423834069996e-13,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.08400438928267866,
+              "largest_joint_change_rad": 0.06169002736213325,
+              "evaluations": 12
+            },
+            {
+              "q": [
+                0.00986809026016239,
+                1.7981180497467661,
+                -1.550788235484745,
+                -0.0026182841592728547,
+                1.1015405428356777,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.155704746814455e-13,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.0840043892826909,
+              "largest_joint_change_rad": 0.06169002736212259,
+              "evaluations": 10
+            },
+            {
+              "q": [
+                0.009868090260165932,
+                1.7981180497467748,
+                -1.5507882354847533,
+                -0.0026182841592847393,
+                1.101540542835686,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.135973960921837e-13,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.08400438928269392,
+              "largest_joint_change_rad": 0.06169002736213125,
+              "evaluations": 16
+            },
+            {
+              "q": [
+                2.6099999999999994,
+                8.269394554604814e-32,
+                -1.7585465014305628,
+                -1.5540995203541543,
+                1.1999999999999997,
+                1.2802687883377075
+              ],
+              "position_residual_m": 0.18984572774057404,
+              "axis_error_deg": 99.79612721985568,
+              "valid": false,
+              "joint_distance_rad": 3.504136932313634,
+              "largest_joint_change_rad": 2.6027917900495225,
+              "evaluations": 44
+            }
+          ],
+          "motion_commanded": false
+        }
+      ],
+      "valid": true,
+      "motion_commanded": false
+    },
+    "requested_duration_s": 4,
+    "motion_commanded": true,
+    "stream": {
+      "log": "/home/user/src/google/wetrobo-hub/state/motion/arm4-1797348710.316",
+      "settled_first": true,
+      "attempt": 0
+    },
+    "after": {
+      "arm": "arm4",
+      "q_rad": [
+        0.00721,
+        1.7947,
+        -1.53559,
+        0.0088,
+        1.13415,
+        1.28027
+      ],
+      "ee_xyz_m": [
+        0.3796,
+        0.0834,
+        0.8685
+      ],
+      "gripper_ratio": 0.0,
+      "torque_Nm": [
+        0.053,
+        -1.681,
+        -1.427,
+        -0.115,
+        -0.695,
+        0.034
+      ],
+      "torque_headroom_Nm": 2.305
+    },
+    "residual_mm": 6.257514968417388,
+    "status": "needs_image_review",
+    "elapsed_s": 8.984253162983805
+  }
+}

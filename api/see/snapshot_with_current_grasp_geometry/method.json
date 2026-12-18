@@ -1,0 +1,49 @@
+{
+ "created_s": 1794016953.6274235,
+ "updates": [
+  {
+   "when": "2026-11-07",
+   "by": "review, from a session",
+   "note": "(snapshot_with_current_grasp_geometry) in_use: Used physically in observations74 and81; observation74 took 2.60098 s. Two offline tests passed. Commit b56f6789 was promoted to shared0791ef76251b685653a2599ce49cce0829f3817a; a later report records promotion20261107-labowner-e48f55. Use instead of manually chaining snapshot and grasp-geometry calls; retain separate timestamps and treat geometry as descriptive rather than proof of contact."
+  },
+  {
+   "when": "2026-11-07",
+   "by": "review, from labowner",
+   "note": "(Snapshot with current grasp geometry) Captures all task views and current jaw geometry in one call, preserving separate timestamps and images even if geometry retrieval fails."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1794016953.6274245,
+ "updated_by": "labowner",
+ "name": "snapshot_with_current_grasp_geometry",
+ "what": "Use capture_views.capture_and_grasp_target or --tool-geometry to compose native snapshot_all and clearance.jaw_point in one read-only call. Current arm/camera/geometry state, per-source timestamps, numbers, image links and receipt; no copied lower implementation.",
+ "results": "Real held-flask observation74 completed in2.60098s. Geometry returned current25mm grasp, jaw(.3317,-.1416,1.1018), three current images. No success claim about grasp or placement follows from geometry alone. Two offline tests pass, including geometry-error image retention. Promoted20261107-labowner-e48f55, shared0791ef76251b685653a2599ce49cce0829f3817a.",
+ "verdict": "Use instead of repeated snapshot_all then grasp_target for current geometry, not target-point grasp planning.",
+ "setup": "Explicit runtime hub_root, arm, output; optional cameras and regions. No fixed pose or session defaults.",
+ "tags": [
+  "255",
+  "259",
+  "api",
+  "composition",
+  "grasp",
+  "snapshot"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-11-07",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp",
+ "code_skipped": [
+  "run12_reverse_range/hover_alignment_actual.json"
+ ],
+ "code_shared": {
+  "capture_and_triangulate_reviewed_point": 234,
+  "molmo2_er": 418,
+  "deterministic_object_transfer_workflow": 111,
+  "capture_and_find_api": 2,
+  "reviewed_robot_self_depth": 1,
+  "guarded_tool_roll": 16,
+  "timed_gripper_close": 10,
+  "bounded_signed_contact_seek": 1
+ },
+ "last_checked": "2026-11-07"
+}

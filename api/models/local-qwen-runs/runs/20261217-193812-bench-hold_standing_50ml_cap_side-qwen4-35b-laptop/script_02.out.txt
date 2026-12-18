@@ -1,0 +1,1 @@
+{'ok': True, 'point_m': [0.47861, 0.18623, 0.53045], 'table_m': [0.473, 0.315, 0.115], 'grazing_deg': 19.7, 'picture': 'eye.jpg', 'why': None}

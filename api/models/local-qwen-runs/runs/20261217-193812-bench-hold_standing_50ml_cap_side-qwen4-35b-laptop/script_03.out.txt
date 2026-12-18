@@ -1,0 +1,1 @@
+lean 30.0 over residual_mm 1.53 ee [0.4217, 0.2844, 0.6838]

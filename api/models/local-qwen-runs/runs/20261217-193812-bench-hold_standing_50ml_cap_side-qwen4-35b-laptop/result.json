@@ -1,0 +1,48 @@
+{
+ "run": "/home/member_d/wetrobo/local_qwen_runs/runs/20261217-193812-bench-hold_standing_50ml_cap_side-qwen4-35b-laptop",
+ "model": "qwen4:35b-a3b",
+ "steps": 18,
+ "tool_calls": 18,
+ "scripts": 10,
+ "finished": {
+  "outcome": "success",
+  "report": "Task complete with arm3 only. Picked the standalone empty 50 mL tube by its blue cap from above, lifted, held 2 s, set it back, opened, backed away, folded and released.\n\nMeasured numbers:\n- Cap location (step 2, side camera plane intersection at 0.115 m): first attempt ok=False (eye returned no point); retry ok=True with point_m=[0.47861, 0.18623, 0.53045], table_m=[0.473, 0.315, 0.115], grazing 19.7°. First grasp attempt failed (approach residual 29.9 mm, holding_something=False); released, side camera confirmed the tube still standing upright, re-measured once per protocol: point_m=[0.39992, 0.18935, 0.52727], table_m=[0.394, 0.32, 0.115] (within the 0.15–0.42 m forward band), grazing 19.4°.\n- Hover: lean 30°, over residual 3.02 mm, ee [0.3475, 0.2822, 0.6845]. Wrist camera (module) was unavailable (\"Cannot open device\"), so centering was verified with the side camera instead: the standalone blue-capped tube was clearly upright and identifiable.\n- Grasp: ok=True, holding_something=True, closed_mm=26.6 (below the 34–42 band but the hub reported the cap held), approach residual 2.9 mm.\n- Lift: rose_mm=30.7 (commanded 35), gripper 0.38 during hold; held 2.0 s; returned_mm=1.9 back to the start pose.\n- Release: opened_mm=53.1, residual 4.74 mm.\n- Fold: go_home + park, ee [0.0632, 0.043, 0.8315], gripper 0.76.\n\nFinal side camera picture: arm3 folded and parked at its base; the standalone empty clear 50 mL tube with its blue screw cap stands upright on the table next to the green microtube rack; the purple-liquid tube remains inside the blue rack, untouched. Nothing else was moved.\n\nCaveats: side camera calibration is withdrawn per lab directives (used only for the plane intersection as instructed); arm3's timed-close monitor and audited wrist-camera fit are missing, so ordinary grip() was used as advised."
+ },
+ "tokens_in": 228663,
+ "tokens_out": 6309,
+ "model_s": 147.5,
+ "errors": [],
+ "measured": {
+  "samples": 800,
+  "min_torque_headroom_nm": 1.378,
+  "start_ee_m": [
+   0.305,
+   0.0359,
+   0.8267
+  ],
+  "end_ee_m": [
+   0.0632,
+   0.043,
+   0.8315
+  ],
+  "rose_mm": 74.7,
+  "rose_while_closed_mm": 74.7,
+  "returned_mm": 242.0,
+  "gripper_min": 0.0014,
+  "gripper_max": 0.78,
+  "torque_faults": 0
+ },
+ "judged": {
+  "ok": true,
+  "why": "0 torque fault sample(s)",
+  "rule": {
+   "no_torque_fault": true
+  }
+ },
+ "parked": {
+  "which": "end",
+  "ok": true,
+  "why": ""
+ },
+ "wall_s": 812.4
+}

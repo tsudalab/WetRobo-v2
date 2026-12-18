@@ -1,0 +1,36 @@
+{
+ "created_s": 1793086463.5246208,
+ "updates": [],
+ "status": "interrupted",
+ "updated_s": 1793086463.5246217,
+ "updated_by": "labowner",
+ "name": "runtime-tool-reference-approach",
+ "what": "Extend existing experiments/cap_rotation/reviewed_vertical_move.py::_measurement_delta with measurement_reference_tool jaw/tip; import public hub.clearance.jaw_point plus existing measure_scene.relative_point_delta. Runtime geometry and measured target provenance returned together; no new motion controller or limits. Commit f9cbd7fb.",
+ "results": "840 black-finger depth returned background1.46–1.48m; no move.841 current-jaw preview final goal reachable but raised intermediate unavailable.842 direct preserved-rotation approach completed motion/capture7.4704s but visibly moved and rotated microscope; contact-load warning peaks joint1 1.737Nm,joint5 1.249Nm,position residual19.796mm,rotation error4.639deg. No closure. stop_arm and collision event1793086151; stationary three-camera stop snapshot1793086202844607905.122 relevant arm-free tests passed; physical approach failed.",
+ "verdict": "Do not promote or retry as a successful approach. Current tool model avoids background depth but does not prove correct body correspondence or fixture clearance. Stop remains in force; physical hand/fixture/cable contact is partly hidden and operator has been asked to inspect. Ten-second complete transfers remain unverified.",
+ "tags": [
+  "255",
+  "259",
+  "failed",
+  "fixture-contact",
+  "grasp",
+  "runtime-state"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-27",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "reviewed_move_and_find_api": 4260,
+  "fitted_reviewed_move_and_capture": 6,
+  "reviewed_motion_import_orchestration": 1,
+  "reviewed_vertical_move": 4,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239,
+  "multiview_body_direction_review": 2
+ }
+}

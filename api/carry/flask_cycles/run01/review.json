@@ -1,0 +1,36 @@
+{
+  "trials": [{
+    "id": "run01-outbound",
+    "grasp_attempts": [
+      {"id":"initial","lift_observed":true,"evidence":"http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868087088444040.gif"},
+      {"id":"outbound-regrasp","lift_observed":true,"evidence":"http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868773866499148.gif"}
+    ],
+    "status": "verified_success",
+    "regrasp_lift": {"observed": true, "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868773866499148.gif"},
+    "lift": {"observed": true, "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868087088444040.gif"},
+    "supported_release": {"observed": true, "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868569740342830.gif"},
+    "fresh_relocalization": {"observed": true, "evidence": "experiments/flask_cycles/run01/destination_instance/observation.json"},
+    "source_observation": "experiments/flask_cycles/run01/localize_point/observation.json",
+    "destination_observation": "experiments/flask_cycles/run01/destination_instance/observation.json",
+    "interventions": [
+      "Initial named finder returned zero accepted caps; caller supplied fresh SAM positive and negative points.",
+      "Axial carry preflight refused nominal terminal position residual; selected a valid 50 mm diagonal from runtime candidates.",
+      "Payload face-distance bound was too conservative; replaced with maximum of two valid lower bounds, retaining 20 mm margin.",
+      "Named finder at destination failed; a local verified exemplar reused the hub appearance model without shared-label changes.",
+      "Caller reviewed pregrasp, held flask, new support and released object images."
+    ],
+    "recordings": [
+      "experiments/flask_cycles/run01/descent_video/report.json",
+      "experiments/flask_cycles/run01/close_video/report.json",
+      "experiments/flask_cycles/run01/lift_video/report.json",
+      "experiments/flask_cycles/run01/carry_video/report.json",
+      "experiments/flask_cycles/run01/carry_video2/report.json",
+      "experiments/flask_cycles/run01/place_video/report.json",
+      "experiments/flask_cycles/run01/release_video/report.json",
+      "experiments/flask_cycles/run01/empty_retreat_video/report.json",
+      "experiments/flask_cycles/run01/regrasp_descent_video/report.json",
+      "experiments/flask_cycles/run01/regrasp_close_video/report.json",
+      "experiments/flask_cycles/run01/regrasp_lift_video/report.json"
+    ]
+  }]
+}

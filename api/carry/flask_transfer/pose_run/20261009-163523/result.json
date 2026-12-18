@@ -1,0 +1,228 @@
+{
+  "created_s": 1791531328.460364,
+  "measured_start": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00869,
+      1.6112,
+      -0.35903,
+      0.01676,
+      -1.17485,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.2649,
+      0.0125,
+      0.8008
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.012,
+      -0.887,
+      -0.738,
+      0.023,
+      -1.165,
+      0.03
+    ],
+    "torque_headroom_Nm": 1.835,
+    "inside_workspace": true
+  },
+  "goal_jaw_m": [
+    0.35619087260000004,
+    -0.0547648621050761,
+    0.7323195453949238
+  ],
+  "axis": [
+    -0.0,
+    -0.7071067811865476,
+    -0.7071067811865476
+  ],
+  "frozen_joints_preserved": true,
+  "envelope": {
+    "radius_m": 0.07505648287819972,
+    "z_min_m": -0.006000000189989805,
+    "z_max_m": 0.1378
+  },
+  "audit": {
+    "ok": true,
+    "margin_m": 0.02,
+    "segments": [
+      {
+        "clearance_m": 0.03427417356960671,
+        "table_clearance_m": 0.061002120138377205,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.03902768555741606,
+        "table_clearance_m": 0.03541558606420177,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.03902768555741606,
+        "table_clearance_m": 0.03541558606420177,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0585128310569828,
+        "table_clearance_m": 0.055345797150767415,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0825462775824693,
+        "table_clearance_m": 0.07913159158047221,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.10718648143493896,
+        "table_clearance_m": 0.10630752874774846,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09456038188757011,
+        "table_clearance_m": 0.13634182970822561,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09345972351468923,
+        "table_clearance_m": 0.1370670564125279,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0942750321173603,
+        "table_clearance_m": 0.11285565573635525,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.09548094260360604,
+        "table_clearance_m": 0.09214977702453528,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.07894968666423599,
+        "table_clearance_m": 0.0753545927230887,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.0663418504798851,
+        "table_clearance_m": 0.06279875047231587,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.057264302215342226,
+        "table_clearance_m": 0.05472794170680324,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.053112768684522124,
+        "table_clearance_m": 0.051300092544075124,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.052894616188684705,
+        "table_clearance_m": 0.05117847471913653,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.05408043729652668,
+        "table_clearance_m": 0.05258226642592018,
+        "inside_workspace": true,
+        "ok": true
+      },
+      {
+        "clearance_m": 0.059433203230237444,
+        "table_clearance_m": 0.05854925977061395,
+        "inside_workspace": true,
+        "ok": true
+      }
+    ]
+  },
+  "hub_check": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.3028,
+          -0.0029,
+          0.7844
+        ],
+        "min_clearance_m": 0.0723,
+        "closest_obstacle_m": [
+          0.2042,
+          0.0169,
+          0.8684
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "target_q_preview": [
+    0.005467388299966118,
+    1.849158447265198,
+    -1.3292152943036464,
+    1.217435610494839e-05,
+    1.1386201675276968,
+    -1.079416275024414
+  ],
+  "next_q_preview": [
+    0.005467388299966118,
+    1.7512006902694703,
+    -0.49903167724609376,
+    1.2174356104947825e-05,
+    -1.0348509407043456,
+    -1.079416275024414
+  ],
+  "motion_ready": true,
+  "executed": true,
+  "primitive": {
+    "log": "/home/user/src/google/wetrobo-hub/state/motion/arm1-1791531328.525",
+    "settled_first": true,
+    "attempt": 0
+  },
+  "measured_end": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00688,
+      1.74769,
+      -0.49667,
+      0.0108,
+      -1.04756,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.3023,
+      -0.002,
+      0.786
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      -0.076,
+      -0.98,
+      -0.887,
+      -0.095,
+      -1.017,
+      0.005
+    ],
+    "torque_headroom_Nm": 1.983,
+    "inside_workspace": true
+  }
+}

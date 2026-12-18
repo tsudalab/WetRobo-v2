@@ -1,0 +1,202 @@
+{
+  "seconds": 11.263749122619629,
+  "result": {
+    "plan": {
+      "start_q_rad": [
+        -0.1828930526971817,
+        1.2370718717575073,
+        -1.1165045499801636,
+        0.07761479169130325,
+        0.8134281635284424,
+        1.2802687883377075
+      ],
+      "waypoints_m": [
+        [
+          0.3443552314604515,
+          0.08644753446446982,
+          0.8798213429557763
+        ]
+      ],
+      "requested_waypoints_m": [
+        [
+          0.3443552314604515,
+          0.08644753446446982,
+          0.8798213429557763
+        ]
+      ],
+      "level_closing": null,
+      "preserve_rotation": false,
+      "target_rotation": null,
+      "target_rotations": null,
+      "stages": [
+        {
+          "goal_m": [
+            0.3443552314604515,
+            0.08644753446446982,
+            0.8798213429557763
+          ],
+          "tool_axis": [
+            0.3950277506594154,
+            -0.6495972122049797,
+            -0.6495972122049797
+          ],
+          "q": [
+            -0.00865599008990949,
+            1.62459228905914,
+            -1.3369466634647107,
+            0.005203239780223812,
+            0.9648472182584943,
+            1.2802687883377075
+          ],
+          "position_residual_m": 6.256267969563421e-12,
+          "axis_error_deg": 0.0,
+          "valid": true,
+          "joint_distance_rad": 0.5072440400780373,
+          "largest_joint_change_rad": 0.38752041730163267,
+          "evaluations": 8,
+          "solver": "position_axis",
+          "position_compensation": false,
+          "non_driven_joints_fixed": true,
+          "axial_wrist_fixed": true,
+          "candidates": [
+            {
+              "q": [
+                -0.00865599008990949,
+                1.62459228905914,
+                -1.3369466634647107,
+                0.005203239780223812,
+                0.9648472182584943,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.256267969563421e-12,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.5072440400780373,
+              "largest_joint_change_rad": 0.38752041730163267,
+              "evaluations": 8
+            },
+            {
+              "q": [
+                -0.008655990089909135,
+                1.6245922890591402,
+                -1.336946663464711,
+                0.005203239780223201,
+                0.9648472182584944,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.256189867403757e-12,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.5072440400780376,
+              "largest_joint_change_rad": 0.3875204173016329,
+              "evaluations": 9
+            },
+            {
+              "q": [
+                -0.008655990089909023,
+                1.6245922890591402,
+                -1.3369466634647111,
+                0.0052032397802230426,
+                0.9648472182584947,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.256189867403757e-12,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.5072440400780379,
+              "largest_joint_change_rad": 0.3875204173016329,
+              "evaluations": 14
+            },
+            {
+              "q": [
+                -0.008655990089909115,
+                1.6245922890591409,
+                -1.336946663464712,
+                0.005203239780223935,
+                0.964847218258495,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.256024885028101e-12,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.5072440400780387,
+              "largest_joint_change_rad": 0.38752041730163356,
+              "evaluations": 12
+            },
+            {
+              "q": [
+                -0.008655990089909407,
+                1.624592289059141,
+                -1.3369466634647122,
+                0.0052032397802235526,
+                0.9648472182584947,
+                1.2802687883377075
+              ],
+              "position_residual_m": 6.2558297997892575e-12,
+              "axis_error_deg": 0.0,
+              "valid": true,
+              "joint_distance_rad": 0.5072440400780389,
+              "largest_joint_change_rad": 0.3875204173016338,
+              "evaluations": 11
+            },
+            {
+              "q": [
+                2.6099999999999994,
+                1.9837304553491903e-32,
+                -1.512713116518845,
+                -1.5326314797685148,
+                1.1999999999999997,
+                1.2802687883377075
+              ],
+              "position_residual_m": 0.17640704011946945,
+              "axis_error_deg": 98.93573580895436,
+              "valid": false,
+              "joint_distance_rad": 3.497128892019806,
+              "largest_joint_change_rad": 2.792893052697181,
+              "evaluations": 40
+            }
+          ],
+          "motion_commanded": false
+        }
+      ],
+      "valid": true,
+      "motion_commanded": false
+    },
+    "requested_duration_s": 6,
+    "motion_commanded": true,
+    "stream": {
+      "log": "/home/user/src/google/wetrobo-hub/state/motion/arm4-1797348647.735",
+      "settled_first": true,
+      "attempt": 0
+    },
+    "after": {
+      "arm": "arm4",
+      "q_rad": [
+        -0.01356,
+        1.61996,
+        -1.32184,
+        0.01443,
+        0.97906,
+        1.28027
+      ],
+      "ee_xyz_m": [
+        0.3407,
+        0.0835,
+        0.8782
+      ],
+      "gripper_ratio": 0.0,
+      "torque_Nm": [
+        0.189,
+        -1.16,
+        -1.538,
+        -0.075,
+        -0.566,
+        0.035
+      ],
+      "torque_headroom_Nm": 2.434
+    },
+    "residual_mm": 4.967638214378858,
+    "status": "needs_image_review",
+    "elapsed_s": 11.113880245946348
+  }
+}

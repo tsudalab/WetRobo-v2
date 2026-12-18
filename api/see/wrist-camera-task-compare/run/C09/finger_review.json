@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/C09/down/module20.png",
+    "image_sha256": "d72dc9a917b7c93b756a0c66e045f95ee027cdc76767d93d2fab08716a9c0265",
+    "frame_s": 1797357590.8648741,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Left clears the cylinder, lies along ribs."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Right beyond crop, opposite clearance inferred from visible edges and opening."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/C09/down/module20.png",
+    "frame_s": 1797357590.8648741,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}

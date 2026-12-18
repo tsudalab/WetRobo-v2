@@ -1,0 +1,33 @@
+{
+ "what": "pick up a lying 50 mL tube by its body from above (marks gives the body's middle and the two ends of its long axis: no point is picked by eye; the carry unit's approach/close/release), lift 30 mm, hold 2 s, put back, let go",
+ "prompt": "Hold a tube. {what} lies on its side on the {table} table within reach of {arm}. With {arm} only: pick it up by its body from above, lift it about 30 mm, hold it 2 s, put it back down where it was, open, back away, fold {arm} and release it. Do not move anything else.\n\nThe way that worked on this bench ({checked}), with the lab's units. No point is picked by eye:\n1. acquire_arm {arm} and keep the token it returns.\n2. marks(camera=\"{camera}\", text=\"{text}\", arm=\"{arm}\", height_m={height_m}): the upright picture with a red number on every thing found, and for each number point_m (its middle), ends_m (the two ends of its long axis), length_m, elongation and radius_m (how far from {arm}'s base). Say which number is {which}. A lying tube is long for its width (elongation over 2.5) and 10-15 cm long.\n3. In one script (MARK = the chosen mark, copied from the result; TOKEN = your token):\n       import sys, os, numpy as np\n       sys.path[:0] = [\"{hub}\", \"{unit}\"]\n       import right_capped_tube as rct\n       MARK = {{\"point_m\": [...], \"ends_m\": [[...], [...]]}}\n       config = {{\"hub_root\": \"{hub}\", \"arm\": \"{arm}\", \"token\": \"TOKEN\", \"cameras\": [\"{camera}\"], \"cap_m\": MARK[\"point_m\"],\n                 \"body_direction\": (np.array(MARK[\"ends_m\"][1]) - np.array(MARK[\"ends_m\"][0])).tolist(), \"cap_inset_m\": 0,\n                 \"hover_m\": 0.08, \"open_ratio\": 0.65, \"retreat_m\": 0.08, \"duration_s\": 7}}\n       got = rct.run(config, \"approach\", os.path.abspath(\"approach\"))\n       moved = next(s for s in got[\"steps\"] if \"residual_mm\" in s)\n       print(\"residual_mm\", moved[\"residual_mm\"], \"rotation_error_deg\", moved[\"rotation_error_deg\"], got[\"geometry\"])\n   residual_mm and rotation_error_deg say whether the open hand arrived over the tube's middle, jaws across the tube (a few mm, a few degrees). Ignore axis_error_deg inside the plan: it is not about this grasp. residual_mm over 6: the hand did not get there (the place is out of reach): do not close; run \"home\", park, release and finish with outcome fail.\n   Later scripts build the same config again (a script does not remember the last one).\n4. Look: snapshot_all(arm=\"{arm}\"). The open fingers should stand either side of the tube's body.\n5. Close, in a script: grip = rct.run(config, \"close\", os.path.abspath(\"close\"))[\"steps\"][0][\"grip\"]; print(grip). holding_something must be true, about 28-34 mm for a 50 mL tube's body.\n   If it closed on nothing: rct.run(config, \"release\", os.path.abspath(\"release\")) to open and back away, rct.run(config, \"home\", os.path.abspath(\"home\")), and start again from step 2 with marks: the tube may have been pushed, and its old place is no longer true.\n6. If held, in a script: from hub.motion import Arm; arm = Arm(\"{arm}\", token=\"TOKEN\"); up = -arm.down_axis(); before = arm.ee(); arm.move_by(*(up * 0.03)); print(\"rose_mm\", float((arm.ee() - before) @ up) * 1000, arm.gripper()); wait 2 s (time.sleep(2)); arm.move_by(*(-up * 0.03)); then rct.run(config, \"release\", os.path.abspath(\"release\")); print(\"released, gripper\", arm.gripper()). Print only short lines like these: a long print pushes the numbers you need out of what you are shown.\n7. rct.run(config, \"home\", os.path.abspath(\"home\")), then arm.park(). Look again (look(camera=\"{camera}\", upright=true)): does the tube lie on the table? If anything fell or left the table, report_fallen.\n8. release_arm, unit_result(unit=\"carry/right-bottle-from-reviewed-cap\", result=\"worked\" or \"failed\", note=the numbers), and finish with numbers that were printed: the jaw width while held, rose_mm, and whether the tube lies on the table again.",
+ "arm": "arm1",
+ "place_file": "hold_lying_tube_body.json",
+ "tools": [
+  "list_arms",
+  "arm_status",
+  "acquire_arm",
+  "release_arm",
+  "marks",
+  "look",
+  "snapshot_all",
+  "unit_result",
+  "report_fallen"
+ ],
+ "success": {
+  "no_torque_fault": true
+ },
+ "held_lift": {
+  "at_least_mm": 20
+ },
+ "script_timeout_s": 900,
+ "max_steps": 40,
+ "needs": "a lying 50 mL tube within about 34 cm of the arm's base (farther, the hand stops short: 2026-12-08, 18 mm short at 37 cm), a camera calibrated for the arm, SAM 3 registered, and state/benchmark/places/hold_lying_tube_body.json: {\"hub\", \"unit\" (folder of right_capped_tube.py), \"arm\", \"table\", \"camera\", \"text\" (SAM words), \"height_m\" (the body's middle above the table), \"what\", \"which\", \"checked\"}; \"arm\" in the place file is the arm the run is watched on",
+ "codex_first": "Codex held a lying 50 mL tube by its body with this unit on 2026-12-08 03:00 (33.2 mm, rose 27.5 mm); the recipe with marks' long axis was checked by Claude on 2026-12-08 11:10 (32.7 mm, rose 27.7 mm, residual 2.5 mm)",
+ "video": {
+  "title": "Picking up a lying tube by its body, holding it up, and putting it back",
+  "title_ja": "横たわったチューブの胴体をつかんで持ち上げ、元に戻す",
+  "summary": "One arm found a 50 mL tube lying on the table, gripped its body from above, lifted it about 30 mm, held it two seconds, put it back and folded away."
+ },
+ "max_wall_s": 1200
+}

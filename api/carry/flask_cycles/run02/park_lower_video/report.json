@@ -1,0 +1,66 @@
+{
+  "kind": "actual_camera_primitive_recording",
+  "camera": "side",
+  "command": [
+    "/home/user/miniforge3/envs/robot-test/bin/python",
+    "experiments/contact_seek/run.py",
+    "--hub-root",
+    "/home/user/src/google/wetrobo-hub",
+    "--max-descent-m",
+    ".04",
+    "--duration-s",
+    "5",
+    "--table-point",
+    ".88",
+    ".35",
+    "--ignore",
+    "culture_flask",
+    "flask_cap",
+    "gripper_finger",
+    "--execute",
+    "--output",
+    "experiments/flask_cycles/run02/park_lower"
+  ],
+  "exit_code": 1,
+  "started_unix_s": 1791870868.473648,
+  "ended_unix_s": 1791870868.9082837,
+  "elapsed_s": 0.43463563919067383,
+  "frames": [
+    {
+      "frame_unix_s": 1791870868.3502886,
+      "file": "frame-00000.jpg",
+      "sha256": "cf910250923a81b2f0cf93772b8df4e65d1cfc680183220d09d7ba22941371f7"
+    },
+    {
+      "frame_unix_s": 1791870868.6075914,
+      "file": "frame-00001.jpg",
+      "sha256": "0acd412557eda7eec05ef203ed2b55beaf03b6b85a0825f8a8222af518aae730"
+    },
+    {
+      "frame_unix_s": 1791870868.8516245,
+      "file": "frame-00002.jpg",
+      "sha256": "f73ffb81af6649d462ee89ab504dcdc8d8ebba50b4c58bcbbbc28c9136431081"
+    },
+    {
+      "frame_unix_s": 1791870869.1063828,
+      "file": "frame-00003.jpg",
+      "sha256": "36728367e3739348b8a9fa3970dffff2bc57f6dad4c240f674604b5902566990"
+    },
+    {
+      "frame_unix_s": 1791870869.3539104,
+      "file": "frame-00004.jpg",
+      "sha256": "a6ca80f386eb733ff89820898a8dfc01fd8881d4872f86421c90b9706e30e0a5"
+    },
+    {
+      "frame_unix_s": 1791870869.6079278,
+      "file": "frame-00005.jpg",
+      "sha256": "676e46687b2e4b073bff7f64a26c51b91ea337b2eb65646bdb1a1ada5420bc07"
+    }
+  ],
+  "frame_count": 6,
+  "maximum_frame_gap_s": 0.25730276107788086,
+  "post_cleanup_frame": true,
+  "capture_errors": [],
+  "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870870495637098.gif",
+  "limitations": "Host/broker timestamps; not hardware-synchronized; no outcome inferred."
+}

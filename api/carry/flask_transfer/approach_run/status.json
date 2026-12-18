@@ -1,0 +1,44 @@
+{
+  "status": "approach_executed_next_ik_unconverged",
+  "measured_displacement_m": [
+    -0.04409999999999997,
+    -0.026600000000000002,
+    -0.026700000000000057
+  ],
+  "measured_distance_m": 0.058010861052047835,
+  "approach_moves_executed": 2,
+  "flask_grasped": false,
+  "flask_transferred": false,
+  "gripper_ratio": 0.9914,
+  "final_state": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00869,
+      1.6112,
+      -0.35903,
+      0.01676,
+      -1.17485,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.2649,
+      0.0125,
+      0.8008
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.204,
+      -0.744,
+      -0.532,
+      0.009,
+      -1.235,
+      0.003
+    ],
+    "torque_headroom_Nm": 1.765,
+    "inside_workspace": true
+  },
+  "physical_collision_claim_withdrawn": true,
+  "next_step_path_clear": true,
+  "next_step_ik_solved": false,
+  "lease_released": true
+}

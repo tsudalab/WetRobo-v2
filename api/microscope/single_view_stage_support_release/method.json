@@ -1,0 +1,52 @@
+{
+ "created_s": 1792226125.5322773,
+ "updates": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "note": "what (as this caller put it): Release based on a side-view overlap and an unclassified contact-load event."
+  },
+  {
+   "when": "2026-10-18",
+   "by": "review, from a session",
+   "note": "(single-view-stage-support-release) rejected: The flask fell onto the table at the microscope's front-right after release; projected overlap had been mistaken for support in depth. Do not use single-view overlap as the release criterion. Use instead: Verify the support footprint and compare expected support arrival with measured load onset while keeping the grip closed.."
+  }
+ ],
+ "status": "rejected",
+ "updated_s": 1792228017.2987275,
+ "updated_by": "labowner",
+ "name": "single-view-stage-support-release",
+ "what": "Entry: experiments/microscope_stack/release_reviewed_support.py. Trial used fresh hash-bound manual support review plus public one-second gripper opening.",
+ "results": "Run09 release_stage opened from an earlier verified cap grasp; actual post-release image showed flask on table in front-right of microscope, not on stage. Subsequent recovery descents and jaw-preserving down pointing did not establish opposing body contact; no recovery close was dispatched. Object remains on table; empty arm retreated before parking. recovery_outcome.json records restart requirements.",
+ "verdict": "Do not infer supported placement from a projected overlap, arm load, or proximity to an old pose. Freshly resolve full footprint in depth and actual attachment before release; current single view leaves occluded opposite finger unverified.",
+ "tags": [
+  "depth",
+  "microscope",
+  "pitfall",
+  "place",
+  "placement",
+  "review",
+  "support"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-17",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/stage_support_review",
+ "code_skipped": [],
+ "code_shared": {},
+ "history": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "results",
+   "text": "Run09 release_stage image showed flask fall to table front-right of microscope after opening; stage empty. Pre-release image overlap and unclassified load event had been misinterpreted as support. Placement failed, not success."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Do not treat single-view overlap as support proof. Add metric footprint containment with uncertainty and independent image agreement before any future release; preserve actual guards. Reacquire displaced object before retry."
+  }
+ ],
+ "last_checked": "2026-10-18"
+}

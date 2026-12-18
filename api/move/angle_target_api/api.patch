@@ -1,0 +1,275 @@
+diff --git a/hub/motion.py b/hub/motion.py
+index e5ce129..381b881 100644
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -305,6 +305,18 @@ class Arm:
+         from hub.tool_roll import roll_tool
+         return roll_tool(self, angle_deg, camera, **options)
+ 
++    def roll_tool_by(self, angle_deg, camera, **options):
++        """Reach a relative tool angle from feedback; return measured progress.
++
++        Example: arm.roll_tool_by(30, camera='side', timeout_s=120).
++        Success returns reached/achieved_angle_deg/remaining_angle_deg. A
++        failure raises ToolRollRefused with that receipt in .report. Runtime
++        capability, geometry and actuator guards remain in force. Internal
++        segment timing is not a guarantee of total rotation time.
++        """
++        from hub.tool_roll import roll_tool_by
++        return roll_tool_by(self, angle_deg, camera, **options)
++
+     def move_to(self, xyz, tolerance_m: float = 0.0015, passes: int = 5,
+                 duration_s: float | None = None, tool_axis=None) -> dict:
+         """Move the end-effector to xyz (robot frame); see _move_to.
+diff --git a/hub/tool_roll.py b/hub/tool_roll.py
+index b8c97b7..3203bc4 100644
+--- a/hub/tool_roll.py
++++ b/hub/tool_roll.py
+@@ -90,8 +90,8 @@ def _fresh_start(arm, q, ratio, tolerance=.003):
+ 
+ def _geometry(arm, angle_deg):
+     offset, limits = _capability(arm)
+-    if not np.isfinite(angle_deg) or not .02 <= abs(np.radians(angle_deg)) <= math.pi:
+-        raise ValueError('Roll must be finite, at least .02 rad and at most 180 degrees')
++    if not np.isfinite(angle_deg) or not .02 <= abs(np.radians(angle_deg)) <= 2*math.pi:
++        raise ValueError('Roll must be finite, at least .02 rad and at most 360 degrees')
+     q = np.asarray(arm.q(), float).copy()
+     if q.shape != (6,) or not np.isfinite(q).all():
+         _refuse('Invalid measured joint state')
+@@ -225,9 +225,10 @@ def plan_tool_roll(arm, angle_deg, camera, **options):
+         arm._fk_pose(arm.q())
+ 
+ 
+-def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
++def _run_tool_roll(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+               allow_table_contact=False, table_point=None, duration_s=2.0,
+-              max_segments=64, max_corrections=3):
++              max_segments=64, max_corrections=3, tolerance_deg=.5,
++              timeout_s=None, execution_state=None):
+     """Correct measured underreach internally, within the original swept interval.
+ 
+     Wrong direction, insufficient progress, pose inconsistency and guard stops
+@@ -240,8 +241,17 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+         raise ValueError('max_segments must be an integer in [1, 128]')
+     if type(max_corrections) is not int or not 0 <= max_corrections <= 8:
+         raise ValueError('max_corrections must be an integer in [0, 8]')
++    if not np.isfinite(tolerance_deg) or not 0 < tolerance_deg <= ORIENTATION_TOLERANCE_DEG:
++        raise ValueError('Endpoint tolerance must be in (0, 0.5] degrees')
++    if timeout_s is not None and (not np.isfinite(timeout_s) or timeout_s <= 0):
++        raise ValueError('Timeout must be finite and positive')
++    started = time.monotonic()
++    deadline = None if timeout_s is None else started + timeout_s
++    endpoint_tolerance = float(np.radians(tolerance_deg))
+     plan = plan_tool_roll(arm, angle_deg, camera, margin_m=margin_m, ignore=ignore,
+                           allow_table_contact=allow_table_contact, table_point=table_point)
++    if execution_state is not None:
++        execution_state.update(plan=plan, hardware_motion=False)
+     if not plan['ok']:
+         _refuse('Mounted-tool rotational sweep refused before motion', plan)
+     if allow_table_contact and getattr(arm, '_contact_load_guard', None) is None:
+@@ -252,6 +262,7 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+     q0 = np.array(plan['start_q_rad']); target = np.array(plan['target_q_rad'])
+     jaw = np.array(plan['jaw_target_m']); r0 = np.array(plan['start_rotation'])
+     actual = _fresh_start(arm, q0, plan['gripper_ratio']); details=[];refreshes=[];corrections=[]
++    attempted_segments = 0
+     active_sweep = plan['sweep']
+     interval = sorted([q0[5],target[5]])
+     direction = float(np.sign(target[5]-q0[5]))
+@@ -262,12 +273,22 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+ 
+     def report(failed=None):
+         return {'plan':plan,'segments':details,'corrections':corrections,'scene_refreshes':refreshes,
+-                'budgets':{'max_segments':max_segments,'max_corrections':max_corrections},
++                'budgets':{'max_segments':max_segments,'max_corrections':max_corrections,
++                           'timeout_s':timeout_s},
++                'tolerance_deg':float(tolerance_deg),
++                'elapsed_s':time.monotonic()-started,
++                'attempted_segments':attempted_segments,
++                'hardware_motion':bool(attempted_segments),
+                 'failed_criteria':failed or []}
+ 
+     def fail(name, message):
+         _refuse(message,report([name]))
+ 
++    def check_deadline():
++        # Dispatch deadline, not an asynchronous cancellation of an active stream.
++        if deadline is not None and time.monotonic() >= deadline:
++            fail('time_budget_exhausted','Roll time budget exhausted; no next segment')
++
+     def refresh(reason, future):
+         """Fresh obstacle check of the future polyline, all inside original range."""
+         nonlocal actual, active_sweep
+@@ -294,7 +315,8 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+         actual=_fresh_start(arm,start,plan['gripper_ratio']);active_sweep=sweep
+ 
+     def send(command, phase):
+-        nonlocal actual
++        nonlocal actual, attempted_segments
++        check_deadline()
+         if len(details)>=max_segments:
+             fail('segment_budget_exhausted','Roll segment budget exhausted')
+         actual=_fresh_start(arm,actual,plan['gripper_ratio'])
+@@ -309,13 +331,22 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+         # corrections across a long roll, not only deadband backoffs.
+         if age > 10:
+             refresh('periodic_remaining_path',[command,target])
++        check_deadline()
+         step=command[5]-actual[5]
+         if not .02-1e-10 <= abs(step) <= max_step+1e-10:
+             fail('untrackable_segment','Internal roll segment outside trackable bounds')
+         if not interval[0]-1e-10 <= command[5] <= interval[1]+1e-10:
+             fail('unchecked_command_interval','Internal roll command outside original swept interval')
+         before = actual.copy()
+-        stream = arm._stream(command, duration_s)  # Existing lease, torque and 30 Hz tracking guards.
++        attempted_segments += 1
++        if execution_state is not None:
++            execution_state.update(report())
++        try:
++            stream = arm._stream(command, duration_s)  # Existing lease, torque and 30 Hz tracking guards.
++        except Exception as exc:
++            # Preserve the legacy exception identity; the goal API adds its receipt.
++            exc.tool_roll_report = report(['guarded_stream_failed'])
++            raise
+         actual = np.asarray(arm.q(),float)
+         if actual.shape != (6,) or not np.isfinite(actual).all():
+             _refuse('Invalid measured feedback during tool roll', {'plan':plan,'segments':details})
+@@ -350,8 +381,9 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+     pending=None
+     while True:
+         remaining=float(target[5]-actual[5])
+-        if abs(remaining)<=JOINT6_ENDPOINT_TOLERANCE_RAD:
++        if abs(remaining)<=endpoint_tolerance:
+             break
++        check_deadline()
+         if pending is not None:
+             improvement=pending['remaining_before_rad']-abs(remaining)
+             pending['remaining_after_rad']=abs(remaining);pending['improvement_rad']=improvement
+@@ -378,7 +410,7 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+         send(command,'deadband_reapproach' if pending is not None else 'advance_from_measured_angle')
+     r, _, point = _pose(arm, actual)
+     final_failed = [name for name, failed in (
+-        ('final_full_orientation_residual',_angle(r,np.array(plan['target_rotation'])) > ORIENTATION_TOLERANCE_DEG),
++        ('final_full_orientation_residual',_angle(r,np.array(plan['target_rotation'])) > tolerance_deg),
+         ('final_jaw_position_residual',np.linalg.norm(point-jaw) > .002)) if failed]
+     if final_failed:
+         _refuse('Final roll failed: '+', '.join(final_failed), report(final_failed))
+@@ -388,3 +420,119 @@ def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
+     return {'ok':True,**report(),'final_q_rad':actual.tolist(),
+             'final_orientation_error_deg':_angle(r,np.array(plan['target_rotation'])),
+             'final_jaw_error_m':float(np.linalg.norm(point-jaw)),'hardware_motion':bool(details)}
++
++
++def roll_tool(arm, angle_deg, camera, *, margin_m=.02, ignore=None,
++              allow_table_contact=False, table_point=None, duration_s=2.0,
++              max_segments=64, max_corrections=3, tolerance_deg=.5,
++              timeout_s=None):
++    """Legacy measured-roll interface; duration_s is per internal segment.
++
++    Underreach is corrected inside the original checked interval. Raw guard
++    exceptions propagate unchanged. Use roll_tool_by for a held endpoint and
++    a structured reached/achieved/remaining receipt, including on failure.
++    """
++    return _run_tool_roll(arm, angle_deg, camera, margin_m=margin_m, ignore=ignore,
++        allow_table_contact=allow_table_contact, table_point=table_point,
++        duration_s=duration_s, max_segments=max_segments, max_corrections=max_corrections,
++        tolerance_deg=tolerance_deg, timeout_s=timeout_s)
++
++
++def roll_tool_by(arm, angle_deg, camera, *, tolerance_deg=.5, timeout_s=120.,
++                 segment_duration_s=2., max_segments=64, max_corrections=3,
++                 margin_m=.02, ignore=None, allow_table_contact=False, table_point=None):
++    """Reach a signed, unwrapped relative angle using measured remaining travel.
++
++    Example: arm.roll_tool_by(30, camera='side', timeout_s=120).
++    One call owns the fixed target; normal underreach is corrected internally.
++    Success is checked again after hold. Failures raise ToolRollRefused with a
++    measured receipt in .report; guard failures are never retried. The angle is
++    tool rotation, not proof of attached-object rotation. A full turn requires
++    registered range and a checked full sweep, and is never reduced modulo 360.
++
++    segment_duration_s is per internal guarded segment, NOT total travel time.
++    timeout_s prevents starting another segment after the deadline; an active
++    guarded segment finishes/stops under its existing guards. This is not a
++    continuous trajectory or a guaranteed wall-clock execution deadline.
++    """
++    if timeout_s is None or not np.isfinite(timeout_s) or timeout_s <= 0:
++        raise ValueError('Goal API requires a finite positive timeout_s')
++    started = time.monotonic()
++    result = {}
++    execution_state = {}
++    failure = None
++    try:
++        result = _run_tool_roll(arm, angle_deg, camera, tolerance_deg=tolerance_deg,
++            timeout_s=timeout_s, duration_s=segment_duration_s,
++            max_segments=max_segments, max_corrections=max_corrections,
++            margin_m=margin_m, ignore=ignore, allow_table_contact=allow_table_contact,
++            table_point=table_point, execution_state=execution_state)
++    except Exception as exc:
++        if isinstance(exc, ValueError) and not execution_state.get('hardware_motion'):
++            raise
++        failure = exc
++        result = dict(execution_state)
++        result.update(getattr(exc, 'tool_roll_report', None) or getattr(exc, 'report', {}))
++    receipt = dict(result)
++    receipt.update(kind='measured_tool_angle_goal', requested_angle_deg=float(angle_deg),
++                   achieved_angle_deg=None, remaining_angle_deg=None, reached=False,
++                   tolerance_deg=float(tolerance_deg), hold_completed=False)
++    failed = list(receipt.get('failed_criteria', []))
++    if failure is not None:
++        receipt['error'] = str(failure)
++        receipt['error_type'] = type(failure).__name__
++        if not failed:
++            failed.append('preflight_or_execution_refused')
++    if receipt.get('hardware_motion'):
++        try:
++            arm.hold()
++            receipt['hold_completed'] = True
++        except Exception as exc:
++            failed.append('hold_failed')
++            receipt['hold_error'] = str(exc)
++            failure = failure or exc
++        if failure is None:
++            try:
++                receipt['held_pose_settled'] = bool(arm._wait_still(tolerance_rad=.0008, timeout_s=5.))
++                if not receipt['held_pose_settled']:
++                    failed.append('held_pose_not_settled')
++            except Exception as exc:
++                failed.append('held_pose_settling_failed')
++                receipt['settling_error'] = str(exc)
++                failure = exc
++    plan = receipt.get('plan')
++    if plan is not None:
++        try:
++            actual = np.asarray(arm.q(), float)
++            if actual.shape != (6,) or not np.isfinite(actual).all():
++                raise ValueError('Invalid final measured joint state')
++            start = np.asarray(plan['start_q_rad'])
++            target = np.asarray(plan['target_q_rad'])
++            sign = plan['joint6_roll_sign']
++            achieved = float(np.degrees((actual[5]-start[5])*sign))
++            remaining = float(np.degrees((target[5]-actual[5])*sign))
++            receipt.update(final_q_rad=actual.tolist(), achieved_angle_deg=achieved,
++                           remaining_angle_deg=remaining)
++            if failure is None:
++                r, _, jaw = _pose(arm, actual)
++                ratio = float(arm.gripper())
++                # A hold can change feedback: never report the earlier endpoint as reached.
++                checks = (
++                    ('endpoint_outside_tolerance', abs(remaining) > tolerance_deg),
++                    ('held_joint_drift', np.max(abs(actual[:5]-start[:5])) > .003),
++                    ('outside_original_swept_interval', not min(start[5],target[5])-1e-6 <= actual[5] <= max(start[5],target[5])+1e-6),
++                    ('final_full_orientation_residual', _angle(r,np.asarray(plan['target_rotation'])) > tolerance_deg),
++                    ('final_jaw_position_residual', np.linalg.norm(jaw-np.asarray(plan['jaw_target_m'])) > .002),
++                    ('gripper_opening_changed', not np.isfinite(ratio) or not 0 <= ratio <= 1 or abs(ratio-plan['gripper_ratio']) > .01),
++                )
++                failed.extend(name for name, bad in checks if bad)
++        except Exception as exc:
++            failed.append('final_measurement_failed')
++            receipt['measurement_error'] = str(exc)
++            failure = failure or exc
++    receipt.update(failed_criteria=failed, elapsed_s=time.monotonic()-started,
++                   reached=bool(result.get('ok') and not failed and failure is None))
++    receipt['ok'] = receipt['reached']
++    if not receipt['reached']:
++        raise ToolRollRefused('Tool angle goal not reached: '+', '.join(failed), receipt) from failure
++    return receipt

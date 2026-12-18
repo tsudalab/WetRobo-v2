@@ -1,0 +1,46 @@
+{
+  "trials": [{
+    "id": "run02-return",
+    "status": "verified_success_after_regrasp_retry",
+    "regrasp_lift": {"observed":true,"evidence":"http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870787153248386.gif"},
+    "grasp_attempts": [
+      {"id":"return-regrasp-1","lift_observed":false,"evidence":"http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869619478560728.gif","reason":"Flask visibly remained on table despite stable frozen aperture."},
+      {"id":"return-regrasp-2","lift_observed":true,"evidence":"http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870787153248386.gif","change":"Final bounded 10 mm contact search achieved 6.228 mm additional descent; lowest finger model height 2.037 mm; closure ratio 0.3814 and actual flask lift observed."}
+    ],
+    "lift": {"observed": true, "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868773866499148.gif"},
+    "supported_release": {"observed": true, "evidence": "http://100.64.0.1:8090/analysis/labowner/views-side-1791869306841010763.png"},
+    "fresh_relocalization": {"observed": true, "evidence": "experiments/flask_cycles/run02/destination_point/observation.json"},
+    "source_observation": "experiments/flask_cycles/run01/destination_instance/observation.json",
+    "destination_observation": "experiments/flask_cycles/run02/destination_point/observation.json",
+    "interventions": [
+      "Reverse carry payload support clearance refused before dispatch; added a guarded 30 mm lift, retaining margins.",
+      "Both initial and recent local exemplars found the cap but failed the 0.88 appearance threshold; caller supplied fresh SAM positive and negative points.",
+      "Empty-retreat recorder terminated with exit 143 after native motion completed; no hub stop event; live arm stationary. Individual JPEGs survived but full timing/coverage is unknown.",
+      "Regrasp closure did not settle by deadline; native adapter froze aperture. Read-only 1.986 second review measured zero aperture and joint range, stable nonempty candidate. No further squeeze commanded.",
+      "Caller reviewed support, released flask, target and post-freeze grip images.",
+      "Stable frozen aperture falsely suggested a hold; actual lift showed flask stayed on table. Reopened at a measured 43.890 mm clear hover.",
+      "Recovery had depth-cloud refusals and two stale-review dispatch refusals. Native final fresh scene passed; the exact-pixel reviewed-scene retries never moved the arm.",
+      "Additional bounded contact descent achieved 6.228 mm; final lowest finger model height 2.037 mm. Subsequent timed closure and 38.962 mm jaw lift visibly carried the flask."
+    ],
+    "recordings": [
+      "experiments/flask_cycles/run02/carry_video/report.json",
+      "experiments/flask_cycles/run02/extra_lift_video/report.json",
+      "experiments/flask_cycles/run02/carry_video2/report.json",
+      "experiments/flask_cycles/run02/place_video/report.json",
+      "experiments/flask_cycles/run02/release_video/report.json",
+      "experiments/flask_cycles/run02/regrasp_descent_video/report.json",
+      "experiments/flask_cycles/run02/regrasp_close_video/report.json",
+      "experiments/flask_cycles/run02/regrasp_lift_video/report.json",
+      "experiments/flask_cycles/run02/final_lower_video/report.json",
+      "experiments/flask_cycles/run02/recovery_open_video/report.json",
+      "experiments/flask_cycles/run02/recovery_descent_video/report.json",
+      "experiments/flask_cycles/run02/recovery_descent_video2/report.json",
+      "experiments/flask_cycles/run02/recovery_descent_video3/report.json",
+      "experiments/flask_cycles/run02/recovery_descent_video4/report.json",
+      "experiments/flask_cycles/run02/recovery_descent_video5/report.json",
+      "experiments/flask_cycles/run02/contact_depth_video/report.json",
+      "experiments/flask_cycles/run02/recovery_close_video/report.json",
+      "experiments/flask_cycles/run02/recovery_lift_video/report.json"
+    ]
+  }]
+}

@@ -1,0 +1,143 @@
+{
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.04775,
+      2.03413,
+      -1.32772,
+      0.42183,
+      0.77803,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3998,
+      0.0174,
+      0.7436
+    ],
+    "gripper_ratio": 0.3757,
+    "torque_Nm": [
+      0.028,
+      -1.754,
+      -0.941,
+      0.285,
+      -0.161,
+      0.028
+    ],
+    "torque_headroom_Nm": 2.246,
+    "inside_workspace": true
+  },
+  "lift_report": "experiments/flask_cycles/run01/localize_point/retreat-1791868070170666740/report.json",
+  "return_report": "experiments/flask_cycles/run01/place_execute/report.json",
+  "dispatch_attempted": true,
+  "support_classification": "caller visually reviewed NEW support; translated same-episode grasp height; not force-certified",
+  "review": {
+    "latest_review_image_unix_s": 1791868516.7612476,
+    "image_age_s": 9.221365451812744,
+    "state_matches": true,
+    "note": "Fresh evidence/state only; caller still reviews target and grasp geometry."
+  },
+  "translation_report": "experiments/flask_cycles/run01/carry_execute2/report.json",
+  "measured_carry_delta_m": [
+    -0.0363,
+    -0.0262,
+    0.023800000000000043
+  ],
+  "distance_from_this_episode_pre_lift_jaw_m": 0.0027622454633866025,
+  "image_before": {
+    "frame_unix_s": 1791868525.7946076,
+    "local": "experiments/flask_cycles/run01/release_execute/er-release-before-1791868525999766444.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-release-before-1791868525999766444.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 154.91282455632717,
+      "fraction_pixels_below_8": 0.004127604166666667,
+      "near_black": false
+    }
+  },
+  "gripper_result": {
+    "commanded": 0.8,
+    "measured": 0.7928571428571428,
+    "gripper_settled": true,
+    "start_measured": 0.3757142857142857,
+    "signed_progress_ratio": 0.4171428571428571,
+    "requested_duration_s": 1.0,
+    "command_ramp_elapsed_s": 1.0042075830278918,
+    "feedback_wait_s": 1.2031179469777271,
+    "command_count": 28,
+    "max_command_gap_s": 0.03890446596778929,
+    "physical_completion_time_s": null,
+    "note": "Timed command ramp plus stable encoder check; actual travel duration and grasp need separate evidence.",
+    "holding_something": false,
+    "log": "/home/user/src/google/wetrobo-hub/state/motion/arm1-grip-1791868526095572017.jsonl",
+    "contact_load": {
+      "phase": "open",
+      "sensor": "arm_joint_torque",
+      "finger_pressure_available": false,
+      "baseline_samples": 30,
+      "baseline_abs_Nm": [
+        0.0236249994719401,
+        1.7529749616980552,
+        0.9455906314775346,
+        0.2750722804570198,
+        0.15718416434168814,
+        0.025877880671247838
+      ],
+      "rise_threshold_Nm": [
+        0.58,
+        1.08,
+        0.92,
+        0.5,
+        0.62,
+        3.5
+      ],
+      "peak_rise_Nm": [
+        0.017718750704079862,
+        0.007087549567222462,
+        0.017128115706145808,
+        0.011501274744272205,
+        0.034503838514685636,
+        0.023961000357046725
+      ],
+      "observations": 62,
+      "fault": null
+    }
+  },
+  "image_after": {
+    "frame_unix_s": 1791868529.317027,
+    "local": "experiments/flask_cycles/run01/release_execute/er-release-after-1791868529427144285.jpg",
+    "url": "http://100.64.0.1:8090/analysis/labowner/er-release-after-1791868529427144285.jpg",
+    "raw_unrotated": true,
+    "image_quality": {
+      "mean": 154.85494888117285,
+      "fraction_pixels_below_8": 0.00396556712962963,
+      "near_black": false
+    }
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.04775,
+      2.03413,
+      -1.32772,
+      0.42183,
+      0.77803,
+      -1.9932
+    ],
+    "ee_xyz_m": [
+      0.3998,
+      0.0174,
+      0.7436
+    ],
+    "gripper_ratio": 0.7929,
+    "torque_Nm": [
+      0.02,
+      -1.758,
+      -0.944,
+      0.273,
+      -0.157,
+      0.029
+    ],
+    "torque_headroom_Nm": 2.242,
+    "inside_workspace": true
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "source_report": "experiments/molmo_er_grasp/run16_contact_seek/approach_trial/report.json",
+  "dispatch_attempted": true,
+  "operation_status": "contact_not_detected",
+  "reported_error": null,
+  "declared_free_space_condition": false,
+  "table_touch_verified": false,
+  "limitations": [
+    "Archived host timestamps do not establish hardware sample freshness.",
+    "FK geometry is model-derived, not independent observed contact.",
+    "No force calibration or detector sensitivity is established by this audit."
+  ],
+  "reported_before_after": {
+    "joint_delta_rad": [
+      0.0,
+      0.049249999999999794,
+      0.06336999999999993,
+      -0.04099999999999998,
+      -0.10148000000000001,
+      0.0
+    ],
+    "ee_delta_m": [
+      0.0005999999999999894,
+      -0.023999999999999994,
+      -0.0242
+    ],
+    "gripper_ratio_before": 0.7957,
+    "gripper_ratio_after": 0.7957,
+    "after": {
+      "arm": "arm1",
+      "q_rad": [
+        0.48651,
+        2.0864,
+        -1.45004,
+        -0.53055,
+        0.92757,
+        -1.9932
+      ],
+      "ee_xyz_m": [
+        0.3865,
+        0.1056,
+        0.6692
+      ],
+      "gripper_ratio": 0.7957,
+      "torque_Nm": [
+        0.031,
+        -1.677,
+        -0.657,
+        -0.462,
+        -0.09,
+        0.021
+      ],
+      "torque_headroom_Nm": 2.323,
+      "inside_workspace": true
+    },
+    "precision_note": "Public state vectors are rounded."
+  },
+  "native_log": "/home/user/src/google/wetrobo-hub/state/motion/arm1-contact-1791788038039503466.jsonl",
+  "timing": {
+    "all_motion_observations": {
+      "observations": 343,
+      "intervals": 342,
+      "duration_s": 6.638763904571533,
+      "min_interval_s": 0.004285097122192383,
+      "median_interval_s": 0.027329683303833008,
+      "p95_interval_s": 0.03923832178115845,
+      "max_interval_s": 0.040964603424072266,
+      "negative_clock_intervals": 0
+    },
+    "post_command_step_observation_proxy": {
+      "observations": 150,
+      "intervals": 149,
+      "duration_s": 4.967211723327637,
+      "min_interval_s": 0.029431581497192383,
+      "median_interval_s": 0.03323626518249512,
+      "p95_interval_s": 0.03555383682250977,
+      "max_interval_s": 0.03897738456726074,
+      "negative_clock_intervals": 0
+    },
+    "note": "Step observations follow command writes; exact command timestamps unavailable."
+  },
+  "signed_load": {
+    "baseline_samples": 30,
+    "baseline_median_Nm": [
+      0.024806249665562063,
+      -1.8775968868285418,
+      -1.0058343803510068,
+      -0.4705940368008613,
+      -0.0905725778862834,
+      0.022523340121395886
+    ],
+    "minimum_residual_Nm": [
+      -0.016537499410333112,
+      -0.1234406199306246,
+      -0.0631968358531596,
+      -0.11501280457019802,
+      -0.15574650142818688,
+      -0.05127653947871178
+    ],
+    "maximum_residual_Nm": [
+      0.022443749278318135,
+      0.24629058726131925,
+      0.43529061824083315,
+      0.028753201142549478,
+      0.037858378171920774,
+      0.017731139335893095
+    ]
+  },
+  "cleanup": {
+    "measured_hold_logged": true,
+    "holding_gains_logged": true,
+    "last_phases": [
+      "settle_end",
+      "complete",
+      "hold_measured",
+      "holding_gains"
+    ],
+    "fault_records": [],
+    "note": "Logged cleanup completion is not an independent hardware force measurement."
+  },
+  "native_completion": [
+    {
+      "phase": "settle_end",
+      "reason": "plateau",
+      "elapsed_s": 1.6426040820078924,
+      "unix_s": 1791788047.950303
+    },
+    {
+      "phase": "complete",
+      "position_error_m": 0.003917831971323672,
+      "unix_s": 1791788047.9510741
+    }
+  ],
+  "after_image_vs_final_log": {
+    "frame_minus_final_log_s": 0.27059030532836914,
+    "frame_is_after_final_log": true,
+    "note": "A fresh cached frame can precede native hold cleanup; image label alone is not capture ordering."
+  },
+  "detector": {
+    "baseline_samples": 30,
+    "baseline_signed_Nm": [
+      0.024806249665562063,
+      -1.8775968868285418,
+      -1.0058343803510068,
+      -0.4705940368008613,
+      -0.0905725778862834,
+      0.022523340121395886
+    ],
+    "threshold_Nm": [
+      0.29,
+      0.54,
+      0.46,
+      0.25,
+      0.31,
+      1.75
+    ],
+    "peak_absolute_signed_change_Nm": [
+      0.022443749278318135,
+      0.24629058726131925,
+      0.43529061824083315,
+      0.11501280457019802,
+      0.15574650142818688,
+      0.05127653947871178
+    ],
+    "event": null,
+    "threshold_status": "hypothesis_from_runtime_free_motion_envelope_and_stationary_noise",
+    "gravity_friction_compensated": false,
+    "calibrated_contact_force_N": null,
+    "sensor_timestamps_available": false,
+    "table_contact_confirmed": false
+  },
+  "measured_at_stop_reported": {
+    "descent_m": 0.03413156390117189,
+    "lateral_m": 0.0005886060972970918,
+    "lowest_finger_height_m": 0.015792805736492166
+  },
+  "audit_result": "executed_trial_log_available",
+  "negative_control_assessment": "no_independent_free_space_condition_supplied",
+  "measured_joint_fk_path": {
+    "minimum_descent_m": -1.847090219160471e-05,
+    "maximum_descent_m": 0.034311952056193674,
+    "last_observed_descent_m": 0.03413156390117189,
+    "maximum_lateral_m": 0.0015048795324234447,
+    "requested_descent_m": 0.038,
+    "within_requested_plus_2mm": true,
+    "note": "Native observations before cleanup; public after state separately reported."
+  }
+}

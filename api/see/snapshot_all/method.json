@@ -1,0 +1,28 @@
+{
+ "created_s": 1792626321.8038974,
+ "updates": [
+  {
+   "when": "2026-10-22",
+   "by": "review, from labowner",
+   "note": "(snapshot_all) Capture all task camera views into one comparison image while retaining original images and depth for detailed review."
+  },
+  {
+   "when": "2026-10-22",
+   "by": "review, from a session",
+   "note": "(snapshot_all) in_use: Real-hardware acquisition and composition took approximately 2.2 seconds; original images and depth were retained. Use for the initial multi-view review, then inspect saved original pixels where the composite lacks detail; combined views do not establish synchronization."
+  }
+ ],
+ "status": "in_use",
+ "updated_s": 1792626321.803898,
+ "updated_by": "review, from labowner",
+ "name": "snapshot_all",
+ "what": "Capture required camera views once and return a combined review image, originals, RGB-D observations and metadata for subsequent alignment.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "hub.multiview.snapshot_all",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-22",
+ "has_code": false,
+ "last_checked": "2026-10-22"
+}

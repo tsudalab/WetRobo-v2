@@ -1,0 +1,31 @@
+{
+  "schema": "microscope-part-completion-selection-v1",
+  "camera": "realsense",
+  "projection_cameras": ["realsense", "side"],
+  "priors": {
+    "description": "Display hypotheses: rigid microscope base rests on table; illuminator pillar vertical; illuminator arm and stage approximately horizontal. No solid whole-object completion. Complex eyepieces and stage aperture retain observed surfaces.",
+    "quantiles": [0.03, 0.97],
+    "fit": {
+      "minimum_observed_points": 20,
+      "maximum_surface_points": 1500,
+      "maximum_semantic_voxels": 2000,
+      "maximum_free_voxels": 5000,
+      "center_search_radius_m": 0.04,
+      "free_space_roi_radius_m": 0.30,
+      "known_free_intrusion_weight_m": 0.8,
+      "known_free_clearance_m": 0.005,
+      "minimum_improvement_fraction": 0.05,
+      "maximum_iterations": 28,
+      "population_size": 7
+    }
+  },
+  "parts": [
+    {"name": "base", "label": "台座", "kind": "box", "role": "table_supported", "color": "#c8d4dc", "box": [0.16,0.50,0.45,0.73], "points": [[0.32,0.62],[0.39,0.63],[0.25,0.67],[0.25,0.50]], "labels": [1,1,1,0]},
+    {"name": "illuminator_column", "label": "照明支柱", "kind": "box", "role": "vertical", "connect_to": "base", "color": "#e2e9ed", "box": [0.10,0.20,0.20,0.53], "points": [[0.14,0.39],[0.128,0.29],[0.185,0.38]], "labels": [1,1,0]},
+    {"name": "illuminator_arm", "label": "照明アーム", "kind": "box", "role": "horizontal", "color": "#e2e9ed", "box": [0.10,0.19,0.29,0.27], "points": [[0.20,0.225],[0.245,0.22],[0.17,0.28]], "labels": [1,1,0]},
+    {"name": "stage", "label": "ステージ（穴を保存）", "kind": "observed_mesh", "role": "horizontal_surface", "thickness_hypothesis_m": 0.008, "thickness_basis": "Thin plate structural prior for display, not a measured thickness", "color": "#303d50", "box": [0.16,0.43,0.39,0.51], "points": [[0.265,0.467],[0.335,0.455],[0.29,0.54]], "labels": [1,1,0]},
+    {"name": "eyepiece_assembly", "label": "接眼部（実測）", "kind": "observed_mesh", "role": "observed_complex", "color": "#9a9cab", "box": [0.31,0.26,0.47,0.58], "points": [[0.39,0.38],[0.365,0.47],[0.335,0.36],[0.45,0.40]], "labels": [1,1,0,0]},
+    {"name": "objective", "label": "対物部（実測）", "kind": "observed_mesh", "role": "observed_complex", "color": "#505862", "box": [0.21,0.47,0.36,0.56], "points": [[0.285,0.515],[0.315,0.51],[0.24,0.565]], "labels": [1,1,0]},
+    {"name": "stage_outline", "label": "ステージ：横画像の輪郭＋水平面（推定）", "display": true, "review_status": "RGB projection agrees with the visible long stage edge approximately; exact rear edge and thickness remain hypotheses", "camera": "side", "kind": "observed_mesh", "role": "horizontal_rgb_outline", "height_from": "stage", "height_evidence": "experiments/microscope_free_space/stage_triangulation01/report.json", "thickness_hypothesis_m": 0.008, "pixel_stride": 1, "color": "#303d50", "box": [0.24,0.34,0.30,0.50], "points": [[0.265,0.40],[0.27,0.47],[0.28,0.36],[0.275,0.42],[0.30,0.45],[0.25,0.51]], "labels": [1,1,1,0,0,0], "reviewed_exclusions": [{"polygon": [[0.2712,0.38999],[0.274,0.38999],[0.270,0.43587],[0.267,0.44838],[0.2643,0.44317],[0.267,0.4098]], "review": "Visible elongated dark aperture in the unchanged side RGB, inspected at 4x. SAM filled it, so its conservative inner boundary is manually excluded. This is an image annotation, not proof of free space below."}]}
+  ]
+}

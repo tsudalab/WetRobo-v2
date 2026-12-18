@@ -1,0 +1,106 @@
+{
+  "source": "experiments/flask_cycles/run02/destination_point/frame_1.npz",
+  "candidates": [
+    {
+      "match": 0.932083785533905,
+      "sam_score": 0.9127371907234192,
+      "box_rgb_xyxy": [
+        515,
+        532,
+        539,
+        552
+      ],
+      "accepted": true,
+      "area_ratio_to_exemplar": 1.2755102040816328,
+      "measurement": {
+        "mask_depth_pixels": 25,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          0.1802,
+          0.0663,
+          0.8833
+        ],
+        "extent_m": [
+          0.0131,
+          0.0216,
+          0.0403
+        ],
+        "height_above_table_m": 0.005,
+        "table_under_mask_centre_m": [
+          0.1809,
+          0.0648,
+          0.8924
+        ],
+        "see_through": true,
+        "note": "the depth inside this mask lies on the table \u2014 the object is transparent and the sensor saw through it. Do not use centroid_m as its position; table_under_mask_centre_m is where it rests, an estimate from the image position and the table plane."
+      }
+    },
+    {
+      "match": 0.4927983283996582,
+      "sam_score": 0.8230487108230591,
+      "box_rgb_xyxy": [
+        202,
+        409,
+        240,
+        451
+      ],
+      "accepted": false,
+      "area_ratio_to_exemplar": 2.5204081632653064,
+      "measurement": {
+        "mask_depth_pixels": 52,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          -0.1546,
+          -0.0568,
+          0.7322
+        ],
+        "extent_m": [
+          0.0222,
+          0.0338,
+          0.0438
+        ],
+        "height_above_table_m": 0.3434,
+        "table_under_mask_centre_m": [
+          -2.6336,
+          -0.9954,
+          12.3039
+        ]
+      }
+    },
+    {
+      "match": 0.4713423550128937,
+      "sam_score": 0.6285780072212219,
+      "box_rgb_xyxy": [
+        159,
+        187,
+        194,
+        212
+      ],
+      "accepted": false,
+      "area_ratio_to_exemplar": 2.5850340136054424,
+      "measurement": {
+        "mask_depth_pixels": 51,
+        "valid_fraction": 1.0,
+        "frame": "camera",
+        "centroid_m": [
+          -0.3749,
+          -0.5397,
+          1.374
+        ],
+        "extent_m": [
+          0.0504,
+          0.0321,
+          0.0176
+        ],
+        "height_above_table_m": 0.3331,
+        "table_under_mask_centre_m": [
+          -3.0495,
+          -4.3501,
+          11.0507
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "kind": "reviewed_multiview_point_hypothesis",
+  "arm": "arm4",
+  "selections": {
+    "cameras": {
+      "front": {
+        "point": [
+          0.6147426981919333,
+          0.5881126173096975
+        ],
+        "review": "cap_yellow selected in both current images"
+      },
+      "side": {
+        "point": [
+          0.6258692628650904,
+          0.5672575599582899
+        ],
+        "review": "cap_yellow selected in both current images"
+      }
+    }
+  },
+  "views": [
+    {
+      "camera": "front",
+      "frame_s": 1796191529.3081818,
+      "pixel": [
+        442.0,
+        564.0
+      ],
+      "review": "cap_yellow selected in both current images",
+      "intrinsics": [
+        701.0546264648438,
+        701.0546264648438,
+        377.93817138671875,
+        487.1222839355469
+      ],
+      "ray_origin": [
+        0.880353,
+        -0.129243,
+        1.042701
+      ],
+      "ray_direction": [
+        -0.9412685108932751,
+        -0.31792643959427264,
+        -0.11373816161546525
+      ],
+      "depth_windows": [
+        {
+          "window": 0,
+          "pixel": [
+            442.0,
+            564.0
+          ],
+          "point_m": [
+            0.076,
+            0.0912,
+            0.832
+          ],
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "point_robot_m": [
+            0.08927217040000002,
+            -0.3963942848,
+            0.9471024664000001
+          ]
+        },
+        {
+          "window": 1,
+          "pixel": [
+            442.0,
+            564.0
+          ],
+          "point_m": [
+            0.076,
+            0.0912,
+            0.832
+          ],
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "point_robot_m": [
+            0.08927217040000002,
+            -0.3963942848,
+            0.9471024664000001
+          ]
+        },
+        {
+          "window": 2,
+          "pixel": [
+            442.0,
+            564.0
+          ],
+          "point_m": [
+            0.0763,
+            0.0916,
+            0.8354
+          ],
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "point_robot_m": [
+            0.08603766290000003,
+            -0.3974969186,
+            0.9467389209000001
+          ]
+        }
+      ]
+    },
+    {
+      "camera": "side",
+      "frame_s": 1796191529.5278683,
+      "pixel": [
+        450.0,
+        544.0
+      ],
+      "review": "cap_yellow selected in both current images",
+      "intrinsics": [
+        733.03955078125,
+        733.03955078125,
+        377.196044921875,
+        486.4757995605469
+      ],
+      "ray_origin": [
+        0.48835,
+        -0.47853,
+        1.513948
+      ],
+      "ray_direction": [
+        -0.5377853643608808,
+        0.14516991916401203,
+        -0.8304893716653748
+      ],
+      "depth_windows": [
+        {
+          "window": 0,
+          "pixel": [
+            450.0,
+            544.0
+          ],
+          "point_m": [
+            0.0683,
+            0.054,
+            0.6875
+          ],
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "point_robot_m": [
+            0.11563231830000004,
+            -0.3779611613,
+            0.9384442121000001
+          ]
+        },
+        {
+          "window": 1,
+          "pixel": [
+            450.0,
+            544.0
+          ],
+          "point_m": [
+            0.0683,
+            0.054,
+            0.6875
+          ],
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "point_robot_m": [
+            0.11563231830000004,
+            -0.3779611613,
+            0.9384442121000001
+          ]
+        },
+        {
+          "window": 2,
+          "pixel": [
+            450.0,
+            544.0
+          ],
+          "point_m": [
+            0.0683,
+            0.054,
+            0.6875
+          ],
+          "valid_fraction": 1.0,
+          "frame": "camera",
+          "point_robot_m": [
+            0.11563231830000004,
+            -0.3779611613,
+            0.9384442121000001
+          ]
+        }
+      ]
+    }
+  ],
+  "point_robot_m": [
+    0.1258024275541937,
+    -0.38218256773769277,
+    0.9523292873269162
+  ],
+  "ray_distance_m": [
+    0.0019600557061275363,
+    0.0019600557061275115
+  ],
+  "condition_number": 4.489392319465625,
+  "created_s": 1796191529.6188276,
+  "calibration_changed": false,
+  "motion_commanded": false,
+  "images": [
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/carry/right-bottle-from-reviewed-cap/run_tubes_20261202/measure01/cap_yellow/front-raw.png",
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/carry/right-bottle-from-reviewed-cap/run_tubes_20261202/measure01/cap_yellow/side-raw.png",
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/carry/right-bottle-from-reviewed-cap/run_tubes_20261202/measure01/cap_yellow/front-review.png",
+    "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/carry/right-bottle-from-reviewed-cap/run_tubes_20261202/measure01/cap_yellow/side-review.png"
+  ],
+  "capture_report": null,
+  "frames_reused": false,
+  "limitation": "Manual landmark correspondence and accepted transforms; not independent physical accuracy certification",
+  "ray_tolerance_m": 0.005,
+  "coarse_hover_only": false,
+  "max_condition_number": 100.0,
+  "usable_candidate": true
+}

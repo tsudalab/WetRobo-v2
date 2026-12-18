@@ -1,0 +1,48 @@
+{
+  "source_report": "experiments/molmo_er_grasp/run16_contact_seek/free_trial/report.json",
+  "source_arrays": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261012-154529-path-refused-6d541542.npz",
+  "source_arrays_sha256": "05b1b7cc141e3cde7a08ec9c1fe6245c7b11e529301fa514b59aa03db471ad53",
+  "frame_unix_s": 1791787525.7764418,
+  "blocking_points": 2,
+  "margin_m": 0.02,
+  "sample_count": 4,
+  "points": [
+    {
+      "number": 1,
+      "cloud_index": 13942,
+      "raw_uv": [
+        466.375,
+        530.125
+      ],
+      "robot_m": [
+        0.4348432277071148,
+        0.036130942158555945,
+        0.6488458093879125
+      ],
+      "minimum_sampled_clearance_m": 0.01762067577498933,
+      "closest_sample_index": 3,
+      "distance_from_initial_tool_m": 0.01941435173916049,
+      "excess_beyond_15mm_self_exclusion_m": 0.00441435173916049
+    },
+    {
+      "number": 2,
+      "cloud_index": 14010,
+      "raw_uv": [
+        458.87500000000006,
+        533.875
+      ],
+      "robot_m": [
+        0.4126576123745228,
+        0.0638278290205253,
+        0.6485733463396108
+      ],
+      "minimum_sampled_clearance_m": 0.019493984207584702,
+      "closest_sample_index": 3,
+      "distance_from_initial_tool_m": 0.028162868285724275,
+      "excess_beyond_15mm_self_exclusion_m": 0.013162868285724275
+    }
+  ],
+  "classification": "requires visual review; no exclusion inferred",
+  "limitation": "Saved sampled fixed-orientation tool translations only; not an articulated or continuous sweep.",
+  "url": "http://100.64.0.1:8090/analysis/labowner/free_trial-all-path-blockers.png"
+}

@@ -1,0 +1,31 @@
+{
+  "source_report": "experiments/flask_cycles/run02/recovery_descent/report.json",
+  "source_arrays": "/home/user/src/google/wetrobo-hub/state/analysis/labowner/20261013-143715-path-refused-b221786b.npz",
+  "source_arrays_sha256": "db02a196b5931f9b305e6fb001e56df6afe58546979009e807663de4d43b9350",
+  "frame_unix_s": 1791869831.555523,
+  "blocking_points": 1,
+  "margin_m": 0.02,
+  "sample_count": 10,
+  "points": [
+    {
+      "number": 1,
+      "cloud_index": 14949,
+      "raw_uv": [
+        511.375,
+        560.125
+      ],
+      "robot_m": [
+        0.5245294454503403,
+        -0.020134197492612915,
+        0.6010730786865333
+      ],
+      "minimum_sampled_clearance_m": 0.018640785738972154,
+      "closest_sample_index": 9,
+      "distance_from_initial_tool_m": 0.04964576204339865,
+      "excess_beyond_15mm_self_exclusion_m": 0.03464576204339865
+    }
+  ],
+  "classification": "requires visual review; no exclusion inferred",
+  "limitation": "Saved sampled fixed-orientation tool translations only; not an articulated or continuous sweep.",
+  "url": "http://100.64.0.1:8090/analysis/labowner/recovery_descent-all-path-blockers.png"
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "manufacturer_reference_not_runtime_measurement",
+  "retrieved_on": "2026-10-12",
+  "product": "AS ONE VIOLAMO VTC-F25V, vented 25 cm2 flask",
+  "product_url": "https://axel.as-1.co.jp/asone/d/2-8589-01/",
+  "drawing_url": "https://aimg.as-1.co.jp/c/2/8589/04/02858901draw.pdf",
+  "drawing_file": "violamo_reference.pdf",
+  "reviewed_page": 1,
+  "drawing_labelled_dimensions_mm": {"overall_length": 93.2, "body_width": 53.8, "body_thickness": 25.9, "cap_diameter": 23.1},
+  "manufacturer_caveat": "Drawing states dimensions are not guaranteed values.",
+  "limitations": "Does not measure the live flask's pose or cap center height. The 15 mm ray-plane height remains an explicit hypothesis; no new motion target is authorized by this reference alone."
+}

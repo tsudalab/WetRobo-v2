@@ -1,0 +1,137 @@
+{
+  "created_s": 1791530238.4655042,
+  "before": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00517,
+      1.58668,
+      -0.47164,
+      0.00918,
+      -1.03957,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.2872,
+      0.0263,
+      0.8148
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.012,
+      -1.001,
+      -0.882,
+      0.031,
+      -1.168,
+      0.016
+    ],
+    "torque_headroom_Nm": 1.832,
+    "inside_workspace": true
+  },
+  "source_frame_s": 1791530234.7090776,
+  "support_robot_m": [
+    0.35524970880000006,
+    -0.11045076980000001,
+    0.6751896063
+  ],
+  "step_m": [
+    -0.022441181565328067,
+    -0.013258979278608338,
+    -0.014852368108871208
+  ],
+  "goal_m": [
+    0.2647780179324275,
+    0.013014483129755162,
+    0.7999676830634977
+  ],
+  "compensated_m": [
+    0.2641955188110539,
+    0.012457708236634482,
+    0.7992792244392193
+  ],
+  "path": {
+    "ok": true,
+    "margin_m": 0.02,
+    "camera": "side",
+    "segments": [
+      {
+        "segment": 0,
+        "to_m": [
+          0.2642,
+          0.0125,
+          0.7993
+        ],
+        "min_clearance_m": 0.0547,
+        "closest_obstacle_m": [
+          0.2429,
+          0.0263,
+          0.879
+        ],
+        "inside_workspace": true,
+        "ok": true
+      }
+    ],
+    "note": "front surfaces only: what is hidden behind objects is not checked"
+  },
+  "ik_solved": true,
+  "frozen_joint_change_rad": 0.0018338415858996093,
+  "ik_residual_m": 7.752147470392303e-05,
+  "executed": true,
+  "motion": {
+    "goal_m": [
+      0.2648,
+      0.013,
+      0.8
+    ],
+    "reached_m": [
+      0.2649,
+      0.0125,
+      0.8008
+    ],
+    "residual_mm": 0.99,
+    "within_tolerance": true,
+    "passes": [
+      {
+        "pass": 0,
+        "commanded_mm": [
+          -22.4,
+          -13.3,
+          -14.9
+        ],
+        "achieved_mm": [
+          -22.3,
+          -13.8,
+          -14.0
+        ],
+        "residual_mm": 0.99,
+        "seconds": 3.0
+      }
+    ]
+  },
+  "after": {
+    "arm": "arm1",
+    "q_rad": [
+      0.00869,
+      1.6112,
+      -0.35903,
+      0.01676,
+      -1.17485,
+      -1.07942
+    ],
+    "ee_xyz_m": [
+      0.2649,
+      0.0125,
+      0.8008
+    ],
+    "gripper_ratio": 0.9914,
+    "torque_Nm": [
+      0.204,
+      -0.744,
+      -0.532,
+      0.009,
+      -1.235,
+      0.003
+    ],
+    "torque_headroom_Nm": 1.765,
+    "inside_workspace": true
+  }
+}

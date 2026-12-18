@@ -1,0 +1,51 @@
+{
+ "name": "vk-x1100-head",
+ "source": "VK-Xヘッド部.stp",
+ "source_sha256": "de2e3efd9ac529b498d3c6d8aac781c0ed4f1b4811be28c43fa5ae67e802140f",
+ "step_header": {
+  "FILE_DESCRIPTION": "FILE_DESCRIPTION (( 'STEP AP203' ), '1' ); FILE_NAME ('VK-X1100_2.step', '2021-09-03T13:21:03', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2021', '' ); FILE_SCHE",
+  "FILE_NAME": "FILE_NAME ('VK-X1100_2.step', '2021-09-03T13:21:03', ( '' ), ( '' ), 'SwSTEP 2.0', 'SolidWorks 2021', '' ); FILE_SCHEMA (( 'CONFIG_CONTROL_DESIGN' )); ENDSEC; D",
+  "FILE_SCHEMA": "FILE_SCHEMA (( 'CONFIG_CONTROL_DESIGN' )); ENDSEC; DATA; #1 = CARTESIAN_POINT ( 'NONE', ( -120.1817175331170233, 176.1539197959966714, -213.0403095872044616 ) )"
+ },
+ "imported": "2026-11-04 20:54",
+ "solids": 1,
+ "cad_units_to_m": 0.001,
+ "bbox_m": {
+  "min": [
+   -0.15300027372958372,
+   -0.03030279680945545,
+   -0.36800000010140277
+  ],
+  "max": [
+   0.1530002749163865,
+   0.1840000001000001,
+   0.10000000010691659
+  ],
+  "size": [
+   0.3060005486459702,
+   0.21430279690945553,
+   0.46800000020831933
+  ]
+ },
+ "meshes": {
+  "fine": {
+   "file": "vk-x1100-head.stl",
+   "bytes": 103035734,
+   "tolerance_m": 0.0005
+  },
+  "coarse": {
+   "file": "vk-x1100-head.coarse.stl",
+   "bytes": 25651134,
+   "tolerance_m": 0.003
+  },
+  "hull": {
+   "file": "vk-x1100-head.hull.stl",
+   "bytes": 569784,
+   "faces": 11394,
+   "volume_m3": 0.02448,
+   "note": "convex envelope, for collision"
+  }
+ },
+ "import_s": 41.6,
+ "note": "nominal geometry; the fixture's pose on the bench comes from the cameras, never from this file"
+}

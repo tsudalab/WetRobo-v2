@@ -1,0 +1,27 @@
+{
+  "what": "pick up a lying capped 50 mL tube from above with arm1 (the way Codex did it on 2026-12-08: points picked in two cameras, SAM 3 for the cap, the carry unit's approach/close/release), lift 30 mm, hold 2 s, put back, let go; for the local model the points come from one camera (phone5) and the table's height (point_on_table)",
+  "prompt": "Hold a tube. A capped 50 mL tube (blue cap) lies on its side on the right table within reach of arm1, close to arm1's base, on the side toward the purple rack (it was moved there by earlier runs). With arm1 only: pick it up from above, lift it about 30 mm, hold it 2 s, put it back down where it was, open, back away, fold arm1 and release it. arm2 stays folded. Do not move anything else.\n\nThe way that worked for another agent tonight, with the lab's units:\n1. acquire_arm arm1 and keep the token it returns.\n2. marks(camera=\"phone5\", text=\"blue cap\", arm=\"arm1\", height_m=0.017): the upright picture with a red number on every blue cap, and for each number where it lies (point_m, table_m = forward, left, height from arm1's base, radius_m). Say which number is the cap of the tube lying on its side near arm1 (the arm whose base stands at the left foreground) and the purple rack.\n   Then look(camera=\"phone5\", upright=true) and give, on your 0-1000 scale (x across, y down), B = the far, closed end of that same tube (its bottom; the tube is clear plastic, its body runs from the cap you chose).\n3. In one script (put the chosen mark's point_m, your B and the token in):\n       import sys, os, numpy as np\n       sys.path[:0] = [\"{hub}\", \"{hub}/api/see/tip-in-cameras\", \"{unit}\"]\n       import tip_in_cameras as tic, right_capped_tube as rct\n       cap = {{\"point_m\": MARK_POINT_M}}\n       end = tic.point_on_table(\"arm1\", \"phone5\", (B_X, B_Y), 0.014)\n       cap_m = cap[\"point_m\"]\n       print(cap, end)\n       config = {{\"hub_root\": \"{hub}\", \"arm\": \"arm1\", \"token\": \"TOKEN\", \"cameras\": [\"head\", \"phone5\"], \"cap_m\": cap_m,\n                 \"body_direction\": (np.array(end[\"point_m\"]) - np.array(cap_m)).tolist(), \"cap_inset_m\": 0,\n                 \"hover_m\": 0.08, \"open_ratio\": 0.65, \"retreat_m\": 0.08, \"duration_s\": 7}}\n       print(rct.run(config, \"approach\", os.path.abspath(\"approach\")))\n   end[\"table_m\"] should be 8-12 cm from the cap's table_m (a 50 mL tube is about 11 cm long); if not, look again at B.\n4. Look (snapshot_all(arm=\"arm1\")): the open fingers should stand either side of the cap. Then in a script: print(rct.run(config, \"close\", os.path.abspath(\"close\"))) and arm1's grip: holding_something must be true with about 30-35 mm.\n5. If held: from hub.motion import Arm; arm = Arm(\"arm1\", token=\"TOKEN\"); up = -arm.down_axis(); arm.move_by(*(up * 0.03)); print(arm.ee()); wait 2 s; arm.move_by(*(-up * 0.03)); then print(rct.run(config, \"release\", os.path.abspath(\"release\"))).\n   If not held: rct.run(config, \"release\", ...) to open and back away.\n6. rct.run(config, \"home\", os.path.abspath(\"home\")), then arm.park(). Look again: does the tube lie on the table? If anything fell or moved, report_fallen.\n7. release_arm, unit_result(unit=\"carry/right-bottle-from-reviewed-cap\", result=\"worked\" or \"failed\", note=the numbers), and finish with: the jaw width while held, how far the hand rose, and whether the tube lies on the table again.",
+  "arm": "arm1",
+  "place_file": "hold_lying_tube.json",
+  "tools": [
+    "list_arms",
+    "arm_status",
+    "acquire_arm",
+    "release_arm",
+    "marks",
+    "look",
+    "snapshot_all",
+    "unit_result",
+    "report_fallen"
+  ],
+  "success": {
+    "no_torque_fault": true
+  },
+  "held_lift": {
+    "at_least_mm": 20
+  },
+  "script_timeout_s": 900,
+  "max_steps": 40,
+  "needs": "the lying capped 50 mL tube in reach of arm1 on the right table (fallen list 1207-2105-1 on 2026-12-08), head and phone5 calibrated for arm1, SAM 3 registered, and state/benchmark/places/hold_lying_tube.json: {\"hub\": ..., \"unit\": the folder of the carry unit's version that worked (right_capped_tube.py)}",
+  "codex_first": "Codex did this on 2026-12-08 03:00 (33.2 mm held, rose 27.5 mm, put back within 1.9 mm): the local run follows its steps"
+}

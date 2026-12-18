@@ -1,0 +1,66 @@
+{
+ "created_s": 1792220727.7955692,
+ "updates": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "note": "what (as this caller put it): Per-finger contact review after operator identified image-right-only contact during an aligned body grasp; empty-hand recovery and independent local correction validation."
+  }
+ ],
+ "status": "interrupted",
+ "updated_s": 1792220830.8397148,
+ "updated_by": "labowner",
+ "name": "one_sided_contact_review_20261017",
+ "what": "Operator-corrected per-finger contact review following side-camera visual direction alignment and guarded body descent.",
+ "results": "Empty close0.0043 vs baseline0.0014 shifted source on table; empty hand lifted approximately50mm then reopened0.9786. Fresh recovery calibration heldout0.786px, physical independent image-goal3.258px failed2px criterion; model prediction2.525px. No approach/descent/closure after failed validation. No successful body grasp or stack. Side camera only; guards/calibration unchanged.",
+ "verdict": "Operator correction saved as knowledge167 and both reusable skill handoffs updated/validated/shared. Current clear open-hand checkpoint recovery_map/image_goal01/pose. Must resolve local image correction and opposing finger geometry before another descent/close; do not infer readiness from approved line orientation or global load.",
+ "setup": "arm1 own lease, side camera only, accepted camera unchanged, public guarded Cartesian/contact/grip adapters; no actuator-guard changes.",
+ "tags": [
+  "calibration",
+  "grasp",
+  "pitfall",
+  "torque",
+  "vision"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-17",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/microscope_stack/run07_aligned_grasp",
+ "code_skipped": [
+  "calibration_base/frame.npz",
+  "calibration_base/raw.png",
+  "calibration_base/upright.png",
+  "center_body/move/after.png",
+  "center_body/move/before.png",
+  "center_body/move/sweep/articulated-sweep-1792220119465519385.npz",
+  "center_body/observation/frame.npz",
+  "center_body/observation/raw.png",
+  "center_body/observation/upright.png",
+  "center_descent1/observation/frame.npz",
+  "center_descent1/observation/raw.png",
+  "center_descent1/observation/upright.png",
+  "center_descent2/center_descent2-b7570e8675be-all-path-blockers.jpg",
+  "center_descent2/observation/frame.npz",
+  "center_descent2/observation/raw.png",
+  "center_descent2/observation/upright.png",
+  "center_descent2_reviewed/observation/frame.npz",
+  "center_descent2_reviewed/observation/raw.png",
+  "center_descent2_reviewed/observation/upright.png",
+  "center_track/baseline-mask.png"
+ ],
+ "code_shared": {},
+ "history": [
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "results",
+   "text": "One-sided image-right fingertip contact was followed by an erroneous in-place close. Opening settled0.0043 vs empty0.0014; source remained tabletop and shifted. Empty hand retreated approximately50mm and reopened. Original local image probe1.125px passed; later frozen-map residual3.59px requires local refresh. No body grasp/lift/stack success."
+  },
+  {
+   "when": "2026-10-17",
+   "by": "labowner",
+   "field": "verdict",
+   "text": "Treat alignment and load as separate from grasp readiness. Check both distal tips against opposing sidewalls and keep depth overlap unknown when occluded. Exact operator correction recorded and both reusable skills updated, validated, installed, imported."
+  }
+ ]
+}

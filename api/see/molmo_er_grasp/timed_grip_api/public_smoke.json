@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "Arm_constructor_called": false,
+  "hardware_calls": false,
+  "calls": [
+    {
+      "ratio": 0,
+      "duration_s": 1.0,
+      "settle_s": 1.2
+    }
+  ]
+}

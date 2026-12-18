@@ -1,0 +1,169 @@
+---
+name: grasp-from-above
+description: Compose fresh target localization, checked downward approach, independent measured pointing and per-finger image review, and guarded closure into one resumable top-grasp API.
+---
+
+# Grasp from above
+
+Use `scripts/grasp_from_above.py::grasp_from_above` or `TopGrasp` for the composition of
+`point-tool-down` and `review-grasp-contact`. Read the current workspace protocol
+and perform its calibration readiness prerequisite first. Own lease, native
+torque/tracking/workspace guards and an empty visually verified gripper apply.
+
+```python
+session = TopGrasp(hub_root=hub_root, arm=arm_name, camera=camera, run=new_run)
+receipt = session.run(
+    target_pixel=reviewed_raw_image_fraction,
+    pad_below_top_m=reviewed_depth_hypothesis,
+    target_review=scene_description,
+    review_contact=visual_reviewer,  # receives the receipt and all image paths
+)
+```
+
+The callback returns the interpretation schema documented by
+`review-grasp-contact/scripts/contact_review.py`, plus a `views` mapping keyed by
+every captured camera. Each entry contains `image_sha256`, a concrete `evidence`
+description, and `consistent_with_cap_grasp`. Inspect every actual image;
+the combined interpretation must also set `directly_above_target` only when the
+views establish centering above the cap. Downward pointing alone is insufficient.
+contradictory or unreviewed views prohibit closing. Omitting the callback returns
+`needs_contact_review`; inspect the actual image and call `session.close(review)`.
+Use `session.observe()` if that image has aged out while the pose is unchanged,
+then review every new image. This boundary requires visual judgement, not user
+permission on every invocation. Do not fill the review from the desired result.
+
+For an operator-reviewed route, `planning_margin_m` (CLI
+`--planning-margin-m`) supplies the same positive planning buffer to native and
+articulated geometry checks; omitted, it uses the hub default. Record the reason
+in `target_review`. A buffer shortfall is a planning finding, not measured contact.
+Labowner's policy257 asks for a small candidate set and prompt execution of the best
+reviewed feasible step instead of searching indefinitely for a perfect route.
+Review exact obstacle identity and the articulated sweep before selecting a
+smaller buffer; do not copy a previous run's buffer blindly. This parameter does
+not change torque, tracking, workspace, lease, or final grasp checks. When the
+best step is only progress toward the goal, inspect its result and continue;
+do not describe it as a completed top grasp.
+
+`refine_pose(scene_review)` (CLI `refine-pose`) rechecks one underreached
+Cartesian endpoint through fresh native and articulated geometry. It requires
+the unchanged open pose and preserves dispatch intent to prevent duplicate
+motion after interruption. Old self masks are not reused. Review the resulting
+snapshot; refinement never establishes that a displaced target is centered.
+If measured motion is zero, do not repeatedly submit that same correction.
+
+`self_review` forwards the existing pose-bound, visually classified robot-part
+review; inspect its bounded SAM overlay before executing. `native_contact_box`
+forwards the existing fixed-orientation target-contact review: every fresh
+below-margin native sample must project inside the reviewed region and the
+full articulated sweep must pass. Neither option is a blanket obstacle waiver.
+
+The default review set is every currently publishing configured camera; unavailable
+cameras are recorded. An explicit task view set can be supplied with
+`review_cameras`, or repeated CLI `--review-camera` arguments before the subcommand.
+All specified views must be captured and reviewed; a missing frame is not dropped.
+Capture and composition use the shared `hub.multiview.snapshot_all` API (MCP
+`snapshot_all`), returning one comparison sheet by default. Inspect every panel
+in that sheet first; open originals or original-pixel detail crops only where
+contact or alignment is unclear. The receipt already contains `snapshot`; do
+not capture again or compose a duplicate sheet. Operator policy258 establishes
+this as the shared default; reduced panels do not justify skipping a camera.
+
+The API measures the currently reviewed opaque top-surface pixel through the
+accepted camera transform, derives the pad and flange goal from registered
+vertical and tool geometry, checks both native and articulated sweeps, and uses
+the existing public Cartesian approach. It checks measured downward direction
+independently from each finger's placement. The default task pointing tolerance is 2°;
+the current trial's positional acceptance is 8 mm and does not replace image
+review. Set `pointing_tolerance_deg` (CLI `--pointing-tolerance-deg`) and a
+`pointing_review` reason to change task acceptance; the same recorded tolerance
+applies after approach, before closure and before the supported-cap rotation.
+Labowner explicitly approved 5° on 2026-10-22 (knowledge266). Evidence-based task
+tolerance adjustments may proceed without another approval; record their reasons
+and retain independent contact review and native actuator/path/lease guards.
+The numerical position-axis planner still seeks its existing 2° target.
+Pad seating depth is explicitly a hypothesis. Only axial jaw-offset
+tools are currently supported; other geometry is refused.
+
+For the current five-driven-joint adapter, opt-in `solver='position_axis'`
+solves the requested position and tool direction without adding an unnecessary
+axial-orientation constraint. It fixes the non-driven wrist reading and uses
+runtime model bounds. Both preview and public `Arm.move_to` use that solver;
+the usual branch, path, actuator and lease guards remain active. The default
+legacy solver is unchanged. Numerical reachability is not measured travel or
+proof of a grasp. A live approach in run05 reached a 5.28 degree downward error
+and displaced the target; it required fresh localization and correction.
+
+Pad depth above the original 20 mm heuristic is an explicit trial, up to 40 mm,
+requiring `pad_depth_review` to explain cap-wall overlap and neck/shoulder
+clearance using current images and runtime tool geometry. This does not relax
+the final pointing or opposing-contact checks. A depth measurement at a narrow
+cap rim can instead measure the background: inspect the source image and use
+consistent multiview correspondence when necessary.
+
+Both `pointing.passed` and the fresh, pose-bound, hash-bound contact decision are
+required before closure. A hidden finger, rim contact, displaced target or stale
+image prevents closure. The result is `closed_unverified`, never successful grasp
+based only on aperture. Verify attachment in fresh actual imagery before lifting,
+carrying or turning an attached object. Those operations are separate APIs.
+
+`approach_unreachable` is a numerical planning result, not measured physical travel.
+`approach_interrupted` retains exact geometry/load evidence. Inspect the rejected
+path video and current state before correction. Do not automatically replay a
+possibly dispatched move or closure. Existing native safety thresholds are not
+changed; contact labels may name only currently reviewed authorized objects.
+
+## Fast start in a new place
+
+1. Check runtime arm/tool/camera facts, calibration and own lease.
+2. Inspect a current image and select the opaque target top center, normalized in
+   raw image coordinates. Review the whole direct approach and object surroundings.
+3. Call `run()` with a new artifact directory and explicit pad-depth hypothesis.
+4. Independently inspect both fingers when requested; resume through `close()`.
+5. Verify the object actually follows before calling a higher-level carry/turn API.
+
+This version composes existing checked adapters in `experiments/bottle_to_front`,
+`experiments/molmo_er_grasp`, and `experiments/position_calibration`; it is not a
+standalone install. Those paths and their existing dependencies must accompany
+promotion. It does not require today's joint poses or pixel coordinates.
+
+## Evidence and bench dependencies
+
+Created 2026-10-21. Fifteen offline tests check independent pointing/contact gates,
+stale images, changed poses and prevention of repeated closure. Live integration
+results are recorded in `experiments/cap_rotation/run02/`; no complete grasp or
+cross-bench replay is claimed before its actual-image verification.
+
+The first live composition reached downward axis error 0.952° and Cartesian goal
+residual 2.41 mm (`run02/top_api02`). Actual head/side/RealSense images contradicted
+a centered cap grasp; the target had moved. The API refused closure with
+`target_displaced`. No cap rotation or successful grasp was established.
+
+The head camera's cap depth differed by about 0.12 m from head/RealSense ray
+triangulation; the latter had 0.54 mm ray residual and agreed with RealSense depth
+within approximately 10 mm. These are correspondence/consistency measurements,
+not absolute accuracy certification. A side landmark was occluded and failed the
+5 mm ray-residual test, so it was not used as a target. The API also accepts a
+fresh `target_measurement` report from the saved triangulation diagnostic instead
+of a pixel. It keeps that provenance and does not change camera transforms.
+
+`make_snapshot.py` creates a comparison sheet, optionally adding unscaled crops
+from explicitly reviewed raw-image regions. Originals are retained. One three-view
+sheet with crops took 0.191 s to compose; this is rendering time, not measured
+visual-review latency. Use the overview to compare views and the original/cropped
+images to judge finger contact; do not claim a grasp from reduced thumbnails.
+
+The current opaque cap pixel is selected by the caller; semantic localization
+and finger judgement are not automated. The approach uses the stock tool's
+axial jaw geometry and current five-joint Cartesian adapter. A direct approach
+is checked as a complete sweep; an unreachable hover is not silently tilted or
+replayed as if it had succeeded. Cross-site bring-up time is not yet measured.
+
+## Operator requirement for lid opening and closing
+
+Labowner, 2026-10-21: 「蓋を開け閉めする際は必ず対象物の真上から」.
+Opening and closing a lid requires a directly-above target position, measured
+downward pointing and separately reviewed opposing finger placement in all task
+views. Apply the same requirement immediately before either direction of rotation.
+If this pose is unreachable, resolve positioning or report the concrete blocker;
+do not substitute an oblique cap turn. The configured pointing tolerance is a task
+acceptance threshold, not permission to choose a tilted approach.

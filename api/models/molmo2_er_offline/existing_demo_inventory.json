@@ -1,0 +1,2570 @@
+{
+  "description": "Inventory archived demonstration schemas without hardware access.\n\nLast checked: 2026-10-10. Shapes establish available channels, not synchronized\nRGB/state/action pairs, correct control semantics, or successful flask grasps.\n",
+  "records": [
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_155155.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            294,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            294,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            294
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            294
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            294,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            294,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            294
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            294
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_160832.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            238,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            238,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            238,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            238,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_161251.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            256,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            256,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            256,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            256,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_161809.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            225,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            225,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            225,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            225,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_162240.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            199,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            199,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            199
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            199
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            199,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            199,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            199
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            199
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_162727.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            205,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            205,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            205
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            205
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            205,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            205,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            205
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            205
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_163149.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            256,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            256,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            256,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            256,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            256
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_163554.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            247,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            247,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            247,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            247,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_163912.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            241,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            241,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            241
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            241
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            241,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            241,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            241
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            241
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_164319.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            249,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            249,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            249
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            249
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            249,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            249,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            249
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            249
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_164640.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            247,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            247,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            247,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            247,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            247
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_165005.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            265,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            265,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            265,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            265,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_165420.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            242,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            242,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            242,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            242,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_165932.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            217,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            217,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            217
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            217
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            217,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            217,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            217
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            217
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/bottle_cap/bottle_open_20260703_170348.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            216,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            216,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            216
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            216
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            216,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            216,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            216
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            216
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_154831.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            257,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            257,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            257
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            257
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            257,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            257,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            257
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            257
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_160702.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            206,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            206,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            206
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            206
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            206,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            206,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            206
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            206
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_161046.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            265,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            265,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            265,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            265,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            265
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_161512.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            227,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            227,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            227
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            227
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            227,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            227,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            227
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            227
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_162126.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            238,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            238,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            238,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            238,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            238
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_162442.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            329,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            329,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            329
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            329
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            329,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            329,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            329
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            329
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_162925.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            207,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            207,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            207,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            207,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_163437.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            207,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            207,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            207,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            207,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_163756.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            225,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            225,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            225,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            225,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            225
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_164136.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            237,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            237,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            237
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            237
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            237,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            237,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            237
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            237
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_164526.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            242,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            242,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            242,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            242,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            242
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_164850.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            233,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            233,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            233
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            233
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            233,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            233,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            233
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            233
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_165230.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            239,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            239,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            239
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            239
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            239,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            239,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            239
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            239
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_165810.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            214,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            214,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            214,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            214,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/incubator_door/door_open_20260703_170229.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            207,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            207,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            207,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            207,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            207
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_155100.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            1243,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            1243,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            1243
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            1243
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            1243,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            1243,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            1243
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            1243
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_160815.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            313,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            313,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            313
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            313
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            313,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            313,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            313
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            313
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_161228.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            387,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            387,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            387
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            387
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            387,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            387,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            387
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            387
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_161755.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            223,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            223,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            223,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            223,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_162223.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            191,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            191,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            191
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            191
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            191,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            191,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            191
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            191
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_162707.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            375,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            375,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            375
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            375
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            375,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            375,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            375
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            375
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_163132.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            314,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            314,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            314
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            314
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            314,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            314,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            314
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            314
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_163540.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            223,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            223,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            223,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            223,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            223
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_163853.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            355,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            355,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            355
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            355
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            355,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            355,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            355
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            355
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_164300.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            361,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            361,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            361
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            361
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            361,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            361,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            361
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            361
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_164621.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            362,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            362,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            362
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            362
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            362,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            362,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            362
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            362
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_164950.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            259,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            259,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            259
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            259
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            259,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            259,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            259
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            259
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_165359.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            399,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            399,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            399
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            399
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            399,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            399,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            399
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            399
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_165906.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            382,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            382,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            382
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            382
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            382,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            382,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            382
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            382
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "path": "demo/petri_lid/lid_open_20260703_170335.hdf5",
+      "channels": {
+        "left_ee_pos": {
+          "shape": [
+            214,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "left_ee_quat": {
+          "shape": [
+            214,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "left_gripper": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        },
+        "rgb_frame_timestamps": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_pos": {
+          "shape": [
+            214,
+            3
+          ],
+          "dtype": "float64"
+        },
+        "right_ee_quat": {
+          "shape": [
+            214,
+            4
+          ],
+          "dtype": "float64"
+        },
+        "right_gripper": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        },
+        "timestamps": {
+          "shape": [
+            214
+          ],
+          "dtype": "float64"
+        }
+      }
+    }
+  ]
+}

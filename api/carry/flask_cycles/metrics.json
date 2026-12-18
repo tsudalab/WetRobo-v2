@@ -1,0 +1,312 @@
+{
+  "attempts": 2,
+  "verified_complete_cycles": 2,
+  "verified_fraction": 1.0,
+  "grasp_attempts": 4,
+  "visually_successful_grasps": 3,
+  "grasp_verified_fraction": 0.75,
+  "wilson_95_interval": [
+    0.34237195288961925,
+    1
+  ],
+  "interval_note": "Descriptive only: adaptive supervised trials are not independent reliability certification.",
+  "portability_status": "single bench; no independent new-site replay",
+  "grasp_records": [
+    {
+      "id": "initial",
+      "lift_observed": true,
+      "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868087088444040.gif"
+    },
+    {
+      "id": "outbound-regrasp",
+      "lift_observed": true,
+      "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868773866499148.gif"
+    },
+    {
+      "id": "return-regrasp-1",
+      "lift_observed": false,
+      "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869619478560728.gif",
+      "reason": "Flask visibly remained on table despite stable frozen aperture."
+    },
+    {
+      "id": "return-regrasp-2",
+      "lift_observed": true,
+      "evidence": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870787153248386.gif",
+      "change": "Final bounded 10 mm contact search achieved 6.228 mm additional descent; lowest finger model height 2.037 mm; closure ratio 0.3814 and actual flask lift observed."
+    }
+  ],
+  "trials": [
+    {
+      "id": "run01-outbound",
+      "verified_success": true,
+      "predicates": {
+        "lift": true,
+        "supported_release": true,
+        "fresh_relocalization": true,
+        "regrasp_lift": true
+      },
+      "interventions": [
+        "Initial named finder returned zero accepted caps; caller supplied fresh SAM positive and negative points.",
+        "Axial carry preflight refused nominal terminal position residual; selected a valid 50 mm diagonal from runtime candidates.",
+        "Payload face-distance bound was too conservative; replaced with maximum of two valid lower bounds, retaining 20 mm margin.",
+        "Named finder at destination failed; a local verified exemplar reused the hub appearance model without shared-label changes.",
+        "Caller reviewed pregrasp, held flask, new support and released object images."
+      ],
+      "status": "verified_success",
+      "object_reference_displacement": {
+        "delta_m": [
+          -0.03151565409999996,
+          -0.02644589259999991,
+          0.025898468250000084
+        ],
+        "horizontal_m": 0.04861278134141627,
+        "vertical_m": -0.0003870874700715142,
+        "reference": "flask_cap",
+        "limitations": "Height-plane hypotheses and calibration error remain; not full object-pose metrology."
+      },
+      "primitive_durations": [
+        {
+          "recording": "experiments/flask_cycles/run01/descent_video/report.json",
+          "elapsed_s": 19.7936532497406,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791867997964927898.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/close_video/report.json",
+          "elapsed_s": 5.059474945068359,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868040887332486.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/lift_video/report.json",
+          "elapsed_s": 16.956307888031006,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868087088444040.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/carry_video/report.json",
+          "elapsed_s": 17.149126291275024,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868342341530403.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/carry_video2/report.json",
+          "elapsed_s": 29.266122341156006,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868449344313724.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/place_video/report.json",
+          "elapsed_s": 21.888145446777344,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868503198322537.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/release_video/report.json",
+          "elapsed_s": 5.066888809204102,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868530766207653.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/empty_retreat_video/report.json",
+          "elapsed_s": 17.090336084365845,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868569740342830.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/regrasp_descent_video/report.json",
+          "elapsed_s": 20.20415449142456,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868689209897758.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/regrasp_close_video/report.json",
+          "elapsed_s": 5.120969295501709,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868724952738799.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run01/regrasp_lift_video/report.json",
+          "elapsed_s": 18.56424641609192,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868773866499148.gif",
+          "post_cleanup_frame": true
+        }
+      ],
+      "recorded_primitive_total_s": 176.15942525863647,
+      "elapsed_note": "Includes preflight/cleanup; excludes gaps for implementation and visual reviews."
+    },
+    {
+      "id": "run02-return",
+      "verified_success": true,
+      "predicates": {
+        "lift": true,
+        "supported_release": true,
+        "fresh_relocalization": true,
+        "regrasp_lift": true
+      },
+      "interventions": [
+        "Reverse carry payload support clearance refused before dispatch; added a guarded 30 mm lift, retaining margins.",
+        "Both initial and recent local exemplars found the cap but failed the 0.88 appearance threshold; caller supplied fresh SAM positive and negative points.",
+        "Empty-retreat recorder terminated with exit 143 after native motion completed; no hub stop event; live arm stationary. Individual JPEGs survived but full timing/coverage is unknown.",
+        "Regrasp closure did not settle by deadline; native adapter froze aperture. Read-only 1.986 second review measured zero aperture and joint range, stable nonempty candidate. No further squeeze commanded.",
+        "Caller reviewed support, released flask, target and post-freeze grip images.",
+        "Stable frozen aperture falsely suggested a hold; actual lift showed flask stayed on table. Reopened at a measured 43.890 mm clear hover.",
+        "Recovery had depth-cloud refusals and two stale-review dispatch refusals. Native final fresh scene passed; the exact-pixel reviewed-scene retries never moved the arm.",
+        "Additional bounded contact descent achieved 6.228 mm; final lowest finger model height 2.037 mm. Subsequent timed closure and 38.962 mm jaw lift visibly carried the flask."
+      ],
+      "status": "verified_success_after_regrasp_retry",
+      "object_reference_displacement": {
+        "delta_m": [
+          0.04361193579999989,
+          0.02714418995000001,
+          -0.027133317200000118
+        ],
+        "horizontal_m": 0.0580949639420877,
+        "vertical_m": 7.688195255071278e-06,
+        "reference": "flask_cap",
+        "limitations": "Height-plane hypotheses and calibration error remain; not full object-pose metrology."
+      },
+      "primitive_durations": [
+        {
+          "recording": "experiments/flask_cycles/run02/carry_video/report.json",
+          "elapsed_s": 17.750542879104614,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868838042035133.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/extra_lift_video/report.json",
+          "elapsed_s": 16.268445014953613,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791868936983367279.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/carry_video2/report.json",
+          "elapsed_s": 28.616437196731567,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869006966492005.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/place_video/report.json",
+          "elapsed_s": 37.28681921958923,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869074200392906.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/release_video/report.json",
+          "elapsed_s": 5.059362888336182,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869128816152893.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/regrasp_descent_video/report.json",
+          "elapsed_s": 19.559123277664185,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869387151965919.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/regrasp_close_video/report.json",
+          "elapsed_s": 5.049763441085815,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869452536468192.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/regrasp_lift_video/report.json",
+          "elapsed_s": 18.903520107269287,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869619478560728.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/final_lower_video/report.json",
+          "elapsed_s": 19.41888165473938,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869683418087537.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_open_video/report.json",
+          "elapsed_s": 3.650733709335327,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869777148712461.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_descent_video/report.json",
+          "elapsed_s": 15.23326325416565,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869852461949852.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_descent_video2/report.json",
+          "elapsed_s": 19.932106733322144,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791869942549162693.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_descent_video3/report.json",
+          "elapsed_s": 6.219604730606079,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870060259171584.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_descent_video4/report.json",
+          "elapsed_s": 6.3698060512542725,
+          "exit_code": 1,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870125794276974.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_descent_video5/report.json",
+          "elapsed_s": 19.64940309524536,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870570673456268.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/contact_depth_video/report.json",
+          "elapsed_s": 26.36856460571289,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870649608958666.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_close_video/report.json",
+          "elapsed_s": 5.118687868118286,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870745695969837.gif",
+          "post_cleanup_frame": true
+        },
+        {
+          "recording": "experiments/flask_cycles/run02/recovery_lift_video/report.json",
+          "elapsed_s": 17.474703550338745,
+          "exit_code": 0,
+          "url": "http://100.64.0.1:8090/analysis/labowner/actual-cycle-1791870787153248386.gif",
+          "post_cleanup_frame": true
+        }
+      ],
+      "recorded_primitive_total_s": 287.92976927757263,
+      "elapsed_note": "Includes preflight/cleanup; excludes gaps for implementation and visual reviews."
+    }
+  ]
+}

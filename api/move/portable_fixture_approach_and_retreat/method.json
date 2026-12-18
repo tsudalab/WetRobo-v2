@@ -1,0 +1,32 @@
+{
+ "created_s": 1793274516.369197,
+ "updates": [],
+ "status": "in_use",
+ "updated_s": 1793274516.3691976,
+ "updated_by": "review, from labowner",
+ "name": "portable fixture approach and retreat",
+ "what": "Compose fixture selection, calibrated reprojection, tool geometry, native planning and execution receipts through reusable approach and retreat entry points; the new combined execution branches remain physically unverified.",
+ "tags": [
+  "tool"
+ ],
+ "entry": "approach_fixture / retreat_fixture in experiments/cap_rotation/reviewed_vertical_move.py",
+ "tried_by": "review, from labowner",
+ "tried_on": "2026-10-29",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/cap_rotation",
+ "code_skipped": [],
+ "code_shared": {
+  "runtime_tool_reference_approach": 9,
+  "reviewed_move_and_find_api": 4260,
+  "fitted_reviewed_move_and_capture": 5,
+  "reviewed_motion_import_orchestration": 1,
+  "reviewed_vertical_move": 4,
+  "reviewed_payload_roll": 1,
+  "culture_bottle_top_cap_rotation_practice": 153,
+  "measured_tool_angle_goal_api": 88,
+  "deterministic_object_transfer_workflow": 66,
+  "cap_rotation": 239,
+  "multiview_body_direction_review": 2,
+  "portable_fixture_entry": 3
+ }
+}

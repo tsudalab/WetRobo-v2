@@ -1,0 +1,8 @@
+{
+  "applied": true,
+  "hardware_motion": false,
+  "module_sha256": "72ef9d174a208161842e851a76c424637a86a82cec764a733b26218e2a4ecc99",
+  "before_motion_sha256": "2d5a869e9e8fcaa6594eac79c828a99134b3a8001a28c070932ae5042d941e19",
+  "after_motion_sha256": "f20433dcc04bb7a0fbfebd634831727cdd511eccba1f422c60df88249adcf67a",
+  "patch": "experiments/molmo_er_grasp/timed_grip_api/installation/code.patch"
+}

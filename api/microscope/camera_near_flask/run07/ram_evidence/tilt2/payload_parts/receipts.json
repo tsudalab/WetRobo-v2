@@ -1,0 +1,58 @@
+[
+  {
+    "label": "labowner_camera_near_flask_cap",
+    "frame_s": 1792307636.6904683,
+    "pixels": 206,
+    "overlay": "0-labowner_camera_near_flask_cap.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_tag",
+    "frame_s": 1792307636.6904683,
+    "pixels": 873,
+    "overlay": "1-labowner_camera_near_flask_tag.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_neck",
+    "frame_s": 1792307636.6904683,
+    "pixels": 1144,
+    "overlay": "2-labowner_camera_near_flask_neck.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_body",
+    "frame_s": 1792307636.6904683,
+    "pixels": 935,
+    "overlay": "3-labowner_camera_near_flask_body.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_cap",
+    "frame_s": 1792307640.212708,
+    "pixels": 207,
+    "overlay": "4-labowner_camera_near_flask_cap.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_tag",
+    "frame_s": 1792307640.212708,
+    "pixels": 860,
+    "overlay": "5-labowner_camera_near_flask_tag.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_neck",
+    "frame_s": 1792307640.212708,
+    "pixels": 1162,
+    "overlay": "6-labowner_camera_near_flask_neck.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  },
+  {
+    "label": "labowner_camera_near_flask_body",
+    "frame_s": 1792307640.212708,
+    "pixels": 994,
+    "overlay": "7-labowner_camera_near_flask_body.png",
+    "identity_basis": "explicit human/assistant image review at unchanged pose; not appearance search confidence"
+  }
+]

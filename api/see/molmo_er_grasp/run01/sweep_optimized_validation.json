@@ -1,0 +1,23 @@
+{
+  "archive": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/molmo_er_grasp/run01/prepare-hover-1791644626766621103/articulated-sweep-1791644698643216750.npz",
+  "offline_only": true,
+  "full_pose_count": 751,
+  "query_seconds": 17.86736277397722,
+  "chunk_size": 64,
+  "workers": 4,
+  "comparisons": {
+    "distance": {
+      "exactly_equal": true,
+      "max_absolute_difference_m": 0.0
+    },
+    "nearest_tool": {
+      "exactly_equal": true,
+      "max_absolute_difference_m": 0.0
+    },
+    "nearest_obstacle": {
+      "exactly_equal": true,
+      "max_absolute_difference_m": 0.0
+    }
+  },
+  "all_exactly_equal": true
+}

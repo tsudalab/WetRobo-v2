@@ -1,0 +1,14 @@
+{
+  "name": "arm1",
+  "label": "SO-101 (labb)",
+  "driver": "so101",
+  "api_url": "http://127.0.0.1:8091",
+  "server_argv": null,
+  "server_note": "labb's resident API, started from ~/src/google/so101_control as in its API.md (sg dialout -c 'uv run --no-project --python ~/miniforge3/envs/lerobot/bin/python api_server.py'); put that argv here to have the supervisor keep it running",
+  "gripper_open_percent": 40.0,
+  "home_deg": null,
+  "rest_deg": null,
+  "poses_note": "measure on this bench: home_deg = the working pose tasks start from, rest_deg = where an idle arm waits; five joints in degrees, order shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll",
+  "cameras": [],
+  "side": "right"
+}

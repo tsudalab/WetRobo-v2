@@ -1,0 +1,53 @@
+{
+  "kind": "retrospective_llm_visual_review",
+  "reviewer": "Codex: direct inspection of four review sheets using view_image in this conversation",
+  "date": "2026-10-13",
+  "live_motion_authority": false,
+  "prior_outcomes_known": true,
+  "independent_accuracy_benchmark": false,
+  "source_manifest": "manifest.json",
+  "method": "Compare visible flask body and fingers before lifting and after cleanup; do not require cap feature tracking or invent metric height.",
+  "cases": [
+    {
+      "case_id": "case-01",
+      "verdict": "held",
+      "visible_region": "body",
+      "evidence": "The clear body shifts upward together with the fingers relative to the stationary table edge. Its neck stays at the fingers and the body is visibly suspended in the final frame.",
+      "recommended_workflow_branch": "carry_after_fresh_current_state_and_native_path_checks",
+      "sheet": "flask-intervention-review-case-01.jpg",
+      "sheet_sha256": "04e51bb94571fd385c1a929e06dea00540d3ed7549508d125fa0c37769e85980"
+    },
+    {
+      "case_id": "case-02",
+      "verdict": "held",
+      "visible_region": "body",
+      "evidence": "The rectangular body rises with the fingers and remains attached at the neck after cleanup. Its lower contour moves away from its previous position on the table.",
+      "recommended_workflow_branch": "carry_after_fresh_current_state_and_native_path_checks",
+      "sheet": "flask-intervention-review-case-02.jpg",
+      "sheet_sha256": "64910b00325e4ca9889b9eee42867fad563974289884cc228da3c0b8fbe17178"
+    },
+    {
+      "case_id": "case-03",
+      "verdict": "empty",
+      "visible_region": "whole_object",
+      "evidence": "The fingers rise and separate from the pink cap. The flask body and cap remain visibly resting on the table; the final gap between fingers and cap establishes the missed grasp.",
+      "recommended_workflow_branch": "recover_clear_then_open_relocalize_and_regrasp",
+      "sheet": "flask-intervention-review-case-03.jpg",
+      "sheet_sha256": "73bb24921ac522916628dd0610b2bdaa3f583b9de8510ed1739927abc7885eb9"
+    },
+    {
+      "case_id": "case-04",
+      "verdict": "held",
+      "visible_region": "body",
+      "evidence": "The flask body rises and tilts slightly with the fingers while remaining connected at its neck. The final image shows the body suspended above its former resting position.",
+      "recommended_workflow_branch": "carry_after_fresh_current_state_and_native_path_checks",
+      "sheet": "flask-intervention-review-case-04.jpg",
+      "sheet_sha256": "bacb9235a93c3da8cada6a48b99c187f8ab295b06b63e3a706abf535bc46d714"
+    }
+  ],
+  "limitations": [
+    "Historical images cannot establish the current robot or object state.",
+    "Qualitative visual review is not a metric measurement of object clearance.",
+    "This is a retrospective reinspection of known outcomes, not prospective autonomous validation."
+  ]
+}

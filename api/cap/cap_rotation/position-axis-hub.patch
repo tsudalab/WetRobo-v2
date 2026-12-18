@@ -1,0 +1,151 @@
+diff --git a/hub/motion.py b/hub/motion.py
+index f2b3cdd8..403433cd 100644
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -368,7 +368,7 @@ class Arm:
+         return roll_tool_by(self, angle_deg, camera, **options)
+ 
+     def move_to(self, xyz, tolerance_m: float = 0.0015, passes: int = 5,
+-                duration_s: float | None = None, tool_axis=None) -> dict:
++                duration_s: float | None = None, tool_axis=None, solver: str = 'legacy') -> dict:
+         """Move the end-effector to xyz (robot frame); see _move_to.
+ 
+         `tool_axis`: the robot-frame direction the gripper should point (its tool
+@@ -380,7 +380,7 @@ class Arm:
+         """
+         try:
+             return self._move_to(xyz, tolerance_m=tolerance_m, passes=passes, duration_s=duration_s,
+-                                 tool_axis=tool_axis)
++                                 tool_axis=tool_axis, solver=solver)
+         except Exception as exc:                        # noqa: BLE001 - recorded, then re-raised
+             self._lease_lost(exc)
+             raise
+@@ -406,9 +406,11 @@ class Arm:
+         return turn @ np.asarray(getattr(self.rpc, f"get_{self.side}_ee_pose")().rotation().as_matrix())
+ 
+     def _move_to(self, xyz, tolerance_m: float = 0.0015, passes: int = 5,
+-                duration_s: float | None = None, tool_axis=None) -> dict:
++                duration_s: float | None = None, tool_axis=None, solver: str = 'legacy') -> dict:
+         """Put the end-effector at `xyz` (robot frame, metres), pointing along tool_axis if given."""
+         goal = np.asarray(xyz, float)
++        if solver not in ('legacy','position_axis') or (solver == 'position_axis' and tool_axis is None):
++            raise ValueError('Choose legacy or position_axis with an explicit tool direction')
+         wanted_axis = None if tool_axis is None else np.asarray(tool_axis, float) / np.linalg.norm(tool_axis)
+         if np.any(goal < self.wmin) or np.any(goal > self.wmax):
+             raise MotionRefused(
+@@ -428,20 +430,26 @@ class Arm:
+                     f"{distance * 1000:.1f} mm is inside this arm's measured deadband "
+                     f"({DEADBAND_M * 1000:.0f} mm); it will not move. Ask for a larger "
+                     f"move, or approach the point from further away.")
+-            import mink
+-            pose = getattr(self.rpc, f"get_{self.side}_ee_pose")()
+-            # Aim past the goal by the shortfall this direction is known to have,
+-            # so the first pass lands close instead of systematically short.
+-            compensated = start_ee + np.array([
+-                delta[i] / max(self._gain(i, delta[i] >= 0), 0.6) for i in range(3)])
+-            compensated = np.clip(compensated, self.wmin, self.wmax)
+-            rotation = pose.rotation() if wanted_axis is None else \
+-                mink.SO3.from_matrix(self._rotation_pointing(wanted_axis))
+-            target = mink.SE3.from_rotation_and_translation(rotation, compensated)
+-            self.ik.update_configuration(start_q)
+-            solution, _ = self.ik.solve_ik(target, max_iter=10 if wanted_axis is None else 200)
+-            solution = np.asarray(solution, float)
+-            solution[5] = start_q[5]                      # joint 6 is outside normal control (see driven_joints_note); keep it as measured
++            if solver == 'position_axis':
++                from hub.pointing import solve_position_axis
++                pointing_plan = solve_position_axis(self,start_q,goal,wanted_axis)
++                if not pointing_plan['valid']:
++                    raise MotionRefused(f'Position-axis goal unreachable: {pointing_plan}')
++                solution = np.asarray(pointing_plan['q'],float)
++            else:
++                import mink
++                pose = getattr(self.rpc, f"get_{self.side}_ee_pose")()
++                # The legacy path retains its learned overshoot unchanged.
++                compensated = start_ee + np.array([
++                    delta[i] / max(self._gain(i, delta[i] >= 0), 0.6) for i in range(3)])
++                compensated = np.clip(compensated, self.wmin, self.wmax)
++                rotation = pose.rotation() if wanted_axis is None else \
++                    mink.SO3.from_matrix(self._rotation_pointing(wanted_axis))
++                target = mink.SE3.from_rotation_and_translation(rotation, compensated)
++                self.ik.update_configuration(start_q)
++                solution, _ = self.ik.solve_ik(target, max_iter=10 if wanted_axis is None else 200)
++                solution = np.asarray(solution, float)
++                solution[5] = start_q[5]  # Non-driven wrist remains measured.
+             joint_change = float(np.max(np.abs(solution - start_q)))
+             allowed = BRANCH_JUMP_RAD_PER_METRE * max(distance, 1e-3) + np.radians(turn) * 1.5
+             if joint_change > allowed:
+@@ -460,13 +468,13 @@ class Arm:
+             history.append({"pass": attempt, "commanded_mm": [round(v * 1000, 1) for v in delta],
+                             "achieved_mm": [round(v * 1000, 1) for v in (reached - start_ee)],
+                             "residual_mm": residual_mm, "seconds": round(seconds, 2)})
+-            if attempt == 0:
++            if attempt == 0 and solver == 'legacy':
+                 self._learn(delta, reached - start_ee)
+             if len(history) > 1 and history[-2]["residual_mm"] - residual_mm < 0.2 \
+                     and wanted_axis is None:
+                 break        # the arm has stopped improving; chasing it only costs time
+         final = self.ee()
+-        out = {"goal_m": [round(v, 4) for v in goal.tolist()],
++        out = {"solver": solver, "goal_m": [round(v, 4) for v in goal.tolist()],
+                "reached_m": [round(v, 4) for v in final.tolist()],
+                "residual_mm": round(float(np.linalg.norm(goal - final)) * 1000, 2),
+                "within_tolerance": bool(np.linalg.norm(goal - final) <= tolerance_m),
+diff --git a/hub/pointing.py b/hub/pointing.py
+new file mode 100644
+index 00000000..0be37bf9
+--- /dev/null
++++ b/hub/pointing.py
+@@ -0,0 +1,53 @@
++"""Bounded position-and-axis IK for public Cartesian motion, 2026-10-22.
++
++Non-driven joints are fixed throughout optimization. No actuator access, profile
++changes, learned overshoot, or axial-roll objective. Motion guards remain in Arm.
++"""
++import numpy as np
++from scipy.optimize import least_squares
++from scipy.spatial.transform import Rotation
++
++
++def solve_position_axis(arm, start, goal, axis):
++    """Return a bounded model candidate; valid is not collision/motion approval."""
++    from hub.motion import SITE_IN_LINK6, TOOL_AXIS_TOLERANCE_DEG
++    start, goal, axis = (np.asarray(v, float) for v in (start, goal, axis))
++    if start.shape != (6,) or goal.shape != (3,) or axis.shape != (3,) or not np.isfinite(np.r_[start,goal,axis]).all():
++        raise ValueError('Finite joint state, Cartesian position and direction required')
++    if np.linalg.norm(axis) < 1e-8:
++        raise ValueError('Nonzero tool axis required')
++    axis = axis/np.linalg.norm(axis)
++    if arm.profile.get('driven_joints') != [0,1,2,3,4]:
++        raise ValueError('Position-axis solver currently supports the registered five-driven-joint adapter')
++    driven = np.asarray(arm.profile['driven_joints'])
++    bounds = np.asarray(arm.joint_ranges())[driven]
++    if bounds.shape != (5,2) or not np.isfinite(bounds).all() or np.any(bounds[:,0] >= bounds[:,1]):
++        raise ValueError('Finite runtime joint bounds required')
++    fixed = Rotation.from_euler('xyz',SITE_IN_LINK6).as_matrix().T[:,2]
++    def measure(x):
++        q = start.copy(); q[driven] = x
++        pose = arm._fk_pose(q)
++        return q, np.asarray(pose.translation()), np.asarray(pose.rotation().as_matrix())@fixed
++    def residual(x):
++        q,xyz,direction = measure(x)
++        return np.r_[(xyz-goal)/.0015,(direction-axis)/np.radians(TOOL_AXIS_TOLERANCE_DEG),(q-start)[driven]*.001]
++    seeds = [np.clip(start[driven],bounds[:,0],bounds[:,1]),
++        np.clip(np.asarray(arm.profile['home_q_rad'])[driven],bounds[:,0],bounds[:,1])]
++    rng = np.random.default_rng(0)
++    seeds.extend(rng.uniform(bounds[:,0],bounds[:,1]) for _ in range(4))
++    rows = []
++    try:
++        for seed in seeds:
++            fit = least_squares(residual,seed,bounds=(bounds[:,0],bounds[:,1]),max_nfev=300,
++                ftol=1e-10,xtol=1e-10,gtol=1e-10)
++            q,xyz,direction = measure(fit.x)
++            position = float(np.linalg.norm(xyz-goal))
++            angle = float(np.degrees(np.arccos(np.clip(direction@axis,-1,1))))
++            rows.append(dict(q=q.tolist(),position_residual_m=position,axis_error_deg=angle,
++                valid=bool(position<=.0015 and angle<=TOOL_AXIS_TOLERANCE_DEG),
++                joint_distance_rad=float(np.linalg.norm(q-start)),evaluations=fit.nfev))
++        rows.sort(key=lambda r:(not r['valid'],r['joint_distance_rad'] if r['valid'] else r['position_residual_m']/.0015+r['axis_error_deg']/TOOL_AXIS_TOLERANCE_DEG))
++        return dict(rows[0],solver='position_axis',position_compensation=False,
++            non_driven_joints_fixed=True,candidates=rows,motion_commanded=False)
++    finally:
++        arm.ik.update_configuration(start)

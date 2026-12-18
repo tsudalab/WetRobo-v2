@@ -1,0 +1,490 @@
+{
+  "kind": "actual_camera_recording",
+  "camera": "side",
+  "frames": [
+    {
+      "frame_unix_s": 1791787860.160023,
+      "file": "frame-0000.jpg"
+    },
+    {
+      "frame_unix_s": 1791787860.4281058,
+      "file": "frame-0001.jpg"
+    },
+    {
+      "frame_unix_s": 1791787860.6640942,
+      "file": "frame-0002.jpg"
+    },
+    {
+      "frame_unix_s": 1791787860.9150903,
+      "file": "frame-0003.jpg"
+    },
+    {
+      "frame_unix_s": 1791787861.1661947,
+      "file": "frame-0004.jpg"
+    },
+    {
+      "frame_unix_s": 1791787861.4174693,
+      "file": "frame-0005.jpg"
+    },
+    {
+      "frame_unix_s": 1791787861.6965141,
+      "file": "frame-0006.jpg"
+    },
+    {
+      "frame_unix_s": 1791787861.9199536,
+      "file": "frame-0007.jpg"
+    },
+    {
+      "frame_unix_s": 1791787862.1715887,
+      "file": "frame-0008.jpg"
+    },
+    {
+      "frame_unix_s": 1791787862.4218826,
+      "file": "frame-0009.jpg"
+    },
+    {
+      "frame_unix_s": 1791787862.67315,
+      "file": "frame-0010.jpg"
+    },
+    {
+      "frame_unix_s": 1791787862.9248428,
+      "file": "frame-0011.jpg"
+    },
+    {
+      "frame_unix_s": 1791787863.1818125,
+      "file": "frame-0012.jpg"
+    },
+    {
+      "frame_unix_s": 1791787863.4403825,
+      "file": "frame-0013.jpg"
+    },
+    {
+      "frame_unix_s": 1791787863.6939003,
+      "file": "frame-0014.jpg"
+    },
+    {
+      "frame_unix_s": 1791787863.9481986,
+      "file": "frame-0015.jpg"
+    },
+    {
+      "frame_unix_s": 1791787864.1925972,
+      "file": "frame-0016.jpg"
+    },
+    {
+      "frame_unix_s": 1791787864.451018,
+      "file": "frame-0017.jpg"
+    },
+    {
+      "frame_unix_s": 1791787864.6961255,
+      "file": "frame-0018.jpg"
+    },
+    {
+      "frame_unix_s": 1791787864.9320755,
+      "file": "frame-0019.jpg"
+    },
+    {
+      "frame_unix_s": 1791787865.1901515,
+      "file": "frame-0020.jpg"
+    },
+    {
+      "frame_unix_s": 1791787865.4438643,
+      "file": "frame-0021.jpg"
+    },
+    {
+      "frame_unix_s": 1791787865.7034168,
+      "file": "frame-0022.jpg"
+    },
+    {
+      "frame_unix_s": 1791787865.9372034,
+      "file": "frame-0023.jpg"
+    },
+    {
+      "frame_unix_s": 1791787866.195519,
+      "file": "frame-0024.jpg"
+    },
+    {
+      "frame_unix_s": 1791787866.4571915,
+      "file": "frame-0025.jpg"
+    },
+    {
+      "frame_unix_s": 1791787866.6891966,
+      "file": "frame-0026.jpg"
+    },
+    {
+      "frame_unix_s": 1791787866.9479163,
+      "file": "frame-0027.jpg"
+    },
+    {
+      "frame_unix_s": 1791787867.205313,
+      "file": "frame-0028.jpg"
+    },
+    {
+      "frame_unix_s": 1791787867.4553208,
+      "file": "frame-0029.jpg"
+    },
+    {
+      "frame_unix_s": 1791787867.7134447,
+      "file": "frame-0030.jpg"
+    },
+    {
+      "frame_unix_s": 1791787867.964785,
+      "file": "frame-0031.jpg"
+    },
+    {
+      "frame_unix_s": 1791787868.2218254,
+      "file": "frame-0032.jpg"
+    },
+    {
+      "frame_unix_s": 1791787868.4665956,
+      "file": "frame-0033.jpg"
+    },
+    {
+      "frame_unix_s": 1791787868.7170355,
+      "file": "frame-0034.jpg"
+    },
+    {
+      "frame_unix_s": 1791787868.9676418,
+      "file": "frame-0035.jpg"
+    },
+    {
+      "frame_unix_s": 1791787869.2201936,
+      "file": "frame-0036.jpg"
+    },
+    {
+      "frame_unix_s": 1791787869.4661796,
+      "file": "frame-0037.jpg"
+    },
+    {
+      "frame_unix_s": 1791787869.7387562,
+      "file": "frame-0038.jpg"
+    },
+    {
+      "frame_unix_s": 1791787869.9590626,
+      "file": "frame-0039.jpg"
+    },
+    {
+      "frame_unix_s": 1791787870.2097356,
+      "file": "frame-0040.jpg"
+    },
+    {
+      "frame_unix_s": 1791787870.4608378,
+      "file": "frame-0041.jpg"
+    },
+    {
+      "frame_unix_s": 1791787870.7118208,
+      "file": "frame-0042.jpg"
+    },
+    {
+      "frame_unix_s": 1791787870.9632592,
+      "file": "frame-0043.jpg"
+    },
+    {
+      "frame_unix_s": 1791787871.2142239,
+      "file": "frame-0044.jpg"
+    },
+    {
+      "frame_unix_s": 1791787871.464145,
+      "file": "frame-0045.jpg"
+    },
+    {
+      "frame_unix_s": 1791787871.7151098,
+      "file": "frame-0046.jpg"
+    },
+    {
+      "frame_unix_s": 1791787871.967038,
+      "file": "frame-0047.jpg"
+    },
+    {
+      "frame_unix_s": 1791787872.2177393,
+      "file": "frame-0048.jpg"
+    },
+    {
+      "frame_unix_s": 1791787872.470792,
+      "file": "frame-0049.jpg"
+    },
+    {
+      "frame_unix_s": 1791787872.7217731,
+      "file": "frame-0050.jpg"
+    },
+    {
+      "frame_unix_s": 1791787872.9728873,
+      "file": "frame-0051.jpg"
+    },
+    {
+      "frame_unix_s": 1791787873.2217464,
+      "file": "frame-0052.jpg"
+    },
+    {
+      "frame_unix_s": 1791787873.4800591,
+      "file": "frame-0053.jpg"
+    },
+    {
+      "frame_unix_s": 1791787873.730726,
+      "file": "frame-0054.jpg"
+    },
+    {
+      "frame_unix_s": 1791787873.981836,
+      "file": "frame-0055.jpg"
+    },
+    {
+      "frame_unix_s": 1791787874.2328465,
+      "file": "frame-0056.jpg"
+    },
+    {
+      "frame_unix_s": 1791787874.4836533,
+      "file": "frame-0057.jpg"
+    },
+    {
+      "frame_unix_s": 1791787874.7349932,
+      "file": "frame-0058.jpg"
+    },
+    {
+      "frame_unix_s": 1791787874.985981,
+      "file": "frame-0059.jpg"
+    },
+    {
+      "frame_unix_s": 1791787875.2370226,
+      "file": "frame-0060.jpg"
+    },
+    {
+      "frame_unix_s": 1791787875.4880772,
+      "file": "frame-0061.jpg"
+    },
+    {
+      "frame_unix_s": 1791787875.7395313,
+      "file": "frame-0062.jpg"
+    },
+    {
+      "frame_unix_s": 1791787875.9904888,
+      "file": "frame-0063.jpg"
+    },
+    {
+      "frame_unix_s": 1791787876.2417276,
+      "file": "frame-0064.jpg"
+    },
+    {
+      "frame_unix_s": 1791787876.4926703,
+      "file": "frame-0065.jpg"
+    },
+    {
+      "frame_unix_s": 1791787876.744246,
+      "file": "frame-0066.jpg"
+    },
+    {
+      "frame_unix_s": 1791787876.9951177,
+      "file": "frame-0067.jpg"
+    },
+    {
+      "frame_unix_s": 1791787877.245631,
+      "file": "frame-0068.jpg"
+    },
+    {
+      "frame_unix_s": 1791787877.4964755,
+      "file": "frame-0069.jpg"
+    },
+    {
+      "frame_unix_s": 1791787877.7477562,
+      "file": "frame-0070.jpg"
+    },
+    {
+      "frame_unix_s": 1791787877.998964,
+      "file": "frame-0071.jpg"
+    },
+    {
+      "frame_unix_s": 1791787878.2426295,
+      "file": "frame-0072.jpg"
+    },
+    {
+      "frame_unix_s": 1791787878.4933841,
+      "file": "frame-0073.jpg"
+    },
+    {
+      "frame_unix_s": 1791787878.7438922,
+      "file": "frame-0074.jpg"
+    },
+    {
+      "frame_unix_s": 1791787878.9960914,
+      "file": "frame-0075.jpg"
+    },
+    {
+      "frame_unix_s": 1791787879.246608,
+      "file": "frame-0076.jpg"
+    },
+    {
+      "frame_unix_s": 1791787879.4976234,
+      "file": "frame-0077.jpg"
+    },
+    {
+      "frame_unix_s": 1791787879.7484162,
+      "file": "frame-0078.jpg"
+    },
+    {
+      "frame_unix_s": 1791787879.9991434,
+      "file": "frame-0079.jpg"
+    },
+    {
+      "frame_unix_s": 1791787880.2511187,
+      "file": "frame-0080.jpg"
+    },
+    {
+      "frame_unix_s": 1791787880.501435,
+      "file": "frame-0081.jpg"
+    },
+    {
+      "frame_unix_s": 1791787880.7520783,
+      "file": "frame-0082.jpg"
+    },
+    {
+      "frame_unix_s": 1791787881.0034204,
+      "file": "frame-0083.jpg"
+    },
+    {
+      "frame_unix_s": 1791787881.254084,
+      "file": "frame-0084.jpg"
+    },
+    {
+      "frame_unix_s": 1791787881.5053923,
+      "file": "frame-0085.jpg"
+    },
+    {
+      "frame_unix_s": 1791787881.7567754,
+      "file": "frame-0086.jpg"
+    },
+    {
+      "frame_unix_s": 1791787882.0078394,
+      "file": "frame-0087.jpg"
+    },
+    {
+      "frame_unix_s": 1791787882.2594988,
+      "file": "frame-0088.jpg"
+    },
+    {
+      "frame_unix_s": 1791787882.5104084,
+      "file": "frame-0089.jpg"
+    },
+    {
+      "frame_unix_s": 1791787882.7617047,
+      "file": "frame-0090.jpg"
+    },
+    {
+      "frame_unix_s": 1791787883.0127156,
+      "file": "frame-0091.jpg"
+    },
+    {
+      "frame_unix_s": 1791787883.2641528,
+      "file": "frame-0092.jpg"
+    },
+    {
+      "frame_unix_s": 1791787883.5150104,
+      "file": "frame-0093.jpg"
+    },
+    {
+      "frame_unix_s": 1791787883.7663262,
+      "file": "frame-0094.jpg"
+    },
+    {
+      "frame_unix_s": 1791787884.017322,
+      "file": "frame-0095.jpg"
+    },
+    {
+      "frame_unix_s": 1791787884.2689528,
+      "file": "frame-0096.jpg"
+    },
+    {
+      "frame_unix_s": 1791787884.5203087,
+      "file": "frame-0097.jpg"
+    },
+    {
+      "frame_unix_s": 1791787884.7715454,
+      "file": "frame-0098.jpg"
+    },
+    {
+      "frame_unix_s": 1791787885.0229158,
+      "file": "frame-0099.jpg"
+    },
+    {
+      "frame_unix_s": 1791787885.2738342,
+      "file": "frame-0100.jpg"
+    },
+    {
+      "frame_unix_s": 1791787885.5249548,
+      "file": "frame-0101.jpg"
+    },
+    {
+      "frame_unix_s": 1791787885.7758439,
+      "file": "frame-0102.jpg"
+    },
+    {
+      "frame_unix_s": 1791787886.0274377,
+      "file": "frame-0103.jpg"
+    },
+    {
+      "frame_unix_s": 1791787886.278299,
+      "file": "frame-0104.jpg"
+    },
+    {
+      "frame_unix_s": 1791787886.529659,
+      "file": "frame-0105.jpg"
+    },
+    {
+      "frame_unix_s": 1791787886.7798436,
+      "file": "frame-0106.jpg"
+    },
+    {
+      "frame_unix_s": 1791787887.0312123,
+      "file": "frame-0107.jpg"
+    },
+    {
+      "frame_unix_s": 1791787887.282379,
+      "file": "frame-0108.jpg"
+    },
+    {
+      "frame_unix_s": 1791787887.533791,
+      "file": "frame-0109.jpg"
+    },
+    {
+      "frame_unix_s": 1791787887.7848108,
+      "file": "frame-0110.jpg"
+    },
+    {
+      "frame_unix_s": 1791787888.0359156,
+      "file": "frame-0111.jpg"
+    },
+    {
+      "frame_unix_s": 1791787888.2873037,
+      "file": "frame-0112.jpg"
+    },
+    {
+      "frame_unix_s": 1791787888.5383472,
+      "file": "frame-0113.jpg"
+    },
+    {
+      "frame_unix_s": 1791787888.7900403,
+      "file": "frame-0114.jpg"
+    },
+    {
+      "frame_unix_s": 1791787889.0408556,
+      "file": "frame-0115.jpg"
+    },
+    {
+      "frame_unix_s": 1791787889.2923765,
+      "file": "frame-0116.jpg"
+    },
+    {
+      "frame_unix_s": 1791787889.5433688,
+      "file": "frame-0117.jpg"
+    },
+    {
+      "frame_unix_s": 1791787889.7949145,
+      "file": "frame-0118.jpg"
+    },
+    {
+      "frame_unix_s": 1791787890.0458913,
+      "file": "frame-0119.jpg"
+    }
+  ],
+  "frame_count": 120,
+  "maximum_frame_gap_s": 0.279,
+  "url": "http://100.64.0.1:8090/analysis/labowner/actual-side-1791787890406706888.gif",
+  "robot_commands": false
+}

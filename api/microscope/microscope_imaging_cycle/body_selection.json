@@ -1,0 +1,5 @@
+{
+  "body_center_height_hypothesis": {"pixel": [0.262, 0.437], "height_m": 0.200},
+  "cap_depth": [0.230, 0.438],
+  "stage_front_middle": [0.261, 0.470]
+}

@@ -1,0 +1,7 @@
+{
+  "commanded": 0.0,
+  "measured": 0.001,
+  "holding_something": false,
+  "jaw_width_mm": 0.0,
+  "grasp": "closed on nothing"
+}

@@ -1,0 +1,4 @@
+[safety] loaded 0 keep-out zone(s) from /home/user/src/google/wetrobo-jev/src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from src/configs/safety.json; max_step=40mm
+[safety] loaded 0 keep-out zone(s) from src/configs/safety.json; max_step=40mm
+{"report": "carry/flask_cycles/run02/park_lower2/report.json", "error": null, "status": "contact_not_detected", "ok": null, "predicted_descent_m": null, "measured_at_stop": {"descent_m": 0.03752373912982948, "lateral_m": 0.0004322544086995444, "lowest_finger_height_m": 0.0023331449039001306}, "after": {"arm": "arm1", "q_rad": [0.12821, 2.18444, -1.57596, 0.40898, 0.8006, -1.9932], "ee_xyz_m": [0.4456, 0.0418, 0.7144], "gripper_ratio": 0.3771, "torque_Nm": [0.061, -2.07, -0.736, 0.293, -0.353, 0.009], "torque_headroom_Nm": 1.93, "inside_workspace": true}}

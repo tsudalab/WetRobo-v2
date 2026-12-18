@@ -1,0 +1,52 @@
+{
+ "created_s": 1792845956.5741694,
+ "updates": [
+  {
+   "when": "2026-10-26",
+   "by": "review, from a session",
+   "note": "(reviewed-move-capture-and-event) tried: The initial move_reviewed.py extension passed15 arm-free tests but its60mm retreat preview failed before motion. Later TopGrasp compositions completed live event/action trials767 and769 and the empty upward retreat801 with event recording;801 took6.870s for motion and8.048s for move/capture. These results did not establish a new successful loaded transfer. Use for reviewed action/event sequences and interruption recovery, preserving each action's measured outcome and requiring review before classifying the event."
+  },
+  {
+   "when": "2026-10-26",
+   "by": "review, from labowner",
+   "note": "(reviewed-move-capture-and-event) Runs existing reviewed motion and capture, pauses for actual-image review, and resumes event recording without repeating the movement."
+  },
+  {
+   "when": "2026-11-07",
+   "by": "review, from labowner",
+   "note": "(Capture details and record a reviewed event) Captures requested image regions and records an event tied to the exact reviewed images, including unresolved outcomes."
+  },
+  {
+   "when": "2026-11-07",
+   "by": "review, from a session",
+   "note": "(reviewed-move-capture-and-event) in_use: Eight tests and live149 succeeded; commit e3922880 was promoted as promotion20261107-labowner-fc7eb1. Event149 documented held withdrawal, while151 and153 documented unresolved errors. Use to preserve reviewed evidence and outcome distinctions after motion; successful event recording does not certify placement or complete the microscope cycle."
+  }
+ ],
+ "status": "tried",
+ "updated_s": 1792845956.5741708,
+ "updated_by": "labowner",
+ "name": "reviewed-move-capture-and-event",
+ "what": "Extend experiments/bottle_to_front/move_reviewed.py with move_capture_and_mark_event: call existing move_path_and_capture, obtain a post-capture image review, then call the same hub.clips.request backend as MCP mark_event. Resume only event review, never replay movement.",
+ "results": "15 no-arm tests passed, including interrupted/failed event handling, duplicate resume and concurrency. Runtime recovery446_preview read current arm state without execution and returned no_motion/plan_unavailable (60mm upward hypothesis, axis residual2.61893deg). No motion or event dispatched by this trial. Actual movement-plus-event success remains unverified.",
+ "verdict": "Use this composition for the next authorized trial. Robot stopped after approach444 table contact; no further movement. Do not request promotion until this exact combined API succeeds on the real task.",
+ "setup": "Existing-API search found no composition of both steps; reviewed vertical move, fixture return and payload carry remain lower APIs. Entry: experiments/bottle_to_front/move_reviewed.py:move_capture_and_mark_event; CLI --record-event and event-review. Implementation commit a81ad6a6.",
+ "tags": [
+  "255",
+  "259",
+  "309",
+  "composition",
+  "mark_event",
+  "no_replay"
+ ],
+ "tried_by": "labowner",
+ "tried_on": "2026-10-24",
+ "has_code": true,
+ "code_from": "/home/user/src/google/wetrobo-hub/workspaces/labowner/work/experiments/bottle_to_front",
+ "code_skipped": [],
+ "code_shared": {
+  "empty_public_tool_axis_withdrawal": 837,
+  "deterministic_object_transfer_workflow": 3,
+  "culture_medium_bottle_front_transfer": 8
+ },
+ "last_checked": "2026-11-07"
+}

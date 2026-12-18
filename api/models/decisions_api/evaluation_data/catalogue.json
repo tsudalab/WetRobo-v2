@@ -1,0 +1,50 @@
+[
+  {
+    "name": "culture_flask",
+    "text_prompt": "cell culture flask",
+    "cameras": {
+      "side": 1,
+      "overhead": 1
+    },
+    "see_through": true,
+    "notes": "T25 flask, clear plastic, pink cap; depth sees through it"
+  },
+  {
+    "name": "flask_cap",
+    "text_prompt": "pink bottle cap",
+    "cameras": {
+      "side": 1
+    },
+    "see_through": true,
+    "notes": "pink screw cap of the culture flask"
+  },
+  {
+    "name": "gripper",
+    "text_prompt": "robot gripper",
+    "cameras": {
+      "side": 1,
+      "overhead": 1
+    },
+    "see_through": false,
+    "notes": "the Piper arm gripper: fingers and their housing"
+  },
+  {
+    "name": "light_bulb",
+    "text_prompt": "light bulb",
+    "cameras": {
+      "side": 1,
+      "overhead": 1
+    },
+    "see_through": false,
+    "notes": "white bulb on the power strip"
+  },
+  {
+    "name": "power_strip",
+    "text_prompt": "power strip",
+    "cameras": {
+      "side": 1
+    },
+    "see_through": false,
+    "notes": "white power strip on the table edge"
+  }
+]

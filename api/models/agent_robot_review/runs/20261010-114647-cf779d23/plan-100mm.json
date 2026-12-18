@@ -1,0 +1,42 @@
+{
+  "support_robot_m": [
+    0.3593331712000001,
+    -0.11560601530000003,
+    0.6782829484999999
+  ],
+  "hover_height_mm": 100,
+  "target": {
+    "ee_target_m": [
+      0.2383,
+      -0.0434,
+      0.7486
+    ],
+    "jaw_point_m": [
+      0.3593331712000001,
+      -0.044895337181345266,
+      0.7489936266186547
+    ],
+    "tool_axis": [
+      1.0,
+      -0.012,
+      0.004
+    ],
+    "inside_workspace": true,
+    "note": "valid for the current wrist orientation; move_to keeps it"
+  },
+  "compensated_flange_m": [
+    0.23685900389673847,
+    -0.044683824166528996,
+    0.7446376647013528
+  ],
+  "ik_solved": false,
+  "ik_position_residual_mm": 12.393906646360799,
+  "path": null,
+  "blockers": [
+    "IK did not converge",
+    "IK position residual exceeds diagnostic 5 mm tolerance"
+  ],
+  "motion_ready": false,
+  "source_frame_s": 1791600408.9495366,
+  "note": "Hover candidate only, not measured grasp height. No execution endpoint; geometry/open-finger/actual-trajectory review is still required"
+}

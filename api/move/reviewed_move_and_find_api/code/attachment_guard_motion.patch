@@ -1,0 +1,38 @@
+--- a/hub/motion.py
++++ b/hub/motion.py
+@@ -213,6 +213,24 @@
+ 
+     # ---- the guarded primitive ----------------------------------------
+     @contextlib.contextmanager
++    def attached_payload(self, *, aperture_tolerance=.10):
++        """Stop on measured aperture change during a visually verified carry.
++
++        This supplements native motion guards; stable aperture is not grasp proof.
++        """
++        if getattr(self, '_attachment_guard', None) is not None:
++            raise RuntimeError('Nested attachment monitoring is unsupported')
++        from hub.attachment_guard import ApertureGuard
++        guard=ApertureGuard(self.gripper(),self.profile['gripper']['empty_closed_ratio'],aperture_tolerance)
++        self._attachment_guard=guard
++        try:
++            guard.observe(self.gripper())
++            yield guard
++            guard.observe(self.gripper())
++        finally:
++            self._attachment_guard=None
++
++    @contextlib.contextmanager
+     def tabletop_contact(self, phase):
+         """Monitor arm-load rises during an explicitly authorized contact phase.
+ 
+@@ -270,6 +288,10 @@
+         if load_guard is not None:
+             from hub.contact_load import monitored_executor
+             RightJointMotion = monitored_executor(RightJointMotion, load_guard)
++        attachment_guard=getattr(self,'_attachment_guard',None)
++        if attachment_guard is not None:
++            from hub.attachment_guard import monitored_executor
++            RightJointMotion=monitored_executor(RightJointMotion,attachment_guard,self.gripper)
+         settled = self._wait_still()
+         if not settled:
+             raise MotionRefused('Arm did not remain still for the baseline; no segment dispatched')

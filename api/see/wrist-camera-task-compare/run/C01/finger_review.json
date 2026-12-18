@@ -1,0 +1,31 @@
+{
+  "review": {
+    "image_path": "run/C01/down/module20.png",
+    "image_sha256": "64087b2ee3ab4abe910eebdf9feea84a06937cb24e8bb08b3fde8be732bce248",
+    "frame_s": 1797355029.0680807,
+    "target_in_gap": true,
+    "opposing_sides": true,
+    "target_moved": false,
+    "bounded_trial_justified": true,
+    "fingers": {
+      "left": {
+        "placement": "beside_target",
+        "evidence": "Left pad visible beside ribbed band with clear gap."
+      },
+      "right": {
+        "placement": "beside_target",
+        "evidence": "Right pad beyond crop. Both edges in pre and 51.5 mm gap put right pad well outside the 23 mm band. Axis transverse."
+      }
+    },
+    "depth_limitations": "Single oblique photograph, no tactile proof. See pre and down for apparent wall overlap."
+  },
+  "assessment": {
+    "status": "closure_candidate",
+    "closure_candidate": true,
+    "reasons": [],
+    "grasp_confirmed": false,
+    "image_path": "run/C01/down/module20.png",
+    "frame_s": 1797355029.0680807,
+    "next_requirement": "Public pose/path/load guards, then actual close and lift imagery"
+  }
+}
